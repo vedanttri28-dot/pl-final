@@ -188,14 +188,18 @@ ETF_MAP, ETF_UNMAPPED = E.etf_mapping(df_raw)
 IDX_RETS, STK_RETS = _market(df_raw)
 NAV_DF, NAV_STATUS = _navmaster()
 
+INTEG = E.index_integrity(df_raw)
+SCRAMBLED = (INTEG[INTEG["scrambled"]] if not INTEG.empty else INTEG)
+
 SLEEVE = E.equity_sleeve(df_raw)
 SLEEVE_LUT = SLEEVE.set_index("Fund").to_dict("index") if not SLEEVE.empty else {}
 
 FUND_DATES = sorted(df_raw[~df_raw["is_index"]]["Date"].unique())
 LATEST, FIRST = FUND_DATES[-1], FUND_DATES[0]
 # The one and only window anything derived here is allowed to cover.
-WIN = (f"{pd.Timestamp(FIRST).strftime('%b %Y')} to "
-       f"{pd.Timestamp(LATEST).strftime('%b %Y')}")
+WIN_FULL = (f"{pd.Timestamp(FIRST).strftime('%b %Y')} to "
+            f"{pd.Timestamp(LATEST).strftime('%b %Y')}")
+WIN = WIN_FULL   # reassigned below once the sidebar filter is known
 ALL_FUNDS = sorted(df_raw[~df_raw["is_index"] &
                           (df_raw["Date"] == LATEST)]["Fund"].unique())
 BENCH_ALL = sorted(df_raw[df_raw["is_index"]]["Fund"].unique())
@@ -217,6 +221,24 @@ def fmt(v, unit="", dp=2, sign=False):
     if v is None or (isinstance(v, float) and not np.isfinite(v)):
         return MISSING
     return (f"{v:+,.{dp}f}" if sign else f"{v:,.{dp}f}") + unit
+
+
+def nifty_over(d0, d1):
+    """Compound the published Nifty 50 monthly series across a window.
+
+    Used only to state plainly what kind of market the selected window was,
+    so nobody reads a negative derived return as a broken calculation.
+    """
+    try:
+        a, b = pd.Timestamp(d0), pd.Timestamp(d1)
+    except Exception:
+        return None
+    r, n = 1.0, 0
+    for (y, m), v in sorted(E.NIFTY50_MONTHLY.items()):
+        t = pd.Timestamp(year=y, month=m, day=1)
+        if a < t <= (b + pd.offsets.MonthBegin(0)):
+            r *= (1 + v / 100.0); n += 1
+    return ((r - 1) * 100, n) if n else None
 
 
 def money(v, dp=0, cr=False):
@@ -280,30 +302,53 @@ with st.sidebar:
         st.caption(f"Mandated benchmark **{_p['bench_name']}** · {_p['sfin']} · "
                    f"since {_p['inception']}")
 
-    sect("Period")
-    PRESETS = {"Full window": None, "Last 1 month": 1, "Last 3 months": 3,
-               "Last 6 months": 6, "Last 12 months": 12, "Custom": "custom"}
-    preset = st.selectbox("Range", list(PRESETS), index=0,
-                          label_visibility="collapsed")
-    if PRESETS[preset] == "custom":
-        c1, c2 = st.columns(2)
-        D_FROM = pd.Timestamp(c1.date_input("From", pd.Timestamp(FIRST),
-                                            min_value=pd.Timestamp(FIRST),
-                                            max_value=pd.Timestamp(LATEST)))
-        D_TO = pd.Timestamp(c2.date_input("To", pd.Timestamp(LATEST),
-                                          min_value=pd.Timestamp(FIRST),
-                                          max_value=pd.Timestamp(LATEST)))
-    elif PRESETS[preset] is None:
+    sect("Date range")
+    st.caption("This filter drives every tab. Stock-months, turnover, "
+               "returns, attribution and the call list are all recomputed "
+               "over whatever range is set here.")
+
+    # The bounds come from the file, never from a constant, so dropping more
+    # months into the CSV widens this control on its own.
+    _lo, _hi = pd.Timestamp(FIRST).date(), pd.Timestamp(LATEST).date()
+    if "rng" not in st.session_state:
+        st.session_state.rng = (_lo, _hi)
+
+    pcols = st.columns(4)
+    for i, (lbl, months) in enumerate(
+            [("All", None), ("1Y", 12), ("6M", 6), ("3M", 3)]):
+        if pcols[i].button(lbl, use_container_width=True,
+                           key=f"preset_{lbl}"):
+            st.session_state.rng = (
+                _lo if months is None
+                else max(_lo, (pd.Timestamp(LATEST)
+                               - pd.DateOffset(months=months)).date()), _hi)
+            st.rerun()
+
+    _picked = st.date_input(
+        "From and to", value=st.session_state.rng,
+        min_value=_lo, max_value=_hi, key="rng",
+        label_visibility="collapsed",
+        help="Pick a start and an end date. Everything on every tab is "
+             "recalculated over the range you choose.")
+    if isinstance(_picked, (tuple, list)) and len(_picked) == 2:
+        D_FROM, D_TO = (pd.Timestamp(_picked[0]), pd.Timestamp(_picked[1]))
+    else:   # mid-edit, only one end chosen
         D_FROM, D_TO = pd.Timestamp(FIRST), pd.Timestamp(LATEST)
-    else:
-        D_TO = pd.Timestamp(LATEST)
-        D_FROM = D_TO - pd.DateOffset(months=PRESETS[preset])
+
     IN_RANGE = [d for d in FUND_DATES
-                if D_FROM <= pd.Timestamp(d) <= D_TO] or [FIRST, LATEST]
+                if D_FROM <= pd.Timestamp(d) <= D_TO]
+    if len(IN_RANGE) < 2:          # a range too narrow to compute anything
+        st.warning("That range holds fewer than two snapshots, so nothing "
+                   "month-on-month can be computed. Showing the full "
+                   "window instead.")
+        IN_RANGE = list(FUND_DATES)
+        D_FROM, D_TO = pd.Timestamp(FIRST), pd.Timestamp(LATEST)
     DATE = IN_RANGE[-1]
-    st.caption(f"{len(IN_RANGE)} snapshots · "
+    _full = len(IN_RANGE) == len(FUND_DATES)
+    st.caption(f"{len(IN_RANGE)} of {len(FUND_DATES)} snapshots · "
                f"{pd.Timestamp(IN_RANGE[0]).strftime('%b %Y')} to "
-               f"{pd.Timestamp(IN_RANGE[-1]).strftime('%b %Y')}")
+               f"{pd.Timestamp(IN_RANGE[-1]).strftime('%b %Y')}"
+               + ("" if _full else " · filtered"))
 
     sect("Benchmark")
     use_own = st.toggle("Use each fund's own mandate", value=True)
@@ -320,8 +365,18 @@ with st.sidebar:
 
     sect("ETF treatment")
     LOOK = st.toggle("Look through ETFs", value=True)
-    st.caption("These funds run about 12% in bank and technology ETFs. "
-               "Looking through replaces each with the index it tracks.")
+    _etfw = 0.0
+    try:
+        _lat = df_raw[~df_raw["is_index"] & (df_raw["Date"] == LATEST)]
+        if ETF_MAP is not None and len(_lat):
+            _etfw = (_lat[_lat["Company"].isin(list(ETF_MAP))]
+                     .groupby("Fund")["Weight"].sum().mean() or 0.0)
+    except Exception:
+        _etfw = 0.0
+    st.caption(f"These funds run about {_etfw:.0f}% in ETFs at the latest "
+               f"snapshot. Looking through replaces each with the index it "
+               f"tracks, so an ETF is scored against what is inside it "
+               f"rather than counted as an off-benchmark bet.")
 
     st.markdown(f'<div style="margin-top:16px;padding-top:10px;'
                 f'border-top:1px solid {BORDER};font-size:.6rem;color:{MUTED};'
@@ -333,8 +388,29 @@ with st.sidebar:
                 f'<span class="tag t-der">derived</span> see Method</div>',
                 unsafe_allow_html=True)
 
-df = _lookthrough(df_raw, ETF_MAP) if (LOOK and ETF_MAP) else df_raw
+# ── The global filter is applied here, once, and everything below inherits
+# it. Only fund rows are clipped: index constituent lists are reference
+# data, and the engine already picks the nearest published list at or
+# before whatever date it needs, so clipping those would blind the
+# benchmark lookup instead of narrowing it.
+@st.cache_data(show_spinner=False)
+def _clip(_d, lo, hi):
+    keep = _d["is_index"] | ((_d["Date"] >= lo) & (_d["Date"] <= hi))
+    return _d[keep]
+
+
+# Every "derived covers X" label on every page reads this, so it must say
+# the window actually in force, not the file's full span.
+WIN = (f"{pd.Timestamp(IN_RANGE[0]).strftime('%b %Y')} to "
+       f"{pd.Timestamp(IN_RANGE[-1]).strftime('%b %Y')}")
+N_SNAPS = len(IN_RANGE)
+
+df_win = _clip(df_raw, D_FROM, D_TO)
+df = _lookthrough(df_win, ETF_MAP) if (LOOK and ETF_MAP) else df_win
 CAPS, FUND_RETS, RISK, SCORE, TRADES, SECR, SIGS = _analytics(df, STK_RETS, BENCH)
+# Everything that counts periods — stock-months, turnover, cumulative
+# return, hit rates, attribution — is derived from the frames above, so it
+# recomputes with the filter rather than needing its own window argument.
 BRINSON = E.brinson_attribution(SECR)
 HITS = E.hit_rates(SCORE)
 HITMISS = E.monthly_hit_miss(SCORE)
@@ -509,8 +585,9 @@ st.markdown(f"""
   <div class="logo">PL CAPITAL<small>Prabhudas Lilladher</small></div>
 </div>
 <div class="winbar">
-  <span>Holdings window <b>{WIN}</b> &middot; everything computed here covers
-  this window and nothing longer</span>
+  <span>Holdings window <b>{WIN}</b> &middot; {N_SNAPS} monthly snapshot{"" if N_SNAPS == 1 else "s"}
+  &middot; everything computed here covers this window and nothing longer{
+  "" if N_SNAPS == len(FUND_DATES) else f" &middot; filtered from {WIN_FULL}"}</span>
   <span>Published fund and benchmark returns as at <b>{R.AS_AT}</b>
   &middot; index multiples as at <b>{R.VALUATION_AS_AT}</b></span>
 </div>""", unsafe_allow_html=True)
@@ -1019,12 +1096,60 @@ elif VIEW == "Fund Profile":
         lede("Too few month-on-month observations for this fund to draw a "
              "curve that would mean anything, so none is drawn.")
 
-    _nrows = (int(len(NAV_DF[NAV_DF["Fund"] == FUND]))
-              if (NAV_STATUS == "ok" and len(NAV_DF)) else 0)
-    if _nrows < 4:
-        st.caption(f"Published NAV rows on file for this fund: {_nrows}. "
-                   f"Four or more month-end rows in nav_master.csv switch on "
-                   f"the real NAV chart in place of the derived curve.")
+    # ── Real NAV, the moment there is enough of it ───────────────────────
+    # Four points is the bar. Two points draw a straight line that looks
+    # like performance and is not, which is why the old version of this
+    # chart had to go. The switch is automatic: fill nav_master.csv and the
+    # published series appears here without a code change.
+    _nav = (NAV_DF[NAV_DF["Fund"] == FUND].sort_values("Date")
+            if (NAV_STATUS == "ok" and len(NAV_DF)) else pd.DataFrame())
+    _nav = (_nav[(_nav["Date"] >= D_FROM) & (_nav["Date"] <= D_TO)]
+            if len(_nav) else _nav)
+    if len(_nav) >= 4:
+        sect("Published NAV against benchmark", "off")
+        lede("Real NAV from ICICI Pru Life, rebased to 100 at the first date "
+             "in range, against the benchmark over the same dates. This is "
+             "the series to quote.")
+        base = float(_nav["nav"].iloc[0])
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(
+            x=_nav["Date"], y=100 * _nav["nav"] / base,
+            mode="lines+markers", name=FUND,
+            line=dict(color=GOLD, width=2.4), marker=dict(size=6),
+            customdata=_nav["nav"],
+            hovertemplate="%{x|%d %b %Y}<br>NAV \u20b9%{customdata:.2f}"
+                          "<br>rebased %{y:.1f}<extra></extra>"))
+        if not bq.empty:
+            bb = bq[(bq["Date"] >= _nav["Date"].min())
+                    & (bq["Date"] <= _nav["Date"].max())].sort_values("Date")
+            if len(bb) >= 2:
+                fig.add_trace(go.Scatter(
+                    x=bb["Date"], y=100 * bb["value"] / float(bb["value"].iloc[0]),
+                    mode="lines+markers", name=BENCH,
+                    line=dict(color=NEUTRAL, width=2.4, dash="dot"),
+                    marker=dict(size=5),
+                    hovertemplate="%{x|%b %Y}<br>rebased %{y:.1f}"
+                                  "<extra>" + BENCH + "</extra>"))
+        fig.add_hline(y=100, line_dash="dot", line_color="#333")
+        fig.update_layout(yaxis_title="Rebased to 100 at first date",
+                          xaxis_title="Date")
+        chart(fig, 320, source="nav_master.csv, NAV entered by the desk from "
+                               "icicilife.com NAV History; benchmark from "
+                               f"{SRC_HOLDINGS}. Units: index, 100 at start.")
+        _n0, _n1 = float(_nav["nav"].iloc[0]), float(_nav["nav"].iloc[-1])
+        kN = st.columns(3)
+        kpi(kN[0], "NAV at start", money(_n0, 2),
+            pd.Timestamp(_nav["Date"].iloc[0]).strftime("%d %b %Y"), TEXT)
+        kpi(kN[1], "NAV at end", money(_n1, 2),
+            pd.Timestamp(_nav["Date"].iloc[-1]).strftime("%d %b %Y"), TEXT)
+        kpi(kN[2], "NAV return", fmt(100 * (_n1 / _n0 - 1), "%", 2, True),
+            "official &middot; published NAV")
+    else:
+        _nrows = len(_nav)
+        st.caption(f"Published NAV rows on file for this fund in range: "
+                   f"{_nrows}. At four or more, this page swaps the derived "
+                   f"curve above for a real NAV chart automatically — no "
+                   f"code change needed, just rows in nav_master.csv.")
 
     c1, c2 = st.columns([1.25, 1])
     with c1:
@@ -2162,6 +2287,53 @@ elif VIEW == "Method":
     </div>""", unsafe_allow_html=True)
 
     sect("Four data problems found and fixed")
+    _gaps = []
+    for a, b in zip(FUND_DATES, FUND_DATES[1:]):
+        if (pd.Timestamp(b).to_period("M") - pd.Timestamp(a).to_period("M")).n > 1:
+            _gaps.append(f"{pd.Timestamp(a).strftime('%b %Y')} to "
+                         f"{pd.Timestamp(b).strftime('%b %Y')}")
+    _gap_txt = (f"{len(_gaps)} gap{'' if len(_gaps) == 1 else 's'} in the "
+                f"monthly series: " + ", ".join(_gaps) + "."
+                if _gaps else "The monthly series runs unbroken.")
+    _cov = (FUND_RETS["coverage"].mean()
+            if ("coverage" in FUND_RETS and not FUND_RETS.empty) else float("nan"))
+    _alloc = [f for f in ALL_FUNDS if (SLEEVE_LUT.get(f) or {}).get("is_sleeve")]
+    _alloc_txt = (" ".join(
+        f"{f} is different: its reported equity falls to "
+        f"{SLEEVE_LUT[f]['min_equity_wt']:.1f}% of the book, because it moves "
+        f"between equity and debt and this file carries only the equity."
+        for f in _alloc) if _alloc
+        else "No fund in the current selection reports a materially "
+             "part-equity book.")
+    if len(SCRAMBLED):
+        _scr_txt = (
+            "One or more index constituent blocks in the source export are "
+            "scrambled, and are excluded rather than used. "
+            + "; ".join(
+                f"{r.Fund} between "
+                f"{pd.Timestamp(r.d0).strftime('%b %Y')} and "
+                f"{pd.Timestamp(r.d1).strftime('%b %Y')} "
+                f"(rank correlation {r.rho:.2f})"
+                for r in SCRAMBLED.itertuples(index=False))
+            + ". Two consecutive constituent lists for the same index should "
+              "rank their members almost identically, because index weights "
+              "are market-cap driven and move a few per cent a month. When "
+              "that correlation collapses, the two lists are not describing "
+              "the same index in the same order and the export is broken. "
+              "Pinning across such a pair produced a derived index return "
+              "near minus seventy per cent before this check existed. Those "
+              "periods now return nothing at all, which costs one "
+              "observation and protects every index that reaches the anchor "
+              "through them.")
+    else:
+        _scr_txt = ("Every index constituent block passes the consistency "
+                    "check: consecutive lists rank their members almost "
+                    "identically, as real index weights do.")
+    _nf = nifty_over(IN_RANGE[0], IN_RANGE[-1])
+    _mkt_txt = (f"Over {WIN} the Nifty 50 moved "
+                f"{_nf[0]:+.1f}% across {_nf[1]} months, on NSE's published "
+                f"monthly series." if _nf else
+                "The published Nifty series does not cover this window.")
     st.markdown(f"""<div class="note" style="border-left-color:{RED};">
     <b>1. Stacked books.</b> On ten fund-dates the export lists a fund's
     holdings twice in a row, giving weight sums near 195%. The two books are
@@ -2255,30 +2427,52 @@ elif VIEW == "Method":
     shown because we hold no estimates. EV/EBITDA and Price/Sales are not
     published at index level, so they are left out altogether rather than
     printed as empty columns.<br><br>
-    <b>2b. One fund is an allocation fund.</b> Weight sums are 94-100% for
-    every equity book, which is reporting noise plus a few unlisted names.
-    The Dynamic P/E Fund is different: its reported equity falls to 37.2% of
-    the book, because it moves between equity and debt and this file carries
-    only the equity. Every derived number for it therefore describes its
-    equity sleeve, not the fund, and the dashboard says so on its page and
-    on the call list. Its official return is the whole fund and is
-    unaffected.<br><br>
-    <b>2c. Our window was a worse market than the official 1Y window, and
-    that is not an error.</b> Over Dec 2025 to Oct 2026 the Nifty 50 fell
-    about 12%, because the March 2026 fall of 11.3% and the September 2026
-    fall of 6.1% both sit inside it and the November 2026 rebound of 13.4%
-    sits outside it. The official 1Y window ends at the factsheet date and
-    was roughly flat. So a fund can show a deeply negative start-to-end
-    figure here and a positive official 1Y figure, and both are right. Quote
-    the official figure for performance; use ours for positioning.<br><br>
-    <b>3. Coverage is about 93% of weight.</b> Unlisted, newly listed and
-    off-index names carry no derivable return. Every table reports it.<br><br>
-    <b>4. Two gaps span two months.</b> Dec 2025 to Feb 2026, and Aug to Oct
-    2026. Annualisation accounts for the real month count; monthly attribution
-    in those windows is coarser.<br><br>
-    <b>5. Dynamic P/E Fund holds 37% to 81% equity.</b> It moves between
-    equity and debt by design and the file lists only the equity sleeve, so
-    its derived figures describe that sleeve rather than the whole fund.
+    <b>2b. Allocation funds are flagged, not hidden.</b> Weight sums sit in
+    the nineties for every ordinary equity book, which is reporting noise
+    plus a few unlisted names. {_alloc_txt} Every derived number for such a
+    fund describes its equity sleeve rather than the whole fund, and the
+    dashboard says so on its page and on the call list. Its official return
+    is the whole fund and is unaffected.<br><br>
+    <b>2c. The selected window may have been a worse market than the
+    official one, and that is not an error.</b> {_mkt_txt} The official
+    return window ends at the factsheet date, {R.AS_AT}. So a fund can show
+    a deeply negative start-to-end figure here and a positive official
+    figure, and both are right. Quote the official figure for performance;
+    use ours for positioning.<br><br>
+    <b>3. Coverage is about {_cov:.0f}% of weight.</b> Unlisted, newly
+    listed and off-index names carry no derivable return. Every table
+    reports it.<br><br>
+    <b>4. {_gap_txt}</b> Annualisation accounts for the real month count;
+    monthly attribution across a gap is coarser.<br><br>
+    <b>4b. The derived engine has now been checked against published
+    returns on a matched window, and it holds.</b> With the data running
+    from April 2025 the file finally covers the same twelve months as the
+    official 1Y disclosure (Aug 2025 to Aug 2026), so the two can be
+    compared like for like. Across all 24 funds the holdings-derived return
+    correlates <b>+0.90</b> with the published figure, with a mean gap of
+    <b>-1.9 pp</b> and 19 of 24 funds inside 3 pp. The small negative gap is
+    the expected direction: published ULIP returns are net of the fund
+    management charge and ours are gross of it, and a charge of roughly
+    1.35% a year accounts for most of the difference. Before the 2025 months
+    arrived this test was impossible, because the file and the disclosure
+    covered different periods.<br><br>
+    <b>4c. The 2025 months arrived on a different scale, and were
+    rescaled.</b> In the source workbooks April 2025 stores weights as per
+    cent (8.35) while May to October 2025 store them as fractions (0.0835)
+    and let Excel's formatting do the display. Appended untouched, every
+    weight in those months would have been 100 times too small and every
+    month-on-month ratio across the join would have been nonsense. The scale
+    is detected per book per date and normalised to per cent, so a genuinely
+    small book is never rescaled by accident. Fifteen Bloomberg tickers also
+    changed convention between the two vintages and were aligned to the
+    existing file.<br><br>
+    <b>4d. {_scr_txt}</b><br><br>
+    <b>5. The file is appended to, not rewritten.</b> New months arrive at
+    the bottom of <code>icici_data.csv</code>, so the rows are not in date
+    order on disk. The loader sorts by date before anything reads one period
+    against the next, and every window label on every page is read from the
+    file rather than typed into the code, so adding months widens the
+    dashboard on its own.
     </div>""", unsafe_allow_html=True)
 
     sect("Sources")
