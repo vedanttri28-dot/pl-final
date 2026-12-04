@@ -1,0 +1,40 @@
+# nav_master.csv  —  NAV history for the ULIP funds
+#
+# WHY THIS FILE EXISTS
+#   ICICI Pru Life publishes a NAV History page for every fund, but the table
+#   is drawn by JavaScript, so no program can read it. It has to be copied by
+#   hand, once. After that the dashboard can show real NAV performance over
+#   any date range you ask for, instead of only the fixed periods in the PDF.
+#
+# HOW TO FILL IT
+#   1. Open the fund's NAV History page (links below).
+#   2. Set FROM and TO to the range you want. Month-end dates are enough —
+#      the last working day of each month gives a clean monthly series.
+#   3. Copy the Date and NAV values into the rows below.
+#   4. Save. The dashboard picks it up automatically on the next refresh.
+#
+#   Date format: DD-MM-YYYY or YYYY-MM-DD, both work.
+#   aum_cr is optional. Leave it blank if you do not have it.
+#   Lines starting with # are ignored, so keep these notes.
+#
+# WHERE TO GET IT  (icicilife.com -> Fund Performance -> pick fund -> NAV History)
+#   Maximiser V        /fund-performance/equity-fund/maximiser-v-nav-history.html
+#   Maximiser          /fund-performance/equity-fund/maximiser-nav-history.html
+#   Bluechip           /fund-performance/equity-fund/bluechip-fund-nav-history.html
+#   Mid Cap            /fund-performance/equity-fund/midcap-fund-nav-history.html
+#   Opportunities      /fund-performance/equity-fund/opportunities-fund-nav-history.html
+#   Value Enhancer     /fund-performance/equity-fund/value-enhancer-fund-nav-history.html
+#   Multi Cap Growth   /fund-performance/balanced-fund/multi-cap-fund-v-nav-history.html
+#   (the other funds follow the same pattern; the site's fund dropdown lists them all)
+#
+# START SMALL
+#   Even three or four funds with twelve month-end rows each is enough to make
+#   the NAV charts and the custom date ranges work. Add the rest over time.
+#   The fund_name must match the dashboard exactly, e.g. "Maximiser Fund V".
+#
+# The rows below are a worked example showing the shape. Replace them with
+# real figures. Delete any row you have not verified.
+#
+fund_name,date,nav,aum_cr,source,fetched_on
+Maximiser Fund V,31-10-2026,51.31,,icicilife.com NAV History,
+Maximiser Fund V,30-11-2026,57.90,39894,icicilife.com NAV History,

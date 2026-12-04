@@ -1,0 +1,1899 @@
+# =============================================================================
+# engine.py  —  Analytics engine for PL Alpha Radar
+#
+# The holdings file gives us weights, not prices. This module recovers the
+# price information that is hidden inside the benchmark weights, then uses it
+# to score every active bet each fund manager has taken.
+#
+# HOW IT WORKS
+#
+# 1. In a market-cap weighted index with no rebalancing, a constituent's
+#    weight moves only because its price moved relative to the index:
+#
+#        w_i(t+1) / w_i(t)  =  (1 + r_i) / (1 + R_index)
+#
+#    So the weight ratio IS the stock's relative return versus that index.
+#
+# 2. That identity was validated on this dataset: for stocks present in both
+#    NIFTY 50 and NIFTY 100, the ratio of their two weight-ratios is constant
+#    to within a 0.54%-0.75% coefficient of variation in every single period.
+#    Real market-cap weights, behaving exactly as the formula predicts.
+#
+# 3. Because that constant equals (1 + R_other) / (1 + R_N50), we can derive
+#    every other index's return from one anchor series. The anchor is the
+#    published NIFTY 50 monthly return (see SOURCES below).
+#
+# 4. With index returns known, each stock's absolute return follows from
+#    step 1, and a fund's return follows from its weights.
+#
+# SOURCES
+#   NIFTY 50 monthly returns   chartmine.ai/seasonality/nifty-50
+#   Risk-free rate (91-day T-bill, ~5.5% avg over the window)
+#                              RBI auction results, rbi.org.in
+#   NAV / AUM levels           PolicyBazaar, Morningstar India
+#   Holdings and index weights icici_data.csv (client export)
+#
+# CAVEAT WORTH KNOWING
+#   Returns here are derived, not measured off a price feed. They are accurate
+#   enough to rank and attribute bets, which is what a sales desk needs. They
+#   are not a substitute for an official performance record.
+# =============================================================================
+
+import os
+from collections import Counter
+
+import numpy as np
+import pandas as pd
+
+# ── ANCHOR: NIFTY 50 MONTHLY TOTAL CHANGE (%) ────────────────────────────────
+# Source: chartmine.ai/seasonality/nifty-50 (close-to-close monthly % change)
+NIFTY50_MONTHLY = {
+    (2025, 1): -0.6, (2025, 2): -5.9, (2025, 3):  6.3, (2025, 4):  3.5,
+    (2025, 5):  1.7, (2025, 6):  3.1, (2025, 7): -2.9, (2025, 8): -1.4,
+    (2025, 9):  0.8, (2025,10):  4.5, (2025,11):  1.9, (2025,12): -0.3,
+    (2026, 1): -3.1, (2026, 2): -0.6, (2026, 3):-11.3, (2026, 4):  7.5,
+    (2026, 5): -1.9, (2026, 6):  1.4, (2026, 7):  2.2, (2026, 8): -1.2,
+    (2026, 9): -6.1, (2026,10):  1.9, (2026,11): 13.4,
+}
+
+# Risk-free rate, annualised. 91-day T-bill cut-offs ran roughly 5.2%-5.9%
+# across the window (RBI auction results); 5.5% is the working average.
+RISK_FREE_ANNUAL = 5.5
+
+# A one-period move larger than this is far more likely to be a corporate
+# action than a price move, so it is excluded from return aggregation.
+# Genuine moves of this size happen, but only in tiny positions, whereas a
+# mis-read demerger in a 3% holding distorts a whole month.
+CORPORATE_ACTION_THRESHOLD = 45.0
+
+# Indices whose weights are broken in the export (they sum to zero)
+BROKEN_INDICES = {"NIFTY FULL SMALLCAP100", "Nifty500 Multicap 50:25:25"}
+
+# The anchor index, and the indices used to classify market-cap buckets
+ANCHOR_INDEX = "NIFTY 50"
+
+CAP_BUCKETS = [
+    # (bucket label, index names that define it, priority)
+    ("Large", ["NIFTY 50", "NIFTY 100", "S&P BSE LargeCap", "S&P Bse 100"]),
+    ("Mid",   ["Nifty Midcap 150", "Nifty Midcap 100", "NIFTY MIDCAP 50",
+               "S&P BSE 150 MidCap", "S&P Bse Midcap"]),
+    ("Small", ["Nifty Smallcap 250", "NIFTY SMALLCAP 50", "S&P BSE 250 SmallCap"]),
+]
+
+SECTOR_INDEX_MAP = {
+    "Bank": "NIFTY BANK",
+    "Finance": "Nifty Financial Services",
+    "Insurance": "Nifty Financial Services",
+    "IT": "NIFTY IT",
+    "Healthcare": "NIFTY PHARMA",
+    "Automobile & Ancillaries": "NIFTY AUTO",
+    "FMCG": "NIFTY FMCG",
+    "Realty": "NIFTY REALTY",
+    "Media & Entertainment": "NIFTY MEDIA",
+    "Iron & Steel": "NIFTY METAL",
+    "Non - Ferrous Metals": "NIFTY METAL",
+    "Mining": "NIFTY METAL",
+    "Power": "NIFTY ENERGY",
+    "Crude Oil": "NIFTY ENERGY",
+    "Gas Transmission": "NIFTY ENERGY",
+}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  1. LOAD
+# ─────────────────────────────────────────────────────────────────────────────
+def load_holdings(path=None):
+    """Read and clean the holdings export. Returns a tidy long DataFrame."""
+    if path is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "icici_data.csv")
+    df = pd.read_csv(path, encoding="utf-8-sig")
+
+    df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
+    df = df.dropna(subset=["Date", "Company"])
+
+    for c in ["Fund", "FM", "Company", "Sector"]:
+        df[c] = (df[c].astype(str)
+                 .str.replace("\xa0", "", regex=False)
+                 .str.strip())
+
+    df["Weight"] = pd.to_numeric(
+        df["Weight"].astype(str).str.replace("%", "", regex=False).str.strip(),
+        errors="coerce")
+    df = df.dropna(subset=["Weight"])
+
+    # Same fund, two spellings in the export
+    df["Fund"] = df["Fund"].replace({
+        "Dynamic P E Fund": "Dynamic P/E Fund",
+        "Pension Multi Cap": "Pension Multi Cap Growth Fund",
+    })
+
+    df = _unstack_double_books(df)
+    df = df.drop_duplicates(["Fund", "Date", "Company"])
+
+    # Keep real month-end snapshots. The export tails off into stray daily
+    # rows where only one or two funds report; those get dropped here.
+    per_date = df.groupby("Date")["Fund"].nunique()
+    df = df[df["Date"].isin(per_date[per_date >= 5].index)]
+
+    # A row is an index constituent when the "fund manager" is the index itself
+    df["is_index"] = df["FM"] == df["Fund"]
+    df = df[~df["Fund"].isin(BROKEN_INDICES)]
+    df["Sector"] = df["Sector"].replace("", "Unclassified").fillna("Unclassified")
+    df = df[df["Company"].str.lower() != "nan"]
+
+    return df[["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index"]]
+
+
+def _nearest_snapshot(dates, target):
+    """Pick the constituent snapshot to use for a date.
+
+    Normally the latest snapshot on or before the target. Where the target
+    predates every snapshot, the earliest is used instead rather than giving
+    up: index composition drifts slowly, so June's Nifty Bank list is a fair
+    stand-in for the previous November, whereas returning nothing silently
+    disables ETF look-through for the early months and invents a ten-point
+    rotation into banks the moment the first snapshot appears.
+    """
+    if not len(dates):
+        return None
+    prior = [d for d in dates if d <= target]
+    return max(prior) if prior else min(dates)
+
+
+def _unstack_double_books(df, over=110.0, eps=0.3):
+    """Split fund-dates where the export stacked two portfolios in one block.
+
+    On ten fund-dates the file lists a fund's holdings twice in a row: one
+    complete book, then a second complete book, giving a weight sum near 195%.
+    Left alone that inflates every weight, every active weight and every
+    return for those months.
+
+    The two are separable because each book is written in descending weight
+    order. The second book begins at the single point where the weight jumps
+    back up — 0.09% followed by 5.75%, say. Each affected fund-date has
+    exactly one such reset, and the first book is the one whose holding count
+    matches the surrounding months, so that is the one kept.
+
+    Only fund-dates summing above `over` are touched; everything else is
+    returned untouched.
+    """
+    # Runs before is_index is set on the frame, so derive it here. An index
+    # row is one where the "fund manager" is the index itself.
+    is_idx = df["FM"] == df["Fund"]
+    funds = df[~is_idx]
+
+    sums = funds.groupby(["Fund", "Date"])["Weight"].sum()
+    suspect = sums[sums > over].index
+    if len(suspect) == 0:
+        return df
+
+    drop = []
+    for key in suspect:
+        g = funds[(funds["Fund"] == key[0]) & (funds["Date"] == key[1])]
+        w = g["Weight"].to_numpy()
+        resets = [i for i in range(1, len(w)) if w[i] > w[i - 1] + eps]
+        if not resets:
+            continue
+        drop.extend(g.index[resets[0]:].tolist())
+    return df.drop(index=drop) if drop else df
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  1b. ETF LOOK-THROUGH
+# ─────────────────────────────────────────────────────────────────────────────
+# Every fund in this complex runs 12%-14% in banking ETFs. Treated as single
+# line items they are nonsense: each one looks like a large off-benchmark bet
+# on a security the index has never heard of, no return can be derived for it,
+# and the bank exposure it actually represents goes uncounted.
+#
+# Looking through replaces an ETF position with the index it tracks, scaled to
+# the position size. A 3% holding in a Nifty Bank ETF becomes 3% spread across
+# the Nifty Bank constituents at their index weights. Active weights, sector
+# exposure, returns and coverage all become correct at once.
+#
+# It also resolves the ICICI Bank puzzle. These are ICICI Prudential Life's
+# own funds and not one of them holds ICICI Bank directly, which looks like a
+# huge underweight. They hold it through the bank ETFs instead.
+
+ETF_UNDERLYING = [
+    # (match these words in the holding name, index that it tracks)
+    (("private", "bank"), "NIFTY BANK"),      # no private-bank index in file
+    (("top", "10", "banks"), "NIFTY BANK"),   # BSE Top 10 Banks ≈ bank index
+    (("bank",), "NIFTY BANK"),
+    (("banking",), "NIFTY BANK"),
+    (("technology",), "NIFTY IT"),
+    (("it",), "NIFTY IT"),
+]
+
+
+def etf_mapping(df):
+    """Map each ETF holding in the file to the index it tracks.
+
+    Only names containing "ETF" are considered, so an operating company that
+    happens to have a commodity in its name is never caught by accident.
+
+    Returns {holding name: index name, ...} and a list of any unmapped ETFs.
+    """
+    available = set(df[df["is_index"]]["Fund"].unique())
+    names = [c for c in df[~df["is_index"]]["Company"].unique()
+             if "etf" in c.lower()]
+    mapped, unmapped = {}, []
+    for n in names:
+        low = n.lower()
+        hit = None
+        for words, index_name in ETF_UNDERLYING:
+            if all(w in low for w in words) and index_name in available:
+                hit = index_name
+                break
+        if hit:
+            mapped[n] = hit
+        else:
+            unmapped.append(n)
+    return mapped, unmapped
+
+
+def look_through(df, mapping):
+    """Replace ETF positions with the underlying index constituents.
+
+    Only fund rows are touched; the indices themselves are left alone. Where a
+    fund holds a stock both directly and inside an ETF, the two weights are
+    added, which is the correct economic exposure.
+
+    Returns a DataFrame in the same shape as the input.
+    """
+    if not mapping:
+        return df
+
+    idx = df[df["is_index"]]
+    funds = df[~df["is_index"]]
+
+    # Constituent weights per index, by snapshot date
+    by_index = {}
+    for b in set(mapping.values()):
+        g = idx[idx["Fund"] == b]
+        if g.empty:
+            continue
+        by_index[b] = ({d: sub for d, sub in g.groupby("Date")},
+                       sorted(g["Date"].unique()))
+
+    is_etf = funds["Company"].isin(mapping)
+    keep = funds[~is_etf]
+    etfs = funds[is_etf]
+    if etfs.empty:
+        return df
+
+    rows = []
+    for r in etfs.itertuples(index=False):
+        target = mapping.get(r.Company)
+        if target not in by_index:
+            continue
+        snaps, dates = by_index[target]
+        pick = _nearest_snapshot(dates, r.Date)
+        if pick is None:
+            continue
+        cons = snaps[pick]
+        tot = cons["Weight"].sum()
+        if tot <= 0:
+            continue
+        for c in cons.itertuples(index=False):
+            rows.append((r.Fund, r.FM, c.Company, c.Sector, r.Date,
+                         r.Weight * c.Weight / tot, False))
+
+    if not rows:
+        return df
+
+    exploded = pd.DataFrame(
+        rows, columns=["Fund", "FM", "Company", "Sector", "Date",
+                       "Weight", "is_index"])
+
+    merged = pd.concat([keep, exploded], ignore_index=True)
+    merged = (merged.groupby(["Fund", "Date", "Company"], as_index=False)
+                    .agg(FM=("FM", "first"), Sector=("Sector", "first"),
+                         Weight=("Weight", "sum")))
+    merged["is_index"] = False
+    return pd.concat(
+        [merged[["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index"]],
+         idx], ignore_index=True)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  2. INDEX RETURNS
+# ─────────────────────────────────────────────────────────────────────────────
+def _anchor_period_return(d0, d1):
+    """Compound the published NIFTY 50 monthly returns between two dates.
+
+    A snapshot dated the 28th-31st is treated as that month's close, so the
+    return from d0 to d1 is the product of the months after d0 up to and
+    including d1's month.
+    """
+    months, y, m = [], d0.year, d0.month
+    while (y, m) != (d1.year, d1.month):
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+        months.append((y, m))
+    r = 1.0
+    for key in months:
+        r *= (1 + NIFTY50_MONTHLY.get(key, 0.0) / 100.0)
+    return r - 1.0
+
+
+def index_returns(df):
+    """Period return for every index, in %.
+
+    The anchor index uses published monthly data. Every other index is pinned
+    to a known index through the shared-constituent weight-drift constant,
+    which this dataset satisfies to better than 1%.
+
+    Pinning spreads outward in hops, because not every index touches the
+    anchor: NIFTY NEXT 50 and the midcap indices share no constituents with
+    NIFTY 50 at all. They reach it through NIFTY 100 and NIFTY 500, which
+    overlap both. Each hop needs at least MIN_OVERLAP shared names.
+
+    Returns {index_name: {(d0, d1): return_pct}}
+    """
+    MIN_OVERLAP = 5
+    idx = df[df["is_index"]]
+
+    # Pre-slice weights once: (index, date) -> Series
+    wmap = {(b, d): g.set_index("Company")["Weight"]
+            for (b, d), g in idx.groupby(["Fund", "Date"])}
+    dates_of = {b: sorted(g["Date"].unique()) for b, g in idx.groupby("Fund")}
+
+    # Every period we need a return for, per index
+    want = {b: list(zip(ds, ds[1:])) for b, ds in dates_of.items()}
+
+    known = {ANCHOR_INDEX: {
+        (d0, d1): _anchor_period_return(pd.Timestamp(d0), pd.Timestamp(d1)) * 100
+        for d0, d1 in want.get(ANCHOR_INDEX, [])}}
+
+    def pin(target, src, d0, d1):
+        """Derive target's return over (d0,d1) from src's known return.
+
+        For a stock in both indices the weight ratios share the same (1+r_i),
+        which therefore cancels:
+
+            k = [w_t(t1)/w_t(t0)] / [w_s(t1)/w_s(t0)]
+              = [(1+r_i)/(1+R_t)] / [(1+r_i)/(1+R_s)]
+              = (1+R_s) / (1+R_t)
+
+        so the target return is (1+R_s)/k - 1. Note the division: k is the
+        SOURCE over the TARGET, not the other way round. Multiplying here
+        instead inverts every cross-index return, which shows up as derived
+        midcap returns falling in a month the midcap index actually rose.
+        """
+        s0, s1 = wmap.get((src, d0)), wmap.get((src, d1))
+        t0, t1 = wmap.get((target, d0)), wmap.get((target, d1))
+        if s0 is None or s1 is None or t0 is None or t1 is None:
+            return None
+        common = s0.index.intersection(s1.index) \
+                        .intersection(t0.index).intersection(t1.index)
+        common = [c for c in common if s0[c] > 0.05 and t0[c] > 0.05]
+        if len(common) < MIN_OVERLAP:
+            return None
+        k = ((t1[common] / t0[common]) / (s1[common] / s0[common])).median()
+        if not np.isfinite(k) or k <= 0:
+            return None
+        r_src = known[src][(d0, d1)] / 100.0
+        return ((1 + r_src) / k - 1) * 100
+
+    # Spread outward until nothing new can be pinned
+    for _ in range(6):
+        progress = False
+        for target in sorted(want):
+            for d0, d1 in want[target]:
+                if (d0, d1) in known.get(target, {}):
+                    continue
+                # Prefer a source with the widest constituent list
+                sources = sorted(
+                    (s for s in known if (d0, d1) in known[s]),
+                    key=lambda s: -len(wmap.get((s, d0), ())))
+                for src in sources:
+                    if src == target:
+                        continue
+                    v = pin(target, src, d0, d1)
+                    if v is not None:
+                        known.setdefault(target, {})[(d0, d1)] = v
+                        progress = True
+                        break
+        if not progress:
+            break
+
+    return known
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  3. STOCK RETURNS
+# ─────────────────────────────────────────────────────────────────────────────
+def stock_returns(df, idx_rets):
+    """Absolute return per stock per period, in %.
+
+    Each index a stock belongs to yields an independent estimate. We take the
+    median across estimates, which washes out any single index's rebalancing
+    noise. A stock entering or leaving an index is skipped for that estimate,
+    so an index deletion is never mistaken for a price collapse.
+
+    Returns a DataFrame: Company, d0, d1, ret_pct, n_sources
+    """
+    idx = df[df["is_index"]]
+    rows = []
+
+    for b, periods in idx_rets.items():
+        sub = idx[idx["Fund"] == b]
+        if sub.empty:
+            continue
+        by_date = {d: g.set_index("Company")["Weight"]
+                   for d, g in sub.groupby("Date")}
+        for (d0, d1), r_idx in periods.items():
+            w0, w1 = by_date.get(d0), by_date.get(d1)
+            if w0 is None or w1 is None:
+                continue
+            common = w0.index.intersection(w1.index)
+            # A tiny starting weight makes the ratio unstable
+            common = [c for c in common if w0[c] > 0.02 and w1[c] > 0.0]
+            if not common:
+                continue
+            rel = (w1[common] / w0[common])
+            absr = (rel * (1 + r_idx / 100.0) - 1) * 100
+            for c, v in absr.items():
+                rows.append((c, d0, d1, v))
+
+    if not rows:
+        return pd.DataFrame(columns=["Company", "d0", "d1", "ret_pct", "n_sources"])
+
+    raw = pd.DataFrame(rows, columns=["Company", "d0", "d1", "ret_pct"])
+    agg = (raw.groupby(["Company", "d0", "d1"])["ret_pct"]
+              .agg(["median", "count"]).reset_index())
+    agg.columns = ["Company", "d0", "d1", "ret_pct", "n_sources"]
+    agg = agg[agg["ret_pct"].between(-95, 300)]
+
+    # A demerger, split or large bonus issue moves an index weight without
+    # moving shareholder value, and the weight-drift identity cannot tell the
+    # difference. Vedanta is the clear case in this file: its NIFTY 100 weight
+    # fell from 0.90% to 0.34% in April 2026 while "Vedanta Aluminium Metal
+    # Ltd." appeared as a new constituent, which reads as a 59% collapse. It
+    # was a demerger, and holders were made whole in the new entity.
+    #
+    # These observations are marked rather than silently kept. Fund returns
+    # exclude them, and the weight they represent is reported as unpriced, so
+    # the effect on coverage is visible instead of buried in the return.
+    agg["extreme"] = agg["ret_pct"].abs() > CORPORATE_ACTION_THRESHOLD
+    return agg
+
+
+def cap_classification(df):
+    """Map each stock to Large / Mid / Small from its index membership.
+
+    Checked most-recent-date-first and in bucket priority order, so a stock
+    promoted out of the midcap index is classified by where it sits now.
+    """
+    idx = df[df["is_index"]]
+    latest_by_index = {}
+    for b, g in idx.groupby("Fund"):
+        d = g["Date"].max()
+        latest_by_index[b] = set(g[g["Date"] == d]["Company"].unique())
+
+    out = {}
+    all_stocks = set(df[~df["is_index"]]["Company"].unique())
+    for bucket, index_names in CAP_BUCKETS:
+        members = set()
+        for nm in index_names:
+            members |= latest_by_index.get(nm, set())
+        for s in members & all_stocks:
+            out.setdefault(s, bucket)
+    for s in all_stocks:
+        out.setdefault(s, "Unlisted / Other")
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  4. FUND RETURNS AND ATTRIBUTION
+# ─────────────────────────────────────────────────────────────────────────────
+def _ret_lookup(stk_rets, include_extreme=False):
+    """Map (company, period) -> return, skipping probable corporate actions.
+
+    Pass include_extreme=True only to inspect what was excluded.
+    """
+    has_flag = "extreme" in stk_rets.columns
+    return {(r.Company, r.d0, r.d1): r.ret_pct
+            for r in stk_rets.itertuples(index=False)
+            if include_extreme or not has_flag or not r.extreme}
+
+
+def fund_period_returns(df, stk_rets, bench_name):
+    """Holdings-based return for every fund, period by period, in %.
+
+    The fund's return is the weighted average return of the stocks it held at
+    the start of the period, renormalised over the covered weight. Coverage is
+    reported so a thinly-covered period can be discounted.
+
+    Returns a DataFrame: Fund, d0, d1, fund_ret, bench_ret, active_ret, coverage
+    """
+    lut = _ret_lookup(stk_rets)
+    funds = df[~df["is_index"]]
+    bench = df[df["is_index"] & (df["Fund"] == bench_name)]
+
+    fund_dates = sorted(funds["Date"].unique())
+    bench_by_date = {d: g.set_index("Company")["Weight"]
+                     for d, g in bench.groupby("Date")}
+    bench_dates = sorted(bench_by_date)
+
+    rows = []
+    for d0, d1 in zip(fund_dates, fund_dates[1:]):
+        # Benchmark return over the same window, from the same machinery.
+        # Sector indices are only snapshotted a few times, so fall back to the
+        # most recent prior constituent list. Composition drifts slowly, and
+        # the return is recomputed from the constituents either way.
+        pick = _nearest_snapshot(bench_dates, d0)
+        bret = np.nan
+        if pick is not None:
+            b0 = bench_by_date[pick]
+            num = den = 0.0
+            for c, w in b0.items():
+                r = lut.get((c, d0, d1))
+                if r is not None:
+                    num += w * r
+                    den += w
+            if den > 0:
+                bret = num / den
+
+        for f, g in funds[funds["Date"] == d0].groupby("Fund"):
+            w = g.set_index("Company")["Weight"]
+            num = den = 0.0
+            for c, wt in w.items():
+                r = lut.get((c, d0, d1))
+                if r is not None:
+                    num += wt * r
+                    den += wt
+            if den <= 0:
+                continue
+            fret = num / den
+            rows.append({
+                "Fund": f, "d0": d0, "d1": d1,
+                "fund_ret": fret,
+                "bench_ret": bret,
+                "active_ret": fret - bret if pd.notna(bret) else np.nan,
+                "coverage": 100 * den / w.sum() if w.sum() else 0,
+            })
+    return pd.DataFrame(rows)
+
+
+def call_scorecard(df, stk_rets, bench_name, caps):
+    """Score every active bet: was the manager right or wrong?
+
+    For each fund, period and stock we take the active weight at the start of
+    the period and the stock's relative return over it. Their product is the
+    contribution to active return, in basis points. A bet is a HIT when the
+    sign of the active weight matches the sign of the relative return -- he
+    was overweight something that beat the index, or underweight something
+    that lagged it.
+
+    Returns a DataFrame of one row per bet.
+    """
+    lut = _ret_lookup(stk_rets)
+    funds = df[~df["is_index"]]
+    bench = df[df["is_index"] & (df["Fund"] == bench_name)]
+    bench_by_date = {d: g.set_index("Company")["Weight"]
+                     for d, g in bench.groupby("Date")}
+    bench_dates = sorted(bench_by_date)
+    sector_lut = dict(zip(funds["Company"], funds["Sector"]))
+
+    fund_dates = sorted(funds["Date"].unique())
+    rows = []
+
+    for d0, d1 in zip(fund_dates, fund_dates[1:]):
+        # Benchmark weights: exact date, else most recent prior snapshot
+        pick = _nearest_snapshot(bench_dates, d0)
+        if pick is None:
+            continue
+        bw = bench_by_date[pick]
+
+        # Benchmark return for the period, to convert to relative returns
+        num = den = 0.0
+        for c, w in bw.items():
+            r = lut.get((c, d0, d1))
+            if r is not None:
+                num += w * r
+                den += w
+        if den <= 0:
+            continue
+        bret = num / den
+
+        for f, g in funds[funds["Date"] == d0].groupby("Fund"):
+            fw = g.set_index("Company")["Weight"]
+            universe = fw.index.union(bw.index)
+            for c in universe:
+                r = lut.get((c, d0, d1))
+                if r is None:
+                    continue
+                f_w = float(fw.get(c, 0.0))
+                b_w = float(bw.get(c, 0.0))
+                active = f_w - b_w
+                if abs(active) < 0.05:          # not a real bet
+                    continue
+                rel = r - bret                   # stock vs benchmark, in pp
+                contrib_bps = active * rel       # %w x pp = bps of alpha
+                rows.append({
+                    "Fund": f, "d0": d0, "d1": d1, "Company": c,
+                    "Sector": sector_lut.get(c, "Unclassified"),
+                    "Cap": caps.get(c, "Unlisted / Other"),
+                    "fund_wt": f_w, "bench_wt": b_w, "active_wt": active,
+                    "stock_ret": r, "rel_ret": rel,
+                    "contrib_bps": contrib_bps,
+                    "side": "Overweight" if active > 0 else "Underweight",
+                    "verdict": "Hit" if contrib_bps > 0 else "Miss",
+                })
+    return pd.DataFrame(rows)
+
+
+def trade_outcomes(df, stk_rets, caps):
+    """Did his buying and selling add value, and does he chase or fade momentum?
+
+    For each consecutive pair of snapshots we look at the weight change he
+    made, then at what the stock did NEXT period. That answers two separate
+    questions a broker cares about:
+
+      - timing skill: did he add before the stock outperformed?
+      - behaviour:    does he add to winners (momentum) or losers (contrarian)?
+
+    Returns a DataFrame: Fund, decision_date, Company, chg_bps, prior_rel,
+    next_rel, timing (Good/Bad), style (Momentum/Contrarian)
+    """
+    lut = _ret_lookup(stk_rets)
+    funds = df[~df["is_index"]]
+    fund_dates = sorted(funds["Date"].unique())
+
+    wide = {(f, d): g.set_index("Company")["Weight"]
+            for (d, f), g in funds.groupby(["Date", "Fund"])}
+
+    rows = []
+    for i in range(1, len(fund_dates) - 1):
+        d_prev, d_now, d_next = fund_dates[i-1], fund_dates[i], fund_dates[i+1]
+        for f in funds["Fund"].unique():
+            w_prev = wide.get((f, d_prev))
+            w_now = wide.get((f, d_now))
+            if w_prev is None or w_now is None:
+                continue
+            uni = w_prev.index.union(w_now.index)
+            for c in uni:
+                a = float(w_prev.get(c, 0.0))
+                b = float(w_now.get(c, 0.0))
+                chg = (b - a) * 100          # bps of portfolio weight
+                if abs(chg) < 10:
+                    continue
+                prior = lut.get((c, d_prev, d_now))
+                nxt = lut.get((c, d_now, d_next))
+                if prior is None or nxt is None:
+                    continue
+                rows.append({
+                    "Fund": f, "decision_date": d_now, "Company": c,
+                    "Cap": caps.get(c, "Unlisted / Other"),
+                    "chg_bps": chg,
+                    "prior_ret": prior, "next_ret": nxt,
+                    "action": ("Bought" if a == 0 else
+                               "Sold out" if b == 0 else
+                               "Added" if chg > 0 else "Trimmed"),
+                    "timing": "Good" if chg * nxt > 0 else "Bad",
+                    "style": "Momentum" if chg * prior > 0 else "Contrarian",
+                })
+    return pd.DataFrame(rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  5. RISK METRICS
+# ─────────────────────────────────────────────────────────────────────────────
+def risk_metrics(fund_rets):
+    """Sharpe, Treynor, Jensen's alpha and Information Ratio per fund.
+
+    Monthly periods are annualised on the actual month count each period spans
+    (two of the gaps in this export cover two months), so the compounding is
+    not distorted by the missing snapshots.
+
+      Sharpe  = (Rp - Rf) / sigma_p
+      Treynor = (Rp - Rf) / beta
+      Jensen  = Rp - [Rf + beta (Rm - Rf)]
+      IR      = (Rp - Rm) / tracking error
+
+    All four are annualised and expressed in %. Sharpe, Treynor and IR are
+    ratios (unitless); Jensen's alpha is in % per year.
+    """
+    COLS = ["Fund", "months", "cum_return", "bench_cum_return", "ann_return",
+            "bench_ann_return", "volatility", "bench_volatility", "beta",
+            "sharpe", "treynor", "jensen_alpha", "info_ratio",
+            "tracking_error", "growth_of_100", "bench_growth_of_100",
+            "avg_coverage"]
+    if fund_rets.empty:
+        return pd.DataFrame(columns=COLS)
+
+    out = []
+    for f, g in fund_rets.groupby("Fund"):
+        g = g.dropna(subset=["fund_ret", "bench_ret"]).sort_values("d0")
+        if len(g) < 4:
+            continue
+
+        months = np.array([
+            max(1, round((pd.Timestamp(b) - pd.Timestamp(a)).days / 30.44))
+            for a, b in zip(g["d0"], g["d1"])])
+        rp = g["fund_ret"].to_numpy() / 100.0
+        rm = g["bench_ret"].to_numpy() / 100.0
+
+        # Per-month rates, so unequal periods are comparable
+        rp_m = (1 + rp) ** (1 / months) - 1
+        rm_m = (1 + rm) ** (1 / months) - 1
+        rf_m = (1 + RISK_FREE_ANNUAL / 100.0) ** (1 / 12) - 1
+
+        n_months = months.sum()
+        cum_p = np.prod(1 + rp) - 1
+        cum_m = np.prod(1 + rm) - 1
+        ann_p = (1 + cum_p) ** (12 / n_months) - 1
+        ann_m = (1 + cum_m) ** (12 / n_months) - 1
+
+        sd_p = rp_m.std(ddof=1) * np.sqrt(12)
+        sd_m = rm_m.std(ddof=1) * np.sqrt(12)
+        var_m = rm_m.var(ddof=1)
+        beta = (np.cov(rp_m, rm_m, ddof=1)[0, 1] / var_m) if var_m > 0 else np.nan
+
+        act_m = rp_m - rm_m
+        te = act_m.std(ddof=1) * np.sqrt(12)
+
+        rf = RISK_FREE_ANNUAL / 100.0
+        out.append({
+            "Fund": f,
+            "months": int(n_months),
+            "cum_return": cum_p * 100,
+            "bench_cum_return": cum_m * 100,
+            "ann_return": ann_p * 100,
+            "bench_ann_return": ann_m * 100,
+            "volatility": sd_p * 100,
+            "bench_volatility": sd_m * 100,
+            "beta": beta,
+            "sharpe": (ann_p - rf) / sd_p if sd_p > 0 else np.nan,
+            "treynor": (ann_p - rf) / beta * 100 if beta and beta > 0 else np.nan,
+            "jensen_alpha": (ann_p - (rf + beta * (ann_m - rf))) * 100
+                            if pd.notna(beta) else np.nan,
+            "info_ratio": (ann_p - ann_m) / te if te > 0 else np.nan,
+            "tracking_error": te * 100,
+            "growth_of_100": 100 * (1 + cum_p),
+            "bench_growth_of_100": 100 * (1 + cum_m),
+            "avg_coverage": g["coverage"].mean(),
+        })
+    return pd.DataFrame(out, columns=COLS) if out else pd.DataFrame(columns=COLS)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  6. POSITION-LEVEL HELPERS (used by the UI)
+# ─────────────────────────────────────────────────────────────────────────────
+def bench_weights(df, bench_name, date):
+    """Benchmark weights on a date, falling back to the latest prior snapshot."""
+    b = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if b.empty:
+        return pd.Series(dtype=float)
+    pick = _nearest_snapshot(sorted(b["Date"].unique()), date)
+    if pick is None:
+        return pd.Series(dtype=float)
+    return b[b["Date"] == pick].set_index("Company")["Weight"]
+
+
+def positions(df, fund, date, bench_name, caps=None):
+    """Fund vs benchmark on one date, with active weights."""
+    bw = bench_weights(df, bench_name, date)
+    g = df[~df["is_index"] & (df["Fund"] == fund) & (df["Date"] == date)]
+    if g.empty:
+        return pd.DataFrame()
+    fw = g.set_index("Company")["Weight"]
+    sect = g.set_index("Company")["Sector"]
+
+    uni = fw.index.union(bw.index)
+    r = pd.DataFrame(index=uni)
+    r["fund_wt"] = fw.reindex(uni, fill_value=0.0)
+    r["bench_wt"] = bw.reindex(uni, fill_value=0.0)
+    r["active_wt"] = r["fund_wt"] - r["bench_wt"]
+    r["Sector"] = sect.reindex(uni).fillna("Unclassified")
+    if caps:
+        r["Cap"] = [caps.get(i, "Unlisted / Other") for i in r.index]
+    r["Status"] = np.where(r["active_wt"] > 0.1, "Overweight",
+                   np.where(r["active_wt"] < -0.1, "Underweight", "Neutral"))
+    r = r.reset_index().rename(columns={"index": "Company"})
+    return r.sort_values("active_wt", ascending=False)
+
+
+def active_share(df, fund, date, bench_name):
+    """Active share, in %. Half the sum of absolute active weights."""
+    p = positions(df, fund, date, bench_name)
+    if p.empty:
+        return np.nan
+    return 0.5 * p["active_wt"].abs().sum()
+
+
+def signals(df, bench_name, caps=None):
+    """Latest-month position changes per fund, in bps of portfolio weight."""
+    funds = df[~df["is_index"]]
+    dates = sorted(funds["Date"].unique())
+    if len(dates) < 2:
+        return pd.DataFrame()
+    d1, d0 = dates[-1], dates[-2]
+
+    # A fund that simply did not report in the later month would otherwise
+    # show every holding as "Exited" — a complete liquidation that never
+    # happened. Compare only funds present on both dates.
+    both = (set(funds[funds["Date"] == d0]["Fund"])
+            & set(funds[funds["Date"] == d1]["Fund"]))
+    funds = funds[funds["Fund"].isin(both)]
+    if funds.empty:
+        return pd.DataFrame()
+
+    cur = funds[funds["Date"] == d1].set_index(["Fund", "Company"])["Weight"]
+    prv = funds[funds["Date"] == d0].set_index(["Fund", "Company"])["Weight"]
+    uni = cur.index.union(prv.index)
+
+    r = pd.DataFrame({
+        "cur_wt": cur.reindex(uni, fill_value=0.0),
+        "prev_wt": prv.reindex(uni, fill_value=0.0),
+    }).reset_index()
+    r["chg_bps"] = (r["cur_wt"] - r["prev_wt"]) * 100
+
+    r["signal"] = np.select(
+        [(r["prev_wt"] == 0) & (r["cur_wt"] > 0),
+         (r["cur_wt"] == 0) & (r["prev_wt"] > 0),
+         r["chg_bps"] > 15,
+         r["chg_bps"] < -15],
+        ["New position", "Exited", "Adding", "Trimming"],
+        default="Unchanged")
+
+    bw = bench_weights(df, bench_name, d1)
+    r["bench_wt"] = r["Company"].map(bw).fillna(0.0)
+    r["active_wt"] = r["cur_wt"] - r["bench_wt"]
+    r["stance"] = np.where(r["active_wt"] > 0.1, "OW",
+                   np.where(r["active_wt"] < -0.1, "UW", "Neutral"))
+    if caps:
+        r["Cap"] = r["Company"].map(lambda c: caps.get(c, "Unlisted / Other"))
+
+    sect = dict(zip(funds["Company"], funds["Sector"]))
+    r["Sector"] = r["Company"].map(lambda c: sect.get(c, "Unclassified"))
+    return r[r["signal"] != "Unchanged"].copy()
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  7. COMPARISON CURVES  (fund vs index, stock vs index, sector vs index)
+# ─────────────────────────────────────────────────────────────────────────────
+def growth_curves(fund_rets, funds=None):
+    """Growth of Rs 100 for one or more funds and their benchmark.
+
+    Returns a long DataFrame: Date, Series, value, kind
+    where kind is "Fund" or "Benchmark". Every curve starts at 100 on the
+    first snapshot date, so lines are directly comparable.
+    """
+    fr = fund_rets.dropna(subset=["fund_ret"]).sort_values("d0")
+    if funds:
+        fr = fr[fr["Fund"].isin(funds)]
+    if fr.empty:
+        return pd.DataFrame(columns=["Date", "Series", "value", "kind"])
+
+    rows = []
+    for f, g in fr.groupby("Fund"):
+        g = g.sort_values("d0")
+        v = 100.0
+        rows.append({"Date": g["d0"].iloc[0], "Series": f,
+                     "value": v, "kind": "Fund"})
+        for r in g.itertuples(index=False):
+            v *= (1 + r.fund_ret / 100.0)
+            rows.append({"Date": r.d1, "Series": f,
+                         "value": v, "kind": "Fund"})
+
+    # One benchmark curve, taken from whichever fund series is longest
+    g = fr[fr["Fund"] == fr.groupby("Fund").size().idxmax()].sort_values("d0")
+    g = g.dropna(subset=["bench_ret"])
+    if not g.empty:
+        v = 100.0
+        rows.append({"Date": g["d0"].iloc[0], "Series": "Benchmark",
+                     "value": v, "kind": "Benchmark"})
+        for r in g.itertuples(index=False):
+            v *= (1 + r.bench_ret / 100.0)
+            rows.append({"Date": r.d1, "Series": "Benchmark",
+                         "value": v, "kind": "Benchmark"})
+
+    return pd.DataFrame(rows)
+
+
+def stock_curves(stk_rets, idx_rets, companies, bench_name):
+    """Growth of Rs 100 for individual stocks against the benchmark.
+
+    Only periods the benchmark also covers are used, so each stock line and
+    the benchmark line span the same window and can be read off against
+    each other.
+
+    Returns a long DataFrame: Date, Series, value, kind
+    """
+    bench_periods = idx_rets.get(bench_name, {})
+    if not bench_periods:
+        return pd.DataFrame(columns=["Date", "Series", "value", "kind"])
+    periods = sorted(bench_periods)
+
+    rows = []
+    for c in companies:
+        sub = stk_rets[stk_rets["Company"] == c]
+        if sub.empty:
+            continue
+        lut = {(r.d0, r.d1): r.ret_pct for r in sub.itertuples(index=False)}
+        # Needs the full window, else the line is not comparable
+        if not all(p in lut for p in periods):
+            continue
+        v = 100.0
+        rows.append({"Date": periods[0][0], "Series": c,
+                     "value": v, "kind": "Stock"})
+        for p in periods:
+            v *= (1 + lut[p] / 100.0)
+            rows.append({"Date": p[1], "Series": c, "value": v, "kind": "Stock"})
+
+    v = 100.0
+    rows.append({"Date": periods[0][0], "Series": bench_name,
+                 "value": v, "kind": "Benchmark"})
+    for p in periods:
+        v *= (1 + bench_periods[p] / 100.0)
+        rows.append({"Date": p[1], "Series": bench_name,
+                     "value": v, "kind": "Benchmark"})
+
+    return pd.DataFrame(rows)
+
+
+def sector_returns(df, stk_rets, bench_name):
+    """Sector-level returns and weights, for the fund and the benchmark.
+
+    For each fund, period and sector we compute the weight held and the
+    weighted return of that sector sleeve, plus the same for the benchmark.
+    This separates two different questions: was he right to be overweight
+    the sector, and was he right about which stocks inside it.
+
+    Returns a DataFrame: Fund, d0, d1, Sector, fund_wt, fund_ret,
+    bench_wt, bench_ret, bench_total
+    """
+    lut = _ret_lookup(stk_rets)
+    funds = df[~df["is_index"]]
+    bench = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if bench.empty:
+        return pd.DataFrame()
+
+    bench_by_date = {d: g for d, g in bench.groupby("Date")}
+    bench_dates = sorted(bench_by_date)
+    fund_dates = sorted(funds["Date"].unique())
+
+    def sleeve(frame, d0, d1):
+        """Weight and weighted return per sector for one holdings frame."""
+        acc = {}
+        for r in frame.itertuples(index=False):
+            ret = lut.get((r.Company, d0, d1))
+            s = acc.setdefault(r.Sector, [0.0, 0.0, 0.0])
+            s[0] += r.Weight                       # total weight
+            if ret is not None:
+                s[1] += r.Weight * ret             # weight x return
+                s[2] += r.Weight                   # covered weight
+        return {k: (v[0], v[1] / v[2] if v[2] > 0 else np.nan, v[2])
+                for k, v in acc.items()}
+
+    rows = []
+    for d0, d1 in zip(fund_dates, fund_dates[1:]):
+        pick = _nearest_snapshot(bench_dates, d0)
+        if pick is None:
+            continue
+        bframe = bench_by_date[pick]
+        bsec = sleeve(bframe, d0, d1)
+        bw_tot = sum(v[0] for v in bsec.values())
+        num = sum(v[1] * v[2] for v in bsec.values() if pd.notna(v[1]))
+        den = sum(v[2] for v in bsec.values() if pd.notna(v[1]))
+        b_total = num / den if den > 0 else np.nan
+
+        for f, g in funds[funds["Date"] == d0].groupby("Fund"):
+            fsec = sleeve(g, d0, d1)
+            fw_tot = sum(v[0] for v in fsec.values())
+            for s in set(fsec) | set(bsec):
+                fw, fr_, _ = fsec.get(s, (0.0, np.nan, 0.0))
+                bw, br_, _ = bsec.get(s, (0.0, np.nan, 0.0))
+                rows.append({
+                    "Fund": f, "d0": d0, "d1": d1, "Sector": s,
+                    "fund_wt": 100 * fw / fw_tot if fw_tot else 0.0,
+                    "fund_ret": fr_,
+                    "bench_wt": 100 * bw / bw_tot if bw_tot else 0.0,
+                    "bench_ret": br_,
+                    "bench_total": b_total,
+                })
+    return pd.DataFrame(rows)
+
+
+def brinson_attribution(sec_rets, fund=None):
+    """Split active return into sector allocation versus stock selection.
+
+    Brinson-Fachler, per sector, summed over the whole window:
+
+        Allocation = (Wp - Wb) x (Rb_sector - Rb_total)
+                     was he right to over/under-weight the sector?
+        Selection  = Wb x (Rp_sector - Rb_sector)
+                     was he right about which stocks inside it?
+        Interaction= (Wp - Wb) x (Rp_sector - Rb_sector)
+
+    All three are in basis points of active return.
+
+    Returns a DataFrame: Fund, Sector, allocation_bps, selection_bps,
+    interaction_bps, total_bps, avg_active_wt
+    """
+    if sec_rets.empty:
+        return pd.DataFrame()
+    s = sec_rets.copy()
+    if fund:
+        s = s[s["Fund"] == fund]
+    s = s.dropna(subset=["bench_ret", "bench_total"])
+
+    wp, wb = s["fund_wt"] / 100.0, s["bench_wt"] / 100.0
+    rp, rb = s["fund_ret"], s["bench_ret"]
+    rbt = s["bench_total"]
+
+    s["allocation_bps"] = (wp - wb) * (rb - rbt) * 100
+    sel = wb * (rp.fillna(rb) - rb) * 100
+    inter = (wp - wb) * (rp.fillna(rb) - rb) * 100
+    s["selection_bps"] = sel
+    s["interaction_bps"] = inter
+    s["total_bps"] = s["allocation_bps"] + sel + inter
+    s["active_wt"] = s["fund_wt"] - s["bench_wt"]
+
+    out = (s.groupby(["Fund", "Sector"])
+            .agg(allocation_bps=("allocation_bps", "sum"),
+                 selection_bps=("selection_bps", "sum"),
+                 interaction_bps=("interaction_bps", "sum"),
+                 total_bps=("total_bps", "sum"),
+                 avg_active_wt=("active_wt", "mean"),
+                 avg_fund_wt=("fund_wt", "mean"),
+                 avg_bench_wt=("bench_wt", "mean"))
+            .reset_index())
+    return out.sort_values("total_bps", ascending=False)
+
+
+def sector_curves(sec_rets, fund, sectors=None):
+    """Growth of Rs 100 for a fund's sector sleeves against the same sectors
+    in the benchmark. Shows where his stock picking inside a sector worked.
+
+    Returns a long DataFrame: Date, Series, value, kind, Sector
+    """
+    s = sec_rets[sec_rets["Fund"] == fund].dropna(subset=["fund_ret"])
+    if s.empty:
+        return pd.DataFrame(columns=["Date", "Series", "value", "kind", "Sector"])
+    if sectors:
+        s = s[s["Sector"].isin(sectors)]
+
+    rows = []
+    for sec, g in s.groupby("Sector"):
+        g = g.sort_values("d0")
+        for label, col, kind in (("His " + sec, "fund_ret", "Fund"),
+                                 ("Index " + sec, "bench_ret", "Benchmark")):
+            gg = g.dropna(subset=[col])
+            if gg.empty:
+                continue
+            v = 100.0
+            rows.append({"Date": gg["d0"].iloc[0], "Series": label,
+                         "value": v, "kind": kind, "Sector": sec})
+            for r in gg.itertuples(index=False):
+                v *= (1 + getattr(r, col) / 100.0)
+                rows.append({"Date": r.d1, "Series": label,
+                             "value": v, "kind": kind, "Sector": sec})
+    return pd.DataFrame(rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  8. BROKER-FACING SUMMARIES
+# ─────────────────────────────────────────────────────────────────────────────
+def hit_rates(score):
+    """Per fund: how often his active bets worked, and what they earned.
+
+    hit_rate counts bets; weighted_hit_rate weights each bet by how much
+    active return it actually moved, so a right call on a 3% overweight
+    counts for more than a right call on a 0.1% one.
+    """
+    COLS = ["Fund", "bets", "hits", "alpha_bps", "best_bps", "worst_bps",
+            "hit_rate", "weighted_hit_rate"]
+    if score.empty:
+        return pd.DataFrame(columns=COLS)
+
+    s = score.copy()
+    s["is_hit"] = (s["verdict"] == "Hit").astype(float)
+    s["absc"] = s["contrib_bps"].abs()
+    s["hit_absc"] = s["absc"] * s["is_hit"]
+
+    out = (s.groupby("Fund")
+            .agg(bets=("is_hit", "size"),
+                 hits=("is_hit", "sum"),
+                 alpha_bps=("contrib_bps", "sum"),
+                 best_bps=("contrib_bps", "max"),
+                 worst_bps=("contrib_bps", "min"),
+                 _absc=("absc", "sum"),
+                 _hit_absc=("hit_absc", "sum"))
+            .reset_index())
+    out["hit_rate"] = 100 * out["hits"] / out["bets"]
+    out["weighted_hit_rate"] = np.where(
+        out["_absc"] > 0, 100 * out["_hit_absc"] / out["_absc"], np.nan)
+    out = out.drop(columns=["_absc", "_hit_absc"])
+
+    # Split by which side of the bet it was
+    for side, label in (("Overweight", "ow"), ("Underweight", "uw")):
+        sub = s[s["side"] == side]
+        if sub.empty:
+            continue
+        agg = (sub.groupby("Fund")
+                  .agg(**{f"{label}_bets": ("is_hit", "size"),
+                          f"{label}_alpha_bps": ("contrib_bps", "sum"),
+                          f"{label}_hits": ("is_hit", "sum")})
+                  .reset_index())
+        agg[f"{label}_hit_rate"] = (100 * agg[f"{label}_hits"]
+                                    / agg[f"{label}_bets"])
+        agg = agg.drop(columns=[f"{label}_hits"])
+        out = out.merge(agg, on="Fund", how="left")
+    return out
+
+
+def holdings_continuity(df):
+    """Check each fund's latest snapshot against its previous one.
+
+    A real book keeps most of its names month to month. When a snapshot
+    retains only a small share of the prior one, that is almost always a
+    restatement, a fund merger or an export problem rather than trading, and
+    it would otherwise show up as enormous turnover and put the fund top of
+    the call list for no reason.
+
+    Also flags a snapshot whose name list exactly matches another fund's,
+    which is the signature of a duplicated export.
+
+    Returns a DataFrame: Fund, prev_date, months_gap, n_prev, n_now,
+    retained, retention_pct, turnover_per_month, twin, flag
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max()
+    cur_all = funds[funds["Date"] == latest]
+
+    # Name sets at the latest date, to spot duplicated exports
+    sets = {f: frozenset(g["Company"]) for f, g in cur_all.groupby("Fund")}
+
+    rows = []
+    for f, g in funds.groupby("Fund"):
+        ds = sorted(g["Date"].unique())
+        if len(ds) < 2 or ds[-1] != latest:
+            continue
+        d_prev, d_now = ds[-2], ds[-1]
+        a = set(g[g["Date"] == d_prev]["Company"])
+        b = set(g[g["Date"] == d_now]["Company"])
+        kept = len(a & b)
+        months = max(1, round((pd.Timestamp(d_now) - pd.Timestamp(d_prev)).days
+                              / 30.44))
+        w_prev = g[g["Date"] == d_prev].set_index("Company")["Weight"]
+        w_now = g[g["Date"] == d_now].set_index("Company")["Weight"]
+        uni = w_prev.index.union(w_now.index)
+        turn = ((w_now.reindex(uni, fill_value=0)
+                 - w_prev.reindex(uni, fill_value=0)).abs().sum()) * 100
+
+        twin = next((o for o, s in sets.items()
+                     if o != f and s == sets.get(f)), None)
+
+        # Only low continuity is a data problem. An identical name list is
+        # normal here: this complex runs the same strategy inside several
+        # unit-linked wrappers, so Maximiser / II / V hold the same book at
+        # slightly different weights. That is worth knowing but is not a
+        # fault, and penalising it would mark most of the complex suspect.
+        ret = 100 * kept / len(a) if a else np.nan
+        flag = []
+        if pd.notna(ret) and ret < 60:
+            flag.append(f"only {ret:.0f}% of the previous book carried over — "
+                        f"likely a restatement")
+        if months > 1:
+            flag.append(f"{months}-month gap")
+
+        rows.append({
+            "Fund": f, "prev_date": d_prev, "months_gap": months,
+            "n_prev": len(a), "n_now": len(b), "retained": kept,
+            "retention_pct": ret,
+            "turnover_bps_per_month": turn / months,
+            "twin": twin,
+            "suspect": bool(pd.notna(ret) and ret < 60),
+            "flag": "; ".join(flag),
+        })
+    return pd.DataFrame(rows)
+
+
+def fund_families(df):
+    """Group funds that hold the same names on the latest date.
+
+    This complex runs one strategy inside several unit-linked wrappers, so
+    several "different" funds are the same book. For a sales desk that is
+    worth knowing twice over: one call can cover the whole family, and the
+    same idea should not be pitched three times as though it were three
+    independent decisions.
+
+    Returns a list of lists, largest family first, singletons dropped.
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max()
+    cur = funds[funds["Date"] == latest]
+    groups = {}
+    for f, g in cur.groupby("Fund"):
+        groups.setdefault(frozenset(g["Company"]), []).append(f)
+    fams = [sorted(v) for v in groups.values() if len(v) > 1]
+    return sorted(fams, key=len, reverse=True)
+
+
+def target_score(df, score, signals_df, nav_table, caps):
+    """Rank funds by how worth calling they are, with the reasons visible.
+
+    A sales desk wants managers who are actually transacting, who take
+    positions away from the index (so they need ideas), who go outside the
+    index (so they are open to new names), and who run enough money for the
+    ticket to matter. Each component is scaled 0-100 across the peer group
+    and then blended, so the ranking is relative to this universe rather
+    than to an arbitrary threshold.
+
+    Turnover is measured per month, so a fund whose last two snapshots are
+    two months apart is not credited with twice the activity. Funds whose
+    latest snapshot fails the continuity check are marked suspect and pushed
+    down the ranking rather than silently dropped -- the desk should see
+    them, but should not be sent to call them first on the strength of what
+    is probably a restatement.
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max()
+    cont = holdings_continuity(df)
+    cont_lut = cont.set_index("Fund").to_dict("index") if not cont.empty else {}
+    rows = []
+    for f in sorted(funds[funds["Date"] == latest]["Fund"].unique()):
+        sg = signals_df[signals_df["Fund"] == f] if not signals_df.empty \
+            else pd.DataFrame()
+        turnover = sg["chg_bps"].abs().sum() if not sg.empty else 0.0
+        new_pos = int((sg["signal"] == "New position").sum()) if not sg.empty else 0
+        exits = int((sg["signal"] == "Exited").sum()) if not sg.empty else 0
+
+        p = funds[(funds["Fund"] == f) & (funds["Date"] == latest)]
+        off_bench = 0
+        if not score.empty:
+            s = score[(score["Fund"] == f)]
+            off_bench = int((s["bench_wt"] == 0).sum())
+
+        nav = nav_table.get(f, {})
+        c = cont_lut.get(f, {})
+        months = c.get("months_gap", 1) or 1
+        rows.append({
+            "Fund": f,
+            "turnover_bps": turnover,
+            "turnover_per_month": turnover / months,
+            "new_positions": new_pos,
+            "exits": exits,
+            "months_gap": months,
+            "retention_pct": c.get("retention_pct", np.nan),
+            "suspect": bool(c.get("suspect", False)),
+            "flag": c.get("flag", ""),
+            "holdings": int(len(p)),
+            "off_bench_bets": off_bench,
+            "aum_cr": nav.get("aum_cr"),
+        })
+    t = pd.DataFrame(rows)
+    if t.empty:
+        return t
+
+    def scale(s):
+        s = s.astype(float)
+        lo, hi = s.min(), s.max()
+        return pd.Series(50.0, index=s.index) if hi <= lo else 100 * (s - lo) / (hi - lo)
+
+    t["s_turnover"] = scale(t["turnover_per_month"])
+    t["s_activity"] = scale((t["new_positions"] + t["exits"]) / t["months_gap"])
+    t["s_offbench"] = scale(t["off_bench_bets"])
+    t["s_size"] = scale(t["aum_cr"].fillna(t["aum_cr"].median() if
+                                           t["aum_cr"].notna().any() else 0))
+    t["target_score"] = (0.35 * t["s_turnover"] + 0.25 * t["s_activity"]
+                         + 0.25 * t["s_offbench"] + 0.15 * t["s_size"])
+    # A snapshot that failed the continuity check is probably a restatement.
+    # Keep the fund visible, but do not send the desk to call it first.
+    t.loc[t["suspect"], "target_score"] *= 0.35
+    return t.sort_values("target_score", ascending=False)
+
+
+def crowding(df, bench_name, min_funds=3):
+    """Where the whole complex is positioned, in % active weight.
+
+    A name every fund is overweight is a crowded trade: little left to sell
+    them, and a lot of potential supply if sentiment turns. A name every fund
+    is underweight is the opposite. Both are conversation starters.
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max()
+    bw = bench_weights(df, bench_name, latest)
+    cur = funds[funds["Date"] == latest]
+
+    rows = []
+    for c, g in cur.groupby("Company"):
+        b = float(bw.get(c, 0.0))
+        act = g["Weight"] - b
+        rows.append({
+            "Company": c,
+            "Sector": g["Sector"].iloc[0],
+            "holders": int(len(g)),
+            "avg_fund_wt": g["Weight"].mean(),
+            "bench_wt": b,
+            "avg_active_wt": act.mean(),
+            "n_overweight": int((act > 0.1).sum()),
+            "n_underweight": int((act < -0.1).sum()),
+        })
+    # Benchmark names nobody holds are the most extreme underweight there is
+    for c in bw.index:
+        if c not in set(cur["Company"]):
+            rows.append({
+                "Company": c, "Sector": "—", "holders": 0,
+                "avg_fund_wt": 0.0, "bench_wt": float(bw[c]),
+                "avg_active_wt": -float(bw[c]),
+                "n_overweight": 0,
+                "n_underweight": int(cur["Fund"].nunique()),
+            })
+    out = pd.DataFrame(rows)
+    return out[out["holders"] + out["n_underweight"] >= min_funds]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  9. VALUATION
+# ─────────────────────────────────────────────────────────────────────────────
+# The holdings file carries no fundamentals, and no free source publishes
+# P/E for all 540 names in it. What IS published is the P/E, P/B and dividend
+# yield of every NSE index. So each sector is priced at its sector index and
+# the portfolio is aggregated from those.
+#
+# This gives a sector-implied valuation, not a true bottom-up one: it answers
+# "is he tilted towards the expensive or the cheap parts of the market", which
+# is the question a sales desk actually asks. It cannot tell you he owns the
+# cheap bank rather than the dear one. The dashboard says so plainly.
+#
+# P/E and P/B are aggregated through their reciprocals. A portfolio's earnings
+# yield is the weighted average of its holdings' earnings yields, so the P/E
+# is the weighted HARMONIC mean, not the arithmetic one. Averaging P/Es
+# directly overstates the portfolio multiple, badly when any holding is on a
+# high multiple. Dividend yield is a true weighted arithmetic average.
+
+def portfolio_valuation(df, fund, date, sector_index_map, valuation_lookup):
+    """Sector-implied P/E, P/B and dividend yield for one fund on one date.
+
+    Returns a dict with the three multiples, the share of portfolio weight
+    that could be priced, and the per-sector detail behind it.
+    """
+    g = df[~df["is_index"] & (df["Fund"] == fund) & (df["Date"] == date)]
+    if g.empty:
+        return None
+    return _valuation_from_weights(
+        g.groupby("Sector")["Weight"].sum(), sector_index_map, valuation_lookup)
+
+
+def benchmark_valuation(df, bench_name, date, sector_index_map,
+                        valuation_lookup):
+    """The same aggregation applied to the benchmark, so the two compare.
+
+    If the benchmark is itself an index we hold a published valuation for,
+    that published figure is used instead and flagged as direct.
+    """
+    direct = valuation_lookup(bench_name)
+    if direct and direct.get("pe"):
+        return {"pe": direct.get("pe"), "pb": direct.get("pb"),
+                "dy": direct.get("dy"), "coverage": 100.0,
+                "direct": True, "detail": pd.DataFrame()}
+    b = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if b.empty:
+        return None
+    pick = _nearest_snapshot(sorted(b["Date"].unique()), date)
+    if pick is None:
+        return None
+    snap = b[b["Date"] == pick]
+    out = _valuation_from_weights(
+        snap.groupby("Sector")["Weight"].sum(), sector_index_map,
+        valuation_lookup)
+    if out:
+        out["direct"] = False
+    return out
+
+
+def _valuation_from_weights(sector_weights, sector_index_map,
+                            valuation_lookup):
+    """Aggregate sector weights into portfolio multiples.
+
+    sector_weights   Series indexed by sector, values are weights in %
+    sector_index_map {sector: index name}
+    valuation_lookup callable(index name) -> {"pe","pb","dy"} or None
+    """
+    total = float(sector_weights.sum())
+    if total <= 0:
+        return None
+
+    rows = []
+    e_yield = b_yield = dy_sum = 0.0
+    w_pe = w_pb = w_dy = 0.0
+
+    for sector, w in sector_weights.items():
+        idx = sector_index_map.get(sector)
+        v = valuation_lookup(idx) if idx else None
+        pe = v.get("pe") if v else None
+        pb = v.get("pb") if v else None
+        dy = v.get("dy") if v else None
+        rows.append({"Sector": sector, "weight": 100 * w / total,
+                     "index": idx, "pe": pe, "pb": pb, "dy": dy})
+        if pe and pe > 0:
+            e_yield += w / pe
+            w_pe += w
+        if pb and pb > 0:
+            b_yield += w / pb
+            w_pb += w
+        if dy is not None:
+            dy_sum += w * dy
+            w_dy += w
+
+    detail = pd.DataFrame(rows).sort_values("weight", ascending=False)
+    return {
+        # harmonic: weighted average earnings yield, inverted back to a P/E
+        "pe": (w_pe / e_yield) if e_yield > 0 else None,
+        "pb": (w_pb / b_yield) if b_yield > 0 else None,
+        "dy": (dy_sum / w_dy) if w_dy > 0 else None,
+        "coverage": 100 * w_pe / total,
+        "detail": detail,
+    }
+
+
+def valuation_tilt(df, fund, date, sector_index_map, valuation_lookup,
+                   pe_vs_median):
+    """Is he tilted towards sectors that are cheap or dear versus their own
+    history? Weighted by how far he sits from the benchmark in each sector.
+
+    Returns the weighted average "percent vs own 5-year median P/E" across
+    his active sector positions, plus the detail. A negative number means his
+    overweights sit in sectors trading below their own history.
+    """
+    g = df[~df["is_index"] & (df["Fund"] == fund) & (df["Date"] == date)]
+    if g.empty:
+        return None, pd.DataFrame()
+    fw = g.groupby("Sector")["Weight"].sum()
+    fw = 100 * fw / fw.sum()
+
+    rows, num, den = [], 0.0, 0.0
+    for sector, w in fw.items():
+        idx = sector_index_map.get(sector)
+        if not idx:
+            continue
+        d = pe_vs_median(idx)
+        if d is None:
+            continue
+        rows.append({"Sector": sector, "weight": w, "index": idx,
+                     "pe_vs_median": d})
+        num += w * d
+        den += w
+    return (num / den if den > 0 else None), pd.DataFrame(rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  10. NAV SERIES
+# ─────────────────────────────────────────────────────────────────────────────
+# ICICI Pru Life publishes a NAV history page per fund, but the table is drawn
+# by JavaScript, so it cannot be fetched. The workable route is a small CSV the
+# desk fills in by hand from those pages. If nav_master.csv is present and has
+# real rows, NAV-based returns become available and are OFFICIAL. If not, the
+# dashboard says so and falls back to the published period returns.
+
+NAV_MASTER_COLUMNS = ["fund_name", "date", "nav", "aum_cr", "source",
+                      "fetched_on"]
+
+
+def load_nav_master(path=None):
+    """Read nav_master.csv if it holds any real rows.
+
+    Returns (DataFrame, status) where status explains what the UI should say.
+    The DataFrame is empty when there is nothing usable.
+    """
+    if path is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "nav_master.csv")
+    empty = pd.DataFrame(columns=["Fund", "Date", "nav", "aum_cr", "source"])
+    if not os.path.exists(path):
+        return empty, "missing"
+    try:
+        raw = pd.read_csv(path, encoding="utf-8-sig", comment="#")
+    except Exception:
+        return empty, "unreadable"
+    if raw.empty:
+        return empty, "empty"
+
+    cols = {c.strip().lower(): c for c in raw.columns}
+    need = ["fund_name", "date", "nav"]
+    if not all(n in cols for n in need):
+        return empty, "bad_columns"
+
+    out = pd.DataFrame({
+        "Fund": raw[cols["fund_name"]].astype(str).str.strip(),
+        "Date": pd.to_datetime(raw[cols["date"]], dayfirst=True,
+                               errors="coerce"),
+        "nav": pd.to_numeric(raw[cols["nav"]], errors="coerce"),
+    })
+    out["aum_cr"] = (pd.to_numeric(raw[cols["aum_cr"]], errors="coerce")
+                     if "aum_cr" in cols else np.nan)
+    out["source"] = (raw[cols["source"]].astype(str)
+                     if "source" in cols else "nav_master.csv")
+    out = out.dropna(subset=["Fund", "Date", "nav"])
+    out = out[out["nav"] > 0].sort_values(["Fund", "Date"])
+    if out.empty:
+        return empty, "empty"
+    # One fund with a single date cannot produce a return
+    usable = out.groupby("Fund")["Date"].nunique()
+    return out, ("ok" if (usable >= 2).any() else "too_few")
+
+
+def nav_return(nav_df, fund, start=None, end=None):
+    """Return between two NAV dates, in %. Uses the nearest date on or before
+    each endpoint, so the desk can ask for any window."""
+    if nav_df.empty:
+        return None
+    g = nav_df[nav_df["Fund"] == fund].sort_values("Date")
+    if len(g) < 2:
+        return None
+    s = g if start is None else g[g["Date"] >= pd.Timestamp(start)]
+    e = g if end is None else g[g["Date"] <= pd.Timestamp(end)]
+    if s.empty or e.empty:
+        return None
+    n0, n1 = s["nav"].iloc[0], e["nav"].iloc[-1]
+    return None if n0 <= 0 else (n1 / n0 - 1) * 100
+
+
+def nav_curve(nav_df, funds, start=None, end=None, base=100.0):
+    """NAV indexed to a common base, for plotting several funds together.
+
+    Always returns the same columns, even when nothing matched, so callers
+    can filter on them without checking first.
+    """
+    COLS = ["Date", "Series", "value"]
+    if nav_df.empty:
+        return pd.DataFrame(columns=COLS)
+    rows = []
+    for f in funds:
+        g = nav_df[nav_df["Fund"] == f].sort_values("Date")
+        if start is not None:
+            g = g[g["Date"] >= pd.Timestamp(start)]
+        if end is not None:
+            g = g[g["Date"] <= pd.Timestamp(end)]
+        if len(g) < 2:
+            continue
+        n0 = g["nav"].iloc[0]
+        for r in g.itertuples(index=False):
+            rows.append({"Date": r.Date, "Series": f,
+                         "value": base * r.nav / n0})
+    return pd.DataFrame(rows, columns=COLS)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  11. EXCESS RETURN AGAINST EACH FUND'S OWN BENCHMARK
+# ─────────────────────────────────────────────────────────────────────────────
+def excess_curves(df, stk_rets, mandate_map, default_bench):
+    """Cumulative excess return per fund, each against ITS OWN benchmark.
+
+    Funds in this complex are not measured against the same index — Bluechip
+    answers to NIFTY 50, Maximiser V to BSE 100, Mid Cap to Nifty Midcap 100.
+    Plotting them all against one index would flatter some and punish others,
+    so each fund is run against the index it is actually judged on.
+
+    mandate_map   {fund: index name as it appears in the holdings file}
+    default_bench used where a fund's mandated index is not in the file
+
+    Returns a DataFrame: Fund, Date, excess_cum (%), bench_used
+    """
+    # One pass per distinct benchmark rather than one per fund
+    groups = {}
+    for f in df[~df["is_index"]]["Fund"].unique():
+        groups.setdefault(mandate_map.get(f) or default_bench, []).append(f)
+
+    rows = []
+    for bench, funds in groups.items():
+        fr = fund_period_returns(df, stk_rets, bench)
+        if fr.empty:
+            continue
+        fr = fr[fr["Fund"].isin(funds)]
+        for f, g in fr.groupby("Fund"):
+            g = g.dropna(subset=["active_ret"]).sort_values("d0")
+            if g.empty:
+                continue
+            rows.append({"Fund": f, "Date": g["d0"].iloc[0],
+                         "excess_cum": 0.0, "bench_used": bench})
+            v = 1.0
+            for r in g.itertuples(index=False):
+                v *= (1 + r.active_ret / 100.0)
+                rows.append({"Fund": f, "Date": r.d1,
+                             "excess_cum": (v - 1) * 100,
+                             "bench_used": bench})
+    return pd.DataFrame(rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  12. HIT / MISS, TRADE QUALITY, CONVICTION
+# ─────────────────────────────────────────────────────────────────────────────
+def monthly_hit_miss(score):
+    """Did the manager's biggest active bet work, month by month?
+
+    For each fund and period we take the single largest overweight he was
+    carrying and ask whether that stock beat the benchmark over the period.
+    That is the cleanest reading of "what did he get right this month".
+
+    Returns a DataFrame: Fund, d0, d1, Company, active_wt, rel_ret, verdict
+    """
+    if score.empty:
+        return pd.DataFrame(columns=["Fund", "d0", "d1", "Company",
+                                     "active_wt", "rel_ret", "verdict"])
+    ow = score[score["active_wt"] > 0]
+    if ow.empty:
+        return pd.DataFrame(columns=["Fund", "d0", "d1", "Company",
+                                     "active_wt", "rel_ret", "verdict"])
+    idx = ow.groupby(["Fund", "d0", "d1"])["active_wt"].idxmax()
+    top = ow.loc[idx, ["Fund", "d0", "d1", "Company", "active_wt",
+                       "rel_ret"]].copy()
+    top["verdict"] = np.where(top["rel_ret"] > 0, "Hit", "Miss")
+    return top.sort_values(["Fund", "d0"])
+
+
+def batting_average(hm):
+    """Share of months the largest overweight worked, per fund, in %."""
+    if hm.empty:
+        return pd.DataFrame(columns=["Fund", "months", "hits", "batting_pct"])
+    g = hm.assign(h=(hm["verdict"] == "Hit").astype(float)).groupby("Fund")
+    out = g.agg(months=("h", "size"), hits=("h", "sum")).reset_index()
+    out["batting_pct"] = 100 * out["hits"] / out["months"]
+    return out
+
+
+def batting_by_sector(score):
+    """Win rate and net contribution by sector, in % of bets and bps."""
+    if score.empty:
+        return pd.DataFrame()
+    s = score.assign(h=(score["verdict"] == "Hit").astype(float))
+    out = (s.groupby(["Fund", "Sector"])
+            .agg(bets=("h", "size"), hits=("h", "sum"),
+                 contrib_bps=("contrib_bps", "sum"),
+                 avg_active=("active_wt", "mean")).reset_index())
+    out["win_pct"] = 100 * out["hits"] / out["bets"]
+    return out
+
+
+def trade_quality(trades):
+    """The 2x2 a broker actually wants: did buying and selling add value?
+
+      Bought and won   he added, the stock then beat the index
+      Bought and lost  he added, the stock then lagged
+      Sold and avoided he cut, the stock then lagged  (good call)
+      Sold and missed  he cut, the stock then beat it (the play he missed)
+
+    Returns a DataFrame: Fund, quadrant, trades, avg_next_ret, total_bps
+    """
+    if trades.empty:
+        return pd.DataFrame(columns=["Fund", "quadrant", "trades",
+                                     "avg_next_ret", "total_bps"])
+    t = trades.copy()
+    bought = t["chg_bps"] > 0
+    won = t["next_ret"] > 0
+    t["quadrant"] = np.select(
+        [bought & won, bought & ~won, ~bought & ~won, ~bought & won],
+        ["Bought and won", "Bought and lost",
+         "Sold and avoided", "Sold and missed"], default="—")
+    # Weight moved times what happened next, in basis points
+    t["bps"] = t["chg_bps"] / 100.0 * t["next_ret"]
+    return (t.groupby(["Fund", "quadrant"])
+             .agg(trades=("bps", "size"), avg_next_ret=("next_ret", "mean"),
+                  total_bps=("bps", "sum")).reset_index())
+
+
+def conviction_bets(score, min_active=2.0, min_periods=6):
+    """Stocks he has held well above index weight, persistently.
+
+    These are the positions he will defend in a meeting, and the names where
+    block interest has a ready buyer.
+
+    Returns a DataFrame: Fund, Company, Sector, Cap, periods, avg_active_wt,
+    contrib_bps, win_pct
+    """
+    if score.empty:
+        return pd.DataFrame()
+    s = score[score["active_wt"] >= min_active].copy()
+    if s.empty:
+        return pd.DataFrame()
+    s["h"] = (s["verdict"] == "Hit").astype(float)
+    out = (s.groupby(["Fund", "Company", "Sector", "Cap"])
+            .agg(periods=("h", "size"), avg_active_wt=("active_wt", "mean"),
+                 contrib_bps=("contrib_bps", "sum"), hits=("h", "sum"))
+            .reset_index())
+    out = out[out["periods"] >= min_periods]
+    if out.empty:
+        return out
+    out["win_pct"] = 100 * out["hits"] / out["periods"]
+    return out.sort_values(["Fund", "avg_active_wt"], ascending=[True, False])
+
+
+def long_short_split(score):
+    """Long-only funds hold no shorts, so the honest analogue is the overweight
+    book against the underweight-versus-benchmark book.
+
+    Returns a DataFrame: Fund, side, bets, contrib_bps, win_pct, avg_active_wt
+    """
+    if score.empty:
+        return pd.DataFrame()
+    s = score.assign(h=(score["verdict"] == "Hit").astype(float))
+    out = (s.groupby(["Fund", "side"])
+            .agg(bets=("h", "size"), hits=("h", "sum"),
+                 contrib_bps=("contrib_bps", "sum"),
+                 avg_active_wt=("active_wt", "mean")).reset_index())
+    out["win_pct"] = 100 * out["hits"] / out["bets"]
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  13. CONCENTRATION, TURNOVER, SIGNAL STRENGTH
+# ─────────────────────────────────────────────────────────────────────────────
+def concentration(df, fund, date, top=10):
+    """Share of the portfolio in its largest positions, in %."""
+    g = df[~df["is_index"] & (df["Fund"] == fund) & (df["Date"] == date)]
+    if g.empty:
+        return np.nan
+    tot = g["Weight"].sum()
+    return np.nan if tot <= 0 else 100 * g.nlargest(top, "Weight")["Weight"].sum() / tot
+
+
+def turnover_proxy(df, fund=None):
+    """Average one-way weight change per month, as % of portfolio.
+
+    Half the sum of absolute weight changes between consecutive snapshots,
+    divided by the months between them. Half, because selling one name to buy
+    another shows up twice in the raw sum.
+    """
+    funds = df[~df["is_index"]]
+    if fund:
+        funds = funds[funds["Fund"] == fund]
+    rows = []
+    for f, g in funds.groupby("Fund"):
+        dates = sorted(g["Date"].unique())
+        if len(dates) < 2:
+            continue
+        vals = []
+        for d0, d1 in zip(dates, dates[1:]):
+            a = g[g["Date"] == d0].set_index("Company")["Weight"]
+            b = g[g["Date"] == d1].set_index("Company")["Weight"]
+            uni = a.index.union(b.index)
+            months = max(1, round((pd.Timestamp(d1) - pd.Timestamp(d0)).days
+                                  / 30.44))
+            chg = (b.reindex(uni, fill_value=0)
+                   - a.reindex(uni, fill_value=0)).abs().sum()
+            vals.append(0.5 * chg / months)
+        if vals:
+            rows.append({"Fund": f, "turnover_pct_per_month": float(np.mean(vals))})
+    return pd.DataFrame(rows)
+
+
+SIGNAL_FORMULA = (
+    "Signal strength = 0.40 x Active share + 0.35 x Largest sector tilt "
+    "+ 0.25 x Turnover, each rescaled 0-100 across the peer group, then "
+    "multiplied by 0.35 if the latest snapshot failed the continuity check."
+)
+
+
+def signal_strength(df, bench_name, caps=None):
+    """How much this manager is moving, and how far he sits from his index.
+
+    The formula is printed in the UI rather than hidden, so the desk can argue
+    with it. Each component is rescaled across the peer group, so the score is
+    relative to this universe rather than to an arbitrary threshold.
+
+    Returns a DataFrame: Fund, active_share, largest_tilt, turnover,
+    signal_strength, plus the continuity flag.
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max()
+    names = sorted(funds[funds["Date"] == latest]["Fund"].unique())
+
+    cont = holdings_continuity(df)
+    cont_lut = cont.set_index("Fund").to_dict("index") if not cont.empty else {}
+    turn = turnover_proxy(df).set_index("Fund")["turnover_pct_per_month"].to_dict()
+
+    bw = bench_weights(df, bench_name, latest)
+    bsec = {}
+    b = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if not b.empty:
+        prior = [d for d in sorted(b["Date"].unique()) if d <= latest]
+        if prior:
+            snap = b[b["Date"] == max(prior)]
+            tot = snap["Weight"].sum()
+            if tot > 0:
+                bsec = (100 * snap.groupby("Sector")["Weight"].sum() / tot).to_dict()
+
+    rows = []
+    for f in names:
+        g = funds[(funds["Fund"] == f) & (funds["Date"] == latest)]
+        tot = g["Weight"].sum()
+        tilt = 0.0
+        if tot > 0 and bsec:
+            fsec = 100 * g.groupby("Sector")["Weight"].sum() / tot
+            diffs = {s: fsec.get(s, 0.0) - bsec.get(s, 0.0)
+                     for s in set(fsec.index) | set(bsec)}
+            if diffs:
+                tilt = max(abs(v) for v in diffs.values())
+        c = cont_lut.get(f, {})
+        rows.append({
+            "Fund": f,
+            "active_share": active_share(df, f, latest, bench_name),
+            "largest_tilt": tilt,
+            "turnover": turn.get(f, np.nan),
+            "concentration": concentration(df, f, latest),
+            "holdings": int(len(g)),
+            "suspect": bool(c.get("suspect", False)),
+            "flag": c.get("flag", ""),
+        })
+    t = pd.DataFrame(rows)
+    if t.empty:
+        return t
+
+    def scale(s):
+        s = pd.to_numeric(s, errors="coerce")
+        lo, hi = s.min(), s.max()
+        if not np.isfinite(lo) or not np.isfinite(hi) or hi <= lo:
+            return pd.Series(50.0, index=s.index)
+        return 100 * (s - lo) / (hi - lo)
+
+    t["signal_strength"] = (0.40 * scale(t["active_share"])
+                            + 0.35 * scale(t["largest_tilt"])
+                            + 0.25 * scale(t["turnover"]))
+    t.loc[t["suspect"], "signal_strength"] *= 0.35
+    return t.sort_values("signal_strength", ascending=False)
+
+
+def active_share_own(df, mandate_map, default_bench, date):
+    """Active share of every fund against ITS OWN mandated benchmark.
+
+    Measuring a midcap fund against a largecap index reports an active share
+    near 100% and says nothing about the manager. Each fund is compared with
+    the index it is actually judged on.
+
+    Returns a DataFrame: Fund, active_share, bench_used
+    """
+    funds = sorted(df[~df["is_index"] & (df["Date"] == date)]["Fund"].unique())
+    rows = []
+    for f in funds:
+        b = mandate_map.get(f) or default_bench
+        rows.append({"Fund": f, "active_share": active_share(df, f, date, b),
+                     "bench_used": b})
+    return pd.DataFrame(rows)
+
+
+def last_action(signals_df):
+    """The single biggest weight change per fund in the latest month."""
+    if signals_df.empty:
+        return pd.DataFrame(columns=["Fund", "Company", "chg_bps", "signal"])
+    s = signals_df.assign(a=signals_df["chg_bps"].abs())
+    idx = s.groupby("Fund")["a"].idxmax()
+    return s.loc[idx, ["Fund", "Company", "chg_bps", "signal", "stance"]]
+
+
+def cap_exposure(df, caps):
+    """Large / Mid / Small weight per fund per date, in % of portfolio."""
+    funds = df[~df["is_index"]].copy()
+    funds["Cap"] = funds["Company"].map(lambda c: caps.get(c, "Unlisted / Other"))
+    g = (funds.groupby(["Fund", "Date", "Cap"])["Weight"].sum()
+              .reset_index())
+    tot = funds.groupby(["Fund", "Date"])["Weight"].sum().rename("total")
+    g = g.merge(tot, on=["Fund", "Date"])
+    g["pct"] = 100 * g["Weight"] / g["total"]
+    return g

@@ -1,0 +1,26 @@
+# PL Alpha Radar — theme
+# Streamlit themes the widgets and dataframes itself, so the palette has to be
+# set here as well as in the CSS, otherwise tables and dropdowns render light.
+
+[theme]
+base                      = "dark"
+primaryColor              = "#c9a227"
+backgroundColor           = "#000000"
+secondaryBackgroundColor  = "#0e0e0e"
+textColor                 = "#ededed"
+linkColor                 = "#c9a227"
+borderColor               = "#262626"
+showWidgetBorder          = true
+baseRadius                = "small"
+font                      = "sans-serif"
+
+[theme.sidebar]
+backgroundColor           = "#0a0a0a"
+secondaryBackgroundColor  = "#141414"
+borderColor               = "#262626"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
