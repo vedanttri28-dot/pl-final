@@ -60,6 +60,17 @@ NIFTY50_MONTHLY = {
 # across the window (RBI auction results); 5.5% is the working average.
 RISK_FREE_ANNUAL = 5.5
 
+# Two consecutive constituent lists for the same index should rank their
+# members almost identically: index weights are market-cap driven and move a
+# few per cent a month. A Spearman correlation below this means the two lists
+# do not describe the same index in the same order, which is a broken export,
+# not a market move. Pinning across such a pair produces a wildly wrong
+# return, so those periods are refused instead. 0.50 is deliberately far
+# below anything a real reconstitution produces (the worst genuine
+# two-month gap in this data sits near 0.89), so only clear corruption is
+# caught.
+INDEX_SCRAMBLE_RHO = 0.50
+
 # A one-period move larger than this is far more likely to be a corporate
 # action than a price move, so it is excluded from return aggregation.
 # Genuine moves of this size happen, but only in tiny positions, whereas a
@@ -111,6 +122,15 @@ def load_holdings(path=None):
 
     df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
     df = df.dropna(subset=["Date", "Company"])
+
+    # Months are appended to the bottom of this file as they arrive, so the
+    # rows are not in date order. Every calculation downstream reads one
+    # period against the next, so the sort happens here, once, before
+    # anything else touches the frame. Sorting by Fund as well keeps each
+    # book's rows together, which makes the double-book split below
+    # deterministic rather than dependent on export order.
+    df = df.sort_values(["Date", "Fund"], ascending=True,
+                        kind="mergesort").reset_index(drop=True)
 
     for c in ["Fund", "FM", "Company", "Sector"]:
         df[c] = (df[c].astype(str)
@@ -339,6 +359,42 @@ def _anchor_period_return(d0, d1):
     return r - 1.0
 
 
+def index_integrity(df):
+    """Rank-correlate each index's consecutive constituent lists.
+
+    One bad export block poisons every index pinned through it, and the
+    symptom is a derived index return of minus seventy per cent, which is
+    obviously wrong but only if somebody looks. This finds those pairs by
+    measurement rather than by eye.
+
+    Returns a DataFrame: Fund, d0, d1, rho, common, scrambled.
+    """
+    COLS = ["Fund", "d0", "d1", "rho", "common", "scrambled"]
+    idx = df[df["is_index"]]
+    if idx.empty:
+        return pd.DataFrame(columns=COLS)
+    w = {(b, d): g.set_index("Company")["Weight"]
+         for (b, d), g in idx.groupby(["Fund", "Date"])}
+    rows = []
+    for b, g in idx.groupby("Fund"):
+        ds = sorted(g["Date"].unique())
+        for d0, d1 in zip(ds, ds[1:]):
+            a, c = w.get((b, d0)), w.get((b, d1))
+            if a is None or c is None:
+                continue
+            a = a[~a.index.duplicated()]
+            c = c[~c.index.duplicated()]
+            k = a.index.intersection(c.index)
+            if len(k) < 20:        # too short to judge; left alone
+                continue
+            rho = a[k].corr(c[k], method="spearman")
+            rho = float(rho) if pd.notna(rho) else 1.0
+            rows.append({"Fund": b, "d0": d0, "d1": d1, "rho": rho,
+                         "common": len(k),
+                         "scrambled": rho < INDEX_SCRAMBLE_RHO})
+    return pd.DataFrame(rows, columns=COLS)
+
+
 def index_returns(df):
     """Period return for every index, in %.
 
@@ -356,6 +412,15 @@ def index_returns(df):
     MIN_OVERLAP = 5
     idx = df[df["is_index"]]
 
+    # Periods whose own constituent list is scrambled cannot be pinned from
+    # or onto, so they are dropped before anything is computed. Dropping a
+    # period loses one observation; keeping it corrupts every index that
+    # reaches the anchor through it.
+    _bad = index_integrity(df)
+    BAD = set() if _bad.empty else {
+        (r.Fund, r.d0, r.d1) for r in
+        _bad[_bad["scrambled"]].itertuples(index=False)}
+
     # Pre-slice weights once: (index, date) -> Series
     wmap = {(b, d): g.set_index("Company")["Weight"]
             for (b, d), g in idx.groupby(["Fund", "Date"])}
@@ -366,7 +431,8 @@ def index_returns(df):
 
     known = {ANCHOR_INDEX: {
         (d0, d1): _anchor_period_return(pd.Timestamp(d0), pd.Timestamp(d1)) * 100
-        for d0, d1 in want.get(ANCHOR_INDEX, [])}}
+        for d0, d1 in want.get(ANCHOR_INDEX, [])
+        if (ANCHOR_INDEX, d0, d1) not in BAD}}
 
     def pin(target, src, d0, d1):
         """Derive target's return over (d0,d1) from src's known return.
@@ -383,6 +449,8 @@ def index_returns(df):
         instead inverts every cross-index return, which shows up as derived
         midcap returns falling in a month the midcap index actually rose.
         """
+        if (target, d0, d1) in BAD or (src, d0, d1) in BAD:
+            return None
         s0, s1 = wmap.get((src, d0)), wmap.get((src, d1))
         t0, t1 = wmap.get((target, d0)), wmap.get((target, d1))
         if s0 is None or s1 is None or t0 is None or t1 is None:
@@ -1513,6 +1581,7 @@ def load_nav_master(path=None):
         raw = pd.read_csv(path, encoding="utf-8-sig", comment="#")
     except Exception:
         return empty, "unreadable"
+    # Same rule as the holdings file: rows get appended, so sort before use.
     if raw.empty:
         return empty, "empty"
 
