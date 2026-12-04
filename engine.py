@@ -1897,3 +1897,39 @@ def cap_exposure(df, caps):
     g = g.merge(tot, on=["Fund", "Date"])
     g["pct"] = 100 * g["Weight"] / g["total"]
     return g
+
+
+def equity_sleeve(df):
+    """How much of each fund is actually in listed equity we can price.
+
+    Most of these funds are fully invested equity books and sum to 96-100%.
+    A dynamic-allocation fund is not: it moves between equity and debt, so
+    its reported equity holdings can sum to well under half the book. Every
+    derived return here renormalises over the covered weight, which means it
+    is the return on the EQUITY SLEEVE, not on the fund. For a fully
+    invested book those are the same number. For an allocation fund they are
+    not, and saying so is the difference between a useful dashboard and a
+    misleading one.
+
+    Returns a DataFrame: Fund, min_equity_wt, mean_equity_wt, latest_equity_wt,
+    is_sleeve (True when the book is materially not all equity).
+    """
+    COLS = ["Fund", "min_equity_wt", "mean_equity_wt", "latest_equity_wt",
+            "is_sleeve"]
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return pd.DataFrame(columns=COLS)
+    w = funds.groupby(["Fund", "Date"])["Weight"].sum()
+    latest = funds["Date"].max()
+    rows = []
+    for f, g in w.groupby(level=0):
+        lv = g.get((f, latest), np.nan)
+        rows.append({"Fund": f, "min_equity_wt": float(g.min()),
+                     "mean_equity_wt": float(g.mean()),
+                     "latest_equity_wt": float(lv) if pd.notna(lv) else None,
+                     # 90% is the line: reporting noise and a few unlisted
+                     # names knock a fully invested book to about 94%, but
+                     # nothing short of a real debt allocation takes it below
+                     # 90% for a whole period.
+                     "is_sleeve": bool(g.min() < 90.0)})
+    return pd.DataFrame(rows)[COLS].sort_values("min_equity_wt")
