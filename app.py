@@ -79,6 +79,12 @@ st.markdown(f"""
   .masthead .logo small {{ display:block; font-size:.55rem; letter-spacing:1.4px;
       color:{MUTED}; font-weight:400; margin-top:3px; }}
 
+  .winbar {{ display:flex; justify-content:space-between; gap:18px;
+      flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:.6rem;
+      color:{MUTED}; border-bottom:1px solid {BORDER}; padding:5px 2px 6px 2px;
+      margin-bottom:6px; }}
+  .winbar b {{ color:{GOLD}; font-weight:600; }}
+
   .tape {{ display:flex; flex-wrap:wrap; border:1px solid {BORDER};
       border-radius:3px; overflow:hidden; margin:10px 0 6px 0; background:{SURFACE}; }}
   .tape .cell {{ flex:1 1 150px; padding:10px 14px; border-right:1px solid {BORDER}; }}
@@ -182,8 +188,14 @@ ETF_MAP, ETF_UNMAPPED = E.etf_mapping(df_raw)
 IDX_RETS, STK_RETS = _market(df_raw)
 NAV_DF, NAV_STATUS = _navmaster()
 
+SLEEVE = E.equity_sleeve(df_raw)
+SLEEVE_LUT = SLEEVE.set_index("Fund").to_dict("index") if not SLEEVE.empty else {}
+
 FUND_DATES = sorted(df_raw[~df_raw["is_index"]]["Date"].unique())
 LATEST, FIRST = FUND_DATES[-1], FUND_DATES[0]
+# The one and only window anything derived here is allowed to cover.
+WIN = (f"{pd.Timestamp(FIRST).strftime('%b %Y')} to "
+       f"{pd.Timestamp(LATEST).strftime('%b %Y')}")
 ALL_FUNDS = sorted(df_raw[~df_raw["is_index"] &
                           (df_raw["Date"] == LATEST)]["Fund"].unique())
 BENCH_ALL = sorted(df_raw[df_raw["is_index"]]["Fund"].unique())
@@ -196,10 +208,22 @@ if "view" not in st.session_state:
 
 
 # ── FORMATTING ───────────────────────────────────────────────────────────────
+MISSING = "–"   # en dash: a gap we know about, not an error
+STOCK_MONTH_HELP = (
+    "Active positions counted per month: one overweight stock held for one month is one. A name carried for six months counts six times, so this measures position-time scored inside the analysis window, not the number of trades made.")
+
+
 def fmt(v, unit="", dp=2, sign=False):
     if v is None or (isinstance(v, float) and not np.isfinite(v)):
-        return "n/a"
+        return MISSING
     return (f"{v:+,.{dp}f}" if sign else f"{v:,.{dp}f}") + unit
+
+
+def money(v, dp=0, cr=False):
+    """Rupee figures always carry the symbol, and crore always says Cr."""
+    if v is None or (isinstance(v, float) and not np.isfinite(v)):
+        return MISSING
+    return f"₹ {v:,.{dp}f}" + (" Cr" if cr else "")
 
 
 def tone(txt):
@@ -337,7 +361,7 @@ def _board(_df, _risk, _hits, _sigs, bench, _caps):
     b["alpha_3y"] = b["Fund"].map(lambda f: R.official_alpha(f, "3Y"))
     b["bench_name"] = b["Fund"].map(lambda f: (R.perf(f) or {}).get("bench_name"))
     b["manager"] = b["Fund"].map(
-        lambda f: next(iter(_df[(~_df["is_index"]) & (_df["Fund"] == f)]["FM"]), "n/a"))
+        lambda f: next(iter(_df[(~_df["is_index"]) & (_df["Fund"] == f)]["FM"]), MISSING))
     b["nav"] = b["Fund"].map(R.nav)
     b["aum"] = b["Fund"].map(R.aum)
     return b
@@ -422,18 +446,39 @@ def numeric(frame, cols):
 
 
 def as_text(frame, cols, dp=0):
-    """Render a sparse numeric column as text so gaps read 'n/a'.
+    """Render a sparse numeric column as text so gaps read as a dash.
 
     Streamlit prints a missing value in a number column as the word "None",
-    which looks like an error rather than a gap. NAV and AUM are only
-    published for some of these funds, so those columns are formatted here
-    instead.
+    which reads as a broken dashboard rather than a gap we know about. NAV
+    and AUM are published for only some of these funds, so those columns are
+    formatted here and a missing one shows a dash.
     """
     for c in cols:
         if c in frame:
             v = pd.to_numeric(frame[c], errors="coerce")
-            frame[c] = [f"{x:,.{dp}f}" if pd.notna(x) else "n/a" for x in v]
+            frame[c] = [f"{x:,.{dp}f}" if pd.notna(x) else MISSING for x in v]
     return frame
+
+
+def drop_empty(frame, cols=None, keep=None):
+    """Drop any column that is entirely missing.
+
+    A column of blanks reads as a broken dashboard. If we hold nothing for a
+    measure, the measure does not get a column; what is missing is said once
+    in words underneath instead. Returns (frame, list of dropped names).
+    """
+    keep = set(keep or [])
+    gone = []
+    for c in list(cols or frame.columns):
+        if c not in frame or c in keep:
+            continue
+        v = frame[c]
+        if pd.to_numeric(v, errors="coerce").notna().sum() == 0 and \
+           not v.astype(str).str.strip().replace(
+                {"": None, "nan": None, "None": None, MISSING: None}).notna().any():
+            frame = frame.drop(columns=[c])
+            gone.append(c)
+    return frame, gone
 
 
 def window_return(bench, dates=None):
@@ -462,6 +507,12 @@ st.markdown(f"""
        <div class="t1">Alpha Radar</div>
        <div class="ctx">{ctx}</div></div>
   <div class="logo">PL CAPITAL<small>Prabhudas Lilladher</small></div>
+</div>
+<div class="winbar">
+  <span>Holdings window <b>{WIN}</b> &middot; everything computed here covers
+  this window and nothing longer</span>
+  <span>Published fund and benchmark returns as at <b>{R.AS_AT}</b>
+  &middot; index multiples as at <b>{R.VALUATION_AS_AT}</b></span>
 </div>""", unsafe_allow_html=True)
 
 picked = st.segmented_control("Section", VIEWS,
@@ -705,6 +756,16 @@ if VIEW == "Command Centre":
                      f"(100 bps = 1% of the fund).")
 
     # ── call priority ───────────────────────────────────────────────────────
+    _sv = [f for f in ALL_FUNDS
+           if (SLEEVE_LUT.get(f) or {}).get("is_sleeve")]
+    if _sv:
+        st.caption("Allocation fund" + ("s" if len(_sv) > 1 else "")
+                   + " in this list — " + ", ".join(_sv)
+                   + " — report only part of the book as equity, so every "
+                     "derived figure for " + ("them" if len(_sv) > 1 else "it")
+                   + " describes the equity sleeve, not the fund. Official "
+                     "returns are unaffected.")
+
     sect("Call priority — top eight by signal strength", "der")
     lede(E.SIGNAL_FORMULA)
     top8 = BOARD.dropna(subset=["signal_strength"]).nlargest(8, "signal_strength")
@@ -746,7 +807,7 @@ elif VIEW == "Fund Profile":
     p = R.perf(FUND)
     row = BOARD[BOARD["Fund"] == FUND]
     row = row.iloc[0] if len(row) else None
-    mgr = row["manager"] if row is not None else "n/a"
+    mgr = row["manager"] if row is not None else MISSING
 
     st.markdown(
         f'<div style="border:1px solid {BORDER};border-left:2px solid {GOLD};'
@@ -755,7 +816,7 @@ elif VIEW == "Fund Profile":
         f'<div><span style="font-size:1.14rem;font-weight:700;">{FUND}</span>'
         f'<span style="font-size:.78rem;color:{MUTED};margin-left:10px;">{mgr}</span></div>'
         f'<div class="num" style="font-size:.68rem;color:{MUTED};">'
-        f'{p["sfin"] if p else ""} &middot; since {p["inception"] if p else "n/a"} '
+        f'{p["sfin"] if p else ""} &middot; since {p["inception"] if p else MISSING} '
         f'&middot; benchmark <span style="color:{GOLD};">'
         f'{p["bench_name"] if p else BENCH}</span></div></div></div>',
         unsafe_allow_html=True)
@@ -787,8 +848,6 @@ elif VIEW == "Fund Profile":
         f'<div style="padding:3px 0;">— {d}</div>' for d in dna) + "</div>",
         unsafe_allow_html=True)
 
-    WIN = (f"{pd.Timestamp(FIRST).strftime('%b %y')}–"
-           f"{pd.Timestamp(LATEST).strftime('%b %y')}")
     ba = E.batting_average(HITMISS)
     bav = ba[ba["Fund"] == FUND]["batting_pct"]
 
@@ -799,74 +858,173 @@ elif VIEW == "Fund Profile":
         f"official &middot; year to {R.AS_AT}")
     kpi(k[1], "1Y excess", fmt(R.official_alpha(FUND, "1Y"), " pp", 2, True),
         f"official &middot; vs {p['bench_name'] if p else BENCH}")
-    kpi(k[2], "AUM", fmt(R.aum(FUND), "", 0), "rupees crore", TEXT)
+    kpi(k[2], "AUM", money(R.aum(FUND), 0, cr=True),
+        "rupees crore &middot; official", TEXT)
     kpi(k[3], "Active share",
         fmt(row["active_share"] if row is not None else None, "%", 1),
         f"derived &middot; at {pd.Timestamp(DATE).strftime('%b %Y')}", TEXT)
 
     with st.expander("More measures", expanded=False):
         k2 = st.columns(4)
-        kpi(k2[0], "NAV", fmt(R.nav(FUND), "", 2),
-            "rupees per unit &middot; indicative", TEXT)
-        kpi(k2[1], "3Y excess", fmt(R.official_alpha(FUND, "3Y"), " pp", 2, True),
-            f"official &middot; pp per year, 3 years to {R.AS_AT}")
+        kpi(k2[0], "NAV", money(R.nav(FUND), 2),
+            "rupees per unit &middot; official", TEXT)
+        kpi(k2[1], "Tracking error",
+            fmt(row["tracking_error"] if row is not None
+                and "tracking_error" in row else None, "%", 2),
+            f"derived &middot; annualised, {WIN}", TEXT)
         kpi(k2[2], "Batting average",
             fmt(bav.iloc[0] if len(bav) else None, "%", 0),
             f"derived &middot; % of months in {WIN}", TEXT)
         kpi(k2[3], "Valuation tilt", fmt(tilt, "%", 1, True),
             "derived &middot; vs sectors' own 5-year median P/E")
         st.markdown(f"""<div class="note">
-        <b>Two different clocks on this page, and they do not line up.</b>
-        Anything marked <span class="tag t-off">official</span> is quoted from
-        ICICI Pru Life's published disclosure and is measured to
-        <b>{R.AS_AT}</b> — the 3-year and 5-year figures are real audited
-        returns over those full periods, not something calculated from this
-        dataset. Anything marked <span class="tag t-der">derived</span> is
-        computed from the holdings file and covers <b>{WIN}</b> only. Never
-        read one against the other as if they shared a window.
+        <b>Two clocks on this page, and they do not line up.</b>
+        <span class="tag t-off">official</span> is quoted straight from ICICI
+        Pru Life's published disclosure, measured to <b>{R.AS_AT}</b>.
+        <span class="tag t-der">derived</span> is computed here from the
+        holdings file and covers <b>{WIN}</b> and nothing else. Nothing on
+        this dashboard calculates a multi-year return from a one-year file.
         </div>""", unsafe_allow_html=True)
 
-    # NAV vs benchmark
-    sect("Performance against benchmark")
-    # NAV can run past the holdings window, so it is not clamped to it.
-    nav_cur = (E.nav_curve(NAV_DF, [FUND]) if NAV_STATUS == "ok"
-               else pd.DataFrame(columns=["Date", "Series", "value"]))
-    nav_cur = nav_cur[nav_cur["Series"] == FUND]
-    if len(nav_cur) >= 2:
-        g = nav_cur.sort_values("Date")
+    with st.expander("Published multi-year record — external data, not "
+                     "computed here", expanded=False):
+        st.markdown(f"""<div class="note">
+        <b>Every number below is published, not calculated.</b> It is lifted
+        from ICICI Pru Life's own fund factsheet as at <b>{R.AS_AT}</b>. Our
+        holdings file spans {WIN}, so no 2-year, 3-year or 5-year figure
+        anywhere on this dashboard is derived from it. These are here because
+        they are the only audited performance record that exists, and a sales
+        desk will be asked for them on the call.
+        </div>""", unsafe_allow_html=True)
+        prows = []
+        for per in ["1M", "6M", "1Y", "2Y", "3Y", "4Y", "5Y", "SI"]:
+            fr_, br_ = R.official_return(FUND, per), R.official_bench_return(FUND, per)
+            if fr_ is None and br_ is None:
+                continue
+            prows.append({"Period": per, "Fund return (%)": fr_,
+                          "Benchmark return (%)": br_,
+                          "Excess (pp)": R.official_alpha(FUND, per)})
+        if prows:
+            pf = numeric(pd.DataFrame(prows),
+                         ["Fund return (%)", "Benchmark return (%)",
+                          "Excess (pp)"])
+            table(pf, column_config={
+                "Period": st.column_config.TextColumn(
+                    width=90, pinned=True,
+                    help="1M and 6M are absolute. 1Y and longer are "
+                         "annualised, per the factsheet convention. SI is "
+                         "since inception."),
+                "Fund return (%)": st.column_config.NumberColumn(
+                    format="%+.2f", help="Published fund return, net of "
+                                         "charges, from the factsheet."),
+                "Benchmark return (%)": st.column_config.NumberColumn(
+                    format="%+.2f",
+                    help=f"Published return for {p['bench_name'] if p else BENCH}, "
+                         f"the fund's own stated benchmark."),
+                "Excess (pp)": st.column_config.NumberColumn(
+                    format="%+.2f",
+                    help="Fund minus benchmark, in percentage points. "
+                         "Subtraction of two published figures, nothing more.")})
+            src(f"{SRC_OFFICIAL}")
+        else:
+            lede("No published multi-year record on file for this fund.")
+
+    # ── Start to end of the window ───────────────────────────────────────
+    # The NAV line chart is deliberately gone. nav_master.csv currently holds
+    # two dates for one fund, and two points draw a straight line that looks
+    # like performance but is not one. A number that is true beats a line
+    # that is not.
+    sect("Start to end of the window", "der")
+    gc = E.growth_curves(FUND_RETS, [FUND])
+    fs = (gc[gc["Series"] == FUND].sort_values("Date")
+          if not gc.empty else pd.DataFrame())
+    bq = (gc[gc["Series"] == "Benchmark"].sort_values("Date")
+          if not gc.empty else pd.DataFrame())
+    f_ret = (float(fs["value"].iloc[-1]) - 100) if len(fs) >= 2 else None
+    b_ret = (float(bq["value"].iloc[-1]) - 100) if len(bq) >= 2 else None
+    exc = (f_ret - b_ret) if (f_ret is not None and b_ret is not None) else None
+    k3 = st.columns(4)
+    kpi(k3[0], "Start-to-end return", fmt(f_ret, "%", 2, True),
+        f"derived &middot; {WIN}", TEXT)
+    kpi(k3[1], "Benchmark, same window", fmt(b_ret, "%", 2, True),
+        f"derived &middot; {BENCH}", TEXT)
+    kpi(k3[2], "Excess over the window", fmt(exc, " pp", 2, True),
+        "derived &middot; fund minus benchmark")
+    kpi(k3[3], "Value of ₹100 invested",
+        money(float(fs["value"].iloc[-1]) if len(fs) >= 2 else None, 2),
+        "derived &middot; started at ₹100", TEXT)
+    src(f"{SRC_HOLDINGS}; {SRC_DERIVED}. Units: per cent, percentage points "
+        f"and rupees.")
+
+    # The one number most likely to be misread on this page. The official 1Y
+    # figure can be positive while the window figure above is deeply
+    # negative, and both are right, because they cover different months.
+    _o1 = R.official_return(FUND, "1Y")
+    if _o1 is not None and f_ret is not None and abs(_o1 - f_ret) > 4:
+        st.markdown(f"""<div class="note" style="border-left-color:{BAD};">
+        <b>Read this before quoting either number.</b> The official 1Y return
+        for this fund is <b>{_o1:+.2f}%</b>, measured over the twelve months
+        to {R.AS_AT}. The start-to-end figure above is
+        <b>{fmt(f_ret, "%", 2, True)}</b>, measured over {WIN}. Both are
+        correct. They disagree because the two windows are not the same
+        twelve months: ours contains the March 2026 and September 2026
+        drawdowns and stops before the November 2026 rebound. Over our
+        window {BENCH} itself did
+        <b>{fmt(b_ret, "%", 2, True)}</b>, so the fund\u2019s
+        <b>{fmt(exc, " pp", 2, True)}</b> against it is the part that is
+        about the manager. <b>On a call, quote the official figure.</b> Use
+        the window figures to talk about positioning, not performance.
+        </div>""", unsafe_allow_html=True)
+
+    _sl = SLEEVE_LUT.get(FUND)
+    if _sl and _sl.get("is_sleeve"):
+        st.markdown(f"""<div class="note" style="border-left-color:{BAD};">
+        <b>This is an allocation fund, so every derived number on this page
+        describes its equity sleeve, not the fund.</b> Its reported equity
+        holdings fall to <b>{_sl["min_equity_wt"]:.1f}%</b> of the book at
+        the low point and average
+        <b>{_sl["mean_equity_wt"]:.1f}%</b>; the balance sits in debt and
+        cash, which this file does not carry. Returns here are renormalised
+        over the equity it does report, so they answer \u201chow did his
+        stock selection do\u201d and not \u201chow did the fund do\u201d.
+        Active share, beta and tracking error against an all-equity index
+        are overstated for the same reason. The official return above is the
+        whole fund and is unaffected.
+        </div>""", unsafe_allow_html=True)
+
+    if len(fs) >= 4:
+        sect("Value of ₹100 invested, fund against benchmark", "der")
+        lede("Built month-on-month from his holdings, <b>not</b> from NAV. It "
+             f"tracks the shape of his book against {BENCH} across {WIN}. "
+             "Published NAV is the better series and replaces this the moment "
+             "<b>nav_master.csv</b> is filled in.")
         fig = go.Figure()
-        fig.add_trace(go.Scatter(x=g["Date"], y=g["value"], mode="lines+markers",
-                                 name=FUND, line=dict(color=GOLD, width=2.4),
-                                 marker=dict(size=6),
-                                 hovertemplate="%{x|%d %b %Y}<br>"
-                                               "%{y:.1f}<extra></extra>"))
+        for s_, g in gc.groupby("Series"):
+            g = g.sort_values("Date")
+            isb = s_ == "Benchmark"
+            fig.add_trace(go.Scatter(
+                x=g["Date"], y=g["value"], mode="lines+markers",
+                name=BENCH if isb else s_,
+                line=dict(color=NEUTRAL if isb else GOLD, width=2.4,
+                          dash="dot" if isb else None),
+                marker=dict(size=5),
+                hovertemplate="%{x|%b %Y}<br>₹%{y:.2f}<extra>"
+                              + (BENCH if isb else s_) + "</extra>"))
         fig.add_hline(y=100, line_dash="dot", line_color="#333")
-        fig.update_layout(yaxis_title="NAV indexed to 100 at first entry")
-        chart(fig, 300, source="nav_master.csv, NAV entered by the desk from "
-                               "icicilife.com NAV History. Units: indexed to 100.")
+        fig.update_layout(yaxis_title="Value of ₹100 invested (₹)",
+                          xaxis_title="Month end")
+        chart(fig, 320, source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. Units: "
+                               f"rupees, both series start at 100.")
     else:
-        lede("NAV history is not loaded, so this chart uses the derived "
-             "holdings-based curve. Fill <b>nav_master.csv</b> to replace it "
-             "with real NAV — the file explains exactly where to copy the "
-             "numbers from.")
-        gc = E.growth_curves(FUND_RETS, [FUND])
-        if not gc.empty:
-            fig = go.Figure()
-            for s_, g in gc.groupby("Series"):
-                g = g.sort_values("Date")
-                isb = s_ == "Benchmark"
-                fig.add_trace(go.Scatter(
-                    x=g["Date"], y=g["value"], mode="lines+markers",
-                    name=BENCH if isb else s_,
-                    line=dict(color=GOLD if not isb else NEUTRAL,
-                              width=2.4, dash=None if not isb else "dot"),
-                    marker=dict(size=5),
-                    hovertemplate="%{y:.1f}<extra>" +
-                                  (BENCH if isb else s_) + "</extra>"))
-            fig.add_hline(y=100, line_dash="dot", line_color="#333")
-            fig.update_layout(yaxis_title="Value of 100 rupees invested")
-            chart(fig, 320, source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. "
-                                   f"Units: rupees, indexed to 100.")
+        lede("Too few month-on-month observations for this fund to draw a "
+             "curve that would mean anything, so none is drawn.")
+
+    _nrows = (int(len(NAV_DF[NAV_DF["Fund"] == FUND]))
+              if (NAV_STATUS == "ok" and len(NAV_DF)) else 0)
+    if _nrows < 4:
+        st.caption(f"Published NAV rows on file for this fund: {_nrows}. "
+                   f"Four or more month-end rows in nav_master.csv switch on "
+                   f"the real NAV chart in place of the derived curve.")
 
     c1, c2 = st.columns([1.25, 1])
     with c1:
@@ -977,15 +1135,76 @@ elif VIEW == "Fund Profile":
     else:
         show = cbf[["Company", "Sector", "Cap", "periods", "avg_active_wt",
                     "contrib_bps", "win_pct"]].copy()
+        # Price the sector each name sits in, so a reader can see at a glance
+        # whether his biggest conviction sits in a cheap or a dear part of
+        # the market. Per-stock P/E is not in our data, so we do not pretend.
+        n50 = (R.valuation("NIFTY 50") or {}).get("pe")
+        sec_pe, sec_med, sec_rel = [], [], []
+        for sc in show["Sector"]:
+            iv = R.SECTOR_VALUATION_INDEX.get(sc)
+            v = R.valuation(iv) if iv else None
+            pe = v.get("pe") if v else None
+            sec_pe.append(pe)
+            sec_med.append(v.get("med5") if v else None)
+            sec_rel.append(100 * (pe / n50 - 1) if (pe and n50) else None)
+        show["sec_pe"], show["sec_med"], show["sec_rel"] = sec_pe, sec_med, sec_rel
         show.columns = ["Company", "Sector", "Cap", "Months held (n)",
                         "Avg active weight (pp)", "Contribution (bps)",
-                        "Win rate (%)"]
-        table(show, column_config={
-            "Avg active weight (pp)": st.column_config.NumberColumn(format="%+.2f"),
-            "Contribution (bps)": st.column_config.NumberColumn(format="%+.1f"),
+                        "Win rate (%)", "Sector trailing P/E (x)",
+                        "Sector 5-yr median P/E (x)",
+                        "Sector P/E vs Nifty 50 (%)"]
+        show, gone = drop_empty(show, ["Sector trailing P/E (x)",
+                                       "Sector 5-yr median P/E (x)",
+                                       "Sector P/E vs Nifty 50 (%)"])
+        table(numeric(show, [c for c in show.columns
+                             if c not in ("Company", "Sector", "Cap")]),
+              column_config={
+            "Company": st.column_config.TextColumn(width=190, pinned=True),
+            "Months held (n)": st.column_config.NumberColumn(
+                format="%d",
+                help="Months he carried this name more than 2 pp above its "
+                     "index weight, inside the analysis window."),
+            "Avg active weight (pp)": st.column_config.NumberColumn(
+                format="%+.2f",
+                help="Average weight above the benchmark, in percentage "
+                     "points of the portfolio."),
+            "Contribution (bps)": st.column_config.NumberColumn(
+                format="%+.1f",
+                help="What the position added or cost, in basis points of "
+                     "fund return, over the window."),
             "Win rate (%)": st.column_config.ProgressColumn(
-                format="%.0f", min_value=0, max_value=100)})
-    src(f"{SRC_HOLDINGS}; {SRC_DERIVED}")
+                format="%.0f", min_value=0, max_value=100,
+                help="Share of the months held in which the stock beat the "
+                     "benchmark."),
+            "Sector trailing P/E (x)": st.column_config.NumberColumn(
+                format="%.2f",
+                help="Trailing twelve-month P/E of the sector index this "
+                     "name sits in, published by NSE. Not the stock's own "
+                     "P/E, which is not in our data."),
+            "Sector 5-yr median P/E (x)": st.column_config.NumberColumn(
+                format="%.2f",
+                help="NSE published external data: median trailing P/E of "
+                     "that sector index over five years."),
+            "Sector P/E vs Nifty 50 (%)": st.column_config.NumberColumn(
+                format="%+.1f",
+                help="Sector premium or discount to the broad market on "
+                     "trailing P/E. Positive means the sector is dearer "
+                     "than the Nifty 50.")})
+        st.markdown(f"""<div class="note">
+        <b>These are sector multiples, not stock multiples.</b> A stock-level
+        trailing P/E would be the better column and it is the one a manager
+        will quote at you, but <code>icici_data.csv</code> carries only fund,
+        manager, company, sector, Bloomberg code, date and weight. There is
+        no price and no earnings line in it for any of the
+        {df[~df["is_index"]]["Company"].nunique()} names, so a per-stock P/E
+        cannot be computed here and is not invented. One per-stock
+        fundamentals export keyed on the Bloomberg code turns these three
+        columns into real stock-versus-sector columns.
+        </div>""", unsafe_allow_html=True)
+        if gone:
+            st.caption("Not shown because no value is published for any name "
+                       "in this table: " + ", ".join(gone) + ".")
+    src(f"{SRC_HOLDINGS}; {SRC_DERIVED}; sector multiples from {SRC_VAL}")
 
     # Hit / miss grid
     sect("Hit and miss — did his biggest overweight work, month by month", "der")
@@ -1019,10 +1238,11 @@ elif VIEW == "Fund Profile":
         if not bysec.empty:
             show = bysec[["Sector", "bets", "win_pct", "contrib_bps",
                           "avg_active"]].copy()
-            show.columns = ["Sector", "Stock-months (n)", "Win rate (%)",
+            show.columns = ["Sector", "Active positions (stock-months)", "Win rate (%)",
                             "Contribution (bps)", "Avg active (pp)"]
             table(show, column_config={
-                "Stock-months (n)": st.column_config.NumberColumn(help="One stock held for one month. A name carried for six months counts as six, so this measures position-time scored, not trades made."),
+                "Active positions (stock-months)": st.column_config.NumberColumn(
+                    format="%d", help=STOCK_MONTH_HELP),
                 "Win rate (%)": st.column_config.ProgressColumn(
                     format="%.0f", min_value=0, max_value=100),
                 "Contribution (bps)": st.column_config.NumberColumn(format="%+.0f"),
@@ -1069,12 +1289,13 @@ elif VIEW == "Fund Profile":
         if not lsf.empty:
             show = lsf[["side", "bets", "win_pct", "contrib_bps",
                         "avg_active_wt"]].copy()
-            show.columns = ["Book", "Stock-months (n)", "Win rate (%)",
+            show.columns = ["Book", "Active positions (stock-months)", "Win rate (%)",
                             "Contribution (bps)", "Avg active (pp)"]
             show["Book"] = show["Book"].map({"Overweight": "Long (overweight)",
                                              "Underweight": "Short (underweight)"})
             table(show, column_config={
-                "Stock-months (n)": st.column_config.NumberColumn(help="One stock held for one month. A name carried for six months counts as six, so this measures position-time scored, not trades made."),
+                "Active positions (stock-months)": st.column_config.NumberColumn(
+                    format="%d", help=STOCK_MONTH_HELP),
                 "Win rate (%)": st.column_config.NumberColumn(format="%.1f"),
                 "Contribution (bps)": st.column_config.NumberColumn(format="%+.0f"),
                 "Avg active (pp)": st.column_config.NumberColumn(format="%+.2f")})
@@ -1167,21 +1388,27 @@ elif VIEW == "Compare":
             f"Return {per} (%)": R.official_return(f, per),
             f"Benchmark {per} (%)": R.official_bench_return(f, per),
             f"Excess {per} (pp)": R.official_alpha(f, per),
-            "NAV (rupees)": R.nav(f), "AUM (rupees cr)": R.aum(f)})
+            "NAV (₹)": R.nav(f), "AUM (₹ Cr)": R.aum(f)})
     cmp_off = numeric(pd.DataFrame(rows),
                       [f"Return {per} (%)", f"Benchmark {per} (%)",
                        f"Excess {per} (pp)"])
-    cmp_off = as_text(cmp_off, ["NAV (rupees)"], 2)
-    cmp_off = as_text(cmp_off, ["AUM (rupees cr)"])
+    cmp_off = as_text(cmp_off, ["NAV (₹)"], 2)
+    cmp_off = as_text(cmp_off, ["AUM (₹ Cr)"])
     table(cmp_off, column_config={
         f"Return {per} (%)": st.column_config.NumberColumn(format="%+.2f"),
         f"Benchmark {per} (%)": st.column_config.NumberColumn(format="%+.2f"),
         f"Excess {per} (pp)": st.column_config.NumberColumn(format="%+.2f"),
-        "NAV (rupees)": st.column_config.TextColumn(width=110),
-        "AUM (rupees cr)": st.column_config.TextColumn(width=110)})
+        "NAV (₹)": st.column_config.TextColumn(width=110),
+        "AUM (₹ Cr)": st.column_config.TextColumn(width=110)})
     src(SRC_OFFICIAL)
 
     sect("Every official period, side by side", "off")
+    st.markdown(f"""<div class="note">
+    <b>Published figures, not calculations.</b> Every cell below is quoted
+    from ICICI Pru Life's factsheet as at {R.AS_AT}. The 2-year, 3-year,
+    4-year and 5-year rows are external data covering those full periods.
+    Our holdings file spans {WIN} and contributes nothing to them.
+    </div>""", unsafe_allow_html=True)
     grid = []
     for q in ["1M", "6M", "1Y", "2Y", "3Y", "4Y", "5Y", "SI"]:
         grid.append({"Period": R.PERIOD_LABEL[q],
@@ -1261,8 +1488,8 @@ elif VIEW == "Compare":
             "Turnover (% per month)": (bb2["turnover"].iloc[0] if len(bb2) else None),
             "Beta (x)": (rr["beta"].iloc[0] if len(rr) else None),
             "Tracking error (% p.a.)": (rr["tracking_error"].iloc[0] if len(rr) else None),
-            "Portfolio P/E (x)": v["pe"] if v else None,
-            "Portfolio P/B (x)": v["pb"] if v else None,
+            "Portfolio trailing P/E (x)": v["pe"] if v else None,
+            "Portfolio trailing P/B (x)": v["pb"] if v else None,
             "Dividend yield (%)": v["dy"] if v else None})
     cmp2 = numeric(pd.DataFrame(rows), [c for c in rows[0] if c != "Fund"])
     table(cmp2, column_config={
@@ -1271,8 +1498,11 @@ elif VIEW == "Compare":
         "Turnover (% per month)": st.column_config.NumberColumn(format="%.2f"),
         "Beta (x)": st.column_config.NumberColumn(format="%.2f"),
         "Tracking error (% p.a.)": st.column_config.NumberColumn(format="%.2f"),
-        "Portfolio P/E (x)": st.column_config.NumberColumn(format="%.2f"),
-        "Portfolio P/B (x)": st.column_config.NumberColumn(format="%.2f"),
+        "Portfolio trailing P/E (x)": st.column_config.NumberColumn(
+            format="%.2f",
+            help="Sector-implied, weighted harmonic mean of the sector indices' "
+                 "trailing P/Es. Not a simple average."),
+        "Portfolio trailing P/B (x)": st.column_config.NumberColumn(format="%.2f"),
         "Dividend yield (%)": st.column_config.NumberColumn(format="%.2f")})
     src(f"{SRC_HOLDINGS}; {SRC_DERIVED}; valuation from {SRC_VAL}")
 
@@ -1320,18 +1550,19 @@ elif VIEW == "Valuation":
 
         if mode == "Its own 5-year median":
             # Only indices with a published median can answer this question,
-            # so the rest are not shown here rather than printed as n/a.
+            # so the rest are left out rather than printed as blanks.
             d = vm.dropna(subset=["vs5"]).sort_values("vs5")
             disp = d[["Index", "pe", "med5", "vs5", "read"]].copy()
-            disp.columns = ["Index", "P/E now (x)", "5-year median P/E (x)",
+            disp.columns = ["Index", "Trailing P/E now (x)",
+                            "5-year median trailing P/E (x)",
                             "vs its own median (%)", "Verdict"]
             table(numeric(disp, disp.columns[1:4]), height=520, column_config={
                 "Index": st.column_config.TextColumn(width=200, pinned=True),
-                "P/E now (x)": st.column_config.NumberColumn(
+                "Trailing P/E now (x)": st.column_config.NumberColumn(
                     format="%.2f", help=PE_HELP),
-                "5-year median P/E (x)": st.column_config.NumberColumn(
+                "5-year median trailing P/E (x)": st.column_config.NumberColumn(
                     format="%.2f",
-                    help="Median P/E over the last five years, from indexpe.in."),
+                    help="NSE published external data. Median trailing P/E of this index over the last five years, sourced from indexpe.in. Nothing in our one-year holdings file contributes to it."),
                 "vs its own median (%)": st.column_config.NumberColumn(
                     format="%+.1f",
                     help="Negative means it trades below its own five-year "
@@ -1356,7 +1587,7 @@ elif VIEW == "Valuation":
                                "%{x:+.1f}% vs its own median<extra></extra>")))
             fig.add_vline(x=0, line_color=NEUTRAL)
             fig.update_layout(
-                xaxis_title="P/E against its own five-year median "
+                xaxis_title="Trailing P/E against its own five-year median "
                             "(%, negative is cheap)",
                 yaxis=dict(tickfont=dict(size=9.5)))
             chart(fig, max(440, 19 * len(dd) + 110), legend=False,
@@ -1365,21 +1596,22 @@ elif VIEW == "Valuation":
 
         elif mode == "Absolute multiples":
             disp = vm[["Index", "pe", "pb", "dy"]].copy()
-            disp.columns = ["Index", "P/E (x)", "P/B (x)",
+            disp.columns = ["Index", "Trailing P/E (x)", "Trailing P/B (x)",
                             "Dividend yield (%)"]
             table(numeric(disp, disp.columns[1:]), height=560, column_config={
                 "Index": st.column_config.TextColumn(width=220, pinned=True),
-                "P/E (x)": st.column_config.NumberColumn(
+                "Trailing P/E (x)": st.column_config.NumberColumn(
                     format="%.2f", help=PE_HELP),
-                "P/B (x)": st.column_config.NumberColumn(
+                "Trailing P/B (x)": st.column_config.NumberColumn(
                     format="%.2f", help=PB_HELP),
                 "Dividend yield (%)": st.column_config.NumberColumn(
                     format="%.2f", help=DY_HELP)})
             src(f"{SRC_VAL}. Units: multiples (x) and per cent.")
 
             metric = st.selectbox(
-                "Chart", ["P/E (x)", "P/B (x)", "Dividend yield (%)"])
-            key = {"P/E (x)": "pe", "P/B (x)": "pb",
+                "Chart", ["Trailing P/E (x)", "Trailing P/B (x)",
+                          "Dividend yield (%)"])
+            key = {"Trailing P/E (x)": "pe", "Trailing P/B (x)": "pb",
                    "Dividend yield (%)": "dy"}[metric]
             dd = vm.dropna(subset=[key]).sort_values(key)
             fig = go.Figure(go.Bar(
@@ -1401,8 +1633,8 @@ elif VIEW == "Valuation":
                 d[c] = (100 * (d[c] / base - 1)) if base else np.nan
             d = d.dropna(subset=["pe"]).sort_values("pe")
             disp = d[["Index", "pe", "pb", "dy"]].copy()
-            disp.columns = ["Index", "P/E vs Nifty 50 (%)",
-                            "P/B vs Nifty 50 (%)",
+            disp.columns = ["Index", "Trailing P/E vs Nifty 50 (%)",
+                            "Trailing P/B vs Nifty 50 (%)",
                             "Dividend yield vs Nifty 50 (%)"]
             table(numeric(disp, disp.columns[1:]), height=560, column_config={
                 "Index": st.column_config.TextColumn(width=220, pinned=True),
@@ -1448,13 +1680,14 @@ elif VIEW == "Valuation":
             prem = (100 * (pv["pe"] / bv["pe"] - 1)
                     if bv and bv.get("pe") and pv.get("pe") else None)
             k = st.columns(6)
-            kpi(k[0], f"{FUND[:20]} P/E", fmt(pv["pe"], "x", 2),
-                "sector-implied", TEXT)
-            kpi(k[1], f"{BENCH[:20]} P/E", fmt(bv["pe"] if bv else None, "x", 2),
-                bsrc, TEXT)
-            kpi(k[2], "Premium to benchmark", fmt(prem, "%", 1, True),
-                "positive means paying up")
-            kpi(k[3], "Portfolio P/B", fmt(pv["pb"], "x", 2),
+            kpi(k[0], f"{FUND[:18]} trailing P/E", fmt(pv["pe"], "x", 2),
+                "sector-implied, harmonic mean", TEXT)
+            kpi(k[1], f"{BENCH[:18]} trailing P/E",
+                fmt(bv["pe"] if bv else None, "x", 2), bsrc, TEXT)
+            kpi(k[2], "Premium / discount to benchmark",
+                fmt(prem, "%", 1, True),
+                "positive means he is paying up on trailing P/E")
+            kpi(k[3], "Portfolio trailing P/B", fmt(pv["pb"], "x", 2),
                 "sector-implied", TEXT)
             kpi(k[4], "Dividend yield", fmt(pv["dy"], "%", 2),
                 "sector-implied", TEXT)
@@ -1490,7 +1723,7 @@ elif VIEW == "Valuation":
                                "<extra></extra>")))
             fig.add_vline(x=0, line_color=NEUTRAL)
             fig.update_layout(
-                xaxis_title="Sector P/E against its own five-year median "
+                xaxis_title="Sector trailing P/E against its own five-year median "
                             "(%, negative is cheap)",
                 yaxis=dict(tickfont=dict(size=9.5)))
             chart(fig, max(380, 21 * len(t) + 110), legend=False,
@@ -1512,22 +1745,24 @@ elif VIEW == "Valuation":
             tl, _ = E.valuation_tilt(df, f, DATE, R.SECTOR_VALUATION_INDEX,
                                      R.valuation, R.pe_vs_median)
             if v:
-                allv.append({"Fund": f, "P/E (x)": v["pe"], "P/B (x)": v["pb"],
+                allv.append({"Fund": f, "Trailing P/E (x)": v["pe"],
+                             "Trailing P/B (x)": v["pb"],
                              "Dividend yield (%)": v["dy"],
                              "Cheap/expensive tilt (%)": tl,
                              "1Y excess (pp)": R.official_alpha(f, "1Y"),
                              "Weight priced (%)": v["coverage"]})
         av = numeric(pd.DataFrame(allv),
-                     ["P/E (x)", "P/B (x)", "Dividend yield (%)",
+                     ["Trailing P/E (x)", "Trailing P/B (x)", "Dividend yield (%)",
                       "Cheap/expensive tilt (%)", "1Y excess (pp)",
                       "Weight priced (%)"])
-        table(av.sort_values("P/E (x)"), height=460, column_config={
+        table(av.sort_values("Trailing P/E (x)"), height=460, column_config={
             "Fund": st.column_config.TextColumn(width=200, pinned=True),
-            "P/E (x)": st.column_config.NumberColumn(
+            "Trailing P/E (x)": st.column_config.NumberColumn(
                 format="%.2f",
-                help="Sector-implied, weighted harmonic mean of the sector "
-                     "index P/Es he is exposed to."),
-            "P/B (x)": st.column_config.NumberColumn(format="%.2f"),
+                help="Sector-implied, weighted harmonic mean of the trailing "
+                     "P/Es of the sector indices he is exposed to. Never a "
+                     "simple average, which overstates the multiple."),
+            "Trailing P/B (x)": st.column_config.NumberColumn(format="%.2f"),
             "Dividend yield (%)": st.column_config.NumberColumn(format="%.2f"),
             "Cheap/expensive tilt (%)": st.column_config.NumberColumn(
                 format="%+.1f",
@@ -1537,8 +1772,11 @@ elif VIEW == "Valuation":
                 format="%+.2f",
                 help="Official, from the published disclosure, against each "
                      "fund's own mandated benchmark."),
-            "Weight priced (%)": st.column_config.ProgressColumn(
-                format="%.0f", min_value=0, max_value=100)})
+            "Weight priced (%)": st.column_config.NumberColumn(
+                format="%.0f",
+                help="Share of the portfolio weight we could attach a "
+                     "published sector multiple to. A low number means the "
+                     "P/E above covers only part of the book.")})
         src(f"{SRC_VAL}; weights from {SRC_HOLDINGS}; excess from "
             f"{SRC_OFFICIAL}.")
 
@@ -1563,15 +1801,15 @@ elif VIEW == "Call List":
         rows.append({
             "Fund": f, "Manager": r_["manager"],
             "Benchmark": r_["bench_name"],
-            "AUM (rupees cr)": r_["aum"],
+            "AUM (₹ Cr)": r_["aum"],
             "1Y excess (pp)": r_["alpha_1y"],
             "Active share (%)": r_["active_share"],
             "Largest OW sector (pp)": (f"{ow['Sector'].iloc[0]} "
                                        f"{ow['avg_active_wt'].iloc[0]:+.1f}"
-                                       if not ow.empty else "n/a"),
+                                       if not ow.empty else MISSING),
             "Largest UW sector (pp)": (f"{uw['Sector'].iloc[0]} "
                                        f"{uw['avg_active_wt'].iloc[0]:+.1f}"
-                                       if not uw.empty else "n/a"),
+                                       if not uw.empty else MISSING),
             "Signal strength (0-100)": r_["signal_strength"],
             "Last action": la or "none",
             "Pitch line": pitch_line(f),
@@ -1584,13 +1822,13 @@ elif VIEW == "Call List":
     cl = numeric(pd.DataFrame(rows),
                  ["1Y excess (pp)", "Active share (%)",
                   "Signal strength (0-100)"])
-    cl = as_text(cl, ["AUM (rupees cr)"])
+    cl = as_text(cl, ["AUM (₹ Cr)"])
     cl = cl.sort_values("Signal strength (0-100)", ascending=False)
     table(cl, height=560, column_config={
         "Fund": st.column_config.TextColumn(width=175, pinned=True),
         "Manager": st.column_config.TextColumn(width=130),
         "Benchmark": st.column_config.TextColumn(width=130),
-        "AUM (rupees cr)": st.column_config.TextColumn(width=110),
+        "AUM (₹ Cr)": st.column_config.TextColumn(width=110),
         "1Y excess (pp)": st.column_config.NumberColumn(format="%+.2f"),
         "Active share (%)": st.column_config.NumberColumn(format="%.1f"),
         "Signal strength (0-100)": st.column_config.ProgressColumn(
@@ -1692,12 +1930,12 @@ elif VIEW == "Stock Ownership":
                 "Avg active (pp)": g["Weight"].mean() - b,
                 "Change vs prior month (pp)": (g["Weight"].mean() - pw
                                                if pd.notna(pw) else None),
-                "Sector P/E (x)": v.get("pe") if v else None,
-                "Sector vs 5Y median (%)": d})
+                "Sector trailing P/E (x)": v.get("pe") if v else None,
+                "Sector vs 5-yr median (%)": d})
         own = numeric(pd.DataFrame(rows),
                       ["Avg weight (%)", "Max weight (%)", "Index weight (%)",
                        "Avg active (pp)", "Change vs prior month (pp)",
-                       "Sector P/E (x)", "Sector vs 5Y median (%)"])
+                       "Sector trailing P/E (x)", "Sector vs 5-yr median (%)"])
         own = own.sort_values("Holders (n)", ascending=False)
         st.markdown(f'<div class="lede">{len(own)} names.</div>',
                     unsafe_allow_html=True)
@@ -1708,8 +1946,16 @@ elif VIEW == "Stock Ownership":
             "Index weight (%)": st.column_config.NumberColumn(format="%.2f"),
             "Avg active (pp)": st.column_config.NumberColumn(format="%+.2f"),
             "Change vs prior month (pp)": st.column_config.NumberColumn(format="%+.3f"),
-            "Sector P/E (x)": st.column_config.NumberColumn(format="%.1f"),
-            "Sector vs 5Y median (%)": st.column_config.NumberColumn(format="%+.0f")})
+            "Sector trailing P/E (x)": st.column_config.NumberColumn(
+                format="%.2f",
+                help="Trailing P/E of the sector index this name sits in, "
+                     "published by NSE. Not the stock's own P/E, which our "
+                     "data does not carry."),
+            "Sector vs 5-yr median (%)": st.column_config.NumberColumn(
+                format="%+.0f",
+                help="NSE published external data. Sector trailing P/E "
+                     "against its own five-year median. Negative is cheap "
+                     "against its own history.")})
         src(f"{SRC_HOLDINGS}; sector valuation from {SRC_VAL}")
 
         with st.expander("Fund-by-stock grid (% of each fund)"):
@@ -1765,10 +2011,11 @@ elif VIEW == "Positioning Map":
         "Top-10 concentration (%)": ("concentration", "Top-10 weight (% of portfolio)"),
         "Turnover (% per month)": ("turnover", "Turnover (% of portfolio per month)"),
         "1Y excess (pp)": ("alpha_1y", "Excess return over 1 year (pp)"),
-        "3Y excess (pp)": ("alpha_3y", "Excess return over 3 years (pp per year)"),
+        "3Y excess (pp, published)": ("alpha_3y",
+                                     "Excess return over 3 years, pp per year, as published by ICICI Pru Life. External data, not computed here."),
         "Largest sector tilt (pp)": ("largest_tilt", "Largest sector tilt (pp)"),
         "Holdings (n)": ("holdings", "Number of holdings (n)"),
-        "AUM (rupees cr)": ("aum", "AUM (rupees crore)"),
+        "AUM (₹ Cr)": ("aum", "AUM in ₹ crore"),
         "Signal strength (0-100)": ("signal_strength", "Signal strength (0-100)"),
     }
     a1, a2, a3 = st.columns(3)
@@ -1811,7 +2058,7 @@ elif VIEW == "Positioning Map":
                 colorbar=dict(title=dict(text="1Y excess<br>pp", font=dict(size=9)),
                               thickness=9, len=.72, tickfont=dict(size=9))),
             customdata=np.stack([
-                q["Fund"], q["bench_name"].fillna("n/a"),
+                q["Fund"], q["bench_name"].fillna(MISSING),
                 q["alpha_1y"].fillna(0), q["active_share"].fillna(0),
                 q["concentration"].fillna(0), q["aum"].fillna(-1)], -1),
             hovertemplate=("<b>%{customdata[0]}</b><br>vs %{customdata[1]}<br>"
@@ -1834,12 +2081,13 @@ elif VIEW == "Positioning Map":
     show.columns = ["Fund", "Benchmark", "Active share (%)",
                     "Top-10 concentration (%)", "Turnover (% per month)",
                     "Holdings (n)", "Largest sector tilt (pp)",
-                    "1Y excess (pp)", "3Y excess (pp)", "AUM (rupees cr)",
+                    "1Y excess (pp)", "3Y excess (pp, published)",
+                    "AUM (₹ Cr)",
                     "Signal strength (0-100)"]
     show = numeric(show, [c for c in show.columns
                           if c not in ("Fund", "Benchmark",
-                                       "AUM (rupees cr)")])
-    show = as_text(show, ["AUM (rupees cr)"])
+                                       "AUM (₹ Cr)")])
+    show = as_text(show, ["AUM (₹ Cr)"])
     table(show.sort_values("Signal strength (0-100)", ascending=False),
           height=520, column_config={
               "Fund": st.column_config.TextColumn(width=185, pinned=True),
@@ -1849,8 +2097,9 @@ elif VIEW == "Positioning Map":
               "Turnover (% per month)": st.column_config.NumberColumn(format="%.2f"),
               "Largest sector tilt (pp)": st.column_config.NumberColumn(format="%.2f"),
               "1Y excess (pp)": st.column_config.NumberColumn(format="%+.2f"),
-              "3Y excess (pp)": st.column_config.NumberColumn(format="%+.2f"),
-              "AUM (rupees cr)": st.column_config.TextColumn(width=110),
+              "3Y excess (pp, published)": st.column_config.NumberColumn(
+                  format="%+.2f", help="Published by ICICI Pru Life, external data. Annualised excess over three years to the factsheet date. Not computed from this one-year holdings file."),
+              "AUM (₹ Cr)": st.column_config.TextColumn(width=110),
               "Signal strength (0-100)": st.column_config.ProgressColumn(
                   format="%.0f", min_value=0, max_value=100)})
     src(f"{SRC_HOLDINGS}; {SRC_OFFICIAL}")
@@ -1997,10 +2246,31 @@ elif VIEW == "Method":
     {R.AS_AT}. They do not line up, and the Nifty rose 13.4% in November 2026,
     after both. Never present a derived curve and an official return as the
     same thing.<br><br>
-    <b>2. Valuation is sector-implied.</b> Built from index P/E, not from the
-    holdings' own fundamentals. It shows the tilt, not the stock picking.
-    EV/EBITDA and Price/Sales are not published at index level and are shown
-    as n/a.<br><br>
+    <b>2. Valuation is sector-implied, and trailing.</b> Every multiple on
+    this dashboard is trailing twelve-month, built from the published index
+    P/E of each sector a manager holds, aggregated as a weighted harmonic
+    mean. It shows his tilt, not his stock picking: it cannot tell you
+    whether he owns the cheap bank or the dear one, because there is no
+    per-stock price or earnings line anywhere in the file. No forward P/E is
+    shown because we hold no estimates. EV/EBITDA and Price/Sales are not
+    published at index level, so they are left out altogether rather than
+    printed as empty columns.<br><br>
+    <b>2b. One fund is an allocation fund.</b> Weight sums are 94-100% for
+    every equity book, which is reporting noise plus a few unlisted names.
+    The Dynamic P/E Fund is different: its reported equity falls to 37.2% of
+    the book, because it moves between equity and debt and this file carries
+    only the equity. Every derived number for it therefore describes its
+    equity sleeve, not the fund, and the dashboard says so on its page and
+    on the call list. Its official return is the whole fund and is
+    unaffected.<br><br>
+    <b>2c. Our window was a worse market than the official 1Y window, and
+    that is not an error.</b> Over Dec 2025 to Oct 2026 the Nifty 50 fell
+    about 12%, because the March 2026 fall of 11.3% and the September 2026
+    fall of 6.1% both sit inside it and the November 2026 rebound of 13.4%
+    sits outside it. The official 1Y window ends at the factsheet date and
+    was roughly flat. So a fund can show a deeply negative start-to-end
+    figure here and a positive official 1Y figure, and both are right. Quote
+    the official figure for performance; use ours for positioning.<br><br>
     <b>3. Coverage is about 93% of weight.</b> Unlisted, newly listed and
     off-index names carry no derivable return. Every table reports it.<br><br>
     <b>4. Two gaps span two months.</b> Dec 2025 to Feb 2026, and Aug to Oct
@@ -2057,8 +2327,11 @@ elif VIEW == "Method":
             cc.columns = ["Fund", "Compared with", "Gap (months)",
                           "Retention (%)", "Flag"]
             table(cc.sort_values("Retention (%)"), height=300, column_config={
-                "Retention (%)": st.column_config.ProgressColumn(
-                    format="%.0f", min_value=0, max_value=100),
+                "Retention (%)": st.column_config.NumberColumn(
+                    format="%.0f",
+                    help="Share of last month's names still in the book this "
+                         "month. Low retention usually means the fund did "
+                         "not report, not that it sold everything."),
                 "Flag": st.column_config.TextColumn(width=240)})
 
     st.caption("PL Alpha Radar · Prabhudas Lilladher institutional sales desk · "
