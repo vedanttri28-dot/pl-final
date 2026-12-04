@@ -387,7 +387,12 @@ def index_integrity(df):
             k = a.index.intersection(c.index)
             if len(k) < 20:        # too short to judge; left alone
                 continue
-            rho = a[k].corr(c[k], method="spearman")
+            # Spearman is Pearson on the ranks, computed here rather than
+            # through corr(method="spearman"), which hands off to scipy.
+            # scipy is not a dependency of this app and asking for one more
+            # wheel on every cold start is not worth a function we can write
+            # in one line.
+            rho = a[k].rank().corr(c[k].rank())
             rho = float(rho) if pd.notna(rho) else 1.0
             rows.append({"Fund": b, "d0": d0, "d1": d1, "rho": rho,
                          "common": len(k),
