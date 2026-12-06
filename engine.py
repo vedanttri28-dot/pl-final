@@ -39,6 +39,7 @@
 #   are not a substitute for an official performance record.
 # =============================================================================
 
+import io
 import re
 import os
 from collections import Counter
@@ -114,11 +115,14 @@ SECTOR_INDEX_MAP = {
 # ─────────────────────────────────────────────────────────────────────────────
 #  1. LOAD
 # ─────────────────────────────────────────────────────────────────────────────
+DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "icici_data.csv")
+
+
 def load_holdings(path=None):
     """Read and clean the holdings export. Returns a tidy long DataFrame."""
     if path is None:
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            "icici_data.csv")
+        path = DATA_PATH
     df = pd.read_csv(path, encoding="utf-8-sig")
 
     df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
@@ -2267,3 +2271,213 @@ def unowned_universe(df, caps=None):
             for c, w in best.items() if c not in held]
     return (pd.DataFrame(rows, columns=COLS)
             .sort_values("index_wt", ascending=False).reset_index(drop=True))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  INGESTION — adding a new month without breaking the history
+# ─────────────────────────────────────────────────────────────────────────────
+INGEST_COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector",
+               "BB code", "Date", "Weight"]
+
+
+def read_monthly_file(data, filename=""):
+    """Pull the flat holdings sheet out of a monthly workbook or CSV.
+
+    The source workbooks do not agree with themselves about what the sheet
+    is called: it has been Sheet1, Data and data across three consecutive
+    months. So the sheet is found by looking for the header row rather than
+    by name, which survives whatever they call it next.
+
+    `data` is bytes or a file-like object. Returns (DataFrame, note).
+    """
+    name = str(filename).lower()
+    if name.endswith((".csv", ".txt")):
+        df = pd.read_csv(io.BytesIO(data) if isinstance(data, bytes) else data,
+                         encoding="utf-8-sig")
+        hit = "csv"
+    else:
+        xl = pd.ExcelFile(io.BytesIO(data) if isinstance(data, bytes) else data)
+        df, hit = None, None
+        for sh in xl.sheet_names:
+            probe = xl.parse(sh, nrows=0)
+            cols = {str(c).strip().lower() for c in probe.columns}
+            if {"fund", "company", "sector", "date"} <= cols:
+                df, hit = xl.parse(sh), sh
+                break
+        if df is None:
+            return None, ("No sheet in this workbook has the expected "
+                          "columns (Fund, Company, Sector, Date, Weight). "
+                          f"Sheets found: {', '.join(xl.sheet_names[:8])}.")
+    ren = {}
+    for c in df.columns:
+        k = str(c).strip().lower()
+        for want in INGEST_COLS:
+            if k == want.lower():
+                ren[c] = want
+        if k.startswith("weight"):
+            ren[c] = "Weight"
+    df = df.rename(columns=ren)
+    missing = [c for c in ["Fund", "Company", "Sector", "Date", "Weight"]
+               if c not in df.columns]
+    if missing:
+        return None, f"Missing required columns: {', '.join(missing)}."
+    for c in INGEST_COLS:
+        if c not in df.columns:
+            df[c] = None
+    return df[INGEST_COLS], f"Read from '{hit}'."
+
+
+def ingest_month(new, existing=None):
+    """Clean one month of holdings so it can be appended safely.
+
+    This applies, in order, every trap that has actually bitten this data:
+
+      1. Weight scale. April 2025 stores per cent (8.35); May to October
+         2025 store fractions (0.0835) and let Excel's formatting do the
+         display. Scale is judged per book per date, so a genuinely small
+         book is never rescaled by accident.
+      2. Ticker convention. Reliance has been both RIL IN and RELIANCE IN.
+         Existing tickers win so the file stays internally consistent.
+      3. Blank and junk rows, and non-breaking spaces in names.
+      4. Dates already present, which would otherwise double-count a month.
+
+    Returns (clean DataFrame, list of human-readable notes).
+    """
+    notes = []
+    df = new.copy()
+    for c in ["Fund", "FM", "Company", "Sector", "Company_icici format"]:
+        df[c] = (df[c].astype(str).str.replace("\xa0", "", regex=False)
+                 .str.strip())
+    df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
+    df["Weight"] = pd.to_numeric(
+        df["Weight"].astype(str).str.rstrip("%").str.strip(), errors="coerce")
+
+    before = len(df)
+    df = df.dropna(subset=["Date", "Company", "Weight"])
+    df = df[~df["Company"].str.lower().isin(["nan", "", "none", "total"])]
+    if before - len(df):
+        notes.append(f"Dropped {before - len(df)} blank or unusable rows.")
+
+    tot = df.groupby(["Fund", "Date"])["Weight"].transform("sum")
+    frac = tot <= 2.0
+    if frac.any():
+        df.loc[frac, "Weight"] = df.loc[frac, "Weight"] * 100.0
+        notes.append(
+            f"Rescaled {int(frac.sum())} rows from fractions to per cent: "
+            f"those books summed to about 1.0 rather than 100, which means "
+            f"the source stored the raw value and let Excel's per cent "
+            f"formatting do the display. Left alone they would have been "
+            f"100x too small.")
+
+    sums = df.groupby(["Fund", "Date"])["Weight"].sum()
+    odd = sums[(sums < 50) | (sums > 115)]
+    if len(odd):
+        notes.append(
+            f"{len(odd)} book(s) sum to something unusual (" +
+            ", ".join(f"{f} {v:.0f}%" for (f, _), v in odd.head(4).items()) +
+            "). An allocation fund legitimately sums low because part of "
+            "the book is debt. Anything above 115% is more likely two "
+            "portfolios stacked in one sheet.")
+
+    if existing is not None and len(existing):
+        auth = (existing.dropna(subset=["BB code"])
+                .drop_duplicates("Company")
+                .set_index("Company")["BB code"].to_dict())
+        was = df["BB code"].astype(str).str.strip()
+        df["BB code"] = [auth.get(c, b) for c, b in zip(df["Company"], was)]
+        n = int((df["BB code"].astype(str).str.strip() != was).sum())
+        if n:
+            notes.append(f"Aligned {n} Bloomberg tickers to the convention "
+                         f"already used in the file.")
+        have = set(pd.to_datetime(existing["Date"], dayfirst=True,
+                                  errors="coerce").dropna().unique())
+        dup = [d for d in df["Date"].unique() if d in have]
+        if dup:
+            df = df[~df["Date"].isin(dup)]
+            notes.append(
+                "Skipped " + ", ".join(pd.Timestamp(d).strftime("%d %b %Y")
+                                       for d in sorted(dup)[:6]) +
+                " — already in the file. Appending again would double-count "
+                "the month.")
+
+    if df.empty:
+        notes.append("Nothing left to add after those checks.")
+        return df, notes
+
+    notes.append(
+        f"Ready to add {len(df):,} rows covering " +
+        ", ".join(pd.Timestamp(d).strftime("%b %Y")
+                  for d in sorted(df["Date"].unique())[:8]) +
+        f" across {df['Fund'].nunique()} funds and indices.")
+    return df, notes
+
+
+def to_csv_rows(df):
+    """Format a cleaned month the way the master CSV stores it."""
+    out = df.copy()
+    out["Date"] = pd.to_datetime(out["Date"]).dt.strftime("%d-%m-%Y")
+    out["Weight"] = pd.to_numeric(out["Weight"]).map(lambda v: f"{v:.2f}%")
+    return out[INGEST_COLS]
+
+
+def any_curves(fund_rets, idx_rets, funds=(), indices=(), base=100.0):
+    """Rebased value-of-100 curves for any mix of funds and indices.
+
+    Funds and indices arrive in different shapes — funds as a frame of
+    period returns, indices as a dict of (d0, d1) -> per cent — so this
+    normalises both onto one date axis and rebases every series to the
+    same starting value. Without a common base two curves cannot be read
+    against each other, which is the whole point of putting them on one
+    chart.
+
+    Returns (long DataFrame: Date, Series, value, kind, stats DataFrame).
+    """
+    COLS = ["Date", "Series", "value", "kind"]
+    SCOLS = ["Series", "kind", "periods", "total_pct", "best_pct",
+             "worst_pct", "vol_pct", "end_value"]
+    rows = []
+
+    for f in funds or []:
+        g = (fund_rets[fund_rets["Fund"] == f]
+             .dropna(subset=["fund_ret"]).sort_values("d0"))
+        if g.empty:
+            continue
+        v = base
+        rows.append({"Date": g["d0"].iloc[0], "Series": f,
+                     "value": v, "kind": "Fund"})
+        for r in g.itertuples(index=False):
+            v *= (1 + r.fund_ret / 100.0)
+            rows.append({"Date": r.d1, "Series": f, "value": v,
+                         "kind": "Fund"})
+
+    for b in indices or []:
+        per = idx_rets.get(b) or {}
+        if not per:
+            continue
+        ks = sorted(per)
+        v = base
+        rows.append({"Date": ks[0][0], "Series": b, "value": v,
+                     "kind": "Index"})
+        for k in ks:
+            v *= (1 + per[k] / 100.0)
+            rows.append({"Date": k[1], "Series": b, "value": v,
+                         "kind": "Index"})
+
+    curves = pd.DataFrame(rows, columns=COLS)
+    if curves.empty:
+        return curves, pd.DataFrame(columns=SCOLS)
+
+    stats = []
+    for (nm, kd), g in curves.groupby(["Series", "kind"]):
+        g = g.sort_values("Date")
+        step = g["value"].pct_change().dropna() * 100
+        stats.append({
+            "Series": nm, "kind": kd, "periods": int(len(step)),
+            "total_pct": float(g["value"].iloc[-1] / base - 1) * 100,
+            "best_pct": float(step.max()) if len(step) else None,
+            "worst_pct": float(step.min()) if len(step) else None,
+            "vol_pct": float(step.std() * np.sqrt(12)) if len(step) > 1 else None,
+            "end_value": float(g["value"].iloc[-1]),
+        })
+    return curves, pd.DataFrame(stats, columns=SCOLS).sort_values(
+        "total_pct", ascending=False)
