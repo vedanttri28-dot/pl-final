@@ -79,6 +79,31 @@ st.markdown(f"""
   .masthead .logo small {{ display:block; font-size:.55rem; letter-spacing:1.4px;
       color:{MUTED}; font-weight:400; margin-top:3px; }}
 
+  /* ── Call Sheet ──────────────────────────────────────────────── */
+  .csid {{ display:flex; justify-content:space-between; align-items:flex-end;
+      gap:18px; flex-wrap:wrap; border-bottom:1px solid {BORDER};
+      padding:10px 2px 12px 2px; margin:14px 0 16px 0; }}
+  .csname {{ font-size:1.5rem; font-weight:600; color:{TEXT};
+      letter-spacing:-.01em; }}
+  .csmeta {{ font-family:'IBM Plex Mono',monospace; font-size:.66rem;
+      color:{MUTED}; margin-left:12px; }}
+  .csrule {{ border-bottom:1px solid {BORDER}; margin:20px 0 14px 0; }}
+
+  .openwith {{ border:1px solid {GOLD}; border-left:3px solid {GOLD};
+      background:linear-gradient(90deg,rgba(201,162,39,.09),transparent 65%);
+      border-radius:3px; padding:13px 16px; margin:18px 0 14px 0; }}
+  .owhead {{ font-family:'IBM Plex Mono',monospace; font-size:.6rem;
+      letter-spacing:.14em; text-transform:uppercase; color:{GOLD};
+      margin-bottom:6px; }}
+  .owline {{ font-size:1.0rem; color:{TEXT}; line-height:1.5; }}
+
+  .tpcard {{ border:1px solid {BORDER}; background:{SURFACE};
+      border-radius:3px; padding:11px 13px; height:100%; }}
+  .tph {{ font-family:'IBM Plex Mono',monospace; font-size:.58rem;
+      letter-spacing:.12em; text-transform:uppercase; color:{GOLD};
+      margin-bottom:5px; }}
+  .tpb {{ font-size:.8rem; color:{TEXT}; line-height:1.45; }}
+
   .winbar {{ display:flex; justify-content:space-between; gap:18px;
       flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:.6rem;
       color:{MUTED}; border-bottom:1px solid {BORDER}; padding:5px 2px 6px 2px;
@@ -205,10 +230,13 @@ ALL_FUNDS = sorted(df_raw[~df_raw["is_index"] &
 BENCH_ALL = sorted(df_raw[df_raw["is_index"]]["Fund"].unique())
 MANDATE = R.mandate_map(set(BENCH_ALL))
 
-VIEWS = ["Command Centre", "Fund Profile", "Compare", "Valuation",
-         "Call List", "Stock Ownership", "Positioning Map", "Method"]
+VIEWS = ["Call Sheet", "Command Centre", "Fund Profile", "Compare",
+         "Valuation", "Call List", "Stock Ownership", "Positioning Map",
+         "Data Desk", "Method"]
+# Call Sheet opens the app because it answers the only question anyone has
+# ten minutes before a call: everything about one person, in one place.
 if "view" not in st.session_state:
-    st.session_state.view = "Command Centre"
+    st.session_state.view = "Call Sheet"
 
 
 # ── FORMATTING ───────────────────────────────────────────────────────────────
@@ -448,6 +476,11 @@ if use_own:
 BRINSON = E.brinson_attribution(SECR)
 HITS = E.hit_rates(SCORE)
 HITMISS = E.monthly_hit_miss(SCORE)
+# Bound once here so the Call Sheet can assemble a whole manager without
+# recomputing what other pages already built.
+CONV = E.conviction_bets(SCORE)
+CAPEXP = E.cap_exposure(df, CAPS)
+LASTACT = E.last_action(SIGS)
 FAMS = E.fund_families(df)
 FAM_OF = {f: i for i, fam in enumerate(FAMS) for f in fam}
 
@@ -652,15 +685,19 @@ def talking_points(fund):
     if not bs.empty:
         al, se = bs["allocation_bps"].sum(), bs["selection_bps"].sum()
         if abs(al) > abs(se) * 1.3:
+            w = "edge is" if al >= 0 else "biggest drag is"
             out.append(("What he responds to",
-                        f"His edge is sector calls ({al:+,.0f} bps) over stock "
-                        f"picking ({se:+,.0f} bps). Lead with the macro and the "
-                        f"rotation, not single names."))
+                        f"His {w} sector calls ({al:+,.0f} bps) against stock "
+                        f"picking ({se:+,.0f} bps). Either way the sector call "
+                        f"is what moves his book, so lead with the macro and "
+                        f"the rotation, not single names."))
         elif abs(se) > abs(al) * 1.3:
+            w = "edge is" if se >= 0 else "biggest drag is"
             out.append(("What he responds to",
-                        f"His edge is stock selection ({se:+,.0f} bps) over "
-                        f"sector calls ({al:+,.0f} bps). He wants bottom-up "
-                        f"work and company access."))
+                        f"His {w} stock selection ({se:+,.0f} bps) against "
+                        f"sector calls ({al:+,.0f} bps). Single names are "
+                        f"what move his book, so he wants bottom-up work "
+                        f"and company access."))
         ow = bs.nlargest(3, "avg_active_wt")
         ow = ow[ow["avg_active_wt"] > 0.5]["Sector"].tolist()
         uw = bs.nsmallest(3, "avg_active_wt")
@@ -732,7 +769,389 @@ def pitch_line(fund):
 # ═════════════════════════════════════════════════════════════════════════════
 #  1  COMMAND CENTRE
 # ═════════════════════════════════════════════════════════════════════════════
-if VIEW == "Command Centre":
+#  0  CALL SHEET — one person, everything, in the order a call happens
+# ═════════════════════════════════════════════════════════════════════════════
+# Every number on this page already exists somewhere else in the app. The
+# problem this page solves is not missing analysis, it is that a broker with
+# ten minutes before a call had to visit five tabs and assemble the picture
+# in his head. Here it is assembled for him, top to bottom, in the order the
+# conversation actually goes: who he is, what to open with, how he has done,
+# what he got right, where he is positioned, what he owns, what it costs,
+# what he risks, what he just did.
+if VIEW == "Call Sheet":
+    MGRS = sorted(BOARD["manager"].dropna().unique())
+    c1, c2 = st.columns([1.1, 2])
+    with c1:
+        CS_M = st.selectbox("Who are you calling?", MGRS,
+                            key="cs_mgr",
+                            help="Pick the person. His books appear next.")
+    his = BOARD[BOARD["manager"] == CS_M].sort_values("Fund")
+    hb = list(his["Fund"])
+    with c2:
+        CS_F = st.radio("Which of his books?", hb, horizontal=True,
+                        key="cs_fund",
+                        help="Everything below is for this book. His other "
+                             "books are summarised at the bottom.")
+
+    row = his[his["Fund"] == CS_F].iloc[0]
+    p = R.perf(CS_F)
+    bname = MANDATE.get(CS_F) or BENCH
+    MR = E.manager_rollup(df, BOARD)
+    mrow = MR[MR["Manager"] == CS_M]
+    mrow = mrow.iloc[0] if not mrow.empty else None
+
+    # ── Identity strip ──────────────────────────────────────────────────
+    st.markdown(f"""<div class="csid">
+      <div><span class="csname">{CS_M}</span>
+           <span class="csmeta">{CS_F} &middot; benchmark {bname}
+           {"&middot; since " + p["inception"] if p else ""}</span></div>
+      <div class="csmeta">{len(hb)} book{"" if len(hb) == 1 else "s"} on this
+           desk{" &middot; " + f"{mrow.distinct_strategies} distinct "
+           f"{'strategy' if mrow.distinct_strategies == 1 else 'strategies'}"
+           if mrow is not None else ""}</div>
+    </div>""", unsafe_allow_html=True)
+
+    k = st.columns(4)
+    kpi(k[0], "1Y excess", fmt(R.official_alpha(CS_F, "1Y"), " pp", 2, True),
+        f"official &middot; vs {bname[:22]}")
+    kpi(k[1], "Active share",
+        fmt(row.get("active_share"), "%", 1),
+        f"derived &middot; vs own mandate", TEXT)
+    kpi(k[2], "AUM", money(R.aum(CS_F), 0, cr=True),
+        "official &middot; rupees crore", TEXT)
+    kpi(k[3], "Signal strength", fmt(row.get("signal_strength"), "", 0),
+        "derived &middot; 0-100 across the peer group", TEXT)
+
+    # ── The only thing he needs in the first ten seconds ────────────────
+    st.markdown(f"""<div class="openwith">
+      <div class="owhead">Open with this</div>
+      <div class="owline">{pitch_line(CS_F)}</div>
+    </div>""", unsafe_allow_html=True)
+
+    tps = talking_points(CS_F)
+    if tps:
+        tcols = st.columns(min(3, len(tps)))
+        for i, (h, b) in enumerate(tps[:3]):
+            with tcols[i]:
+                st.markdown(f'<div class="tpcard"><div class="tph">{h}</div>'
+                            f'<div class="tpb">{b}</div></div>',
+                            unsafe_allow_html=True)
+    if len(tps) > 3:
+        with st.expander("More talking points", expanded=False):
+            for h, b in tps[3:]:
+                st.markdown(f"**{h}** &nbsp; {b}")
+
+    st.markdown("<div class='csrule'></div>", unsafe_allow_html=True)
+
+    # ── 1. How he has done ──────────────────────────────────────────────
+    with st.expander("1 · How he has done", expanded=True):
+        pr = []
+        for per in ["1M", "6M", "1Y", "2Y", "3Y", "5Y", "SI"]:
+            fr_, br_ = R.official_return(CS_F, per), R.official_bench_return(CS_F, per)
+            if fr_ is None and br_ is None:
+                continue
+            pr.append({"Period": per, "Fund (%)": fr_, "Benchmark (%)": br_,
+                       "Excess (pp)": R.official_alpha(CS_F, per)})
+        if pr:
+            table(numeric(pd.DataFrame(pr),
+                          ["Fund (%)", "Benchmark (%)", "Excess (pp)"]),
+                  column_config={
+                      "Period": st.column_config.TextColumn(width=80, pinned=True),
+                      "Fund (%)": st.column_config.NumberColumn(format="%+.2f"),
+                      "Benchmark (%)": st.column_config.NumberColumn(format="%+.2f"),
+                      "Excess (pp)": st.column_config.NumberColumn(
+                          format="%+.2f",
+                          help="Fund minus benchmark. Published figures, "
+                               "net of charges.")})
+            st.caption(f"Published by ICICI Pru Life as at {R.AS_AT}. "
+                       f"External data, not computed from the holdings file.")
+        gc = E.growth_curves(FUND_RETS, [CS_F])
+        if not gc.empty and gc[gc["Series"] == CS_F].shape[0] >= 4:
+            fig = go.Figure()
+            for s_, g in gc.groupby("Series"):
+                g = g.sort_values("Date")
+                isb = s_ == "Benchmark"
+                fig.add_trace(go.Scatter(
+                    x=g["Date"], y=g["value"], mode="lines",
+                    name=bname if isb else s_,
+                    line=dict(color=NEUTRAL if isb else GOLD, width=2.4,
+                              dash="dot" if isb else None),
+                    hovertemplate="%{x|%b %Y}<br>\u20b9%{y:.2f}<extra>"
+                                  + (bname if isb else s_) + "</extra>"))
+            fig.add_hline(y=100, line_dash="dot", line_color="#333")
+            fig.update_layout(yaxis_title="Value of \u20b9100 (\u20b9)",
+                              xaxis_title="Month end")
+            chart(fig, 280, source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. "
+                                   f"Derived from holdings, {WIN}.")
+
+    # ── 2. What he got right and wrong ──────────────────────────────────
+    with st.expander("2 · What he got right, and what he missed", expanded=True):
+        bs = BRINSON[BRINSON["Fund"] == CS_F]
+        if bs.empty:
+            lede("Not enough history in this window to attribute.")
+        else:
+            al, se = bs["allocation_bps"].sum(), bs["selection_bps"].sum()
+            a, b_ = st.columns([1, 1])
+            with a:
+                fig = go.Figure(go.Bar(
+                    x=[al, se],
+                    y=["Did he pick the right sectors?",
+                       "Did he pick the right stocks inside them?"],
+                    orientation="h",
+                    marker_color=[GOOD if al >= 0 else BAD,
+                                  GOOD if se >= 0 else BAD],
+                    text=[f"{al:+,.0f}", f"{se:+,.0f}"],
+                    textposition="outside"))
+                fig.update_layout(showlegend=False,
+                                  xaxis_title="Contribution to excess return (bps)",
+                                  yaxis_title="")
+                chart(fig, 210, source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. "
+                                       f"Brinson-Fachler, {WIN}.")
+            with b_:
+                bigger = al if abs(al) > abs(se) else se
+                drv = "sector calls" if abs(al) > abs(se) else "stock picking"
+                word = "edge" if bigger >= 0 else "biggest drag"
+                lead = ("Lead with the macro and the rotation, not single "
+                        "names." if drv == "sector calls" else
+                        "Lead with single names and company access, not the "
+                        "top-down view.")
+                st.markdown(f"""<div class="note">
+                <b>His {word} is {drv}.</b> Sector allocation contributed
+                <b>{al:+,.0f} bps</b> and stock selection
+                <b>{se:+,.0f} bps</b> over {WIN}.
+                {"Both are negative, so this is where he is losing, not "
+                 "winning — which is the opening, not a reason to avoid it."
+                 if (al < 0 and se < 0) else ""} {lead}
+                </div>""", unsafe_allow_html=True)
+                hm = HITS[HITS["Fund"] == CS_F] if not HITS.empty else pd.DataFrame()
+                if not hm.empty and "hit_pct" in hm:
+                    kpi(st.container(), "Batting average",
+                        fmt(float(hm["hit_pct"].iloc[0]), "%", 1),
+                        "derived &middot; share of stock-months that beat "
+                        "the benchmark", TEXT)
+            sc_f = SCORE[SCORE["Fund"] == CS_F]
+            if not sc_f.empty:
+                g1, g2 = st.columns(2)
+                best = sc_f.nlargest(6, "contrib_bps")[
+                    ["Company", "Sector", "active_wt", "contrib_bps"]]
+                worst = sc_f.nsmallest(6, "contrib_bps")[
+                    ["Company", "Sector", "active_wt", "contrib_bps"]]
+                for col, d_, ttl in ((g1, best, "His six best calls"),
+                                     (g2, worst, "His six worst calls")):
+                    with col:
+                        st.caption(ttl)
+                        d_ = d_.copy()
+                        d_.columns = ["Company", "Sector", "Active (pp)",
+                                      "Contribution (bps)"]
+                        table(d_, column_config={
+                            "Company": st.column_config.TextColumn(width=160),
+                            "Active (pp)": st.column_config.NumberColumn(format="%+.2f"),
+                            "Contribution (bps)": st.column_config.NumberColumn(
+                                format="%+.0f")})
+
+    # ── 3. Where he is positioned ───────────────────────────────────────
+    with st.expander("3 · Where he is positioned", expanded=False):
+        bs = BRINSON[BRINSON["Fund"] == CS_F]
+        if not bs.empty:
+            st.caption("Sector tilts against his own benchmark, "
+                       "averaged over the window")
+            t = bs.nlargest(5, "avg_active_wt")[["Sector", "avg_active_wt"]]
+            u = bs.nsmallest(5, "avg_active_wt")[["Sector", "avg_active_wt"]]
+            tl = pd.concat([u, t]).drop_duplicates("Sector").sort_values("avg_active_wt")
+            fig = go.Figure(go.Bar(
+                y=tl["Sector"], x=tl["avg_active_wt"], orientation="h",
+                marker_color=[GOOD if v >= 0 else BAD for v in tl["avg_active_wt"]],
+                text=[f"{v:+.1f}" for v in tl["avg_active_wt"]],
+                textposition="outside"))
+            fig.update_layout(showlegend=False,
+                              xaxis_title="Average active weight (pp of portfolio)",
+                              yaxis_title="")
+            chart(fig, max(260, 28 * len(tl) + 90),
+                  source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. Units: percentage points.")
+
+        TE = E.theme_exposure(df, MANDATE, BENCH)
+        te_f = TE[TE["Fund"] == CS_F].sort_values("active_pp", ascending=False) \
+            if not TE.empty else pd.DataFrame()
+        if not te_f.empty:
+            st.caption("Thematic bets — these cut across sectors and cannot "
+                       "be read off the table above")
+            show = te_f[["Theme", "names_held", "fund_wt", "bench_wt",
+                         "active_pp"]].copy()
+            show.columns = ["Theme", "Names held (n)", "His weight (%)",
+                            "Benchmark (%)", "Active (pp)"]
+            table(show, column_config={
+                "Theme": st.column_config.TextColumn(width=170, pinned=True),
+                "Names held (n)": st.column_config.NumberColumn(format="%d"),
+                "His weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Benchmark (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Active (pp)": st.column_config.NumberColumn(
+                    format="%+.2f", help="His weight minus the same theme "
+                                         "inside his own benchmark.")})
+        ce = CAPEXP[(CAPEXP["Fund"] == CS_F) & (CAPEXP["Date"] == DATE)] \
+            if not CAPEXP.empty else pd.DataFrame()
+        if not ce.empty:
+            st.caption("Large, mid and small cap split at the latest snapshot")
+            cc = st.columns(len(ce))
+            for i, r_ in enumerate(ce.sort_values("Cap").itertuples(index=False)):
+                kpi(cc[i], r_.Cap, fmt(r_.pct, "%", 1),
+                    "of the equity book", TEXT)
+
+    # ── 4. What he actually owns ────────────────────────────────────────
+    with st.expander("4 · His biggest bets, and his whole book", expanded=False):
+        cb = CONV[CONV["Fund"] == CS_F] if not CONV.empty else pd.DataFrame()
+        if not cb.empty:
+            st.caption("Conviction positions — held well above index weight, "
+                       "for several months")
+            show = cb[["Company", "Sector", "Cap", "periods", "avg_active_wt",
+                       "contrib_bps", "win_pct"]].copy()
+            show.columns = ["Company", "Sector", "Cap",
+                            "Months held (n)", "Avg active (pp)",
+                            "Contribution (bps)", "Win rate (%)"]
+            table(show, column_config={
+                "Company": st.column_config.TextColumn(width=190, pinned=True),
+                "Months held (n)": st.column_config.NumberColumn(format="%d"),
+                "Avg active (pp)": st.column_config.NumberColumn(format="%+.2f"),
+                "Contribution (bps)": st.column_config.NumberColumn(format="%+.0f"),
+                "Win rate (%)": st.column_config.ProgressColumn(
+                    format="%.0f", min_value=0, max_value=100)})
+        book = df[(~df["is_index"]) & (df["Fund"] == CS_F)
+                  & (df["Date"] == DATE)].copy()
+        if not book.empty:
+            bw = E.bench_weights(df, bname, DATE)
+            book["Index weight (%)"] = book["Company"].map(
+                lambda c: float(bw.get(c, 0.0)))
+            book["Active (pp)"] = book["Weight"] - book["Index weight (%)"]
+            book["Cap"] = book["Company"].map(
+                lambda c: CAPS.get(c, "Unlisted / Other"))
+            show = (book[["Company", "Sector", "Cap", "Weight",
+                          "Index weight (%)", "Active (pp)"]]
+                    .rename(columns={"Weight": "His weight (%)"})
+                    .sort_values("His weight (%)", ascending=False))
+            st.caption(f"Every one of his {len(show)} holdings at "
+                       f"{pd.Timestamp(DATE).strftime('%d %b %Y')}")
+            table(show, height=420, column_config={
+                "Company": st.column_config.TextColumn(width=210, pinned=True),
+                "His weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Index weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Active (pp)": st.column_config.NumberColumn(format="%+.2f")})
+            st.download_button(
+                "Download his book (CSV)",
+                show.to_csv(index=False).encode(),
+                file_name=f"{CS_F.replace(' ', '_')}_holdings.csv",
+                mime="text/csv")
+
+    # ── 5. What his book costs ──────────────────────────────────────────
+    with st.expander("5 · How his book is priced", expanded=False):
+        pv = E.portfolio_valuation(df, CS_F, DATE, R.SECTOR_VALUATION_INDEX,
+                                   R.valuation)
+        bv = E.benchmark_valuation(df, bname, DATE, R.SECTOR_VALUATION_INDEX,
+                                   R.valuation)
+        if pv and pv.get("pe"):
+            prem = (100 * (pv["pe"] / bv["pe"] - 1)
+                    if (bv and bv.get("pe")) else None)
+            vk = st.columns(4)
+            kpi(vk[0], "His trailing P/E", fmt(pv["pe"], "x", 2),
+                "sector-implied, harmonic mean", TEXT)
+            kpi(vk[1], "Benchmark trailing P/E",
+                fmt(bv["pe"] if bv else None, "x", 2), bname[:24], TEXT)
+            kpi(vk[2], "Premium / discount", fmt(prem, "%", 1, True),
+                "positive means he is paying up")
+            kpi(vk[3], "His trailing P/B", fmt(pv.get("pb"), "x", 2),
+                "sector-implied", TEXT)
+            st.caption("Sector-implied: built from the published P/E of each "
+                       "sector index he is exposed to, aggregated as a "
+                       "weighted harmonic mean. It shows his tilt, not "
+                       "whether he owns the cheap bank or the dear one.")
+        else:
+            lede("Not enough of his book maps to a priced sector index.")
+
+    # ── 6. Risk ─────────────────────────────────────────────────────────
+    with st.expander("6 · What he is being paid to take", expanded=False):
+        rr = RISK[RISK["Fund"] == CS_F] if not RISK.empty else pd.DataFrame()
+        if rr.empty:
+            lede("Not enough periods to compute risk measures.")
+        else:
+            r0 = rr.iloc[0]
+            rk = st.columns(4)
+            for i, (lbl, key, unit, hlp) in enumerate([
+                ("Beta", "beta", "", "Sensitivity to his benchmark. Above 1 "
+                                     "means he amplifies index moves."),
+                ("Tracking error", "tracking_error", "%",
+                 "Annualised standard deviation of his excess return. How "
+                 "far he strays from the index."),
+                ("Information ratio", "information_ratio", "",
+                 "Excess return per unit of tracking error. Skill per unit "
+                 "of deviation."),
+                ("Sharpe", "sharpe", "",
+                 "Return above the risk-free rate per unit of total "
+                 "volatility.")]):
+                kpi(rk[i], lbl, fmt(r0.get(key), unit, 2),
+                    f"derived &middot; {WIN}", TEXT)
+            rk2 = st.columns(2)
+            kpi(rk2[0], "Treynor", fmt(r0.get("treynor"), "", 2),
+                "derived &middot; excess return per unit of beta", TEXT)
+            kpi(rk2[1], "Jensen's alpha", fmt(r0.get("jensen"), "%", 2, True),
+                "derived &middot; return beyond what his beta explains")
+            st.caption("Annualised from monthly observations over the "
+                       f"selected window, risk-free rate "
+                       f"{E.RISK_FREE_ANNUAL:.2f}% a year.")
+
+    # ── 7. What he just did ─────────────────────────────────────────────
+    with st.expander("7 · What he did last month", expanded=False):
+        la = LASTACT[LASTACT["Fund"] == CS_F] if not LASTACT.empty else pd.DataFrame()
+        if la.empty:
+            lede("No position changes detected into the latest snapshot.")
+        else:
+            up = la[la["chg_bps"] > 0].nlargest(8, "chg_bps")
+            dn = la[la["chg_bps"] < 0].nsmallest(8, "chg_bps")
+            m1, m2 = st.columns(2)
+            for col, d_, ttl in ((m1, up, "Adding to"), (m2, dn, "Cutting")):
+                with col:
+                    st.caption(ttl)
+                    if d_.empty:
+                        st.caption(MISSING)
+                        continue
+                    sh = d_[["Company", "chg_bps", "stance"]].copy()
+                    sh.columns = ["Company", "Change (bps)", "Stance"]
+                    table(sh, column_config={
+                        "Company": st.column_config.TextColumn(width=170),
+                        "Change (bps)": st.column_config.NumberColumn(
+                            format="%+.0f",
+                            help="Change in portfolio weight since the "
+                                 "previous snapshot, in basis points.")})
+
+    # ── 8. His other books ──────────────────────────────────────────────
+    if len(hb) > 1:
+        with st.expander(f"8 · His other {len(hb) - 1} book"
+                         f"{'' if len(hb) == 2 else 's'}", expanded=False):
+            if mrow is not None and mrow.one_book:
+                st.markdown(f"""<div class="note">
+                <b>One book in {len(hb)} wrappers.</b> His funds hold the
+                same names at the same sizes, so this is a single
+                conversation. Which wrapper a client buys is a distribution
+                question, not his investment decision.
+                </div>""", unsafe_allow_html=True)
+            oth = his[["Fund", "bench_name", "alpha_1y", "active_share", "aum"]].copy()
+            oth.columns = ["Fund", "Benchmark", "1Y excess (pp)",
+                           "Active share (%)", "AUM (\u20b9 Cr)"]
+            table(as_text(oth, ["AUM (\u20b9 Cr)"], 0), column_config={
+                "Fund": st.column_config.TextColumn(width=200, pinned=True),
+                "1Y excess (pp)": st.column_config.NumberColumn(format="%+.2f"),
+                "Active share (%)": st.column_config.NumberColumn(format="%.1f")})
+            if mrow is not None and mrow.spread_pp and mrow.spread_pp > 1:
+                st.markdown(f"""<div class="note">
+                <b>His books are {mrow.spread_pp:.2f} pp apart on 1-year
+                excess.</b> Best is {mrow.best_fund} at
+                {mrow.best_excess:+.2f} pp, weakest is {mrow.worst_fund} at
+                {mrow.worst_excess:+.2f} pp. Same person, same month. Worth
+                asking what differs between the mandates.
+                </div>""", unsafe_allow_html=True)
+
+    src(f"{SRC_OFFICIAL}; {SRC_HOLDINGS}; {SRC_DERIVED}; {SRC_VAL}")
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+elif VIEW == "Command Centre":
     wavg = np.nan
     if BOARD["alpha_1y"].notna().any():
         w = BOARD["aum"].fillna(BOARD["aum"].median() if
@@ -1524,6 +1943,89 @@ elif VIEW == "Fund Profile":
 #  3  COMPARE
 # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Compare":
+    sect("Chart anything against anything", "der")
+    lede("Pick any mix of funds and indices and read them on one axis. "
+         "Every line is the value of \u20b9100 invested at the start of the "
+         "selected window, so the curves are directly comparable, and the "
+         "same figures appear as numbers underneath. Funds are derived from "
+         "their holdings; indices are derived from constituent weight "
+         "drift, anchored to the published Nifty 50 series.")
+
+    OPTS = ([f"Fund \u00b7 {f}" for f in ALL_FUNDS]
+            + [f"Index \u00b7 {b}" for b in sorted(IDX_RETS)])
+    _dflt = [f"Fund \u00b7 {FUND}"]
+    for _b in ["NIFTY 50", "Nifty Midcap 100"]:
+        if _b in IDX_RETS:
+            _dflt.append(f"Index \u00b7 {_b}")
+    picks = st.multiselect(
+        "Series", OPTS, default=[o for o in _dflt if o in OPTS],
+        help="Add as many as you like. Funds and indices can be mixed "
+             "freely on the same chart.")
+
+    if not picks:
+        lede("Pick at least one series above.")
+    else:
+        _f = [p.split(" \u00b7 ", 1)[1] for p in picks if p.startswith("Fund")]
+        _i = [p.split(" \u00b7 ", 1)[1] for p in picks if p.startswith("Index")]
+        CURV, CSTAT = E.any_curves(FUND_RETS, IDX_RETS, _f, _i)
+        if CURV.empty:
+            st.warning("None of those series has enough history in this "
+                       "window to chart.")
+        else:
+            fig = go.Figure()
+            for i, (nm, g) in enumerate(CURV.groupby("Series")):
+                g = g.sort_values("Date")
+                isx = g["kind"].iloc[0] == "Index"
+                fig.add_trace(go.Scatter(
+                    x=g["Date"], y=g["value"], mode="lines", name=nm,
+                    line=dict(color=SERIES[i % len(SERIES)], width=2.2,
+                              dash="dot" if isx else None),
+                    hovertemplate="%{x|%b %Y}<br>\u20b9%{y:.2f}"
+                                  "<extra>" + nm + "</extra>"))
+            fig.add_hline(y=100, line_dash="dot", line_color="#333")
+            fig.update_layout(yaxis_title="Value of \u20b9100 invested (\u20b9)",
+                              xaxis_title="Month end", hovermode="x unified")
+            chart(fig, 400, source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. "
+                                   f"Units: rupees, every series starts at "
+                                   f"\u20b9100 on the first date in range.")
+
+            sh = CSTAT.copy()
+            sh.columns = ["Series", "Type", "Months (n)", "Total return (%)",
+                          "Best month (%)", "Worst month (%)",
+                          "Volatility (% p.a.)", "Value of \u20b9100 (\u20b9)"]
+            table(numeric(sh, ["Total return (%)", "Best month (%)",
+                               "Worst month (%)", "Volatility (% p.a.)",
+                               "Value of \u20b9100 (\u20b9)"]),
+                  column_config={
+                      "Series": st.column_config.TextColumn(width=210,
+                                                            pinned=True),
+                      "Type": st.column_config.TextColumn(width=80),
+                      "Months (n)": st.column_config.NumberColumn(
+                          format="%d",
+                          help="Monthly observations inside the selected "
+                               "window. A series with fewer months is not "
+                               "directly comparable on total return."),
+                      "Total return (%)": st.column_config.NumberColumn(
+                          format="%+.2f"),
+                      "Best month (%)": st.column_config.NumberColumn(
+                          format="%+.2f"),
+                      "Worst month (%)": st.column_config.NumberColumn(
+                          format="%+.2f",
+                          help="The worst single month. A broker gets asked "
+                               "about drawdowns more often than averages."),
+                      "Volatility (% p.a.)": st.column_config.NumberColumn(
+                          format="%.2f",
+                          help="Standard deviation of monthly returns, "
+                               "annualised."),
+                      "Value of \u20b9100 (\u20b9)":
+                          st.column_config.NumberColumn(format="%.2f")})
+            st.download_button(
+                "Download these series (CSV)",
+                CURV.to_csv(index=False).encode(),
+                file_name="alpha_radar_series.csv", mime="text/csv")
+            src(f"{SRC_HOLDINGS}; {SRC_DERIVED}")
+
+    st.markdown("<div class='csrule'></div>", unsafe_allow_html=True)
     sect("Compare two funds")
     lede("Independent of the sidebar selection, so you can keep one fund open "
          "on the profile page and compare two others here.")
@@ -2451,6 +2953,137 @@ elif VIEW == "Positioning Map":
               "Signal strength (0-100)": st.column_config.ProgressColumn(
                   format="%.0f", min_value=0, max_value=100)})
     src(f"{SRC_HOLDINGS}; {SRC_OFFICIAL}")
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  9  DATA DESK — feeding it new months, forever, without me
+# ═════════════════════════════════════════════════════════════════════════════
+elif VIEW == "Data Desk":
+    sect("Add a month")
+    lede("Drop in next month's holdings workbook and this checks it against "
+         "every trap that has actually bitten this data before, tells you "
+         "what it found in plain words, and hands back a merged "
+         "<code>icici_data.csv</code> to commit. Nothing is written "
+         "automatically and nothing is changed until you download the new "
+         "file, so a bad upload cannot break the live dashboard.")
+
+    up = st.file_uploader(
+        "Monthly holdings workbook or CSV",
+        type=["xlsx", "xlsm", "csv"], accept_multiple_files=True,
+        help="The same monthly file you already download from ICICI. The "
+             "sheet can be called Sheet1, Data or data — it is found by "
+             "its column headers, not its name.")
+
+    if not up:
+        st.markdown(f"""<div class="note">
+        <b>What this checks, and why each check exists.</b><br><br>
+        <b>Weight scale.</b> April 2025 stores weights as per cent (8.35);
+        May to October 2025 store them as fractions (0.0835) and let Excel's
+        formatting do the display. Appended untouched those months would be
+        100x too small and every month-on-month ratio across the join would
+        be nonsense. Scale is judged per book per date, so a genuinely small
+        book is never rescaled by accident.<br><br>
+        <b>Duplicate months.</b> A date already in the file is skipped
+        rather than appended twice.<br><br>
+        <b>Ticker drift.</b> Reliance has been both <code>RIL IN</code> and
+        <code>RELIANCE IN</code>. Existing tickers win.<br><br>
+        <b>Book sums.</b> Anything under 50% or over 115% is flagged. Low
+        usually means an allocation fund holding debt this file does not
+        carry; high usually means two portfolios stacked in one sheet.<br><br>
+        <b>Sector relabelling and scrambled index blocks</b> are handled
+        automatically on load, so they need nothing from you here. See
+        Method.
+        </div>""", unsafe_allow_html=True)
+    else:
+        raw_existing = pd.read_csv(E.DATA_PATH, encoding="utf-8-sig")
+        frames, allnotes = [], []
+        for f in up:
+            st.markdown(f"**{f.name}**")
+            got, note = E.read_monthly_file(f.getvalue(), f.name)
+            if got is None:
+                st.error(note)
+                continue
+            clean, notes = E.ingest_month(got, raw_existing)
+            st.caption(note)
+            for n in notes:
+                (st.warning if ("unusual" in n or "Skipped" in n)
+                 else st.info)(n)
+            if not clean.empty:
+                frames.append(clean)
+                allnotes += notes
+
+        if frames:
+            add = pd.concat(frames, ignore_index=True)
+            sect("What you are about to add", "der")
+            k = st.columns(4)
+            kpi(k[0], "Rows", f"{len(add):,}", "new holdings lines", TEXT)
+            kpi(k[1], "Months", f"{add['Date'].nunique()}",
+                "snapshots not already in the file", TEXT)
+            kpi(k[2], "Funds and indices", f"{add['Fund'].nunique()}",
+                "distinct books", TEXT)
+            kpi(k[3], "File becomes",
+                f"{len(raw_existing) + len(add):,}",
+                f"rows, up from {len(raw_existing):,}", TEXT)
+
+            prev = E.to_csv_rows(add).head(12)
+            st.caption("First twelve rows, formatted exactly as the master "
+                       "file stores them")
+            table(prev)
+
+            merged = pd.concat([raw_existing, E.to_csv_rows(add)],
+                               ignore_index=True)
+            st.download_button(
+                "Download merged icici_data.csv",
+                merged.to_csv(index=False).encode("utf-8-sig"),
+                file_name="icici_data.csv", mime="text/csv",
+                type="primary")
+            st.caption("Commit this over the existing icici_data.csv in the "
+                       "repo. The loader sorts by date on read, so it does "
+                       "not matter that the new rows sit at the bottom.")
+
+    sect("What is in the file now")
+    fd = df_raw[~df_raw["is_index"]]
+    cov = (fd.groupby(fd["Date"].dt.to_period("M"))
+             .agg(funds=("Fund", "nunique"), rows=("Company", "size"))
+             .reset_index())
+    cov["Date"] = cov["Date"].astype(str)
+    cov.columns = ["Month", "Funds reporting (n)", "Holding rows (n)"]
+    c1, c2 = st.columns([1.4, 1])
+    with c1:
+        fig = go.Figure(go.Bar(
+            x=cov["Month"], y=cov["Funds reporting (n)"],
+            marker_color=GOLD,
+            hovertemplate="%{x}<br>%{y} funds<extra></extra>"))
+        fig.update_layout(showlegend=False, xaxis_title="Month",
+                          yaxis_title="Funds reporting (n)")
+        chart(fig, 300, source=f"{SRC_HOLDINGS}")
+    with c2:
+        table(cov, height=300, column_config={
+            "Month": st.column_config.TextColumn(width=90, pinned=True),
+            "Funds reporting (n)": st.column_config.NumberColumn(format="%d"),
+            "Holding rows (n)": st.column_config.NumberColumn(format="%d")})
+
+    gaps = []
+    fdates = sorted(fd["Date"].unique())
+    for a, b in zip(fdates, fdates[1:]):
+        if (pd.Timestamp(b).to_period("M") - pd.Timestamp(a).to_period("M")).n > 1:
+            gaps.append(f"{pd.Timestamp(a).strftime('%b %Y')} to "
+                        f"{pd.Timestamp(b).strftime('%b %Y')}")
+    if gaps:
+        st.warning("Missing months, worth filling when you can: "
+                   + ", ".join(gaps) + ". Returns still annualise correctly "
+                   "across a gap, but monthly attribution over one is "
+                   "coarser than over a single month.")
+    else:
+        st.success("The monthly series runs unbroken.")
+
+    sect("NAV file")
+    _nn = len(NAV_DF) if NAV_STATUS == "ok" else 0
+    st.caption(f"nav_master.csv currently holds {_nn} row"
+               f"{'' if _nn == 1 else 's'}. Any fund with four or more "
+               f"month-end rows gets a real published NAV chart on its Fund "
+               f"Profile in place of the derived curve, automatically.")
+    src(f"{SRC_HOLDINGS}")
 
 
 # ═════════════════════════════════════════════════════════════════════════════
