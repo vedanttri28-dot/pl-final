@@ -408,6 +408,40 @@ N_SNAPS = len(IN_RANGE)
 df_win = _clip(df_raw, D_FROM, D_TO)
 df = _lookthrough(df_win, ETF_MAP) if (LOOK and ETF_MAP) else df_win
 CAPS, FUND_RETS, RISK, SCORE, TRADES, SECR, SIGS = _analytics(df, STK_RETS, BENCH)
+
+
+@st.cache_data(show_spinner="Attributing by each fund's own benchmark")
+def _secr_own(_df, _sr, mandate, default_bench):
+    """Sector attribution against each fund's OWN mandate.
+
+    sector_returns takes one benchmark, so calling it once for the whole
+    board scored every fund against the same index. A midcap fund then
+    showed its 8% in banks against a large-cap benchmark's 25% and came out
+    17 pp "underweight banks" — a number that was really just the wrong
+    benchmark, printed next to a column naming the right one. Funds are
+    grouped by the index they are actually measured against and each group
+    is attributed separately.
+    """
+    out, avail = [], set(_df[_df["is_index"]]["Fund"].unique())
+    byb = {}
+    for f in _df[~_df["is_index"]]["Fund"].unique():
+        b = mandate.get(f, default_bench)
+        if b not in avail:
+            b = default_bench
+        byb.setdefault(b, []).append(f)
+    for b, fl in byb.items():
+        sub = _df[_df["is_index"] | _df["Fund"].isin(fl)]
+        r = E.sector_returns(sub, _sr, b)
+        if not r.empty:
+            r = r.copy()
+            r["bench_used"] = b
+            out.append(r)
+    return (pd.concat(out, ignore_index=True) if out
+            else pd.DataFrame(columns=list(SECR.columns) + ["bench_used"]))
+
+
+if use_own:
+    SECR = _secr_own(df, STK_RETS, MANDATE, BENCH)
 # Everything that counts periods — stock-months, turnover, cumulative
 # return, hit rates, attribution — is derived from the frames above, so it
 # recomputes with the filter rather than needing its own window argument.
@@ -1910,7 +1944,63 @@ elif VIEW == "Valuation":
 #  5  CALL LIST
 # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Call List":
-    sect("Daily target sheet")
+    # ── Who to ring, as opposed to which product to look at ─────────────
+    sect("Who to ring today", "der")
+    MGR = E.manager_rollup(df, BOARD)
+    if not MGR.empty:
+        lede(f"<b>{len(ALL_FUNDS)} funds, {len(MGR)} people.</b> A list of "
+             "funds tells you to ring the same manager seven times. This is "
+             "the same information arranged the way a desk actually works: "
+             "one row per human being, with what he runs, how his books "
+             "differ from each other, and the one thing worth opening with.")
+        for r in MGR.itertuples(index=False):
+            head = f"{r.Manager} — {r.books} book{'' if r.books == 1 else 's'}"
+            if r.best_excess is not None:
+                head += f", 1Y excess {r.worst_excess:+.2f} to {r.best_excess:+.2f} pp"
+            with st.expander(head, expanded=False):
+                c = st.columns(4)
+                kpi(c[0], "Books run", f"{r.books}",
+                    f"{r.distinct_strategies} distinct "
+                    f"{'strategy' if r.distinct_strategies == 1 else 'strategies'}",
+                    TEXT)
+                kpi(c[1], "Names held", f"{r.names_held}",
+                    "distinct listed companies, latest snapshot", TEXT)
+                kpi(c[2], "Median active share",
+                    fmt(r.median_active_share, "%", 1),
+                    "derived &middot; across his books", TEXT)
+                kpi(c[3], "Spread across his books",
+                    fmt(r.spread_pp, " pp", 2),
+                    "official &middot; best minus worst 1Y excess")
+
+                if r.one_book:
+                    st.markdown(f"""<div class="note">
+                    <b>One book in {r.books} wrappers.</b> His funds hold the
+                    same names at the same sizes, so this is a single
+                    conversation, not {r.books}. Pitch the strategy once.
+                    Which wrapper a client buys is a distribution question,
+                    not his investment decision.
+                    </div>""", unsafe_allow_html=True)
+                elif r.distinct_strategies > 1:
+                    st.markdown(f"""<div class="note">
+                    <b>{r.distinct_strategies} genuinely different books.</b>
+                    His holdings do not overlap enough to be one strategy in
+                    several wrappers, so he has real discretion across
+                    mandates. Worth a separate line of questioning for each
+                    — and worth asking why the same person is positioned
+                    differently in each.
+                    </div>""", unsafe_allow_html=True)
+
+                if r.best_fund and r.worst_fund and r.best_fund != r.worst_fund:
+                    st.markdown(
+                        f"**Best book** {r.best_fund} "
+                        f"({r.best_excess:+.2f} pp) &nbsp;·&nbsp; "
+                        f"**Weakest book** {r.worst_fund} "
+                        f"({r.worst_excess:+.2f} pp) &nbsp;·&nbsp; "
+                        f"official 1Y excess to {R.AS_AT}")
+                st.caption("Runs: " + r.funds)
+        src(f"{SRC_HOLDINGS}; {SRC_DERIVED}; excess from {SRC_OFFICIAL}")
+
+    sect("Daily target sheet, by fund")
     lede(E.SIGNAL_FORMULA)
 
     rows = []
@@ -2009,122 +2099,255 @@ elif VIEW == "Call List":
 #  6  STOCK OWNERSHIP
 # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Stock Ownership":
-    sect("Who owns what")
-    q1, q2, q3 = st.columns([2, 1.3, 1.3])
-    with q1:
-        qs = st.text_input("Search company", placeholder="HDFC, Infosys, Reliance")
-    with q2:
-        qsec = st.selectbox("Sector", ["All"] + sorted(
-            df[~df["is_index"]]["Sector"].dropna().unique()))
-    with q3:
-        qcap = st.selectbox("Cap", ["All", "Large", "Mid", "Small",
-                                    "Unlisted / Other"])
+    SV = st.segmented_control(
+        "Stock view", ["Held by the desk", "Owned by nobody", "Themes"],
+        default="Held by the desk", key="stockview",
+        label_visibility="collapsed")
 
-    cur = df[(~df["is_index"]) & (df["Date"] == DATE)].copy()
-    cur["Cap"] = cur["Company"].map(lambda c: CAPS.get(c, "Unlisted / Other"))
-    if qs:
-        cur = cur[cur["Company"].str.contains(qs, case=False, na=False)]
-    if qsec != "All":
-        cur = cur[cur["Sector"] == qsec]
-    if qcap != "All":
-        cur = cur[cur["Cap"] == qcap]
+    # ── Themes: the groupings a desk talks in, which sectors cannot see ──
+    if SV == "Themes":
+        sect("Thematic positioning", "der")
+        TE = E.theme_exposure(df, MANDATE, BENCH)
+        if TE.empty:
+            lede("No thematic exposure could be measured on this snapshot.")
+        else:
+            lede("A theme cuts across sectors, so none of these can be read "
+                 "off a sector table. Defence is the clearest case: BEL and "
+                 "HAL sit in Capital Goods, Mazagon and Cochin Shipyard in "
+                 "Ship Building, Bharat Forge in Automobile, Solar "
+                 "Industries in Chemicals. The theme is real and most of "
+                 "the desk holds it, and the sector view is blind to it. "
+                 "Each fund is measured against the same theme inside its "
+                 "<b>own</b> benchmark, so this is a real active bet and "
+                 "not just a reflection of what the index holds.")
+            tsel = st.multiselect(
+                "Themes", sorted(TE["Theme"].unique()),
+                default=sorted(TE["Theme"].unique()),
+                help="Membership is by company name. A name can sit in two "
+                     "themes on purpose — Bharat Forge is genuinely both "
+                     "defence and auto.")
+            TEf = TE[TE["Theme"].isin(tsel)] if tsel else TE
+            for t, g in TEf.groupby("Theme"):
+                g = g.sort_values("active_pp", ascending=False)
+                hi, lo = g.iloc[0], g.iloc[-1]
+                with st.expander(
+                        f"{t} — {g['Fund'].nunique()} funds · most overweight "
+                        f"{hi['Fund']} {hi['active_pp']:+.2f} pp · most "
+                        f"underweight {lo['Fund']} {lo['active_pp']:+.2f} pp",
+                        expanded=False):
+                    fig = go.Figure()
+                    gg = g.sort_values("active_pp")
+                    fig.add_trace(go.Bar(
+                        y=gg["Fund"], x=gg["active_pp"], orientation="h",
+                        marker_color=[GOOD if v >= 0 else BAD
+                                      for v in gg["active_pp"]],
+                        text=[f"{v:+.2f}" for v in gg["active_pp"]],
+                        textposition="outside",
+                        customdata=np.stack([gg["fund_wt"], gg["bench_wt"],
+                                             gg["names_held"]], axis=-1),
+                        hovertemplate="%{y}<br>fund %{customdata[0]:.2f}%"
+                                      "<br>benchmark %{customdata[1]:.2f}%"
+                                      "<br>%{customdata[2]} names held"
+                                      "<extra></extra>"))
+                    fig.update_layout(
+                        showlegend=False,
+                        xaxis_title=f"Active weight in {t} "
+                                    f"(pp of portfolio, vs own benchmark)",
+                        yaxis_title="")
+                    chart(fig, max(240, 30 * len(gg) + 90),
+                          source=f"{SRC_HOLDINGS}; {SRC_DERIVED}. Units: "
+                                 f"percentage points of portfolio weight.")
+                    show = g[["Fund", "Benchmark", "names_held", "fund_wt",
+                              "bench_wt", "active_pp"]].copy()
+                    show.columns = ["Fund", "Benchmark", "Names held (n)",
+                                    "Fund weight (%)", "Benchmark weight (%)",
+                                    "Active (pp)"]
+                    table(show, column_config={
+                        "Fund": st.column_config.TextColumn(width=190,
+                                                            pinned=True),
+                        "Names held (n)": st.column_config.NumberColumn(
+                            format="%d",
+                            help="How many of the theme's companies this "
+                                 "fund actually holds."),
+                        "Fund weight (%)": st.column_config.NumberColumn(
+                            format="%.2f"),
+                        "Benchmark weight (%)": st.column_config.NumberColumn(
+                            format="%.2f",
+                            help="The same theme inside this fund's own "
+                                 "mandated benchmark."),
+                        "Active (pp)": st.column_config.NumberColumn(
+                            format="%+.2f",
+                            help="Fund minus benchmark. This is the bet.")})
+            src(f"{SRC_HOLDINGS}; {SRC_DERIVED}. Latest snapshot "
+                f"{pd.Timestamp(LATEST).strftime('%d %b %Y')}.")
 
-    if cur.empty:
-        st.warning("Nothing matches those filters.")
+    # ── The half of the universe nobody owns ────────────────────────────
+    elif SV == "Owned by nobody":
+        sect("In the benchmark, held by no one", "der")
+        UO = E.unowned_universe(df, CAPS)
+        if UO.empty:
+            lede("Every index name is held by at least one fund.")
+        else:
+            _uni = UO.shape[0] + df[(~df["is_index"])
+                                    & (df["Date"] == LATEST)]["Company"].nunique()
+            lede(f"<b>{len(UO)} of roughly {_uni} index names are owned by "
+                 f"not one of the {len(ALL_FUNDS)} funds.</b> A screen that "
+                 "only lists what somebody already holds hides half the "
+                 "universe, and the hidden half is the interesting one. A "
+                 "name carrying real index weight that every manager in the "
+                 "house has declined is either an opportunity or a "
+                 "consensus avoid. Both are a call.")
+            u1, u2 = st.columns([2, 1.3])
+            with u1:
+                uq = st.text_input("Search company", key="uq",
+                                   placeholder="Tata Motors, MRF, NSE")
+            with u2:
+                ucap = st.selectbox("Cap", ["All", "Large", "Mid", "Small",
+                                            "Unlisted / Other"], key="ucap")
+            U = UO.copy()
+            if uq:
+                U = U[U["Company"].str.contains(uq, case=False, na=False)]
+            if ucap != "All":
+                U = U[U["Cap"] == ucap]
+            if U.empty:
+                st.warning("Nothing matches those filters.")
+            else:
+                show = U.copy()
+                show.columns = ["Company", "Sector", "Cap",
+                                "Largest index weight (%)", "Appears in"]
+                table(show, height=560, column_config={
+                    "Company": st.column_config.TextColumn(width=260,
+                                                           pinned=True),
+                    "Largest index weight (%)":
+                        st.column_config.NumberColumn(
+                            format="%.3f",
+                            help="Its weight in whichever index carries it "
+                                 "heaviest. A large number here is a large "
+                                 "name the whole desk has passed on."),
+                    "Appears in": st.column_config.TextColumn(width=240)})
+                st.caption(f"{len(U)} names shown. Sorted by index weight, "
+                           f"heaviest first.")
+            src(f"{SRC_HOLDINGS}; {SRC_DERIVED}. Universe is the union of "
+                f"every index constituent list in the file, at "
+                f"{pd.Timestamp(LATEST).strftime('%d %b %Y')}.")
+
     else:
-        bw = E.bench_weights(df, BENCH, DATE)
-        prev_dates = [d for d in FUND_DATES if d < DATE]
-        prev = (df[(~df["is_index"]) & (df["Date"] == prev_dates[-1])]
-                if prev_dates else pd.DataFrame())
-        rows = []
-        for c, g in cur.groupby("Company"):
-            b = float(bw.get(c, 0.0))
-            pw = (prev[prev["Company"] == c]["Weight"].mean()
-                  if len(prev) else np.nan)
-            sec_name = g["Sector"].iloc[0]
-            idx = R.SECTOR_VALUATION_INDEX.get(sec_name)
-            d = R.pe_vs_median(idx) if idx else None
-            v = R.valuation(idx) if idx else None
-            rows.append({
-                "Company": c, "Sector": sec_name,
-                "Cap": g["Cap"].iloc[0],
-                "Holders (n)": int(len(g)),
-                "Avg weight (%)": g["Weight"].mean(),
-                "Max weight (%)": g["Weight"].max(),
-                "Index weight (%)": b,
-                "Avg active (pp)": g["Weight"].mean() - b,
-                "Change vs prior month (pp)": (g["Weight"].mean() - pw
-                                               if pd.notna(pw) else None),
-                "Sector trailing P/E (x)": v.get("pe") if v else None,
-                "Sector vs 5-yr median (%)": d})
-        own = numeric(pd.DataFrame(rows),
-                      ["Avg weight (%)", "Max weight (%)", "Index weight (%)",
-                       "Avg active (pp)", "Change vs prior month (pp)",
-                       "Sector trailing P/E (x)", "Sector vs 5-yr median (%)"])
-        own = own.sort_values("Holders (n)", ascending=False)
-        st.markdown(f'<div class="lede">{len(own)} names.</div>',
-                    unsafe_allow_html=True)
-        table(own, height=440, column_config={
-            "Company": st.column_config.TextColumn(width=220, pinned=True),
-            "Avg weight (%)": st.column_config.NumberColumn(format="%.2f"),
-            "Max weight (%)": st.column_config.NumberColumn(format="%.2f"),
-            "Index weight (%)": st.column_config.NumberColumn(format="%.2f"),
-            "Avg active (pp)": st.column_config.NumberColumn(format="%+.2f"),
-            "Change vs prior month (pp)": st.column_config.NumberColumn(format="%+.3f"),
-            "Sector trailing P/E (x)": st.column_config.NumberColumn(
-                format="%.2f",
-                help="Trailing P/E of the sector index this name sits in, "
-                     "published by NSE. Not the stock's own P/E, which our "
-                     "data does not carry."),
-            "Sector vs 5-yr median (%)": st.column_config.NumberColumn(
-                format="%+.0f",
-                help="NSE published external data. Sector trailing P/E "
-                     "against its own five-year median. Negative is cheap "
-                     "against its own history.")})
-        src(f"{SRC_HOLDINGS}; sector valuation from {SRC_VAL}")
+        sect("Who owns what")
+        q1, q2, q3 = st.columns([2, 1.3, 1.3])
+        with q1:
+            qs = st.text_input("Search company", placeholder="HDFC, Infosys, Reliance")
+        with q2:
+            qsec = st.selectbox("Sector", ["All"] + sorted(
+                df[~df["is_index"]]["Sector"].dropna().unique()))
+        with q3:
+            qcap = st.selectbox("Cap", ["All", "Large", "Mid", "Small",
+                                        "Unlisted / Other"])
 
-        with st.expander("Fund-by-stock grid (% of each fund)"):
-            piv = cur.pivot_table(index="Company", columns="Fund",
-                                  values="Weight", aggfunc="first")
-            table(piv.reindex(own["Company"]).round(2).reset_index(), height=460)
+        cur = df[(~df["is_index"]) & (df["Date"] == DATE)].copy()
+        cur["Cap"] = cur["Company"].map(lambda c: CAPS.get(c, "Unlisted / Other"))
+        if qs:
+            cur = cur[cur["Company"].str.contains(qs, case=False, na=False)]
+        if qsec != "All":
+            cur = cur[cur["Sector"] == qsec]
+        if qcap != "All":
+            cur = cur[cur["Cap"] == qcap]
 
-    sect("Who just bought, who just sold", "der")
-    lede("Largest position changes across every fund in the latest month. This "
-         "is the block-trade list: a name several managers are building has "
-         "demand, a name several are cutting has supply.")
-    if SIGS.empty:
-        st.info("Need two snapshots.")
-    else:
-        agg = (SIGS.groupby(["Company", "Sector"])
-               .agg(net_bps=("chg_bps", "sum"), funds=("Fund", "nunique"),
-                    buyers=("chg_bps", lambda x: int((x > 0).sum())),
-                    sellers=("chg_bps", lambda x: int((x < 0).sum())))
-               .reset_index())
-        c1, c2 = st.columns(2)
-        for col, (title, t, colr, asc) in zip([c1, c2], [
-                ("Being bought", agg.nlargest(14, "net_bps"), GOLD, True),
-                ("Being sold", agg.nsmallest(14, "net_bps"), RED, False)]):
-            t = t.sort_values("net_bps", ascending=asc)
-            fig = go.Figure(go.Bar(
-                x=t["net_bps"], y=t["Company"], orientation="h",
-                marker_color=colr,
-                text=[f"{v:+.0f}" for v in t["net_bps"]],
-                textposition="outside", textfont=dict(size=9),
-                customdata=np.stack([t["buyers"], t["sellers"], t["funds"]], -1),
-                hovertemplate=("<b>%{y}</b><br>net %{x:+.0f} bps<br>"
-                               "%{customdata[0]} buying, %{customdata[1]} selling"
-                               "<extra></extra>")))
-            fig.update_layout(title=dict(text=title, font=dict(size=12, color=colr)),
-                              xaxis_title="Net weight change across funds (bps)",
-                              yaxis=dict(tickfont=dict(size=9)))
-            with col:
-                chart(fig, 440, legend=False,
-                      source=f"{SRC_HOLDINGS}. Units: basis points.")
+        if cur.empty:
+            st.warning("Nothing matches those filters.")
+        else:
+            bw = E.bench_weights(df, BENCH, DATE)
+            prev_dates = [d for d in FUND_DATES if d < DATE]
+            prev = (df[(~df["is_index"]) & (df["Date"] == prev_dates[-1])]
+                    if prev_dates else pd.DataFrame())
+            rows = []
+            for c, g in cur.groupby("Company"):
+                b = float(bw.get(c, 0.0))
+                pw = (prev[prev["Company"] == c]["Weight"].mean()
+                      if len(prev) else np.nan)
+                sec_name = g["Sector"].iloc[0]
+                idx = R.SECTOR_VALUATION_INDEX.get(sec_name)
+                d = R.pe_vs_median(idx) if idx else None
+                v = R.valuation(idx) if idx else None
+                rows.append({
+                    "Company": c, "Sector": sec_name,
+                    "Cap": g["Cap"].iloc[0],
+                    "Holders (n)": int(len(g)),
+                    "Avg weight (%)": g["Weight"].mean(),
+                    "Max weight (%)": g["Weight"].max(),
+                    "Index weight (%)": b,
+                    "Avg active (pp)": g["Weight"].mean() - b,
+                    "Change vs prior month (pp)": (g["Weight"].mean() - pw
+                                                   if pd.notna(pw) else None),
+                    "Sector trailing P/E (x)": v.get("pe") if v else None,
+                    "Sector vs 5-yr median (%)": d})
+            own = numeric(pd.DataFrame(rows),
+                          ["Avg weight (%)", "Max weight (%)", "Index weight (%)",
+                           "Avg active (pp)", "Change vs prior month (pp)",
+                           "Sector trailing P/E (x)", "Sector vs 5-yr median (%)"])
+            own = own.sort_values("Holders (n)", ascending=False)
+            st.markdown(f'<div class="lede">{len(own)} names.</div>',
+                        unsafe_allow_html=True)
+            table(own, height=440, column_config={
+                "Company": st.column_config.TextColumn(width=220, pinned=True),
+                "Avg weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Max weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Index weight (%)": st.column_config.NumberColumn(format="%.2f"),
+                "Avg active (pp)": st.column_config.NumberColumn(format="%+.2f"),
+                "Change vs prior month (pp)": st.column_config.NumberColumn(format="%+.3f"),
+                "Sector trailing P/E (x)": st.column_config.NumberColumn(
+                    format="%.2f",
+                    help="Trailing P/E of the sector index this name sits in, "
+                         "published by NSE. Not the stock's own P/E, which our "
+                         "data does not carry."),
+                "Sector vs 5-yr median (%)": st.column_config.NumberColumn(
+                    format="%+.0f",
+                    help="NSE published external data. Sector trailing P/E "
+                         "against its own five-year median. Negative is cheap "
+                         "against its own history.")})
+            src(f"{SRC_HOLDINGS}; sector valuation from {SRC_VAL}")
+
+            with st.expander("Fund-by-stock grid (% of each fund)"):
+                piv = cur.pivot_table(index="Company", columns="Fund",
+                                      values="Weight", aggfunc="first")
+                table(piv.reindex(own["Company"]).round(2).reset_index(), height=460)
+
+        sect("Who just bought, who just sold", "der")
+        lede("Largest position changes across every fund in the latest month. This "
+             "is the block-trade list: a name several managers are building has "
+             "demand, a name several are cutting has supply.")
+        if SIGS.empty:
+            st.info("Need two snapshots.")
+        else:
+            agg = (SIGS.groupby(["Company", "Sector"])
+                   .agg(net_bps=("chg_bps", "sum"), funds=("Fund", "nunique"),
+                        buyers=("chg_bps", lambda x: int((x > 0).sum())),
+                        sellers=("chg_bps", lambda x: int((x < 0).sum())))
+                   .reset_index())
+            c1, c2 = st.columns(2)
+            for col, (title, t, colr, asc) in zip([c1, c2], [
+                    ("Being bought", agg.nlargest(14, "net_bps"), GOLD, True),
+                    ("Being sold", agg.nsmallest(14, "net_bps"), RED, False)]):
+                t = t.sort_values("net_bps", ascending=asc)
+                fig = go.Figure(go.Bar(
+                    x=t["net_bps"], y=t["Company"], orientation="h",
+                    marker_color=colr,
+                    text=[f"{v:+.0f}" for v in t["net_bps"]],
+                    textposition="outside", textfont=dict(size=9),
+                    customdata=np.stack([t["buyers"], t["sellers"], t["funds"]], -1),
+                    hovertemplate=("<b>%{y}</b><br>net %{x:+.0f} bps<br>"
+                                   "%{customdata[0]} buying, %{customdata[1]} selling"
+                                   "<extra></extra>")))
+                fig.update_layout(title=dict(text=title, font=dict(size=12, color=colr)),
+                                  xaxis_title="Net weight change across funds (bps)",
+                                  yaxis=dict(tickfont=dict(size=9)))
+                with col:
+                    chart(fig, 440, legend=False,
+                          source=f"{SRC_HOLDINGS}. Units: basis points.")
 
 
-# ═════════════════════════════════════════════════════════════════════════════
-#  7  POSITIONING MAP
-# ═════════════════════════════════════════════════════════════════════════════
+    # ═════════════════════════════════════════════════════════════════════════════
+    #  7  POSITIONING MAP
+    # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Positioning Map":
     sect("Positioning map")
     lede("Pick what sits on each axis. The default puts how far the book sits "
