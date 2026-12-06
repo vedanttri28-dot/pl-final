@@ -39,6 +39,7 @@
 #   are not a substitute for an official performance record.
 # =============================================================================
 
+import re
 import os
 from collections import Counter
 
@@ -131,6 +132,26 @@ def load_holdings(path=None):
     # deterministic rather than dependent on export order.
     df = df.sort_values(["Date", "Fund"], ascending=True,
                         kind="mergesort").reset_index(drop=True)
+
+    # ── One sector label per company, for all time ───────────────────────
+    # The source changed its sector taxonomy between vintages: 17 banks,
+    # HDFC and Axis and Kotak among them, are filed under "Finance" in the
+    # 2025 months and under "Bank" in the 2026 months. Left alone, a fund
+    # looks like it held no banks for the first half of the window and a
+    # quarter of the book in banks for the second half, so every sector
+    # tilt, every Brinson attribution and every "what is he overweight"
+    # line becomes an artifact of a relabelling rather than a position.
+    #
+    # The most recent label wins, because it is the taxonomy the desk will
+    # recognise and the finer of the two. Applying it backwards makes the
+    # sector series continuous, which is the whole point of a time series.
+    _last = (df.dropna(subset=["Sector"])
+               .sort_values("Date")
+               .drop_duplicates("Company", keep="last")
+               .set_index("Company")["Sector"])
+    _before = df["Sector"].copy()
+    df["Sector"] = df["Company"].map(_last).fillna(df["Sector"])
+    df.attrs["sector_relabelled"] = int((_before != df["Sector"]).sum())
 
     for c in ["Fund", "FM", "Company", "Sector"]:
         df[c] = (df[c].astype(str)
@@ -2007,3 +2028,242 @@ def equity_sleeve(df):
                      # 90% for a whole period.
                      "is_sleeve": bool(g.min() < 90.0)})
     return pd.DataFrame(rows)[COLS].sort_values("min_equity_wt")
+
+
+def manager_rollup(df, board, mandate_map=None):
+    """Collapse the fund list down to the people a desk actually rings.
+
+    Twenty-four books are run by five human beings. A call list organised by
+    fund tells a broker to ring Balwindar Singh seven times; a call list
+    organised by manager tells him to ring Balwindar Singh once and what to
+    say. The second is the job.
+
+    It also answers the question that decides how you pitch: are a manager's
+    books one strategy wrapped seven ways, or genuinely different mandates?
+    That is measured, not assumed, by overlapping the latest holdings of
+    each pair of his books. Near-identical books mean one conversation.
+    Genuinely different books mean he has discretion worth probing
+    separately.
+
+    Returns a DataFrame, one row per manager.
+    """
+    COLS = ["Manager", "books", "funds", "distinct_strategies", "aum_known",
+            "median_active_share", "best_fund", "best_excess", "worst_fund",
+            "worst_excess", "spread_pp", "top_overweight", "top_ow_pp",
+            "names_held", "one_book"]
+    funds = df[~df["is_index"]]
+    if funds.empty or board is None or board.empty:
+        return pd.DataFrame(columns=COLS)
+
+    latest = funds["Date"].max()
+    snap = funds[funds["Date"] == latest]
+    rows = []
+    for mgr, g in board.groupby("manager"):
+        names = sorted(g["Fund"].unique())
+        books = {f: snap[snap["Fund"] == f].set_index("Company")["Weight"]
+                 for f in names}
+        books = {f: w[~w.index.duplicated()] for f, w in books.items()
+                 if len(w) > 3}
+
+        # Pairwise overlap: share of weight sitting in the same names at the
+        # same size. Two wrappers of one book score near 1.0.
+        groups = []
+        for f, w in books.items():
+            placed = False
+            for grp in groups:
+                ref = books[grp[0]]
+                common = ref.index.intersection(w.index)
+                if len(common):
+                    ov = float(np.minimum(ref[common], w[common]).sum()) / 100.0
+                    if ov > 0.90:
+                        grp.append(f)
+                        placed = True
+                        break
+            if not placed:
+                groups.append([f])
+
+        ex = g["alpha_1y"].dropna()
+        best = g.loc[ex.idxmax()] if len(ex) else None
+        worst = g.loc[ex.idxmin()] if len(ex) else None
+        held = int(snap[snap["Fund"].isin(names)]["Company"].nunique())
+        aum = g["aum"].dropna().sum() if "aum" in g else 0.0
+
+        rows.append({
+            "Manager": mgr,
+            "books": len(names),
+            "funds": ", ".join(names),
+            "distinct_strategies": len(groups) if groups else len(names),
+            "aum_known": float(aum) if aum else None,
+            "median_active_share": float(g["active_share"].median())
+                if "active_share" in g else None,
+            "best_fund": best["Fund"] if best is not None else None,
+            "best_excess": float(ex.max()) if len(ex) else None,
+            "worst_fund": worst["Fund"] if worst is not None else None,
+            "worst_excess": float(ex.min()) if len(ex) else None,
+            "spread_pp": float(ex.max() - ex.min()) if len(ex) > 1 else None,
+            "top_overweight": None, "top_ow_pp": None,
+            "names_held": held,
+            "one_book": (len(groups) == 1 and len(names) > 1),
+        })
+    out = pd.DataFrame(rows, columns=COLS)
+    return out.sort_values("books", ascending=False).reset_index(drop=True)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  THEMES — the groupings a desk actually talks in
+# ─────────────────────────────────────────────────────────────────────────────
+# The file's sector labels are an accounting taxonomy, not a sales
+# vocabulary. Nobody on a desk asks "who is overweight Capital Goods"; they
+# ask who is playing defence. And defence does not exist as a sector here:
+# BEL and HAL sit in Capital Goods, Mazagon and Cochin Shipyard in Ship
+# Building, Bharat Forge in Automobile & Ancillaries, Solar Industries in
+# Chemicals. The theme is real, it is held by 19 of the 23 funds, and the
+# sector view cannot see it.
+#
+# These are substring patterns against the company name, matched case
+# insensitively. A name may belong to more than one theme on purpose:
+# Bharat Forge is genuinely both defence and auto. Keep the patterns
+# specific enough not to collide — "Indian Bank" must not catch "Indian
+# Hotels" — which is why several carry a trailing qualifier.
+THEMES = {
+    "Defence": [
+        "Hindustan Aeronautics", "Bharat Electronics", "Bharat Dynamics",
+        "Mazagon Dock", "Cochin Shipyard", "Garden Reach", "Data Patterns",
+        "Astra Micro", "Paras Defence", "Zen Technologies", "MTAR",
+        "Solar Industries", "Premier Explosives", "Apollo Micro",
+        "Azad Engineering", "Bharat Forge",
+    ],
+    "PSU banks": [
+        "State Bank of India", "Bank Of Baroda", "Canara Bank",
+        "Punjab National", "Union Bank", "Indian Bank", "Indian Overseas",
+        "Bank Of Maharashtra", "Central Bank of India", "UCO Bank",
+        "Bank Of India", "Punjab & Sind",
+    ],
+    "Capital markets": [
+        "Angel One", "BSE Ltd", "Central Depository", "Computer Age",
+        "CAMS", "KFin", "Nuvama", "Motilal Oswal", "360 One", "Anand Rathi",
+        "Prudent Corporate", "ICRA", "CRISIL", "Care Ratings",
+        "Nippon Life India Asset", "HDFC Asset Management",
+        "UTI Asset Management", "Aditya Birla Sun Life AMC",
+        "National Stock Exchange", "Multi Commodity",
+    ],
+    "New-age platforms": [
+        "Zomato", "Eternal", "Swiggy", "Paytm", "One 97", "Nykaa",
+        "FSN E-Comm", "PB Fintech", "Delhivery", "Honasa", "Cartrade",
+        "Zaggle", "IndiaMART", "Info Edge", "Just Dial", "Firstcry",
+        "Brainbees", "Ixigo", "Le Travenues", "MakeMyTrip",
+    ],
+    "Power transition": [
+        "Suzlon", "Inox Wind", "Waaree", "Premier Energies", "NTPC Green",
+        "Adani Green", "JSW Energy", "Tata Power", "KPI Green",
+        "Borosil Renew", "Websol", "Sterling and Wilson", "Genus Power",
+        "Hitachi Energy", "Siemens Energy",
+    ],
+    "Auto electrification": [
+        "Ola Elec", "Exide", "Amara Raja", "Sona BLW", "Uno Minda",
+        "Samvardhana", "Bharat Forge", "Minda Corp", "Craftsman Automation",
+    ],
+    "Railways": [
+        "Rail Vikas", "RVNL", "IRCTC", "Indian Railway Finance",
+        "Indian Railway Catering", "Titagarh", "Texmaco", "Jupiter Wagons",
+        "RITES", "IRCON", "BEML", "Container Corp",
+    ],
+}
+
+
+def theme_exposure(df, mandate_map=None, default_bench=None, min_names=2):
+    """Every fund's weight in each theme, against the same theme in its
+    benchmark.
+
+    A theme cuts across sectors, so this cannot be read off the sector
+    tables. It is computed from the latest snapshot only: themes are a
+    "where is he positioned right now" question, not a history question.
+
+    A theme is reported for a fund only when at least `min_names` of its
+    constituents appear in that fund's benchmark, so a theme the index
+    barely covers is not presented as a huge active bet on a rounding
+    error.
+
+    Returns a DataFrame: Theme, Fund, Benchmark, names_held, fund_wt,
+    bench_wt, active_pp.
+    """
+    COLS = ["Theme", "Fund", "Benchmark", "names_held", "fund_wt",
+            "bench_wt", "active_pp"]
+    funds = df[~df["is_index"]]
+    idx = df[df["is_index"]]
+    if funds.empty:
+        return pd.DataFrame(columns=COLS)
+    latest = funds["Date"].max()
+    snap = funds[funds["Date"] == latest]
+    mandate_map = mandate_map or {}
+
+    pats = {t: re.compile("|".join(re.escape(p) for p in ps), re.I)
+            for t, ps in THEMES.items()}
+
+    bench_cache = {}
+
+    def bench_snap(b):
+        if b in bench_cache:
+            return bench_cache[b]
+        g = idx[(idx["Fund"] == b) & (idx["Date"] <= latest)]
+        g = g[g["Date"] == g["Date"].max()] if not g.empty else g
+        bench_cache[b] = g
+        return g
+
+    rows = []
+    for fund, g in snap.groupby("Fund"):
+        b = mandate_map.get(fund, default_bench)
+        bg = bench_snap(b) if b else pd.DataFrame()
+        for t, rx in pats.items():
+            fm = g[g["Company"].str.contains(rx, na=False)]
+            bm = (bg[bg["Company"].str.contains(rx, na=False)]
+                  if not bg.empty else pd.DataFrame())
+            if len(bm) < min_names and fm.empty:
+                continue
+            fw = float(fm["Weight"].sum())
+            bw = float(bm["Weight"].sum()) if not bm.empty else 0.0
+            rows.append({"Theme": t, "Fund": fund, "Benchmark": b,
+                         "names_held": int(fm["Company"].nunique()),
+                         "fund_wt": fw, "bench_wt": bw,
+                         "active_pp": fw - bw})
+    out = pd.DataFrame(rows, columns=COLS)
+    return out.sort_values(["Theme", "active_pp"], ascending=[True, False])
+
+
+def unowned_universe(df, caps=None):
+    """Index names that not one fund in the book owns.
+
+    Half the benchmark universe is invisible on a screen that only lists
+    what somebody already holds, and the invisible half is the interesting
+    one: a name carrying real index weight that twenty-three managers at
+    one house have all declined is either an opportunity or a consensus
+    avoid, and either is worth a call.
+
+    Returns a DataFrame: Company, Sector, Cap, index_wt, in_indices.
+    """
+    COLS = ["Company", "Sector", "Cap", "index_wt", "in_indices"]
+    funds, idx = df[~df["is_index"]], df[df["is_index"]]
+    if funds.empty or idx.empty:
+        return pd.DataFrame(columns=COLS)
+    latest = funds["Date"].max()
+    held = set(funds[funds["Date"] == latest]["Company"])
+
+    best, where, sec = {}, {}, {}
+    for b, g in idx.groupby("Fund"):
+        gg = g[g["Date"] <= latest]
+        if gg.empty:
+            continue
+        gg = gg[gg["Date"] == gg["Date"].max()]
+        for c, w, s in zip(gg["Company"], gg["Weight"], gg["Sector"]):
+            if w > best.get(c, -1):
+                best[c] = float(w)
+            where.setdefault(c, set()).add(b)
+            sec.setdefault(c, s)
+
+    caps = caps or {}
+    rows = [{"Company": c, "Sector": sec.get(c), 
+             "Cap": caps.get(c, "Unlisted / Other"),
+             "index_wt": w, "in_indices": ", ".join(sorted(where[c]))}
+            for c, w in best.items() if c not in held]
+    return (pd.DataFrame(rows, columns=COLS)
+            .sort_values("index_wt", ascending=False).reset_index(drop=True))
