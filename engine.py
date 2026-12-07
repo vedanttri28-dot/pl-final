@@ -2086,6 +2086,37 @@ def manager_rollup(df, board, mandate_map=None):
             if not placed:
                 groups.append([f])
 
+        # The one position he would be asked about first: the name carrying
+        # the largest active weight once every book is scored against its
+        # own mandate, averaged across the books that hold it. Averaged
+        # rather than summed, so a name held in one of seven books does not
+        # outrank a conviction carried across all seven.
+        top_name, top_pp = None, None
+        if mandate_map:
+            acc = {}
+            for f in names:
+                b = mandate_map.get(f)
+                w = books.get(f)
+                if not b or w is None:
+                    continue
+                bw = bench_weights(df, b, latest)
+                if not len(bw):
+                    continue
+                act = w.subtract(bw.reindex(w.index).fillna(0.0))
+                for c, v in act.items():
+                    acc.setdefault(c, []).append(float(v))
+            # ETF wrappers are dropped from this one line. With
+            # look-through on they are already gone; with it off, "his
+            # largest position is the SBI Nifty Bank ETF" is true and
+            # useless, because nobody pitches a block of an ETF.
+            if acc:
+                avg = {c: sum(v) / len(names) for c, v in acc.items()
+                       if "ETF" not in c.upper()}
+                top_name = max(avg, key=avg.get)
+                top_pp = float(avg[top_name])
+                if top_pp <= 0:
+                    top_name, top_pp = None, None
+
         ex = g["alpha_1y"].dropna()
         best = g.loc[ex.idxmax()] if len(ex) else None
         worst = g.loc[ex.idxmin()] if len(ex) else None
@@ -2105,7 +2136,7 @@ def manager_rollup(df, board, mandate_map=None):
             "worst_fund": worst["Fund"] if worst is not None else None,
             "worst_excess": float(ex.min()) if len(ex) else None,
             "spread_pp": float(ex.max() - ex.min()) if len(ex) > 1 else None,
-            "top_overweight": None, "top_ow_pp": None,
+            "top_overweight": top_name, "top_ow_pp": top_pp,
             "names_held": held,
             "one_book": (len(groups) == 1 and len(names) > 1),
         })
@@ -2481,3 +2512,722 @@ def any_curves(fund_rets, idx_rets, funds=(), indices=(), base=100.0):
         })
     return curves, pd.DataFrame(stats, columns=SCOLS).sort_values(
         "total_pct", ascending=False)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# ENTITY DOSSIERS
+#
+# Everything above this line is organised fund-first: pick a book, ask how it
+# did. A sales desk also walks the other way round. A stock comes up on a
+# call and the questions are who owns it, who has been adding, whether the
+# call worked, and whether we raise it again. Same frames, pivoted on the
+# entity instead of the fund.
+# ═════════════════════════════════════════════════════════════════════════════
+
+
+def stock_universe(df, caps=None, bench_name=None):
+    """Every listed name in the file, held or not, with who owns it now.
+
+    Two populations are stitched together here. Names some fund has held at
+    some point, and names that only ever turn up inside an index constituent
+    list. A broker asking "what about X" does not know or care which of the
+    two X is, so the lookup has to carry both, or it dead-ends on the first
+    question about something the desk does not own.
+
+    Returns one row per company:
+      Company, Sector, Cap, status, holders, desk_wt, avg_wt, max_wt,
+      top_holder, bench_wt, active_pp, n_indices, indices, months_held,
+      first_held, last_held
+    """
+    caps = caps or {}
+    funds = df[~df["is_index"]]
+    idx = df[df["is_index"]]
+    if funds.empty and idx.empty:
+        return pd.DataFrame()
+
+    latest = funds["Date"].max() if not funds.empty else idx["Date"].max()
+    cur = funds[funds["Date"] == latest]
+    n_funds = max(int(cur["Fund"].nunique()), 1)
+
+    # One sector label per name. Fund rows carry the better taxonomy, so the
+    # most recent non-null wins and index-only names fall back to theirs.
+    sec = (df.dropna(subset=["Sector"]).sort_values("Date")
+             .drop_duplicates("Company", keep="last")
+             .set_index("Company")["Sector"])
+
+    # Index membership from each index's own most recent published list, not
+    # from whatever date happens to be last in the file.
+    memb = {}
+    for b, g in idx.groupby("Fund"):
+        d = g["Date"].max()
+        last = g[g["Date"] == d]
+        for c, w in zip(last["Company"], last["Weight"]):
+            memb.setdefault(c, []).append((b, float(w)))
+
+    bw = (bench_weights(df, bench_name, latest)
+          if bench_name else pd.Series(dtype=float))
+
+    now = {c: g for c, g in cur.groupby("Company")}
+    ever = funds.groupby("Company").agg(
+        months_held=("Date", "nunique"),
+        first_held=("Date", "min"),
+        last_held=("Date", "max"))
+
+    rows = []
+    for c in sorted(set(df["Company"].dropna().unique())):
+        g = now.get(c)
+        e = ever.loc[c] if c in ever.index else None
+        ml = memb.get(c, [])
+        if g is not None and len(g):
+            holders = int(len(g))
+            tot = float(g["Weight"].sum())
+            avg = float(g["Weight"].mean())
+            mx = float(g["Weight"].max())
+            top = str(g.loc[g["Weight"].idxmax(), "Fund"])
+            status = "Held"
+        else:
+            holders, tot, avg, mx, top = 0, 0.0, 0.0, 0.0, ""
+            status = "Sold out" if e is not None else "Never held"
+        b = float(bw.get(c, 0.0)) if len(bw) else float("nan")
+        desk = tot / n_funds
+        rows.append({
+            "Company": c,
+            "Sector": sec.get(c, "Unclassified"),
+            "Cap": caps.get(c, "Unlisted / Other"),
+            "status": status,
+            "holders": holders,
+            "desk_wt": desk,
+            "avg_wt": avg,
+            "max_wt": mx,
+            "top_holder": top,
+            "bench_wt": b,
+            "active_pp": (desk - b) if b == b else float("nan"),
+            "n_indices": len(ml),
+            "indices": ", ".join(sorted(b for b, _ in ml)),
+            "months_held": int(e["months_held"]) if e is not None else 0,
+            "first_held": e["first_held"] if e is not None else pd.NaT,
+            "last_held": e["last_held"] if e is not None else pd.NaT,
+        })
+    return pd.DataFrame(rows)
+
+
+def stock_dossier(df, company, mandate_map=None, default_bench=None,
+                  caps=None):
+    """Who holds one name, at what weight, and against whose benchmark.
+
+    Each fund is scored against the benchmark it is actually mandated to,
+    not against one index picked for the whole desk. A 2% position is an
+    overweight in one book and an underweight in another, and getting that
+    backwards on a call is worse than saying nothing.
+
+    Returns a dict with keys meta, holders, history, desk.
+    """
+    mandate_map = mandate_map or {}
+    caps = caps or {}
+    funds = df[~df["is_index"]]
+    mine = funds[funds["Company"] == company]
+
+    sec = "Unclassified"
+    if not mine.empty and mine["Sector"].notna().any():
+        sec = str(mine.sort_values("Date")["Sector"].dropna().iloc[-1])
+    elif (df["Company"] == company).any():
+        s = df[(df["Company"] == company)]["Sector"].dropna()
+        if len(s):
+            sec = str(s.iloc[-1])
+
+    idx = df[df["is_index"]]
+    in_idx = []
+    for b, g in idx.groupby("Fund"):
+        d = g["Date"].max()
+        last = g[g["Date"] == d]
+        hit = last[last["Company"] == company]
+        if len(hit):
+            in_idx.append((b, float(hit["Weight"].iloc[0])))
+    in_idx.sort(key=lambda t: -t[1])
+
+    meta = {"Company": company, "Sector": sec,
+            "Cap": caps.get(company, "Unlisted / Other"),
+            "indices": in_idx,
+            "months_held": int(mine["Date"].nunique()),
+            "first_held": mine["Date"].min() if not mine.empty else pd.NaT,
+            "last_held": mine["Date"].max() if not mine.empty else pd.NaT}
+
+    if funds.empty:
+        return {"meta": meta, "holders": pd.DataFrame(),
+                "history": pd.DataFrame(), "desk": pd.DataFrame()}
+
+    latest = funds["Date"].max()
+    cur = mine[mine["Date"] == latest]
+
+    hrows = []
+    bw_cache = {}
+    for f in sorted(funds[funds["Date"] == latest]["Fund"].unique()):
+        b = mandate_map.get(f, default_bench)
+        if b not in bw_cache:
+            bw_cache[b] = (bench_weights(df, b, latest)
+                           if b else pd.Series(dtype=float))
+        bwt = float(bw_cache[b].get(company, 0.0)) if len(bw_cache[b]) else 0.0
+        hit = cur[cur["Fund"] == f]
+        w = float(hit["Weight"].iloc[0]) if len(hit) else 0.0
+        if w == 0.0 and bwt == 0.0:
+            continue                      # neither holds it nor benchmarked
+        mgr = funds[funds["Fund"] == f]["FM"]
+        act = w - bwt
+        hrows.append({
+            "Fund": f,
+            "Manager": str(mgr.iloc[0]) if len(mgr) else "",
+            "Benchmark": b or "",
+            "fund_wt": w,
+            "bench_wt": bwt,
+            "active_pp": act,
+            "stance": ("Overweight" if act > 0.1 else
+                       "Underweight" if act < -0.1 else "Neutral"),
+            "held": w > 0,
+        })
+    holders = pd.DataFrame(hrows)
+    if not holders.empty:
+        holders = holders.sort_values("active_pp", ascending=False)
+
+    history = (mine.groupby(["Date", "Fund"])["Weight"].sum()
+                   .reset_index().sort_values("Date"))
+
+    rep = funds.groupby("Date")["Fund"].nunique().rename("n_reporting")
+    desk = (mine.groupby("Date")
+                .agg(desk_total=("Weight", "sum"),
+                     avg_wt=("Weight", "mean"),
+                     holders=("Fund", "nunique"))
+                .join(rep, how="right").fillna(0.0).reset_index())
+    desk["desk_wt"] = desk["desk_total"] / desk["n_reporting"].clip(lower=1)
+    desk = desk.sort_values("Date")
+
+    return {"meta": meta, "holders": holders, "history": history,
+            "desk": desk}
+
+
+def stock_calls(score, company):
+    """Every active bet on one name, across every fund and every month.
+
+    One row per fund per month: the active weight going in, what the stock
+    did relative to the index, and the basis points that cost or earned.
+    This is the table behind "what did he get right on this name".
+    """
+    if score is None or score.empty:
+        return pd.DataFrame()
+    s = score[score["Company"] == company].copy()
+    if s.empty:
+        return s
+    return s.sort_values("contrib_bps", ascending=False)
+
+
+def stock_flows(signals_df, company):
+    """Who added and who cut one name in the latest month."""
+    if signals_df is None or signals_df.empty:
+        return pd.DataFrame()
+    s = signals_df[signals_df["Company"] == company].copy()
+    if s.empty:
+        return s
+    return s.sort_values("chg_bps", ascending=False)
+
+
+def stock_outcome(trades, company):
+    """Each buy and sell of one name, and what the stock did next."""
+    if trades is None or trades.empty:
+        return pd.DataFrame()
+    t = trades[trades["Company"] == company].copy()
+    if t.empty:
+        return t
+    return t.sort_values("decision_date")
+
+
+def stock_vs_bench_curve(stk_rets, idx_rets, company, bench_name, base=100.0):
+    """Rs 100 in one stock against Rs 100 in the index, same months.
+
+    stock_curves() above demands the full window and drops anything with a
+    gap, which is right for a league table and wrong here: a broker asking
+    about one name would rather see the eleven months that exist than a
+    blank panel. Only months both sides cover are drawn, and the caller is
+    told how many that was.
+    """
+    per = idx_rets.get(bench_name, {})
+    sub = stk_rets[stk_rets["Company"] == company]
+    if not per or sub.empty:
+        return pd.DataFrame(columns=["Date", "Series", "value", "kind"]), 0
+    lut = {(r.d0, r.d1): r.ret_pct for r in sub.itertuples(index=False)}
+    use = [p for p in sorted(per) if p in lut]
+    if len(use) < 2:
+        return pd.DataFrame(columns=["Date", "Series", "value", "kind"]), len(use)
+
+    rows, v_s, v_b = [], base, base
+    rows.append({"Date": use[0][0], "Series": company, "value": v_s,
+                 "kind": "stock"})
+    rows.append({"Date": use[0][0], "Series": bench_name, "value": v_b,
+                 "kind": "index"})
+    for p in use:
+        v_s *= (1 + lut[p] / 100.0)
+        v_b *= (1 + per[p] / 100.0)
+        rows.append({"Date": p[1], "Series": company, "value": v_s,
+                     "kind": "stock"})
+        rows.append({"Date": p[1], "Series": bench_name, "value": v_b,
+                     "kind": "index"})
+    return pd.DataFrame(rows), len(use)
+
+
+REPITCH_FORMULA = (
+    "Net desk flow is the sum of every fund's weight change in this name "
+    "over the latest month, in basis points. Relative move is the stock's "
+    "return against the benchmark over the same month. The verdict is read "
+    "off the two together: adding into strength is a theme to supply, "
+    "adding into weakness is a thesis to defend, selling into strength is "
+    "supply to be aware of, and selling into weakness is a call to leave "
+    "alone until it settles.")
+
+
+def repitch(df, score, signals_df, stk_rets, company, bench_name):
+    """Should the desk raise this name again, and on what grounds?
+
+    This is a reading of two measured numbers, not a recommendation on the
+    stock. Nothing here says whether the share is cheap. It says what the
+    people on the other end of the phone have just done with it, which is
+    the part a broker cannot get anywhere else.
+
+    Returns a dict: verdict, tone, action, flow_bps, rel_pct, holders,
+    cum_bps, grounds.
+    """
+    funds = df[~df["is_index"]]
+    latest = funds["Date"].max() if not funds.empty else None
+    holders = 0
+    if latest is not None:
+        holders = int(funds[(funds["Date"] == latest)
+                            & (funds["Company"] == company)]["Fund"].nunique())
+
+    fl = stock_flows(signals_df, company)
+    flow = float(fl["chg_bps"].sum()) if not fl.empty else 0.0
+    n_add = int((fl["chg_bps"] > 1).sum()) if not fl.empty else 0
+    n_cut = int((fl["chg_bps"] < -1).sum()) if not fl.empty else 0
+
+    rel = float("nan")
+    sub = stk_rets[stk_rets["Company"] == company]
+    per = sorted(set(zip(sub["d0"], sub["d1"]))) if not sub.empty else []
+    if per:
+        last = per[-1]
+        r_s = float(sub[(sub["d0"] == last[0])
+                        & (sub["d1"] == last[1])]["ret_pct"].iloc[0])
+        # Absolute for now. If the scorecard covers this name the loop
+        # below replaces it with the relative number, which is the one
+        # that actually answers "did his bet work".
+        rel = r_s
+
+    cum = 0.0
+    sc = stock_calls(score, company)
+    if not sc.empty:
+        cum = float(sc["contrib_bps"].sum())
+        rl = sc.sort_values("d1")
+        rel = float(rl["rel_ret"].iloc[-1])
+
+    HOT, COLD = 25.0, -25.0
+    if holders == 0:
+        verdict = "Not owned by the desk"
+        tone = "neutral"
+        action = ("Fresh pitch. Nobody here holds it, so there is no past "
+                  "call to defend and no position to defend against.")
+    elif flow >= HOT and rel == rel and rel > 0:
+        verdict = "Adding, and it is working"
+        tone = "good"
+        action = ("Re-pitch. The desk is building into a name that is "
+                  "beating the index, so bring research, access and supply.")
+    elif flow >= HOT:
+        verdict = "Adding into weakness"
+        tone = "neutral"
+        action = ("Re-pitch, but lead with the thesis. They are averaging "
+                  "down, so what they want is the case defended, not the "
+                  "price explained.")
+    elif flow <= COLD and rel == rel and rel > 0:
+        verdict = "Selling into strength"
+        tone = "bad"
+        action = ("Do not re-pitch the long. They are taking profit, which "
+                  "makes this a source of supply rather than demand.")
+    elif flow <= COLD:
+        verdict = "Cutting"
+        tone = "bad"
+        action = ("Leave it. They are selling a name that is already "
+                  "lagging. Raise it again when the flow turns.")
+    else:
+        verdict = "Held, no change"
+        tone = "neutral"
+        action = ("Monitor. The position is there but nothing moved this "
+                  "month, so there is no new reason for the call.")
+
+    grounds = []
+    grounds.append(f"{holders} of the funds hold it at the latest snapshot.")
+    if not fl.empty:
+        grounds.append(f"Net desk flow {flow:+,.0f} bps last month "
+                       f"({n_add} adding, {n_cut} cutting).")
+    if rel == rel:
+        grounds.append(f"Last month it moved {rel:+.1f}% against its index.")
+    if cum:
+        grounds.append(f"Across the whole window the desk's active position "
+                       f"in this name is worth {cum:+,.0f} bps of active "
+                       f"return.")
+    return {"verdict": verdict, "tone": tone, "action": action,
+            "flow_bps": flow, "rel_pct": rel, "holders": holders,
+            "cum_bps": cum, "grounds": grounds}
+
+
+def sector_dossier(df, stk_rets, sector, mandate_map=None, default_bench=None,
+                   caps=None):
+    """One sector, from both ends: the names inside it and the funds in it.
+
+    Returns a dict with keys stocks, funds, meta.
+    """
+    mandate_map = mandate_map or {}
+    caps = caps or {}
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return {"stocks": pd.DataFrame(), "funds": pd.DataFrame(), "meta": {}}
+
+    latest = funds["Date"].max()
+    names = sorted(set(df[df["Sector"] == sector]["Company"].dropna()))
+    cur = funds[(funds["Date"] == latest) & (funds["Sector"] == sector)]
+    n_rep = max(int(funds[funds["Date"] == latest]["Fund"].nunique()), 1)
+
+    bw = (bench_weights(df, default_bench, latest)
+          if default_bench else pd.Series(dtype=float))
+
+    # Window return per name, compounded over whatever months it has.
+    ret = {}
+    if stk_rets is not None and not stk_rets.empty:
+        s = stk_rets[stk_rets["Company"].isin(names)]
+        for c, g in s.groupby("Company"):
+            v = 1.0
+            for r in g.sort_values("d1").itertuples(index=False):
+                v *= (1 + r.ret_pct / 100.0)
+            ret[c] = (v - 1) * 100.0
+
+    srows = []
+    for c in names:
+        g = cur[cur["Company"] == c]
+        tot = float(g["Weight"].sum())
+        b = float(bw.get(c, 0.0)) if len(bw) else 0.0
+        srows.append({
+            "Company": c,
+            "Cap": caps.get(c, "Unlisted / Other"),
+            "holders": int(g["Fund"].nunique()),
+            "desk_wt": tot / n_rep,
+            "bench_wt": b,
+            "active_pp": tot / n_rep - b,
+            "window_ret": ret.get(c, float("nan")),
+        })
+    stocks = pd.DataFrame(srows)
+    if not stocks.empty:
+        stocks = stocks.sort_values("desk_wt", ascending=False)
+
+    frows = []
+    bw_cache = {}
+    for f in sorted(funds[funds["Date"] == latest]["Fund"].unique()):
+        g = cur[cur["Fund"] == f]
+        w = float(g["Weight"].sum())
+        b = mandate_map.get(f, default_bench)
+        if b not in bw_cache:
+            bwb = bench_weights(df, b, latest) if b else pd.Series(dtype=float)
+            if len(bwb):
+                lab = (df[df["is_index"] & (df["Fund"] == b)]
+                       .dropna(subset=["Sector"]))
+                d = lab["Date"].max() if not lab.empty else None
+                if d is not None:
+                    bwb = bwb.copy()
+                    m = lab[lab["Date"] == d]
+                    keep = set(m[m["Sector"] == sector]["Company"])
+                    bw_cache[b] = float(bwb[bwb.index.isin(keep)].sum())
+                else:
+                    bw_cache[b] = float("nan")
+            else:
+                bw_cache[b] = float("nan")
+        bsec = bw_cache[b]
+        mgr = funds[funds["Fund"] == f]["FM"]
+        frows.append({
+            "Fund": f,
+            "Manager": str(mgr.iloc[0]) if len(mgr) else "",
+            "Benchmark": b or "",
+            "fund_wt": w,
+            "bench_wt": bsec,
+            "active_pp": (w - bsec) if bsec == bsec else float("nan"),
+            "names_held": int(g["Company"].nunique()),
+        })
+    fundsf = pd.DataFrame(frows)
+    if not fundsf.empty:
+        fundsf = fundsf.sort_values("active_pp", ascending=False)
+
+    meta = {"Sector": sector, "n_names": len(names),
+            "n_names_held": int(cur["Company"].nunique()),
+            "desk_wt": float(cur["Weight"].sum()) / n_rep,
+            "index": SECTOR_INDEX_MAP.get(sector)}
+    return {"stocks": stocks, "funds": fundsf, "meta": meta}
+
+
+def sector_rotation(df, sector):
+    """Desk-aggregate weight in one sector, month by month.
+
+    Averaged across every fund reporting that month, so a month in which
+    fewer books reported does not read as the desk cutting the sector.
+    """
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return pd.DataFrame()
+    rep = funds.groupby("Date")["Fund"].nunique().rename("n_reporting")
+    mine = funds[funds["Sector"] == sector]
+    g = (mine.groupby("Date")
+             .agg(total=("Weight", "sum"), holders=("Fund", "nunique"),
+                  names=("Company", "nunique"))
+             .join(rep, how="right").fillna(0.0).reset_index())
+    g["desk_wt"] = g["total"] / g["n_reporting"].clip(lower=1)
+    return g.sort_values("Date")
+
+
+def house_view(df, bench_name, caps=None):
+    """What the whole book is doing, collapsed across every fund.
+
+    The desk sells one house's funds, so "what is ICICI Pru Life adding"
+    is a real question with one answer. Weights are averaged across the
+    funds reporting, which treats each book as one vote rather than
+    letting the biggest book speak for the house.
+
+    Returns a dict: sectors, flows, meta.
+    """
+    caps = caps or {}
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return {"sectors": pd.DataFrame(), "flows": pd.DataFrame(),
+                "meta": {}}
+    latest = funds["Date"].max()
+    cur = funds[funds["Date"] == latest]
+    n_rep = max(int(cur["Fund"].nunique()), 1)
+
+    bw = bench_weights(df, bench_name, latest)
+    lab = df[df["is_index"] & (df["Fund"] == bench_name)].dropna(
+        subset=["Sector"])
+    bsec = pd.Series(dtype=float)
+    if not lab.empty and len(bw):
+        d = lab["Date"].max()
+        m = lab[lab["Date"] == d][["Company", "Sector"]]
+        j = m.set_index("Company").join(bw.rename("w"), how="inner")
+        bsec = j.groupby("Sector")["w"].sum()
+
+    ds = cur.groupby("Sector").agg(total=("Weight", "sum"),
+                                   names=("Company", "nunique"),
+                                   books=("Fund", "nunique")).reset_index()
+    ds["desk_wt"] = ds["total"] / n_rep
+    ds["bench_wt"] = [float(bsec.get(s, 0.0)) if len(bsec) else float("nan")
+                      for s in ds["Sector"]]
+    ds["active_pp"] = ds["desk_wt"] - ds["bench_wt"]
+    sectors = ds[["Sector", "desk_wt", "bench_wt", "active_pp", "names",
+                  "books"]].sort_values("active_pp", ascending=False)
+
+    prev = sorted(funds["Date"].unique())
+    flows = pd.DataFrame()
+    if len(prev) >= 2:
+        d0, d1 = prev[-2], prev[-1]
+        both = (set(funds[funds["Date"] == d0]["Fund"])
+                & set(funds[funds["Date"] == d1]["Fund"]))
+        sub = funds[funds["Fund"].isin(both)]
+        a = sub[sub["Date"] == d1].groupby("Company")["Weight"].sum()
+        b = sub[sub["Date"] == d0].groupby("Company")["Weight"].sum()
+        uni = a.index.union(b.index)
+        chg = ((a.reindex(uni, fill_value=0.0)
+                - b.reindex(uni, fill_value=0.0)) * 100
+               / max(len(both), 1))
+        sl = (sub.dropna(subset=["Sector"]).sort_values("Date")
+                 .drop_duplicates("Company", keep="last")
+                 .set_index("Company")["Sector"])
+        flows = pd.DataFrame({
+            "Company": uni,
+            "Sector": [sl.get(c, "Unclassified") for c in uni],
+            "Cap": [caps.get(c, "Unlisted / Other") for c in uni],
+            "chg_bps": chg.values,
+            "holders": [int((sub[(sub["Date"] == d1)
+                                 & (sub["Company"] == c)]["Fund"].nunique()))
+                        for c in uni],
+        })
+        flows = flows[flows["chg_bps"].abs() > 0.5].sort_values(
+            "chg_bps", ascending=False)
+
+    meta = {"books": n_rep, "names": int(cur["Company"].nunique()),
+            "date": latest, "benchmark": bench_name,
+            "managers": int(cur["FM"].nunique())}
+    return {"sectors": sectors, "flows": flows, "meta": meta}
+
+
+def index_dossier(df, index_name, caps=None, bench_wt_date=None):
+    """Constituents of one index, and how much of each the desk owns.
+
+    Answers the question a broker gets asked backwards: not "what does he
+    own" but "of this index, what is the house missing".
+    """
+    caps = caps or {}
+    idx = df[df["is_index"] & (df["Fund"] == index_name)]
+    funds = df[~df["is_index"]]
+    if idx.empty:
+        return pd.DataFrame(), {}
+    d = bench_wt_date or idx["Date"].max()
+    pick = _nearest_snapshot(sorted(idx["Date"].unique()), d)
+    cons = idx[idx["Date"] == pick]
+
+    latest = funds["Date"].max() if not funds.empty else None
+    cur = funds[funds["Date"] == latest] if latest is not None else funds
+    n_rep = max(int(cur["Fund"].nunique()), 1) if len(cur) else 1
+    held = cur.groupby("Company").agg(total=("Weight", "sum"),
+                                      holders=("Fund", "nunique"))
+
+    rows = []
+    for r in cons.itertuples(index=False):
+        c = r.Company
+        h = held.loc[c] if c in held.index else None
+        desk = float(h["total"]) / n_rep if h is not None else 0.0
+        rows.append({
+            "Company": c,
+            "Sector": r.Sector if pd.notna(r.Sector) else "Unclassified",
+            "Cap": caps.get(c, "Unlisted / Other"),
+            "index_wt": float(r.Weight),
+            "desk_wt": desk,
+            "active_pp": desk - float(r.Weight),
+            "holders": int(h["holders"]) if h is not None else 0,
+        })
+    out = pd.DataFrame(rows).sort_values("index_wt", ascending=False)
+    meta = {"index": index_name, "as_at": pick, "members": len(out),
+            "held": int((out["holders"] > 0).sum()),
+            "covered_pct": float(out[out["holders"] > 0]["index_wt"].sum())}
+    return out, meta
+
+
+def structural_exclusions(df, bench_name):
+    """Benchmark names no fund has ever held, and what they cost.
+
+    An insurer's ULIP funds cannot hold their own promoter group, so these
+    books carry a permanent hole where the sponsor sits. In this file that
+    hole is ICICI Bank, the largest bank in the index. It never appears in
+    any of the twenty-four books in any month, which is a licence condition
+    rather than a view, and it means every "underweight banks" reading of
+    these funds is part constraint and part call.
+
+    A broker who knows the split can defend the manager on the part he
+    does not control. One who does not will read the whole underweight as
+    a bad call.
+
+    Returns a DataFrame of excluded benchmark members, heaviest first.
+    """
+    funds = df[~df["is_index"]]
+    held_ever = set(funds["Company"].dropna().unique())
+    idx = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if idx.empty:
+        return pd.DataFrame(columns=["Company", "Sector", "index_wt"])
+    d = idx["Date"].max()
+    last = idx[idx["Date"] == d]
+    miss = last[~last["Company"].isin(held_ever)]
+    out = (miss[["Company", "Sector", "Weight"]]
+           .rename(columns={"Weight": "index_wt"})
+           .sort_values("index_wt", ascending=False)
+           .reset_index(drop=True))
+    out["Sector"] = out["Sector"].fillna("Unclassified")
+    return out
+
+
+# The source file's own sector labels are not the words a sales desk uses.
+# Reliance is filed under "Crude Oil", Adani Enterprises under "Trading",
+# and the banks are split between "Bank" and "Finance". Somebody typing
+# "energy", "financials" or "metals" into a lookup finds nothing, concludes
+# the name is not in there, and stops using the lookup.
+#
+# So each label carries the words people actually say. These are search
+# aliases only: nothing is reclassified, no weight moves, and the label on
+# screen stays the one the insurer published.
+SECTOR_ALIASES = {
+    "Finance": ["Financials", "NBFC", "Lending", "Diversified financials",
+                "Capital markets", "Brokers", "AMC", "Housing finance"],
+    "Bank": ["Banks", "Banking", "Financials", "Private banks", "PSU banks"],
+    "Insurance": ["Insurers", "Life insurance", "General insurance",
+                  "Financials"],
+    "Automobile & Ancillaries": ["Auto", "Autos", "Cars", "Two wheelers",
+                                 "Auto components", "Auto ancillaries",
+                                 "EV", "Tyres", "Commercial vehicles"],
+    "Healthcare": ["Pharma", "Pharmaceuticals", "Hospitals", "Diagnostics",
+                   "Medical devices", "CRAMS", "CDMO", "API"],
+    "Capital Goods": ["Industrials", "Engineering", "Machinery",
+                      "Defence", "Capex", "EPC", "Railways"],
+    "IT": ["Technology", "Tech", "Software", "IT services", "SaaS", "BPO",
+           "New age", "Internet", "Platforms"],
+    "Chemicals": ["Specialty chemicals", "Agrochemicals", "Fertilisers",
+                  "Paints", "Petrochemicals"],
+    "FMCG": ["Consumer staples", "Consumer", "Staples", "Food",
+             "Personal care", "Household"],
+    "Infrastructure": ["Infra", "Roads", "Ports", "Airports",
+                       "Construction", "EPC"],
+    "Retailing": ["Retail", "Consumer discretionary", "E-commerce",
+                  "Quick commerce", "Apparel retail", "New age"],
+    "Power": ["Utilities", "Energy", "Electricity", "Renewables", "Solar",
+              "Thermal", "Transmission", "Power transition"],
+    "Business Services": ["Services", "Staffing", "Consulting",
+                          "Data centres", "Exchanges"],
+    "Iron & Steel": ["Steel", "Metals", "Ferrous", "Commodities"],
+    "Construction Materials": ["Cement", "Building materials", "Tiles",
+                               "Pipes"],
+    "Realty": ["Real estate", "Property", "Developers", "Housing", "REIT"],
+    "Textile": ["Textiles", "Apparel", "Garments", "Yarn", "Home textiles"],
+    "Hospitality": ["Hotels", "Travel", "Tourism", "Restaurants", "QSR",
+                    "Leisure"],
+    "Consumer Durables": ["Durables", "Appliances", "White goods",
+                          "Electronics", "Consumer discretionary", "Cables"],
+    "Telecom": ["Telecommunications", "Telcos", "Mobile", "Towers",
+                "Broadband"],
+    "Trading": ["Conglomerates", "Diversified", "Holding companies",
+                "Commodity trading"],
+    "Logistics": ["Transport", "Shipping", "Freight", "Warehousing",
+                  "Courier", "Supply chain", "Cold chain"],
+    "Crude Oil": ["Oil", "Oil and gas", "Energy", "Refining",
+                  "Upstream", "OMC", "Petroleum"],
+    "Media & Entertainment": ["Media", "Entertainment", "Broadcasting",
+                              "Film", "Advertising", "Gaming"],
+    "Non - Ferrous Metals": ["Metals", "Aluminium", "Copper", "Zinc",
+                             "Commodities", "Base metals"],
+    "Gas Transmission": ["Gas", "City gas", "CGD", "LNG", "Pipelines",
+                         "Energy"],
+    "Electricals": ["Electrical equipment", "Wires and cables", "Lighting",
+                    "Industrials"],
+    "Agri": ["Agriculture", "Agri inputs", "Seeds", "Sugar", "Plantation"],
+    "Alcohol": ["Breweries", "Spirits", "Liquor", "Beverages", "Alcobev"],
+    "Diversified": ["Conglomerates", "Holding companies", "Multi sector"],
+    "ETF": ["Exchange traded funds", "Index funds", "Passive", "Funds"],
+    "Mining": ["Minerals", "Coal", "Commodities", "Natural resources"],
+    "Ship Building": ["Shipyards", "Defence", "Marine", "Shipping"],
+    "Plastic Products": ["Plastics", "Packaging", "Polymers", "Pipes"],
+    "Diamond  &  Jewellery": ["Jewellery", "Diamonds", "Gems", "Gold",
+                              "Luxury", "Titan"],
+    "Aviation": ["Airlines", "Air travel", "Airports", "Travel"],
+    "Abrasives": ["Industrial consumables", "Grinding", "Industrials"],
+    "Inds. Gases & Fuels": ["Industrial gases", "Gases", "Fuels",
+                            "Hydrogen", "Oxygen"],
+    "Ferro Manganese": ["Ferro alloys", "Alloys", "Metals", "Steel inputs"],
+    "Education & Training": ["Education", "Edtech", "Skilling", "Schools"],
+    "Paper": ["Paper and packaging", "Pulp", "Packaging"],
+    "Ratings": ["Rating agencies", "Credit ratings", "Financials",
+                "CRISIL", "ICRA"],
+    "Others": ["Unclassified", "Miscellaneous"],
+    "Miscellaneous": ["Others", "Unclassified"],
+}
+
+
+def sector_alias_label(sector, limit=5):
+    """The sector's own label followed by the words people actually say.
+
+    Streamlit's selectbox filters on the visible text of an option, so the
+    aliases have to be in the label itself for typing "energy" to surface
+    "Crude Oil". The real label comes first, so the list still reads as the
+    published taxonomy rather than as a thesaurus.
+    """
+    al = SECTOR_ALIASES.get(sector, [])
+    if not al:
+        return sector
+    return f"{sector}  /  " + " / ".join(al[:limit])
+
+
+def sector_search_index():
+    """Every sector keyed by its display label, aliases included."""
+    return {sector_alias_label(s): s for s in SECTOR_ALIASES}
