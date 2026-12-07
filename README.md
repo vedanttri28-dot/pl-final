@@ -1,6 +1,6 @@
 # PL Alpha Radar
 
-Institutional sales dashboard built on 10 months of mutual fund holdings.
+Institutional sales dashboard built on 15 months of mutual fund holdings.
 
 Shows, for each fund manager, what they bought and sold month by month and how
 far each position sits from the benchmark index, so a sales desk can see who to
