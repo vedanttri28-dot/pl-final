@@ -477,6 +477,36 @@ def ehead(kind, name, meta=""):
                 unsafe_allow_html=True)
 
 
+def bench_note(fund, used):
+    """Say which index a book is being measured against, and whether that
+    is the one it is actually mandated to.
+
+    Two of these funds are benchmarked to a blend, and this file carries
+    single-index constituent lists only. A blend cannot be matched to one
+    of them, so those funds fall back to a stand-in. That is defensible and
+    it is not the same thing, so it is said out loud on the page rather
+    than left to be inferred from a column header.
+    """
+    p = R.perf(fund)
+    official = (p or {}).get("bench_name")
+    mandated = MANDATE.get(fund)
+    if mandated:
+        return
+    if official and ("%" in official or "/" in official):
+        st.caption(f"**Benchmark note.** {fund} is officially measured "
+                   f"against **{official}**, a blend. The holdings file "
+                   f"carries single-index constituent lists, so every "
+                   f"derived figure on this page is computed against "
+                   f"**{used}** as a stand-in. The published returns above "
+                   f"still use the real blend. Treat the derived active "
+                   f"weights here as indicative rather than exact.")
+    else:
+        st.caption(f"**Benchmark note.** No mandated index for {fund} could "
+                   f"be matched to a constituent list in the file, so "
+                   f"derived figures use **{used}**. Worth confirming "
+                   f"before quoting an active weight for this book.")
+
+
 def qhead(n, question, answer=""):
     """A numbered question, and the one-line answer underneath it."""
     st.markdown(f'<div class="qsec"><div class="qn">{n}</div>'
@@ -722,17 +752,103 @@ def _secr_own(_df, _sr, mandate, default_bench, win):
             else pd.DataFrame(columns=list(SECR.columns) + ["bench_used"]))
 
 
+@st.cache_data(show_spinner="Scoring every book against its own benchmark")
+def _own_bench(_df, _sr, mandate, default_bench, win, _caps):
+    """Returns, the call scorecard and last month's moves, per mandate.
+
+    The same fault _secr_own fixes for sectors applied, unnoticed, to three
+    more frames. fund_period_returns, call_scorecard and signals each take
+    one benchmark, and each was called once for the whole board. Every
+    active weight behind the hit rates, the conviction bets, the best and
+    worst calls and the stance labels was therefore measured against one
+    index, whatever the fund was actually mandated to.
+
+    For a NIFTY 500 fund scored against NIFTY 100 that is not a rounding
+    error. It is a different question, answered confidently, under a column
+    naming the right benchmark.
+
+    Funds are grouped by the index they are judged on and each group is run
+    separately, so a book is only ever compared with its own mandate.
+    """
+    avail = set(_df[_df["is_index"]]["Fund"].unique())
+    byb = {}
+    for f in _df[~_df["is_index"]]["Fund"].unique():
+        b = mandate.get(f, default_bench)
+        if b not in avail:
+            b = default_bench
+        byb.setdefault(b, []).append(f)
+
+    frs, scs, sgs = [], [], []
+    for b, fl in byb.items():
+        sub = _df[_df["is_index"] | _df["Fund"].isin(fl)]
+        fr = E.fund_period_returns(sub, _sr, b)
+        sc = E.call_scorecard(sub, _sr, b, _caps)
+        sg = E.signals(sub, b, _caps)
+        for frame, bucket in ((fr, frs), (sc, scs), (sg, sgs)):
+            if frame is not None and not frame.empty:
+                frame = frame.copy()
+                frame["bench_used"] = b
+                bucket.append(frame)
+
+    def _cat(bucket):
+        return (pd.concat(bucket, ignore_index=True) if bucket
+                else pd.DataFrame())
+    return _cat(frs), _cat(scs), _cat(sgs)
+
+
 if use_own:
     SECR = _secr_own(df, STK_RETS, MANDATE, BENCH, WINKEY)
+    _fr2, _sc2, _sg2 = _own_bench(df, STK_RETS, MANDATE, BENCH, WINKEY, CAPS)
+    if not _fr2.empty:
+        FUND_RETS = _fr2
+        RISK = E.risk_metrics(FUND_RETS)
+    if not _sc2.empty:
+        SCORE = _sc2
+    if not _sg2.empty:
+        SIGS = _sg2
 # Everything that counts periods — stock-months, turnover, cumulative
 # return, hit rates, attribution — is derived from the frames above, so it
 # recomputes with the filter rather than needing its own window argument.
 BRINSON = E.brinson_attribution(SECR)
-HITS = E.hit_rates(SCORE)
+# ── Positions that are not calls ─────────────────────────────────────────────
+# These are a life insurer's unit-linked funds, so IRDAI's investment rules
+# cap exposure to the promoter group at 5% of investment assets. In practice
+# these books hold none of it directly, and reach ICICI Bank only through a
+# banking ETF, because ETF exposure is not reckoned against the stock-level
+# norms.
+#
+# The arithmetic does not know that. ICICI Bank is nearly 8% of the index, so
+# a near-zero direct position scores as the largest underweight in the book,
+# month after month, and lands in the best and worst calls, the hit rate and
+# the conviction list. A broker reading that would open a call by telling a
+# manager he got wrong the one position he was never allowed to take.
+#
+# So these names are tagged and kept out of anything that scores judgement.
+# They stay visible everywhere that shows positioning, because the exposure
+# is real and the constraint is worth knowing. They are simply not counted
+# as decisions.
+_promo = df[~df["is_index"]].copy()
+if "via_etf" not in _promo.columns:
+    _promo["via_etf"] = 0.0
+_promo["direct"] = (_promo["Weight"] - _promo["via_etf"]).clip(lower=0.0)
+_dir_by_name = _promo.groupby("Company")["direct"].sum()
+FORCED = {c for c in df["Company"].dropna().unique()
+          if any(t in str(c).upper() for t in E.PROMOTER_TOKENS)
+          and float(_dir_by_name.get(c, 0.0)) < 0.01}
+
+if not SCORE.empty:
+    SCORE = SCORE.copy()
+    SCORE["forced"] = SCORE["Company"].isin(FORCED)
+    SCORE_CALLS = SCORE[~SCORE["forced"]]
+    FORCED_BPS = float(SCORE[SCORE["forced"]]["contrib_bps"].sum())
+else:
+    SCORE_CALLS, FORCED_BPS = SCORE, 0.0
+
+HITS = E.hit_rates(SCORE_CALLS)
 HITMISS = E.monthly_hit_miss(SCORE)
 # Bound once here so the Call Sheet can assemble a whole manager without
 # recomputing what other pages already built.
-CONV = E.conviction_bets(SCORE)
+CONV = E.conviction_bets(SCORE_CALLS)
 CAPEXP = E.cap_exposure(df, CAPS)
 LASTACT = E.last_action(SIGS)
 FAMS = E.fund_families(df)
@@ -2159,6 +2275,8 @@ elif KIND == "Manager":
            if mrow is not None else ""}</div>
     </div>""", unsafe_allow_html=True)
 
+    bench_note(CS_F, bname)
+
     k = st.columns(4)
     kpi(k[0], "1Y excess", fmt(R.official_alpha(CS_F, "1Y"), " pp", 2, True),
         f"official &middot; vs {bname[:22]}")
@@ -2295,7 +2413,7 @@ elif KIND == "Manager":
                         fmt(float(hm["hit_pct"].iloc[0]), "%", 1),
                         "derived &middot; share of stock-months that beat "
                         "the benchmark", TEXT)
-            sc_f = SCORE[SCORE["Fund"] == CS_F]
+            sc_f = SCORE_CALLS[SCORE_CALLS["Fund"] == CS_F]
             if not sc_f.empty:
                 # One row per name, not per name per month. Ranking the raw
                 # scorecard put the same stock in the table three times for
@@ -2331,6 +2449,22 @@ elif KIND == "Manager":
                                      "outrank one big month."),
                             "Worth (bps)": st.column_config.NumberColumn(
                                 format="%+.0f")})
+                _fsc = SCORE[(SCORE["Fund"] == CS_F) & SCORE["forced"]]
+                if not _fsc.empty:
+                    st.caption(
+                        f"{_fsc['Company'].nunique()} name"
+                        f"{'' if _fsc['Company'].nunique() == 1 else 's'} "
+                        f"worth {_fsc['contrib_bps'].sum():+,.0f} bps "
+                        f"({', '.join(sorted(_fsc['Company'].unique())[:3])}) "
+                        f"are left out of these tables and out of his hit "
+                        f"rate. IRDAI caps an insurer's exposure to its own "
+                        f"promoter group, so he holds none of it directly "
+                        f"and the index weight scores as a permanent "
+                        f"underweight. It is a licence condition, not a "
+                        f"call, and he should not be asked to defend it. "
+                        f"Note the sign: over this window the forced "
+                        f"underweight has {'helped' if _fsc['contrib_bps'].sum() >= 0 else 'cost'} "
+                        f"him, which is luck rather than skill either way.")
 
     # ── 3. Where he is positioned ───────────────────────────────────────
     with st.expander("Where he is positioned", expanded=False):
@@ -4859,6 +4993,8 @@ elif KIND == "Fund":
           + (f" &nbsp;·&nbsp; since {_p['inception']}" if _p else "")
           + (f" &nbsp;·&nbsp; {_p['sfin']}" if _p else ""))
 
+    bench_note(FV, _bn)
+
     _slv = SLEEVE_LUT.get(FV, {})
     if _slv.get("is_sleeve"):
         st.warning(f"This is an allocation fund. Its equity reporting falls "
@@ -5085,11 +5221,28 @@ elif KIND == "Stock":
              f"{N_SNAPS} months" if _mt["months_held"]
              else " &nbsp;·&nbsp; never held by any of these books"))
 
-    verdict(
-        assume="That a name worth raising is one the desk is doing "
-               "something about, not one that merely looks cheap.",
-        found=" ".join(_rp["grounds"]) or "No activity recorded in range.",
-        label=_rp["verdict"], vtone=_rp["tone"], action=_rp["action"])
+    _is_forced = SKEY in FORCED
+    if _is_forced:
+        verdict(
+            assume="That a large underweight is a view the manager holds "
+                   "and can be argued with.",
+            found=(f"No book holds {SKEY} directly in any month in this "
+                   f"file. What exposure exists arrives inside a banking "
+                   f"ETF."),
+            label="Not a call", vtone="neutral",
+            action=("Do not open with this position. IRDAI caps an "
+                    "insurer's exposure to its own promoter group at 5% of "
+                    "investment assets, and ETF exposure is not reckoned "
+                    "against the stock-level norms, which is why the "
+                    "wrapper is there. The underweight is a licence "
+                    "condition. Everything below still shows the exposure, "
+                    "because it is real."))
+    else:
+        verdict(
+            assume="That a name worth raising is one the desk is doing "
+                   "something about, not one that merely looks cheap.",
+            found=" ".join(_rp["grounds"]) or "No activity recorded in range.",
+            label=_rp["verdict"], vtone=_rp["tone"], action=_rp["action"])
 
     _wr = np.nan
     _sub = STK_RETS[STK_RETS["Company"] == SKEY]
