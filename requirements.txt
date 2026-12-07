@@ -1,5 +1,8 @@
 streamlit>=1.40
 pandas>=2.0
-numpy>=1.26
-plotly>=5.18
-PyGithub
+numpy>=1.24
+plotly>=5.20
+openpyxl>=3.1
+xlrd>=2.0
+PyGithub>=2.3
+requests>=2.31
