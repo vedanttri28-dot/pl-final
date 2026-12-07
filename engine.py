@@ -185,6 +185,24 @@ def load_holdings(path=None):
     # A row is an index constituent when the "fund manager" is the index itself
     df["is_index"] = df["FM"] == df["Fund"]
 
+    # ── One weight scale, whatever the file uses ────────────────────────
+    # The CSV has held weights as "8.46%", as 8.46, and as 0.0846, sometimes
+    # within one year. Everything downstream assumes percent, so a file
+    # written in fractions would make every number in the app a hundred
+    # times too small without erroring anywhere.
+    #
+    # The test is per book per month and reads the sum, not the maximum: a
+    # list of weights sums to about 100 in percent or about 1 in fractions,
+    # and that gap is unmissable, where a maximum of 0.9 could honestly be
+    # either. A column-wide test would mangle a file carrying both.
+    _sums = df.groupby(["Fund", "Date"])["Weight"].transform("sum")
+    _frac = _sums.between(0.5, 2.0)
+    if _frac.any():
+        df.loc[_frac, "Weight"] = df.loc[_frac, "Weight"] * 100.0
+        df.attrs["rescaled_to_percent"] = int(_frac.sum())
+    else:
+        df.attrs["rescaled_to_percent"] = 0
+
     # ── Drop corrupt index snapshots, here, once ────────────────────────
     # One NIFTY 500 block in this file has its weights scrambled against
     # the companies: June 2025 puts 4.1% in banks where every neighbouring
@@ -214,7 +232,13 @@ def load_holdings(path=None):
     df["Sector"] = df["Sector"].replace("", "Unclassified").fillna("Unclassified")
     df = df[df["Company"].str.lower() != "nan"]
 
-    return df[["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index"]]
+    # Every weight in the raw file is held directly. look_through() fills
+    # this in for the part that arrives through an ETF, so a reader can
+    # always tell a position somebody chose from one that came along inside
+    # a wrapper.
+    df["via_etf"] = 0.0
+    return df[["Fund", "FM", "Company", "Sector", "Date", "Weight",
+               "is_index", "via_etf"]]
 
 
 def _nearest_snapshot(dates, target):
@@ -369,24 +393,36 @@ def look_through(df, mapping):
         if tot <= 0:
             continue
         for c in cons.itertuples(index=False):
+            part = r.Weight * c.Weight / tot
             rows.append((r.Fund, r.FM, c.Company, c.Sector, r.Date,
-                         r.Weight * c.Weight / tot, False))
+                         part, False, part))
 
     if not rows:
         return df
 
     exploded = pd.DataFrame(
         rows, columns=["Fund", "FM", "Company", "Sector", "Date",
-                       "Weight", "is_index"])
+                       "Weight", "is_index", "via_etf"])
 
+    keep = keep.copy()
+    if "via_etf" not in keep.columns:
+        keep["via_etf"] = 0.0
     merged = pd.concat([keep, exploded], ignore_index=True)
+    # Weight is the whole economic exposure, which is what every
+    # calculation should use. via_etf is how much of it the manager did not
+    # buy directly. Summing both keeps the pair consistent after a stock is
+    # held two ways at once, which is common: the direct position and a
+    # slice of the same name inside a sector ETF.
     merged = (merged.groupby(["Fund", "Date", "Company"], as_index=False)
                     .agg(FM=("FM", "first"), Sector=("Sector", "first"),
-                         Weight=("Weight", "sum")))
+                         Weight=("Weight", "sum"),
+                         via_etf=("via_etf", "sum")))
     merged["is_index"] = False
-    return pd.concat(
-        [merged[["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index"]],
-         idx], ignore_index=True)
+    if "via_etf" not in idx.columns:
+        idx = idx.assign(via_etf=0.0)
+    COLS = ["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index",
+            "via_etf"]
+    return pd.concat([merged[COLS], idx[COLS]], ignore_index=True)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
