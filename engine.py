@@ -3752,3 +3752,152 @@ def tilt_history(df, funds, mandate_map=None, default_bench=None,
     out = pd.DataFrame(rows)
     return out.sort_values(["Date", "key"]).reset_index(drop=True) \
         if not out.empty else pd.DataFrame(columns=cols)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# WHAT THEY ARE ALLOWED TO OWN
+#
+# These are a life insurer's unit-linked funds, so they are bound by the
+# IRDAI (Investment) Regulations 2016, not by SEBI's mutual fund rules. Two
+# limits in those regulations explain most of what looks odd in this file:
+#
+#   Promoter group   5% of investment assets, for a single promoter group
+#                    company and for all of them put together.
+#   Industry sector  30% for financial and insurance activities, raised
+#                    from 25% by IRDAI in April 2022.
+#
+# And the part that makes the ETFs make sense, from IRDAI's own circular:
+# exposure to stocks through an ETF is not reckoned against the exposure
+# norms prescribed for individual stocks under Regulation 9. So a book that
+# is at its limit on a name, or barred from holding it at all, can still
+# take the exposure through an index fund, and that exposure does not count
+# against the stock-level cap.
+#
+# That is not a loophole anyone is hiding. It is the stated treatment, and
+# it is why these books hold banking ETFs at all.
+#
+# THREE APPROXIMATIONS, because the holdings file is not a compliance
+# return and must not be read as one:
+#   1. The regulations measure against "investment assets", the whole
+#      balance sheet. This file carries equity weights as a share of each
+#      fund. For a fully invested equity ULIP the two are close; for an
+#      allocation fund they are not.
+#   2. Promoter group membership is matched on the company name. That
+#      catches the obvious ones and will miss a group company trading under
+#      an unrelated name.
+#   3. "Financial and insurance activities" is approximated by this file's
+#      own sector labels. The regulatory definition is its own thing.
+#
+# So these figures show the shape of a constraint, and they are the right
+# thing to raise on a call. They are not a compliance test, and the only
+# compliance test that counts is the insurer's own.
+# ═════════════════════════════════════════════════════════════════════════════
+IRDAI_PROMOTER_CAP = 5.0
+IRDAI_BFSI_CAP = 30.0
+BFSI_SECTORS = {"Bank", "Finance", "Insurance", "Ratings"}
+PROMOTER_TOKENS = ("ICICI",)
+
+
+def regulatory_profile(df, promoter_tokens=PROMOTER_TOKENS,
+                       bfsi=None, date=None):
+    """How close each book runs to the limits it is bound by.
+
+    The column that matters is the gap between direct and total. Direct is
+    what counts against the stock-level norms; total is the economic
+    exposure. Where the two diverge, a limit is doing the work.
+
+    Returns one row per fund: Fund, book, bfsi_direct, bfsi_total,
+    bfsi_direct_pct, bfsi_total_pct, bfsi_headroom, promoter_direct,
+    promoter_total, promoter_direct_pct, promoter_names.
+    """
+    bfsi = set(bfsi or BFSI_SECTORS)
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return pd.DataFrame()
+    d = date or funds["Date"].max()
+    cur = funds[funds["Date"] == d].copy()
+    if "via_etf" not in cur.columns:
+        cur["via_etf"] = 0.0
+    cur["direct"] = (cur["Weight"] - cur["via_etf"]).clip(lower=0.0)
+
+    toks = tuple(t.upper() for t in promoter_tokens)
+    up = cur["Company"].astype(str).str.upper()
+    cur["is_promoter"] = up.str.contains("|".join(toks), regex=True)
+    cur["is_bfsi"] = cur["Sector"].isin(bfsi)
+
+    rows = []
+    for f, g in cur.groupby("Fund"):
+        book = float(g["Weight"].sum()) or 1.0
+        b, p = g[g["is_bfsi"]], g[g["is_promoter"]]
+        bd, bt = float(b["direct"].sum()), float(b["Weight"].sum())
+        pd_, pt = float(p["direct"].sum()), float(p["Weight"].sum())
+        rows.append({
+            "Fund": f, "book": book,
+            "bfsi_direct": bd, "bfsi_total": bt,
+            "bfsi_direct_pct": 100 * bd / book,
+            "bfsi_total_pct": 100 * bt / book,
+            "bfsi_headroom": IRDAI_BFSI_CAP - 100 * bd / book,
+            "promoter_direct": pd_, "promoter_total": pt,
+            "promoter_direct_pct": 100 * pd_ / book,
+            "promoter_names": ", ".join(sorted(p[p["Weight"] > 0]["Company"]
+                                               .unique())[:4]),
+        })
+    return pd.DataFrame(rows).sort_values("bfsi_direct_pct",
+                                          ascending=False).reset_index(
+                                              drop=True)
+
+
+def constrained_names(df, bench_name, promoter_tokens=PROMOTER_TOKENS,
+                      date=None):
+    """Benchmark names the books reach only through a wrapper, or not at all.
+
+    Three states, and they are different conversations:
+      never held      in the benchmark, in no book, by any route
+      ETF only        exposure exists, but nobody bought the share
+      direct          an ordinary position
+
+    Returns a DataFrame of the first two, heaviest in the index first.
+    """
+    funds = df[~df["is_index"]]
+    idx = df[df["is_index"] & (df["Fund"] == bench_name)]
+    if funds.empty or idx.empty:
+        return pd.DataFrame()
+    d = date or funds["Date"].max()
+    pick = _nearest_snapshot(sorted(idx["Date"].unique()), d)
+    if pick is None:
+        return pd.DataFrame()
+    cons = idx[idx["Date"] == pick]
+
+    cur = funds[funds["Date"] == d].copy()
+    if "via_etf" not in cur.columns:
+        cur["via_etf"] = 0.0
+    cur["direct"] = (cur["Weight"] - cur["via_etf"]).clip(lower=0.0)
+    agg = cur.groupby("Company").agg(total=("Weight", "sum"),
+                                     direct=("direct", "sum"),
+                                     books=("Fund", "nunique"))
+    ever = set(funds["Company"].unique())
+    n_books = max(int(cur["Fund"].nunique()), 1)
+    toks = tuple(t.upper() for t in promoter_tokens)
+
+    rows = []
+    for r in cons.itertuples(index=False):
+        c = r.Company
+        a = agg.loc[c] if c in agg.index else None
+        direct = float(a["direct"]) if a is not None else 0.0
+        total = float(a["total"]) if a is not None else 0.0
+        if direct > 0.001:
+            continue                       # an ordinary position
+        rows.append({
+            "Company": c,
+            "Sector": r.Sector if pd.notna(r.Sector) else "Unclassified",
+            "index_wt": float(r.Weight),
+            "desk_wt": total / n_books,
+            "books": int(a["books"]) if a is not None else 0,
+            "status": ("ETF only" if total > 0.001
+                       else "Never held" if c not in ever
+                       else "Sold out"),
+            "promoter_group": any(t in str(c).upper() for t in toks),
+        })
+    out = pd.DataFrame(rows)
+    return (out.sort_values("index_wt", ascending=False).reset_index(drop=True)
+            if not out.empty else out)
