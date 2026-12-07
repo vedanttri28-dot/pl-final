@@ -157,6 +157,7 @@ def load_holdings(path=None):
     df["Sector"] = df["Company"].map(_last).fillna(df["Sector"])
     df.attrs["sector_relabelled"] = int((_before != df["Sector"]).sum())
 
+
     for c in ["Fund", "FM", "Company", "Sector"]:
         df[c] = (df[c].astype(str)
                  .str.replace("\xa0", "", regex=False)
@@ -183,6 +184,32 @@ def load_holdings(path=None):
 
     # A row is an index constituent when the "fund manager" is the index itself
     df["is_index"] = df["FM"] == df["Fund"]
+
+    # ── Drop corrupt index snapshots, here, once ────────────────────────
+    # One NIFTY 500 block in this file has its weights scrambled against
+    # the companies: June 2025 puts 4.1% in banks where every neighbouring
+    # month puts 21%. index_returns() already refused to estimate returns
+    # across it, but every other consumer -- active weights, active share,
+    # attribution, the positioning tables -- went on reading it as gospel
+    # and produced a one-month spike in whatever it touched.
+    #
+    # A block that cannot be trusted for returns cannot be trusted for
+    # weights either, so it is removed at the door rather than guarded
+    # against in a dozen places. What was dropped is recorded for the
+    # Method page: silently deleting data is its own kind of wrong.
+    _bad = corrupt_index_dates(df)
+    if _bad:
+        _mask = pd.Series(False, index=df.index)
+        for _b, _d in _bad:
+            _mask |= (df["is_index"] & (df["Fund"] == _b)
+                      & (df["Date"] == _d))
+        df.attrs["dropped_index_blocks"] = sorted(
+            (str(b), pd.Timestamp(d).strftime("%b %Y")) for b, d in _bad)
+        df.attrs["dropped_index_rows"] = int(_mask.sum())
+        df = df[~_mask].reset_index(drop=True)
+    else:
+        df.attrs["dropped_index_blocks"] = []
+        df.attrs["dropped_index_rows"] = 0
     df = df[~df["Fund"].isin(BROKEN_INDICES)]
     df["Sector"] = df["Sector"].replace("", "Unclassified").fillna("Unclassified")
     df = df[df["Company"].str.lower() != "nan"]
@@ -423,6 +450,29 @@ def index_integrity(df):
                          "common": len(k),
                          "scrambled": rho < INDEX_SCRAMBLE_RHO})
     return pd.DataFrame(rows, columns=COLS)
+
+
+def corrupt_index_dates(df, integrity=None):
+    """Index snapshots whose constituent weights are scrambled.
+
+    index_integrity() flags a transition, which implicates the two dates
+    on either side of it equally. A genuinely corrupt snapshot is the one
+    that looks wrong coming in AND going out, so condemning only the
+    intersection names the bad month instead of punishing its innocent
+    neighbours.
+
+    Returns a set of (index name, date) pairs.
+    """
+    ii = integrity if integrity is not None else index_integrity(df)
+    if ii is None or ii.empty:
+        return set()
+    bad = ii[ii["scrambled"]]
+    out = set()
+    for b, g in bad.groupby("Fund"):
+        arriving, leaving = set(g["d1"]), set(g["d0"])
+        for d in arriving & leaving:
+            out.add((b, d))
+    return out
 
 
 def index_returns(df):
@@ -916,12 +966,36 @@ def positions(df, fund, date, bench_name, caps=None):
     return r.sort_values("active_wt", ascending=False)
 
 
-def active_share(df, fund, date, bench_name):
-    """Active share, in %. Half the sum of absolute active weights."""
+def active_share(df, fund, date, bench_name, normalise=True):
+    """Active share, in %. Half the sum of absolute active weights.
+
+    Cremers and Petajisto define this on two weight vectors that each sum
+    to 100%. The holdings file does not oblige: a book reports 97% most
+    months, 94% when the disclosure is partial, and one allocation fund
+    reports 36% because the rest sits in debt that never appears here.
+
+    Left alone, that shortfall is read as "underweight everything" and
+    lands in the active share. The number then moves when the fund's cash
+    moves and says nothing about stock selection, which is the one thing
+    active share exists to measure. So both sides are rescaled to 100
+    first, and what comes out describes the equity sleeve: of the money he
+    has actually put in shares, how much sits somewhere other than the
+    index.
+
+    Pass normalise=False for the raw figure, which is worth seeing beside
+    it when a book is a long way from fully invested.
+    """
     p = positions(df, fund, date, bench_name)
     if p.empty:
         return np.nan
-    return 0.5 * p["active_wt"].abs().sum()
+    fw, bw = p["fund_wt"].astype(float), p["bench_wt"].astype(float)
+    if normalise:
+        fs, bs = float(fw.sum()), float(bw.sum())
+        if fs > 0:
+            fw = fw * 100.0 / fs
+        if bs > 0:
+            bw = bw * 100.0 / bs
+    return 0.5 * float((fw - bw).abs().sum())
 
 
 def signals(df, bench_name, caps=None):
@@ -1969,11 +2043,52 @@ def active_share_own(df, mandate_map, default_bench, date):
     Returns a DataFrame: Fund, active_share, bench_used
     """
     funds = sorted(df[~df["is_index"] & (df["Date"] == date)]["Fund"].unique())
+
+    # Names no book has ever held. Where one of those carries weight in a
+    # benchmark, the resulting underweight is a licence condition rather
+    # than a decision, and it still lands in the active share. Reporting
+    # how much of the number comes from there is the difference between
+    # "he runs a differentiated book" and "he is not allowed to own the
+    # largest bank in his index".
+    held_ever = set(df[~df["is_index"]]["Company"].dropna().unique())
+
+    counts = (df[~df["is_index"]].groupby(["Fund", "Date"])["Company"]
+                .nunique())
+    median_n = counts.groupby("Fund").median()
+
     rows = []
     for f in funds:
         b = mandate_map.get(f) or default_bench
-        rows.append({"Fund": f, "active_share": active_share(df, f, date, b),
-                     "bench_used": b})
+        p = positions(df, f, date, b)
+        if p.empty:
+            rows.append({"Fund": f, "active_share": np.nan,
+                         "active_share_raw": np.nan, "invested_pct": np.nan,
+                         "forced_pp": np.nan, "forced_pct": np.nan,
+                         "bench_used": b, "partial": False})
+            continue
+
+        fw, bw = p["fund_wt"].astype(float), p["bench_wt"].astype(float)
+        invested = float(fw.sum())
+        raw = 0.5 * float((fw - bw).abs().sum())
+        fs, bs = invested, float(bw.sum())
+        fwn = fw * 100.0 / fs if fs > 0 else fw
+        bwn = bw * 100.0 / bs if bs > 0 else bw
+        norm = 0.5 * float((fwn - bwn).abs().sum())
+
+        forced = p[(~p["Company"].isin(held_ever)) & (p["bench_wt"] > 0)]
+        f_idx = forced.index
+        fpp = (0.5 * float((fwn.loc[f_idx] - bwn.loc[f_idx]).abs().sum())
+               if len(f_idx) else 0.0)
+
+        n_now = int(p[p["fund_wt"] > 0].shape[0])
+        med = float(median_n.get(f, n_now) or n_now)
+        partial = bool(invested < 97.0 or (med > 0 and n_now < 0.75 * med))
+
+        rows.append({"Fund": f, "active_share": norm,
+                     "active_share_raw": raw, "invested_pct": invested,
+                     "forced_pp": fpp,
+                     "forced_pct": (100 * fpp / norm) if norm else np.nan,
+                     "bench_used": b, "partial": partial})
     return pd.DataFrame(rows)
 
 
@@ -3231,3 +3346,373 @@ def sector_alias_label(sector, limit=5):
 def sector_search_index():
     """Every sector keyed by its display label, aliases included."""
     return {sector_alias_label(s): s for s in SECTOR_ALIASES}
+
+
+def trade_history(df, company=None, sector=None, funds=None):
+    """How much each book has bought or sold, month by month.
+
+    Pass a company for one name, or a sector for the whole sleeve. The
+    arithmetic is identical either way, which is the point: a stock page
+    and a sector page should answer "has he been buying or selling this"
+    the same way, or the reader has to learn two things instead of one.
+
+    "Who holds it" is a photograph. "Who has been buying it" is the thing
+    a broker can actually open a call with, and the two can point in
+    opposite directions: a large position being quietly cut is a seller,
+    not a holder.
+
+    A fund that simply did not report in a month would otherwise read as
+    having liquidated and then repurchased the whole position. So each
+    book is walked along its own reporting dates only, and a month where
+    the book reported but the name is absent is a genuine zero.
+
+    Returns (moves, summary):
+      moves   Fund, d0, d1, prev_wt, wt, chg_bps, action
+      summary Fund, first_wt, last_wt, net_bps, bought_bps, sold_bps,
+              adds, cuts, months_held, action
+    """
+    EMPTY = (pd.DataFrame(columns=["Fund", "d0", "d1", "prev_wt", "wt",
+                                   "chg_bps", "action"]),
+             pd.DataFrame(columns=["Fund", "first_wt", "last_wt", "net_bps",
+                                   "bought_bps", "sold_bps", "adds", "cuts",
+                                   "months_held", "action"]))
+    f = df[~df["is_index"]]
+    if funds is not None:
+        f = f[f["Fund"].isin(list(funds))]
+    if f.empty:
+        return EMPTY
+
+    if company is not None:
+        mine = f[f["Company"] == company]
+    elif sector is not None:
+        mine = f[f["Sector"] == sector]
+    else:
+        raise ValueError("trade_history needs either a company or a sector")
+    # Summed, so a sector sleeve of forty names collapses to one weight per
+    # book per month and reads exactly like a single position.
+    held = mine.groupby(["Fund", "Date"])["Weight"].sum()
+    if held.empty:
+        return EMPTY
+
+    moves, summary = [], []
+    for fund, g in f.groupby("Fund"):
+        dates = sorted(g["Date"].unique())
+        if len(dates) < 2:
+            continue
+        series = [(d, float(held.get((fund, d), 0.0))) for d in dates]
+        if not any(w > 0 for _, w in series):
+            continue                      # this book never touched it
+
+        for (d0, w0), (d1, w1) in zip(series, series[1:]):
+            chg = (w1 - w0) * 100
+            if abs(chg) < 0.5:            # half a basis point is noise
+                act = "Held"
+            elif w0 == 0:
+                act = "New position"
+            elif w1 == 0:
+                act = "Exited"
+            else:
+                act = "Added" if chg > 0 else "Trimmed"
+            moves.append({"Fund": fund, "d0": d0, "d1": d1, "prev_wt": w0,
+                          "wt": w1, "chg_bps": chg, "action": act})
+
+        ws = [w for _, w in series]
+        chgs = [(b - a) * 100 for a, b in zip(ws, ws[1:])]
+        first = next((w for w in ws if w > 0), 0.0)
+        net = (ws[-1] - ws[0]) * 100
+        if ws[-1] == 0 and any(w > 0 for w in ws):
+            act = "Sold out"
+        elif ws[0] == 0 and ws[-1] > 0:
+            act = "Built from nothing"
+        elif net > 25:
+            act = "Net buyer"
+        elif net < -25:
+            act = "Net seller"
+        else:
+            act = "Stood still"
+        summary.append({
+            "Fund": fund, "first_wt": first, "last_wt": ws[-1],
+            "net_bps": net,
+            "bought_bps": sum(c for c in chgs if c > 0),
+            "sold_bps": sum(c for c in chgs if c < 0),
+            "adds": int(sum(1 for c in chgs if c > 0.5)),
+            "cuts": int(sum(1 for c in chgs if c < -0.5)),
+            "months_held": int(sum(1 for w in ws if w > 0)),
+            "action": act})
+
+    mv = pd.DataFrame(moves)
+    sm = pd.DataFrame(summary)
+    if not sm.empty:
+        sm = sm.sort_values("net_bps", ascending=False).reset_index(drop=True)
+    return (mv if not mv.empty else EMPTY[0],
+            sm if not sm.empty else EMPTY[1])
+
+
+def sector_curve(secr, sector, base=100.0):
+    """Rs 100 in one sector against Rs 100 in the benchmark.
+
+    The sector's own return each month is taken from the benchmark side of
+    the attribution frame, not from any one fund's holdings, so the line
+    describes the sector itself rather than how one manager happened to
+    play it. Where funds run different mandates the median is used, which
+    is the sector as the typical book here sees it.
+
+    Returns (long frame: Date, Series, value, kind), months used.
+    """
+    cols = ["Date", "Series", "value", "kind"]
+    if secr is None or secr.empty:
+        return pd.DataFrame(columns=cols), 0
+    sub = secr[secr["Sector"] == sector]
+    if sub.empty:
+        return pd.DataFrame(columns=cols), 0
+
+    per = (sub.groupby(["d0", "d1"])
+              .agg(sec=("bench_ret", "median"),
+                   tot=("bench_total", "median"))
+              .reset_index().sort_values("d1"))
+    per = per.dropna(subset=["sec", "tot"])
+    if len(per) < 2:
+        return pd.DataFrame(columns=cols), len(per)
+
+    rows, v_s, v_b = [], base, base
+    d0 = per["d0"].iloc[0]
+    rows.append({"Date": d0, "Series": sector, "value": v_s, "kind": "sector"})
+    rows.append({"Date": d0, "Series": "Benchmark", "value": v_b,
+                 "kind": "index"})
+    for r in per.itertuples(index=False):
+        v_s *= (1 + r.sec / 100.0)
+        v_b *= (1 + r.tot / 100.0)
+        rows.append({"Date": r.d1, "Series": sector, "value": v_s,
+                     "kind": "sector"})
+        rows.append({"Date": r.d1, "Series": "Benchmark", "value": v_b,
+                     "kind": "index"})
+    return pd.DataFrame(rows), len(per)
+
+
+def sector_ownership(df, mandate_map=None, default_bench=None, caps=None):
+    """Every sector, who owns it, and which way the desk is moving in it.
+
+    The stock-level version of this answers "what does the desk crowd
+    into". At sector level the same question is the one a macro call
+    starts from, and it is the level most client conversations actually
+    happen at: nobody rings up to discuss a single mid-cap, but plenty
+    ring up about financials.
+
+    Each fund is compared against its own mandated benchmark, so a 12%
+    bank weight counts as an overweight in one book and an underweight in
+    another, which is what it is.
+
+    Returns one row per sector:
+      Sector, names, desk_wt, bench_wt, active_pp, books_in, books_ow,
+      books_uw, drift_bps, bought_bps, sold_bps
+    """
+    mandate_map = mandate_map or {}
+    funds = df[~df["is_index"]]
+    if funds.empty:
+        return pd.DataFrame()
+
+    latest = funds["Date"].max()
+    cur = funds[funds["Date"] == latest]
+    book_names = sorted(cur["Fund"].unique())
+    n_rep = max(len(book_names), 1)
+
+    # Each book's benchmark sector weights, computed once per benchmark
+    # rather than once per book, since most books share a handful.
+    bench_sec = {}
+    for b in {mandate_map.get(f, default_bench) for f in book_names}:
+        if not b:
+            continue
+        bw = bench_weights(df, b, latest)
+        lab = df[df["is_index"] & (df["Fund"] == b)].dropna(subset=["Sector"])
+        if lab.empty or not len(bw):
+            continue
+        d = lab["Date"].max()
+        m = lab[lab["Date"] == d][["Company", "Sector"]]
+        j = m.set_index("Company").join(bw.rename("w"), how="inner")
+        bench_sec[b] = j.groupby("Sector")["w"].sum()
+
+    sectors = sorted(set(df["Sector"].dropna().unique()))
+    rows = []
+    for sec in sectors:
+        held = cur[cur["Sector"] == sec]
+        desk_total = float(held["Weight"].sum())
+        books_in = int(held["Fund"].nunique())
+
+        ow = uw = 0
+        bws = []
+        for f in book_names:
+            b = mandate_map.get(f, default_bench)
+            bw = float(bench_sec.get(b, pd.Series(dtype=float)).get(sec, 0.0))
+            fw = float(held[held["Fund"] == f]["Weight"].sum())
+            bws.append(bw)
+            if fw - bw > 0.1:
+                ow += 1
+            elif fw - bw < -0.1:
+                uw += 1
+
+        _, sm = trade_history(df, sector=sec)
+        drift = float(sm["net_bps"].sum()) if not sm.empty else 0.0
+        bought = float(sm["bought_bps"].sum()) if not sm.empty else 0.0
+        sold = float(sm["sold_bps"].sum()) if not sm.empty else 0.0
+
+        bench_wt = float(np.mean(bws)) if bws else float("nan")
+        rows.append({
+            "Sector": sec,
+            "names": int(df[df["Sector"] == sec]["Company"].nunique()),
+            "desk_wt": desk_total / n_rep,
+            "bench_wt": bench_wt,
+            "active_pp": desk_total / n_rep - bench_wt,
+            "books_in": books_in,
+            "books_ow": ow,
+            "books_uw": uw,
+            "drift_bps": drift / n_rep,
+            "bought_bps": bought / n_rep,
+            "sold_bps": sold / n_rep,
+        })
+    out = pd.DataFrame(rows)
+    return out.sort_values("desk_wt", ascending=False).reset_index(drop=True)
+
+
+def active_weight_history(df, company=None, sector=None, mandate_map=None,
+                          default_bench=None):
+    """Active weight month by month, per book, for one name or one sector.
+
+    A snapshot says where a manager stands. It does not say whether he
+    walked there slowly, arrived last month, or has been backing away for
+    half a year, and those are three different conversations. This is the
+    same active weight the positioning tables show, computed at every
+    date instead of only the last one.
+
+    Each book is measured against its own mandated benchmark at each date,
+    and the benchmark list used is the one published at or before that
+    date, so a stock entering the index mid-window does not read as the
+    manager suddenly going underweight.
+
+    Returns a long DataFrame: Fund, Manager, Date, fund_wt, bench_wt,
+    active_pp.
+    """
+    mandate_map = mandate_map or {}
+    funds = df[~df["is_index"]]
+    if funds.empty or (company is None and sector is None):
+        return pd.DataFrame(columns=["Fund", "Manager", "Date", "fund_wt",
+                                     "bench_wt", "active_pp"])
+
+    if company is not None:
+        mine = funds[funds["Company"] == company]
+    else:
+        mine = funds[funds["Sector"] == sector]
+
+    idx = df[df["is_index"]]
+    cache = {}
+
+    def bench_wt(b, d):
+        """Weight of this name, or this sector, in benchmark b at date d."""
+        key = (b, d)
+        if key in cache:
+            return cache[key]
+        sub = idx[idx["Fund"] == b]
+        if sub.empty:
+            cache[key] = 0.0
+            return 0.0
+        pick = _nearest_snapshot(sorted(sub["Date"].unique()), d)
+        if pick is None:
+            cache[key] = 0.0
+            return 0.0
+        block = sub[sub["Date"] == pick]
+        if company is not None:
+            hit = block[block["Company"] == company]
+        else:
+            hit = block[block["Sector"] == sector]
+        cache[key] = float(hit["Weight"].sum())
+        return cache[key]
+
+    mgr = (funds.drop_duplicates("Fund").set_index("Fund")["FM"]
+                .astype(str).to_dict())
+    held = mine.groupby(["Fund", "Date"])["Weight"].sum()
+
+    rows = []
+    for f, g in funds.groupby("Fund"):
+        b = mandate_map.get(f) or default_bench
+        if not b:
+            continue
+        for d in sorted(g["Date"].unique()):
+            fw = float(held.get((f, d), 0.0))
+            bw = bench_wt(b, d)
+            if fw == 0.0 and bw == 0.0:
+                continue
+            rows.append({"Fund": f, "Manager": mgr.get(f, ""), "Date": d,
+                         "fund_wt": fw, "bench_wt": bw,
+                         "active_pp": fw - bw})
+    out = pd.DataFrame(rows)
+    return out.sort_values(["Fund", "Date"]).reset_index(drop=True) \
+        if not out.empty else out
+
+
+def tilt_history(df, funds, mandate_map=None, default_bench=None,
+                 by="Sector"):
+    """What one book, or one manager's books, are tilted on, over time.
+
+    active_weight_history() asks about one name across every book. This is
+    the transpose: one book, or one person's set of books, across every
+    name or every sector. Same arithmetic, read the other way round.
+
+    Where several books are passed they are averaged, each counting once,
+    so a manager's view is not set by whichever of his funds happens to be
+    largest.
+
+    Returns a long DataFrame: Date, key, fund_wt, bench_wt, active_pp
+    where key is the sector or the company.
+    """
+    mandate_map = mandate_map or {}
+    funds = [f for f in (funds or []) if f]
+    cols = ["Date", "key", "fund_wt", "bench_wt", "active_pp"]
+    if not funds:
+        return pd.DataFrame(columns=cols)
+
+    book = df[~df["is_index"] & df["Fund"].isin(funds)]
+    if book.empty:
+        return pd.DataFrame(columns=cols)
+    idx = df[df["is_index"]]
+    cache = {}
+
+    def bench_map(b, d):
+        """Benchmark weight per sector, or per company, at date d."""
+        k = (b, d)
+        if k in cache:
+            return cache[k]
+        sub = idx[idx["Fund"] == b]
+        if sub.empty:
+            cache[k] = pd.Series(dtype=float)
+            return cache[k]
+        pick = _nearest_snapshot(sorted(sub["Date"].unique()), d)
+        if pick is None:
+            cache[k] = pd.Series(dtype=float)
+            return cache[k]
+        block = sub[sub["Date"] == pick]
+        cache[k] = block.groupby(by)["Weight"].sum()
+        return cache[k]
+
+    rows = []
+    for d, day in book.groupby("Date"):
+        present = sorted(day["Fund"].unique())
+        if not present:
+            continue
+        acc = {}
+        for f in present:
+            b = mandate_map.get(f) or default_bench
+            fw = day[day["Fund"] == f].groupby(by)["Weight"].sum()
+            bw = bench_map(b, d) if b else pd.Series(dtype=float)
+            keys = fw.index.union(bw.index)
+            for k in keys:
+                a = float(fw.get(k, 0.0))
+                c = float(bw.get(k, 0.0))
+                e = acc.setdefault(k, [0.0, 0.0])
+                e[0] += a
+                e[1] += c
+        n = len(present)
+        for k, (a, c) in acc.items():
+            rows.append({"Date": d, "key": k, "fund_wt": a / n,
+                         "bench_wt": c / n, "active_pp": (a - c) / n})
+    out = pd.DataFrame(rows)
+    return out.sort_values(["Date", "key"]).reset_index(drop=True) \
+        if not out.empty else pd.DataFrame(columns=cols)
