@@ -291,8 +291,6 @@ NAV_DF, NAV_STATUS = _navmaster()
 INTEG = E.index_integrity(df_raw)
 SCRAMBLED = (INTEG[INTEG["scrambled"]] if not INTEG.empty else INTEG)
 
-SLEEVE = E.equity_sleeve(df_raw)
-SLEEVE_LUT = SLEEVE.set_index("Fund").to_dict("index") if not SLEEVE.empty else {}
 
 FUND_DATES = sorted(df_raw[~df_raw["is_index"]]["Date"].unique())
 LATEST, FIRST = FUND_DATES[-1], FUND_DATES[0]
@@ -604,6 +602,15 @@ with st.sidebar:
                f"{pd.Timestamp(IN_RANGE[-1]).strftime('%b %Y')}"
                + ("" if _full else " · filtered"))
 
+    st.caption("Everything derived on every page follows this range: "
+               "positions, active weights, active share, attribution, "
+               "stock-months, turnover, buying and selling, the tilt "
+               "charts and the call list. Three things cannot and are "
+               "labelled **official** wherever they appear: the published "
+               "fund and benchmark returns, which use ICICI's own 1Y, 3Y "
+               "and 5Y windows; AUM and NAV; and index P/E. For two "
+               "periods side by side, see Compare.")
+
     sect("Benchmark")
     use_own = st.toggle("Use each fund's own mandate", value=True)
     if use_own and MANDATE.get(FUND):
@@ -671,8 +678,18 @@ WINKEY = (pd.Timestamp(D_FROM).isoformat(), pd.Timestamp(D_TO).isoformat(),
 
 df_win = _clip(df_raw, D_FROM, D_TO)
 df = _lookthrough(df_win, ETF_MAP, WINKEY) if (LOOK and ETF_MAP) else df_win
+# The same treatment applied to the whole file, for the one panel that has
+# to reach outside the selected window: the two-period comparison.
+df_all = (_lookthrough(df_raw, ETF_MAP, ("all", bool(LOOK)))
+          if (LOOK and ETF_MAP) else df_raw)
 CAPS, FUND_RETS, RISK, SCORE, TRADES, SECR, SIGS = _analytics(
     df, STK_RETS, BENCH, WINKEY)
+
+# Computed on the filtered frame, so "its equity reporting falls to 37%"
+# describes the window on screen rather than a month nobody is looking at.
+SLEEVE = E.equity_sleeve(df)
+SLEEVE_LUT = SLEEVE.set_index("Fund").to_dict("index") if not SLEEVE.empty else {}
+
 
 
 @st.cache_data(show_spinner="Attributing by each fund's own benchmark")
@@ -723,10 +740,10 @@ FAM_OF = {f: i for i, fam in enumerate(FAMS) for f in fam}
 
 
 @st.cache_data(show_spinner=False)
-def _board(_df, _risk, _hits, _sigs, bench, _caps, win):
+def _board(_df, _risk, _hits, _sigs, bench, _caps, win, asof):
     ss = E.signal_strength(_df, bench, _caps)
     b = ss.merge(_risk, on="Fund", how="outer").merge(_hits, on="Fund", how="outer")
-    asown = E.active_share_own(_df, MANDATE, bench, LATEST)
+    asown = E.active_share_own(_df, MANDATE, bench, asof)
     b = b.drop(columns=["active_share"], errors="ignore").merge(
         asown, on="Fund", how="left")
     la = E.last_action(_sigs)
@@ -747,7 +764,7 @@ def _board(_df, _risk, _hits, _sigs, bench, _caps, win):
     return b
 
 
-BOARD = _board(df, RISK, HITS, SIGS, BENCH, CAPS, WINKEY)
+BOARD = _board(df, RISK, HITS, SIGS, BENCH, CAPS, WINKEY, DATE)
 RIBBON = _ribbon(df, STK_RETS, MANDATE, BENCH, WINKEY)
 
 
@@ -1420,6 +1437,278 @@ def tilt_block(funds, who, by="Sector", key="tilt", top=16, nlines=5):
         </div>""", unsafe_allow_html=True)
 
 
+def portfolio_block(fund, bench, date, chg=None, key="pf"):
+    """The whole book, in one place, with the ETF split made visible.
+
+    These funds cannot hold their own promoter group directly, so the
+    exposure arrives inside a banking ETF instead. Collapsing that into one
+    weight is right for every calculation and wrong for a conversation: a
+    position somebody chose and a slice that came along inside a wrapper
+    are different facts, and one of them is not a view at all.
+    """
+    pos = E.positions(df, fund, date, bench, CAPS)
+    if pos.empty:
+        st.caption("No holdings reported for this book at this snapshot.")
+        return
+
+    book = df[~df["is_index"] & (df["Fund"] == fund) & (df["Date"] == date)]
+    via = book.groupby("Company")["via_etf"].sum()
+    pos = pos.copy()
+    pos["via"] = pos["Company"].map(via).fillna(0.0)
+    pos["direct"] = (pos["fund_wt"] - pos["via"]).clip(lower=0.0)
+    pos["chg"] = [(chg or {}).get(c, np.nan) for c in pos["Company"]]
+    held = pos[pos["fund_wt"] > 0].sort_values("fund_wt", ascending=False)
+
+    tot = float(held["fund_wt"].sum())
+    top10 = float(held.head(10)["fund_wt"].sum())
+    via_tot = float(held["via"].sum())
+    n_via = int((held["via"] > 0.001).sum())
+
+    k = st.columns(4)
+    kpi(k[0], "Names held", f"{len(held)}", f"summing to {tot:.1f}% of the "
+        f"book", TEXT)
+    kpi(k[1], "Top ten", fmt(100 * top10 / tot if tot else None, "%", 1),
+        "share of the equity book", TEXT)
+    kpi(k[2], "Held through ETFs", fmt(via_tot, "%", 2),
+        f"across {n_via} name{'' if n_via == 1 else 's'}", TEXT)
+    _only = held[(held["via"] > 0.001) & (held["direct"] < 0.001)]
+    kpi(k[3], "ETF only, no direct", f"{len(_only)}",
+        "names reached only through a wrapper",
+        GOLD if len(_only) else TEXT)
+
+    if len(_only):
+        st.markdown(f"""<div class="note">
+        <b>{len(_only)} name{"" if len(_only) == 1 else "s"} in this book
+        {"is" if len(_only) == 1 else "are"} held entirely through ETFs,
+        with no direct position at all: {", ".join(_only["Company"].head(4))}
+        {"and others" if len(_only) > 4 else ""}.</b> That is usually a
+        constraint rather than a preference. An insurer's unit-linked funds
+        cannot hold their own promoter group, so the exposure comes in
+        inside a banking ETF, at whatever weight the index implies rather
+        than at a weight anybody chose. Worth knowing before you read the
+        active weight on those rows as a decision.
+        </div>""", unsafe_allow_html=True)
+
+    q = st.text_input("Find a name or a sector", key=f"{key}_q",
+                      placeholder="Start typing, for example HDFC, or Bank",
+                      help="Filters the table below. Leave it empty to see "
+                           "the whole book.")
+    view = held
+    if q:
+        ql = q.strip().lower()
+        view = held[held["Company"].str.lower().str.contains(ql, na=False)
+                    | held["Sector"].str.lower().str.contains(ql, na=False)]
+        st.caption(f"{len(view)} of {len(held)} names match.")
+
+    show = view[["Company", "Sector", "Cap", "direct", "via", "fund_wt",
+                 "bench_wt", "active_wt", "chg", "Status"]].copy()
+    show.columns = ["Company", "Sector", "Cap", "Direct (%)", "Via ETF (%)",
+                    "Total (%)", "Index (%)", "Active (pp)",
+                    "Bought/sold (bps)", "Stance"]
+    hit = table_pick(show, "Company", height=460, key=f"{key}_tbl",
+                     column_config={
+                         "Direct (%)": st.column_config.NumberColumn(
+                             format="%.2f",
+                             help="Bought as a share, by this manager."),
+                         "Via ETF (%)": st.column_config.NumberColumn(
+                             format="%.2f",
+                             help="Arrived inside an ETF the book holds. "
+                                  "Switch off the ETF look-through in the "
+                                  "sidebar and this column goes to zero, "
+                                  "with the ETF showing as its own line."),
+                         "Total (%)": st.column_config.NumberColumn(
+                             format="%.2f",
+                             help="Direct plus ETF. This is the economic "
+                                  "exposure, and what every calculation in "
+                                  "this app uses."),
+                         "Index (%)": st.column_config.NumberColumn(
+                             format="%.2f"),
+                         "Active (pp)": st.column_config.NumberColumn(
+                             format="%+.2f"),
+                         "Bought/sold (bps)": st.column_config.NumberColumn(
+                             format="%+,.0f",
+                             help=f"Weight now minus weight at the first "
+                                  f"snapshot in range, over {WIN}.")})
+    if hit:
+        goto("Stock", hit)
+    st.download_button(
+        "Download the whole book as CSV",
+        held[["Company", "Sector", "Cap", "direct", "via", "fund_wt",
+              "bench_wt", "active_wt"]].to_csv(index=False).encode(),
+        file_name=f"{fund.replace(' ', '_')}_{pd.Timestamp(date):%Y_%m}.csv",
+        mime="text/csv", key=f"{key}_dl")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        sec = (held.groupby("Sector")
+                   .agg(w=("fund_wt", "sum"), n=("Company", "nunique"))
+                   .sort_values("w", ascending=False).head(14)
+                   .sort_values("w"))
+        f1 = go.Figure(go.Bar(
+            x=sec["w"], y=sec.index, orientation="h", marker_color=GOLD_DIM,
+            customdata=sec["n"],
+            hovertemplate="%{y}<br>%{x:.2f}% across %{customdata} "
+                          "names<extra></extra>"))
+        f1.update_layout(title="What the book is made of, by sector",
+                         xaxis_title="% of portfolio")
+        h1 = chart_pick(f1, key=f"{key}_sec", axis="y",
+                        height=max(300, 24 * len(sec)), legend=False,
+                        source=SRC_HOLDINGS)
+        if h1:
+            goto("Sector", h1)
+    with c2:
+        cap = (held.groupby("Cap")
+                   .agg(w=("fund_wt", "sum"), n=("Company", "nunique"))
+                   .sort_values("w"))
+        f2 = go.Figure(go.Bar(
+            x=cap["w"], y=cap.index, orientation="h", marker_color=NEUTRAL,
+            customdata=cap["n"],
+            hovertemplate="%{y}<br>%{x:.2f}% across %{customdata} "
+                          "names<extra></extra>"))
+        f2.update_layout(title="And by size of company",
+                         xaxis_title="% of portfolio")
+        chart(f2, max(300, 24 * len(sec)), legend=False, source=SRC_HOLDINGS)
+        st.caption("Large, mid and small are read from index membership at "
+                   "the latest published lists, not from a market-cap "
+                   "cutoff.")
+
+
+@st.cache_data(show_spinner="Reading the full history")
+def _full_rets(_draw, _sr, bench, look):
+    """Fund period returns over the whole file, not the filtered window.
+
+    Everything else on this page deliberately obeys the sidebar filter.
+    This one cannot: comparing two windows means reaching outside whichever
+    one is currently selected.
+    """
+    return E.fund_period_returns(_draw, _sr, bench)
+
+
+def _window_stats(frets, idx_rets, name, kind, d0, d1):
+    """Compounded return and the shape of it, inside one window."""
+    d0, d1 = pd.Timestamp(d0), pd.Timestamp(d1)
+    if kind == "Fund":
+        sub = frets[(frets["Fund"] == name)
+                    & (frets["d0"] >= d0) & (frets["d1"] <= d1)]
+        vals = sub.dropna(subset=["fund_ret"]).sort_values("d0")
+        rets = list(vals["fund_ret"])
+        dates = [vals["d0"].iloc[0]] + list(vals["d1"]) if len(vals) else []
+    else:
+        per = idx_rets.get(name, {})
+        use = sorted(p for p in per if p[0] >= d0 and p[1] <= d1)
+        rets = [per[p] for p in use]
+        dates = ([use[0][0]] + [p[1] for p in use]) if use else []
+    if len(rets) < 1:
+        return None
+
+    curve, v = [100.0], 100.0
+    for r in rets:
+        v *= (1 + r / 100.0)
+        curve.append(v)
+    arr = np.array(rets, dtype=float)
+    return {"months": len(rets), "total": v - 100.0,
+            "best": float(arr.max()), "worst": float(arr.min()),
+            "vol": float(arr.std(ddof=1) * np.sqrt(12)) if len(arr) > 1
+            else np.nan,
+            "dates": dates, "curve": curve}
+
+
+def two_window_block():
+    """The same thing, over two periods you choose, side by side."""
+    sect("Compare two periods", "der")
+    lede("The sidebar filter drives every other number in this app, which "
+         "means it can only ever show one window at a time. This panel is "
+         "the exception, and the only one: pick two windows and read them "
+         "against each other. Nothing here is affected by the sidebar.")
+
+    opts = ([f"Fund · {f}" for f in ALL_FUNDS]
+            + [f"Index · {b}" for b in BENCH_ALL])
+    dflt = f"Fund · {FUND}" if f"Fund · {FUND}" in opts else opts[0]
+    pick = st.selectbox("What to compare", opts, index=opts.index(dflt),
+                        key="tw_what")
+    kind, name = pick.split(" · ", 1)
+
+    lo, hi = pd.Timestamp(FIRST).date(), pd.Timestamp(LATEST).date()
+    mid = (pd.Timestamp(FIRST)
+           + (pd.Timestamp(LATEST) - pd.Timestamp(FIRST)) / 2).date()
+    c1, c2 = st.columns(2)
+    with c1:
+        a = st.date_input("First period", value=(lo, mid), min_value=lo,
+                          max_value=hi, key="tw_a")
+    with c2:
+        b = st.date_input("Second period", value=(mid, hi), min_value=lo,
+                          max_value=hi, key="tw_b")
+    if not (isinstance(a, (tuple, list)) and len(a) == 2
+            and isinstance(b, (tuple, list)) and len(b) == 2):
+        st.caption("Pick a start and an end for both periods.")
+        return
+
+    frets = _full_rets(df_all, STK_RETS, BENCH, bool(LOOK and ETF_MAP))
+    sa = _window_stats(frets, IDX_RETS, name, kind, a[0], a[1])
+    sb = _window_stats(frets, IDX_RETS, name, kind, b[0], b[1])
+    if sa is None or sb is None:
+        st.warning("One of those periods holds no complete month for "
+                   f"{name}. Widen it, or pick something with a longer "
+                   "history.")
+        return
+
+    la = f"{pd.Timestamp(a[0]):%b %Y} to {pd.Timestamp(a[1]):%b %Y}"
+    lb = f"{pd.Timestamp(b[0]):%b %Y} to {pd.Timestamp(b[1]):%b %Y}"
+
+    k = st.columns(4)
+    kpi(k[0], "First period", fmt(sa["total"], "%", 1, True),
+        f"{la} &middot; {sa['months']} months")
+    kpi(k[1], "Second period", fmt(sb["total"], "%", 1, True),
+        f"{lb} &middot; {sb['months']} months")
+    kpi(k[2], "Difference", fmt(sb["total"] - sa["total"], " pp", 1, True),
+        "second minus first")
+    _vd = sb["vol"] - sa["vol"] if (sa["vol"] == sa["vol"]
+                                    and sb["vol"] == sb["vol"]) else np.nan
+    kpi(k[3], "Volatility change", fmt(_vd, " pp", 1, True),
+        "annualised, second minus first", TEXT)
+
+    fig = go.Figure()
+    for st_, lab, col in ((sa, la, GOLD), (sb, lb, NEUTRAL)):
+        fig.add_trace(go.Scatter(
+            x=list(range(len(st_["curve"]))), y=st_["curve"], mode="lines",
+            name=lab, line=dict(color=col, width=2.4,
+                                dash=None if col == GOLD else "dot"),
+            customdata=[pd.Timestamp(d).strftime("%b %Y")
+                        for d in st_["dates"]],
+            hovertemplate="month %{x}<br>%{customdata}<br>"
+                          "₹%{y:.2f}<extra>" + lab + "</extra>"))
+    fig.update_layout(
+        title=f"₹100 in {name}, each period rebased to its own start",
+        xaxis_title="months into the period", yaxis_title="₹",
+        hovermode="x unified")
+    chart(fig, 360, source=SRC_DERIVED)
+    st.caption("Both lines start at 100 on their own first month, so the "
+               "shape is comparable even where the periods differ in "
+               "length. The month counts above are the honest caveat: a "
+               "total over nine months is not a total over fifteen.")
+
+    tbl = pd.DataFrame([
+        {"Period": la, "Months": sa["months"], "Total (%)": sa["total"],
+         "Best month (%)": sa["best"], "Worst month (%)": sa["worst"],
+         "Volatility (% p.a.)": sa["vol"],
+         "Value of ₹100": sa["curve"][-1]},
+        {"Period": lb, "Months": sb["months"], "Total (%)": sb["total"],
+         "Best month (%)": sb["best"], "Worst month (%)": sb["worst"],
+         "Volatility (% p.a.)": sb["vol"],
+         "Value of ₹100": sb["curve"][-1]}])
+    table(tbl, column_config={
+        "Months": st.column_config.NumberColumn(format="%d"),
+        "Total (%)": st.column_config.NumberColumn(format="%+.2f"),
+        "Best month (%)": st.column_config.NumberColumn(format="%+.2f"),
+        "Worst month (%)": st.column_config.NumberColumn(
+            format="%+.2f",
+            help="A broker gets asked about the drawdown more often than "
+                 "about the average."),
+        "Volatility (% p.a.)": st.column_config.NumberColumn(format="%.2f"),
+        "Value of ₹100": st.column_config.NumberColumn(format="%.2f")})
+    st.markdown("<div class='csrule'></div>", unsafe_allow_html=True)
+
+
 def compare_block(pos, company=None, sector=None, focus=None,
                   chart_key="cmp"):
     """Who is in it, who is trading it, and what each of them has made.
@@ -2008,22 +2297,39 @@ elif KIND == "Manager":
                         "the benchmark", TEXT)
             sc_f = SCORE[SCORE["Fund"] == CS_F]
             if not sc_f.empty:
+                # One row per name, not per name per month. Ranking the raw
+                # scorecard put the same stock in the table three times for
+                # three good months, which reads as a bug and buries four
+                # other names that should have been on the list.
+                _agg = (sc_f.groupby(["Company", "Sector"], as_index=False)
+                            .agg(months=("contrib_bps", "size"),
+                                 avg_active=("active_wt", "mean"),
+                                 bps=("contrib_bps", "sum")))
                 g1, g2 = st.columns(2)
-                best = sc_f.nlargest(6, "contrib_bps")[
-                    ["Company", "Sector", "active_wt", "contrib_bps"]]
-                worst = sc_f.nsmallest(6, "contrib_bps")[
-                    ["Company", "Sector", "active_wt", "contrib_bps"]]
-                for col, d_, ttl in ((g1, best, "His six best calls"),
-                                     (g2, worst, "His six worst calls")):
+                for col, d_, ttl in (
+                        (g1, _agg.nlargest(6, "bps"),
+                         f"His six best calls over {WIN}"),
+                        (g2, _agg.nsmallest(6, "bps"),
+                         f"His six worst calls over {WIN}")):
                     with col:
                         st.caption(ttl)
-                        d_ = d_.copy()
-                        d_.columns = ["Company", "Sector", "Active (pp)",
-                                      "Contribution (bps)"]
+                        d_ = d_[["Company", "Sector", "avg_active", "months",
+                                 "bps"]].copy()
+                        d_.columns = ["Company", "Sector", "Avg active (pp)",
+                                      "Months", "Worth (bps)"]
                         table(d_, column_config={
-                            "Company": st.column_config.TextColumn(width=160),
-                            "Active (pp)": st.column_config.NumberColumn(format="%+.2f"),
-                            "Contribution (bps)": st.column_config.NumberColumn(
+                            "Company": st.column_config.TextColumn(width=150),
+                            "Avg active (pp)": st.column_config.NumberColumn(
+                                format="%+.2f",
+                                help="Averaged over the months he held the "
+                                     "position, against his own benchmark."),
+                            "Months": st.column_config.NumberColumn(
+                                format="%d",
+                                help="How many months this name was scored. "
+                                     "The total below is summed over them, "
+                                     "so a small edge held all year can "
+                                     "outrank one big month."),
+                            "Worth (bps)": st.column_config.NumberColumn(
                                 format="%+.0f")})
 
     # ── 3. Where he is positioned ───────────────────────────────────────
@@ -2790,7 +3096,7 @@ elif VIEW == "Fund Profile":
         nper = hist["Date"].nunique()
         held = hist.groupby("Company")["Date"].nunique()
         always = sorted(held[held >= max(3, int(0.8 * nper))].index)
-        bw = E.bench_weights(df, BENCH, LATEST)
+        bw = E.bench_weights(df, BENCH, DATE)
         never = sorted(set(bw[bw > 0.15].index) - set(held.index))
 
         sect("What he always owns", "der")
@@ -3062,6 +3368,8 @@ elif VIEW == "Fund Profile":
 #  3  COMPARE
 # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Compare":
+    two_window_block()
+
     sect("Chart anything against anything", "der")
     lede("Pick any mix of funds and indices and read them on one axis. "
          "Every line is the value of \u20b9100 invested at the start of the "
@@ -3678,7 +3986,7 @@ elif VIEW == "Call List":
 
     st.download_button("Download call list (CSV)", cl.to_csv(index=False),
                        file_name=f"pl_call_list_"
-                                 f"{pd.Timestamp(LATEST).strftime('%Y_%m')}.csv",
+                                 f"{pd.Timestamp(DATE).strftime('%Y_%m')}.csv",
                        mime="text/csv")
 
     sect("Expand a fund for its full signal table")
@@ -3800,7 +4108,7 @@ elif VIEW == "Stock Ownership":
                             format="%+.2f",
                             help="Fund minus benchmark. This is the bet.")})
             src(f"{SRC_HOLDINGS}; {SRC_DERIVED}. Latest snapshot "
-                f"{pd.Timestamp(LATEST).strftime('%d %b %Y')}.")
+                f"{pd.Timestamp(DATE).strftime('%d %b %Y')}.")
 
     # ── The half of the universe nobody owns ────────────────────────────
     elif SV == "Owned by nobody":
@@ -3810,7 +4118,7 @@ elif VIEW == "Stock Ownership":
             lede("Every index name is held by at least one fund.")
         else:
             _uni = UO.shape[0] + df[(~df["is_index"])
-                                    & (df["Date"] == LATEST)]["Company"].nunique()
+                                    & (df["Date"] == DATE)]["Company"].nunique()
             lede(f"<b>{len(UO)} of roughly {_uni} index names are owned by "
                  f"not one of the {len(ALL_FUNDS)} funds.</b> A screen that "
                  "only lists what somebody already holds hides half the "
@@ -3850,7 +4158,7 @@ elif VIEW == "Stock Ownership":
                            f"heaviest first.")
             src(f"{SRC_HOLDINGS}; {SRC_DERIVED}. Universe is the union of "
                 f"every index constituent list in the file, at "
-                f"{pd.Timestamp(LATEST).strftime('%d %b %Y')}.")
+                f"{pd.Timestamp(DATE).strftime('%d %b %Y')}.")
 
     else:
         sect("Who owns what")
@@ -4644,7 +4952,6 @@ elif KIND == "Fund":
     tilt_block([FV], FV, by="Company", key=f"fstkT_{abs(hash(FV)) % 9973}",
                top=18)
 
-    deeper("The long detail")
     # What he has done with each position over the window, so the holdings
     # table reads as a direction of travel and not only a snapshot. A name
     # at 2% that was 0.5% is a different conversation from one that was 4%.
@@ -4664,6 +4971,14 @@ elif KIND == "Fund":
                  f"in basis points. Covers {WIN}. Positive means he has "
                  f"been building the position over the window.")
 
+
+    qhead(4, "What is actually in the book?",
+          "Every holding, searchable, with the part he bought directly "
+          "separated from the part that arrived inside an ETF. Click any "
+          "row to open that name.")
+    portfolio_block(FV, _bn, DATE, chg=_chg_f, key=f"pf_{abs(hash(FV)) % 9973}")
+
+    deeper("The long detail")
     with st.expander("His biggest active positions", expanded=False):
         _pos = E.positions(df, FV, DATE, _bn, CAPS)
         if not _pos.empty:
@@ -4711,27 +5026,6 @@ elif KIND == "Fund":
         else:
             st.caption("Only one snapshot in range, so there is no "
                        "month-on-month change to show.")
-
-    with st.expander("The whole book", expanded=False):
-        _pos2 = E.positions(df, FV, DATE, _bn, CAPS)
-        if not _pos2.empty:
-            _w = _pos2[_pos2["fund_wt"] > 0][
-                ["Company", "Sector", "Cap", "fund_wt", "bench_wt",
-                 "active_wt"]].sort_values("fund_wt", ascending=False).copy()
-            _w["chg"] = [_chg_f.get(c, 0.0) for c in _w["Company"]]
-            _w.columns = ["Company", "Sector", "Cap", "Fund (%)",
-                          "Index (%)", "Active (pp)", "Bought/sold (bps)"]
-            table(_w, height=440, column_config={
-                "Fund (%)": st.column_config.NumberColumn(format="%.2f"),
-                "Index (%)": st.column_config.NumberColumn(format="%.2f"),
-                "Active (pp)": st.column_config.NumberColumn(format="%+.2f"),
-                "Bought/sold (bps)": st.column_config.NumberColumn(
-                    format="%+,.0f", help=_CHG_HELP)})
-            st.download_button(
-                "Download this book as CSV",
-                _w.to_csv(index=False).encode(),
-                file_name=f"{FV.replace(' ', '_')}_{DATE:%Y_%m}.csv",
-                mime="text/csv", key=_wkey("dl"))
 
     deeper("Go deeper on this book")
     _pos_d = E.positions(df, FV, DATE, _bn, CAPS)
@@ -4859,15 +5153,53 @@ elif KIND == "Stock":
            "No book carries a position, and no benchmark in range carries "
            "it either."))
     dumbbell(_hold, SKEY, "stk_db")
+
+    # How much of each book's position the manager actually bought, and how
+    # much arrived inside an ETF. For a name an insurer may not hold
+    # directly, the whole position can be the second kind, and reading that
+    # active weight as a decision would be wrong.
+    _bk = df[~df["is_index"] & (df["Company"] == SKEY)
+             & (df["Date"] == DATE)]
+    _viamap = _bk.groupby("Fund")["via_etf"].sum()
     if not _hold.empty:
-        _t = _hold[["Fund", "Manager", "Benchmark", "fund_wt", "bench_wt",
-                    "active_pp", "stance"]].copy()
-        _t.columns = ["Fund", "Manager", "Benchmark", "Holds (%)",
-                      "Index (%)", "Active (pp)", "Stance"]
+        _hold = _hold.copy()
+        _hold["via"] = _hold["Fund"].map(_viamap).fillna(0.0)
+        _hold["direct"] = (_hold["fund_wt"] - _hold["via"]).clip(lower=0.0)
+        _nd = _hold[(_hold["via"] > 0.001) & (_hold["direct"] < 0.001)]
+        if len(_nd):
+            st.markdown(f"""<div class="note">
+            <b>{len(_nd)} of the {int(_hold['held'].sum())} books holding
+            {SKEY} reach it only through an ETF, with no direct position.</b>
+            An insurer's unit-linked funds cannot hold their own promoter
+            group, so where that applies the exposure arrives inside a
+            banking ETF at whatever weight the index implies, rather than at
+            a weight anybody chose. The active weight on those rows is a
+            licence condition showing through, not a view, and it is the
+            single most useful thing to know before discussing this name
+            with them.
+            </div>""", unsafe_allow_html=True)
+
+    if not _hold.empty:
+        _t = _hold[["Fund", "Manager", "Benchmark", "direct", "via",
+                    "fund_wt", "bench_wt", "active_pp", "stance"]].copy()
+        _t.columns = ["Fund", "Manager", "Benchmark", "Direct (%)",
+                      "Via ETF (%)", "Holds (%)", "Index (%)",
+                      "Active (pp)", "Stance"]
         _h = table_pick(_t, "Fund", height=min(420, 60 + 36 * len(_t)),
                         column_config={
+                            "Direct (%)": st.column_config.NumberColumn(
+                                format="%.2f",
+                                help="Bought as a share by this manager."),
+                            "Via ETF (%)": st.column_config.NumberColumn(
+                                format="%.2f",
+                                help="Arrived inside an ETF the book holds, "
+                                     "at whatever weight that index "
+                                     "implies."),
                             "Holds (%)": st.column_config.NumberColumn(
-                                format="%.2f"),
+                                format="%.2f",
+                                help="Direct plus ETF: the economic "
+                                     "exposure, and what every calculation "
+                                     "here uses."),
                             "Index (%)": st.column_config.NumberColumn(
                                 format="%.2f"),
                             "Active (pp)": st.column_config.NumberColumn(
