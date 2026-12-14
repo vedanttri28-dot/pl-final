@@ -181,6 +181,13 @@ st.markdown(f"""
       line-height:1.55; }}
   .qa b {{ color:{TEXT}; font-weight:600; }}
 
+  /* The strip that says whose numbers you are looking at. */
+  .scopechip {{ border:1px solid {GOLD_DIM}; border-left:3px solid {GOLD};
+      background:rgba(201,162,39,0.06); border-radius:3px;
+      padding:8px 12px; font-size:.78rem; color:{TEXT};
+      margin:2px 0 12px 0; }}
+  .scopechip b {{ color:{GOLD}; font-weight:600; }}
+
   .deeper {{ font-size:.53rem; letter-spacing:1.6px; color:{MUTED};
       text-transform:uppercase; margin:18px 0 6px 0;
       border-top:1px solid {BORDER}; padding-top:10px; }}
@@ -945,6 +952,32 @@ def chart(fig, height=400, legend=True, source=None):
         src(source)
 
 
+# Five flat steps instead of a smooth ramp. Reading a gradient means
+# comparing a shade against a key; reading five blocks means recognising
+# one of five things, which is what someone scanning a page can actually
+# do. The cut points are fixed in percentage points so the same colour
+# carries the same meaning on every chart.
+BAND_EDGES = [-2.0, -0.5, 0.5, 2.0]
+BAND_COLOURS = ["#8E2B2B", "#4A2222", "#1C1C1C", "#5A4A1E", GOLD]
+BAND_WORDS = ["under by 2 pp+", "under", "at the index", "over",
+              "over by 2 pp+"]
+
+
+def banded_scale(lim):
+    """A stepped plotly colorscale and the labels for its colour bar."""
+    edges = [-lim] + [e for e in BAND_EDGES if -lim < e < lim] + [lim]
+    scale, labels = [], []
+    for i in range(len(edges) - 1):
+        lo = (edges[i] + lim) / (2 * lim)
+        hi = (edges[i + 1] + lim) / (2 * lim)
+        colour = BAND_COLOURS[min(i, len(BAND_COLOURS) - 1)]
+        scale.append([lo, colour])
+        scale.append([hi, colour])
+        mid = (edges[i] + edges[i + 1]) / 2
+        labels.append((mid, BAND_WORDS[min(i, len(BAND_WORDS) - 1)]))
+    return scale, labels
+
+
 def chart_pick(fig, key, axis="y", height=400, legend=True, source=None):
     """A chart you can click through. Returns the label clicked, or None.
 
@@ -1390,20 +1423,28 @@ def conviction_block(company=None, sector=None, focus=None, key="conv"):
     piv = piv.reindex(piv.iloc[:, -1].sort_values().index)
     cols = [pd.Timestamp(c).strftime("%b %y") for c in piv.columns]
 
-    # Symmetric scale, so the zero line is the same colour everywhere and
-    # gold always means above benchmark rather than merely above average.
-    lim = float(np.nanmax(np.abs(piv.values))) or 1.0
+    # Five flat bands rather than a continuous gradient. A smooth ramp
+    # asks the reader to judge a shade against a colour bar; five blocks
+    # ask them to recognise one of five things, and the second is what a
+    # person can do at a glance. The cut points are in percentage points,
+    # not percentiles, so the same colour means the same position in every
+    # chart on every page.
+    lim = max(float(np.nanmax(np.abs(piv.values))) or 1.0, 2.5)
+    scale, labels = banded_scale(lim)
     fig = go.Figure(go.Heatmap(
         z=piv.values, x=cols, y=list(piv.index),
-        colorscale=[[0.0, RED], [0.5, "#1A1A1A"], [1.0, GOLD]],
-        zmid=0, zmin=-lim, zmax=lim,
-        colorbar=dict(title=dict(text="pp", side="right"), thickness=12,
-                      outlinewidth=0, tickfont=dict(size=9)),
+        colorscale=scale, zmin=-lim, zmax=lim,
+        colorbar=dict(thickness=14, outlinewidth=0,
+                      tickfont=dict(size=9), tickmode="array",
+                      tickvals=[v for v, _ in labels],
+                      ticktext=[t for _, t in labels]),
         hovertemplate="%{y}<br>%{x}<br>%{z:+.2f} pp active<extra></extra>"))
     fig.update_layout(title=f"Active weight in {what}, book by book, month "
                             f"by month")
-    st.caption("Gold is overweight, red is underweight. Click a cell to "
-               "open that fund.")
+    st.caption("Five bands, not a gradient: strong gold is more than 2 pp "
+               "overweight, pale gold is a small overweight, grey is "
+               "roughly at the index, and the two reds are the same on the "
+               "other side. Click a cell to open that fund.")
     hit = chart_pick(fig, key=key, axis="y",
                      height=max(340, 22 * len(piv)), legend=False,
                      source=SRC_HOLDINGS)
@@ -1584,6 +1625,337 @@ def _why(r):
     if rel == rel and rel is not None:
         bits.append(f"{rel:+.0f}% vs index 12m")
     return " · ".join(b for b in bits if b and b != "nan")
+
+
+@st.cache_data(show_spinner=False)
+def bench_weights_safe(bench, date):
+    """Benchmark weights, or an empty series when there is no such index."""
+    try:
+        return E.bench_weights(df, bench, date) if bench else pd.Series(
+            dtype=float)
+    except Exception:
+        return pd.Series(dtype=float)
+
+
+def scope_chip(fund=None, manager=None):
+    """Say whose numbers these are, with one click to widen out.
+
+    The drill-down used to drop the manager the moment you opened a sector,
+    and then showed the whole desk's position in it. That is the wrong
+    answer to the question that was asked: clicking Bank from inside his
+    book means "his banks", not "everyone's banks". The context travels
+    down with you now, and this strip is where you let go of it.
+    """
+    if not fund and not manager:
+        return False
+    c1, c2 = st.columns([6, 1.3], vertical_alignment="center")
+    who = fund or manager
+    with c1:
+        st.markdown(
+            f'<div class="scopechip">Showing <b>{who}</b> only. '
+            f"Weights, active positions and our calls below are his, "
+            f"not the whole desk's.</div>", unsafe_allow_html=True)
+    with c2:
+        if st.button("Show whole desk", key=_wkey("widen"),
+                     use_container_width=True,
+                     help="Drops the book from the trail and widens to "
+                          "every fund."):
+            kind, key = st.session_state.route[-1]
+            st.session_state.route = [("Today", None), (kind, key)]
+            st.rerun()
+    return True
+
+
+def rating_colour(r):
+    """Gold for what we like, red for what we do not, grey for no view."""
+    u = str(r).upper()
+    if u in ("BUY", "ACCUMULATE"):
+        return GOLD
+    if u in ("REDUCE", "SELL"):
+        return RED
+    return NEUTRAL
+
+
+def fund_sector_block(fund, sector, bench, date, key="fs"):
+    """One sector, inside one book, with our view on every name in it.
+
+    Three things on one screen: what he holds here, what he is missing
+    that we like, and what we think of each. The bars are the page; the
+    table underneath is for someone who wants to read the numbers off.
+    """
+    funds = df[~df["is_index"]]
+    his = funds[(funds["Fund"] == fund) & (funds["Date"] == date)
+                & (funds["Sector"] == sector)].copy()
+    bw = bench_weights_safe(bench, date)
+
+    # Every name the sector contains, from his book and from his index.
+    in_bench = set()
+    if len(bw):
+        lab = df[df["is_index"] & (df["Fund"] == bench)].dropna(
+            subset=["Sector"])
+        if not lab.empty:
+            d = lab["Date"].max()
+            in_bench = set(lab[(lab["Date"] == d)
+                               & (lab["Sector"] == sector)]["Company"])
+    names = sorted(set(his["Company"]) | in_bench)
+    if not names:
+        st.caption(f"Neither {fund} nor its benchmark holds anything in "
+                   f"{sector}.")
+        return
+
+    held = his.groupby("Company")["Weight"].sum()
+    tick = (funds[funds["Company"].isin(names)]
+            .dropna(subset=["BB code"])
+            .drop_duplicates("Company").set_index("Company")["BB code"])
+    rows = []
+    for c in names:
+        t = tick.get(c)
+        r = {}
+        if not COV.empty and t is not None:
+            hit = COV[COV["ticker"] == t]
+            if len(hit):
+                r = hit.iloc[0].to_dict()
+        w = float(held.get(c, 0.0))
+        b = float(bw.get(c, 0.0)) if len(bw) else np.nan
+        rows.append({
+            "Company": c, "weight": w, "bench": b, "active": w - b,
+            "rating": r.get("rating"), "upside": r.get("upside"),
+            "pe_t": r.get("pe_trailing"), "pe_f": r.get("pe_forward"),
+            "rel12": r.get("rel_12m"), "holds": w > 0.001,
+            "constrained": c in FORCED})
+    t = pd.DataFrame(rows)
+
+    n_hold = int(t["holds"].sum())
+    n_rated = int(t["rating"].notna().sum())
+    miss = t[~t["holds"] & t["rating"].astype(str).str.upper()
+             .isin(["BUY", "ACCUMULATE"]) & ~t["constrained"]]
+    light = t[t["holds"] & (t["active"] < 0)
+              & t["rating"].astype(str).str.upper()
+              .isin(["BUY", "ACCUMULATE"]) & ~t["constrained"]]
+
+    k = st.columns(4)
+    kpi(k[0], f"His {sector} weight", fmt(float(t["weight"].sum()), "%", 2),
+        f"across {n_hold} name{'' if n_hold == 1 else 's'}", TEXT)
+    kpi(k[1], "His benchmark", fmt(float(t["bench"].sum()), "%", 2),
+        bench or MISSING, TEXT)
+    kpi(k[2], "Active", fmt(float(t["active"].sum()), " pp", 2, True),
+        "his weight minus the index")
+    kpi(k[3], "Where we see room", f"{len(miss) + len(light)}",
+        f"{len(miss)} he owns none of, {len(light)} he is light in",
+        GOLD if (len(miss) + len(light)) else TEXT)
+
+    # ── What he holds, coloured by what we think of it ──────────────────
+    h = t[t["holds"]].sort_values("active")
+    if not h.empty:
+        fig = go.Figure(go.Bar(
+            x=h["active"], y=h["Company"], orientation="h",
+            marker_color=[rating_colour(r) for r in h["rating"]],
+            customdata=np.stack([h["weight"], h["bench"],
+                                 h["rating"].fillna("no view"),
+                                 h["upside"].fillna(np.nan)], axis=-1),
+            hovertemplate="%{y}<br>holds %{customdata[0]:.2f}% vs index "
+                          "%{customdata[1]:.2f}%<br>our call: "
+                          "%{customdata[2]}<extra></extra>"))
+        fig.update_layout(
+            title=f"What {fund} holds in {sector}, against its own index",
+            xaxis_title="pp active")
+        st.caption("Gold is a name we rate Buy or Accumulate, red is Reduce "
+                   "or Sell, grey is one we have no published view on. "
+                   "Click a bar to open the name.")
+        hit = chart_pick(fig, key=f"{key}_held", axis="y",
+                         height=max(300, 24 * len(h)), legend=False,
+                         source=f"{SRC_HOLDINGS}; {SRC_COVER}")
+        if hit:
+            goto("Stock", hit)
+
+    # ── What he is missing that we like ─────────────────────────────────
+    gap = pd.concat([miss, light]).sort_values("upside", ascending=False)
+    if not gap.empty:
+        g = gap.head(14).sort_values("upside")
+        fig2 = go.Figure(go.Bar(
+            x=g["upside"], y=g["Company"], orientation="h",
+            marker_color=GOLD,
+            customdata=np.stack([g["weight"], g["bench"],
+                                 g["rating"].fillna(""),
+                                 g["pe_f"].fillna(np.nan)], axis=-1),
+            hovertemplate="%{y}<br>%{customdata[2]} · %{x:+.0f}% upside"
+                          "<br>he holds %{customdata[0]:.2f}% vs index "
+                          "%{customdata[1]:.2f}%<extra></extra>"))
+        fig2.update_layout(
+            title=f"Where we see room for him in {sector}",
+            xaxis_title="our upside to target, %")
+        st.caption("Names we rate positively that he owns none of, or less "
+                   "of than the index. Click a bar to open the name.")
+        hit2 = chart_pick(fig2, key=f"{key}_gap", axis="y",
+                          height=max(260, 24 * len(g)), legend=False,
+                          source=SRC_COVER)
+        if hit2:
+            goto("Stock", hit2)
+    else:
+        st.caption(f"Nothing we rate positively in {sector} that he is "
+                   f"light in. Either he already owns our picks or we have "
+                   f"not published here.")
+
+    with st.expander("The numbers behind those bars", expanded=False):
+        z = t[["Company", "weight", "bench", "active", "rating", "upside",
+               "pe_t", "pe_f", "rel12"]].sort_values("weight",
+                                                     ascending=False)
+        z.columns = ["Company", "He holds (%)", "Index (%)", "Active (pp)",
+                     "Our call", "Upside (%)",
+                     f"P/E FY{E.FY_TRAILING % 100}",
+                     f"P/E FY{E.FY_FORWARD % 100}", "vs index 12m (%)"]
+        pick = table_pick(z, "Company", height=430, key=f"{key}_tbl",
+                          column_config={
+                              "He holds (%)": st.column_config.NumberColumn(
+                                  format="%.2f"),
+                              "Index (%)": st.column_config.NumberColumn(
+                                  format="%.2f"),
+                              "Active (pp)": st.column_config.NumberColumn(
+                                  format="%+.2f"),
+                              "Upside (%)": st.column_config.NumberColumn(
+                                  format="%+.1f"),
+                              f"P/E FY{E.FY_TRAILING % 100}":
+                                  st.column_config.NumberColumn(
+                                      format="%.1f"),
+                              f"P/E FY{E.FY_FORWARD % 100}":
+                                  st.column_config.NumberColumn(
+                                      format="%.1f"),
+                              "vs index 12m (%)":
+                                  st.column_config.NumberColumn(
+                                      format="%+.1f")})
+        if pick:
+            goto("Stock", pick)
+        src(f"{SRC_HOLDINGS}; {SRC_COVER}")
+
+    if int(t["constrained"].sum()):
+        st.caption(f"{int(t['constrained'].sum())} name"
+                   f"{'' if int(t['constrained'].sum()) == 1 else 's'} here "
+                   f"are left out of the room chart: he is not free to act "
+                   f"on them.")
+
+
+def target_sectors_block(fund, bench, date, key="tg"):
+    """Which sectors to take him on, ranked by where we have something to say.
+
+    A sector is worth a call when two things are true at once: he is light
+    in it, and we rate names inside it that he does not own enough of.
+    Either alone is a weak call. He is light in plenty of places where we
+    have no view, and we like plenty of names he already owns.
+    """
+    funds = df[~df["is_index"]]
+    his = funds[(funds["Fund"] == fund) & (funds["Date"] == date)]
+    if his.empty:
+        return
+    bw = bench_weights_safe(bench, date)
+    lab = df[df["is_index"] & (df["Fund"] == bench)].dropna(subset=["Sector"])
+    bsec = pd.Series(dtype=float)
+    if not lab.empty and len(bw):
+        d = lab["Date"].max()
+        m = lab[lab["Date"] == d][["Company", "Sector"]]
+        bsec = (m.set_index("Company").join(bw.rename("w"), how="inner")
+                 .groupby("Sector")["w"].sum())
+
+    tick = (funds.dropna(subset=["BB code"]).drop_duplicates("Company")
+                 .set_index("Company")["BB code"])
+    held = his.groupby("Sector")["Weight"].sum()
+    held_names = set(his["Company"])
+    his_wt = his.groupby("Company")["Weight"].sum()
+
+    rows = []
+    for sec in sorted(set(held.index) | set(bsec.index)):
+        hw = float(held.get(sec, 0.0))
+        b = float(bsec.get(sec, 0.0)) if len(bsec) else np.nan
+        act = hw - b
+
+        # Our positive-rated names in this sector that he is light in.
+        in_sec = set(df[df["Sector"] == sec]["Company"].dropna())
+        n_ideas, best = 0, 0.0
+        if not COV.empty:
+            for c in in_sec:
+                if c in FORCED:
+                    continue
+                t = tick.get(c)
+                if t is None:
+                    continue
+                hit = COV[(COV["ticker"] == t) & COV["is_positive"]]
+                if not len(hit):
+                    continue
+                w = float(his_wt.get(c, 0.0))
+                ibw = float(bw.get(c, 0.0)) if len(bw) else 0.0
+                if c not in held_names or w < ibw:
+                    n_ideas += 1
+                    u = hit.iloc[0].get("upside")
+                    if u == u and u is not None:
+                        best = max(best, float(u))
+        if n_ideas == 0:
+            continue
+        rows.append({"Sector": sec, "his_wt": hw, "bench_wt": b,
+                     "active": act, "ideas": n_ideas, "best_upside": best,
+                     # Light where we have ideas scores highest. An
+                     # overweight sector still scores, just less, because
+                     # a name he lacks is a name he lacks.
+                     "score": n_ideas * (1.0 + max(-act, 0.0))})
+    t = pd.DataFrame(rows)
+    if t.empty:
+        st.caption("No sector where we rate names he is light in.")
+        return
+    t = t.sort_values("score", ascending=False).head(14).sort_values("score")
+
+    fig = go.Figure(go.Bar(
+        x=t["ideas"], y=t["Sector"], orientation="h",
+        marker_color=[GOLD if a < 0 else GOLD_DIM for a in t["active"]],
+        customdata=np.stack([t["his_wt"], t["bench_wt"], t["active"],
+                             t["best_upside"]], axis=-1),
+        hovertemplate="%{y}<br>%{x} names we rate that he is light in"
+                      "<br>he holds %{customdata[0]:.2f}% vs index "
+                      "%{customdata[1]:.2f}% (%{customdata[2]:+.2f} pp)"
+                      "<br>best upside on our list: "
+                      "%{customdata[3]:+.0f}%<extra></extra>"))
+    fig.update_layout(title=f"Sectors to take {fund} on, by how much we "
+                            f"have to say",
+                      xaxis_title="names we rate that he is light in")
+    st.caption("Bright gold means he is underweight the sector as well, "
+               "which is the stronger call. Click a bar to open that "
+               "sector inside his book.")
+    hit = chart_pick(fig, key=f"{key}_bar", axis="y",
+                     height=max(300, 26 * len(t)), legend=False,
+                     source=f"{SRC_HOLDINGS}; {SRC_COVER}")
+    if hit:
+        goto("Sector", hit)
+
+
+def manager_funds_block(manager, books, key="mf"):
+    """His books, side by side, as one picture.
+
+    Clicking a bar opens that book and keeps him in the trail, so the
+    sector and stock pages underneath stay inside the fund rather than
+    widening out to the whole desk.
+    """
+    his = BOARD[BOARD["Fund"].isin(books)].copy()
+    if his.empty:
+        return
+    his["aum"] = his["Fund"].map(R.aum)
+    his = his.sort_values("alpha_1y")
+    fig = go.Figure(go.Bar(
+        x=his["alpha_1y"], y=his["Fund"], orientation="h",
+        marker_color=[GOLD if v >= 0 else RED
+                      for v in his["alpha_1y"].fillna(0.0)],
+        customdata=np.stack([his["bench_name"].fillna(MISSING),
+                             his["active_share"].fillna(np.nan),
+                             his["aum"].fillna(np.nan)], axis=-1),
+        hovertemplate="%{y}<br>%{customdata[0]}<br>"
+                      "%{x:+.2f} pp 1Y excess<br>"
+                      "active share %{customdata[1]:.1f}%"
+                      "<extra></extra>"))
+    fig.update_layout(title=f"Every book {manager} runs, against its own "
+                            f"benchmark", xaxis_title="1Y excess, pp")
+    st.caption("Published returns, each against the index that book is "
+               "actually mandated to. Click a bar to open it.")
+    hit = chart_pick(fig, key=f"{key}_bar", axis="y",
+                     height=max(260, 34 * len(his)), legend=False,
+                     source=SRC_OFFICIAL)
+    if hit:
+        goto("Fund", hit)
 
 
 def coverage_block(fund, bench, date, key="cov"):
@@ -2512,7 +2884,15 @@ elif KIND == "Manager":
 
     st.markdown("<div class='csrule'></div>", unsafe_allow_html=True)
 
-    qhead(1, f"Which sectors does {CS_M} back, and how has that moved?",
+    if len(hb) > 1:
+        qhead(1, f"What does {CS_M} run?",
+              f"{len(hb)} books, each measured against its own index. "
+              f"Opening one from here keeps him in the trail, so the "
+              f"sectors and names underneath stay inside that book.")
+        manager_funds_block(CS_M, hb, key=f"mf_{abs(hash(CS_M)) % 9973}")
+
+    qhead(2 if len(hb) > 1 else 1,
+          f"Which sectors does {CS_M} back, and how has that moved?",
           (f"Across all {len(hb)} of his books, each counting once so the "
            f"largest does not speak for the rest. The bar is where he "
            f"stands today, the lines are how he got there."
@@ -2522,13 +2902,15 @@ elif KIND == "Manager":
            "differently from one he has been quietly unwinding."))
     tilt_block(hb, CS_M, by="Sector", key=f"msecT_{abs(hash(CS_M)) % 9973}")
 
-    qhead(2, f"Which names does {CS_M} back, and how has that moved?",
+    qhead(3 if len(hb) > 1 else 2,
+          f"Which names does {CS_M} back, and how has that moved?",
           "The same pair, one level down. Click any bar to open that name "
           "and see who else on the street is in it.")
     tilt_block(hb, CS_M, by="Company", key=f"mstkT_{abs(hash(CS_M)) % 9973}",
                top=18)
 
-    qhead(3, f"So what can we actually tell him about {CS_F}?",
+    qhead(4 if len(hb) > 1 else 3,
+          f"So what can we actually tell him about {CS_F}?",
           "Our own published rating and target on every name in this book, "
           "crossed with how he is already positioned.")
     coverage_block(CS_F, bname, DATE, key=f"cvm_{abs(hash(CS_F)) % 9973}")
@@ -5400,6 +5782,12 @@ elif KIND == "Fund":
           f"with us.")
     coverage_block(FV, _bn, DATE, key=f"cv_{abs(hash(FV)) % 9973}")
 
+    qhead(6, "Which sectors should we take him on?",
+          "Where he is light and we have names to put in front of him. "
+          "Clicking a bar opens that sector inside his book, not across "
+          "the desk.")
+    target_sectors_block(FV, _bn, DATE, key=f"tg_{abs(hash(FV)) % 9973}")
+
     deeper("The long detail")
     with st.expander("His biggest active positions", expanded=False):
         _pos = E.positions(df, FV, DATE, _bn, CAPS)
@@ -5839,8 +6227,9 @@ elif KIND == "Sector":
     if len(_rot) >= 2:
         _drift = float(_rot["desk_wt"].iloc[-1] - _rot["desk_wt"].iloc[0])
 
+    _sfoc = _trail("Fund")
     _al = E.SECTOR_ALIASES.get(SEC, [])
-    ehead("Sector", SEC,
+    ehead("Sector", SEC + (f"  ·  inside {_sfoc}" if _sfoc else ""),
           f"{_m.get('n_names_held', 0)} of {_m.get('n_names', 0)} names in "
           f"this sector are held &nbsp;·&nbsp; "
           f"{_m.get('index') or 'no matching sector index'}"
@@ -5877,6 +6266,14 @@ elif KIND == "Sector":
     kpi(_k[2], "Active", fmt(_act, " pp", 2, True), "desk minus benchmark")
     kpi(_k[3], "Drift over window", fmt(_drift, " pp", 2, True),
         f"{N_SNAPS} months")
+
+    if _sfoc:
+        scope_chip(fund=_sfoc)
+        fund_sector_block(_sfoc, SEC, MANDATE.get(_sfoc) or BENCH, DATE,
+                          key=f"fs_{abs(hash(_sfoc + SEC)) % 9973}")
+        deeper(f"The whole desk in {SEC}")
+        st.caption("Everything below widens out to all the books, for "
+                   "context on where he sits against his peers.")
 
     _focus = _trail("Fund")
     _sc, _nsc = E.sector_curve(SECR, SEC)
