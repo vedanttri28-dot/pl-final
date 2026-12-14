@@ -1,0 +1,64 @@
+{
+ "pdf": "IndiaStrategy-19-11-26-PL (1).pdf",
+ "pages": {
+  "Automobiles": [
+   34,
+   45,
+   52
+  ],
+  "Banks": [
+   31,
+   32,
+   34,
+   45,
+   55
+  ],
+  "Cement and Metals": [
+   4,
+   18,
+   31,
+   32,
+   36,
+   41
+  ],
+  "Capital Goods & Engineering": [
+   15,
+   18,
+   24,
+   31,
+   32,
+   35
+  ],
+  "Consumer": [
+   16,
+   25,
+   31,
+   32,
+   37,
+   38
+  ],
+  "Healthcare": [
+   17,
+   24,
+   39
+  ],
+  "IT": [
+   17
+  ],
+  "Diversified Financials": [],
+  "Oil & Gas": [
+   31,
+   32,
+   41,
+   89
+  ],
+  "Telecom": [
+   31,
+   32,
+   43
+  ],
+  "Others": [
+   17
+  ]
+ }
+}

@@ -1,18 +1,233 @@
-# PL Alpha Radar
+# PL Capital · ICICI Pru Fund-Manager Radar
 
-Institutional sales dashboard built on 15 months of mutual fund holdings.
-
-Shows, for each fund manager, what they bought and sold month by month and how
-far each position sits from the benchmark index, so a sales desk can see who to
-call and what to pitch.
+Institutional sales dashboard on ICICI Pru Life fund holdings: who to call,
+why, what to pitch, and how each manager is doing against his own benchmark.
 
 ## Run it locally
 
     pip install -r requirements.txt
     streamlit run app.py
 
+## Pages
+
+1. **Command Centre**: KPI cards, top-3 clickable "Who to Call" cards, a sector-filtered treemap you can click through, and flow momentum by manager
+2. **Manager X-Ray**: PITCH/WARN pills vs PL ratings, sector tilts, cap donut, hit-or-miss trades, value of ₹100
+3. **Stock Deep-Dive**: valuation cards, stock vs sector index vs benchmark (rebased to 100), active weight per fund, recent momentum
+4. **Valuation Matrix**: PL coverage with PE coloured against the sector median
+5. **Data**: append a month, edit or delete rows, export raw layers
+
+The sidebar timeline, flow lens and benchmark override drive every page.
+
 ## Files
 
-- `app.py` - the dashboard
-- `icici_data.csv` - holdings data, must sit next to app.py
-- `requirements.txt` - what the server needs to install
+- `app.py`: page layout only (5 pages + sidebar controls)
+- `ui/theme.py`: all CSS (glass cards, no Streamlit boxes) and the Plotly look
+- `ui/components.py`: HTML blocks and unit formatters
+- `datastore.py`: Data-tab saves: local backup in `backups/`, plus a GitHub commit of `icici_data.csv` when `GITHUB_TOKEN` is in secrets
+- `data.py`: assembles engine output; trades net of price drift; valuations
+- `signals.py`: call ranking, pitch sentences, PL-research gaps
+- `engine.py`: tested math (cleaning, ETF look-through, implied returns, cap buckets)
+- `refdata.py`: AUM, fund mandates, index valuations
+- `icici_data.csv`: holdings + benchmark constituents
+- `pl_coverage.csv`: PL research (rating, TP, PE, PB, EV/EBITDA); `valuation_data.csv` overrides it if present
+- `.streamlit/config.toml`: dark theme
+- `app_legacy.py`: the previous app, archived
+
+## Navigation, links and the web (Dec 2026)
+
+- **URL routing.** Every view is in the URL: `?page=<command|xray|deepdive|compare|valuation|data>&entity=<stock|sector|manager|fund>&id=<value>`.
+  The browser's Back/Forward buttons move between views, and any view can be bookmarked or pasted.
+  Stock ids are BB codes without " IN" (e.g. `HDFCB`). An unknown id falls back to a default instead of erroring.
+- **Linked views.** Fund and manager pills on a stock open the X-Ray. Holdings, ideas and trades on the X-Ray open the stock, and sector bars open the Sector view. On the treemap, clicking a sector zooms in and clicking a stock opens it.
+- **Skill matrix** (Command Centre and X-Ray): active share vs excess return over the selected window.
+  The vertical split is the median active share of this fund house. Returns are estimated from holdings, before fees and cash.
+- **webdata.py:** everything that uses the internet. Each call has a timeout and a try/except, and TLS is always verified.
+  - Logos come from Google or DuckDuckGo favicons. The company websites are listed in `assets/logo_domains.csv` (add rows to cover more names), and the logos are cached in `assets/logos/`.
+  - The NIFTY 50 quote comes from `yfinance`, or from Yahoo's chart endpoint if yfinance isn't installed.
+  - The news feeds are listed in `assets/feeds.json` and managed on the Data page.
+
+## Explorer (the linked hub) and Compare
+
+- **Explorer** (`?page=explore&fm=…&fund=…&sector=…&stock=…`) has four linked, clickable tables: Managers, Funds, Sectors and Stocks.
+  - Clicking a row narrows the other three to what's connected; clicking it again clears it.
+  - Columns are colour-coded: ▲ green = buying, beating or PL buy; ▼ red = selling, lagging or PL sell.
+  - Above the tables: a verdict card (return, vs benchmark, net buying, the call) with a ₹100 chart, and a flow diagram (manager → fund → sector → stock, band width = weight, colour = buying or selling).
+- **Compare** puts two managers, funds, sectors or stocks side by side on one shared ₹100 scale.
+- **Layout rules:**
+  - Every row of cards is a CSS grid with equal columns and equal heights.
+  - Charts carry no free-floating text labels (hover and legends instead), so nothing overlaps.
+  - Streamlit's own header is removed because it covered the tab buttons.
+
+## Call sheet, portfolio maps and live prices
+
+- **Call sheet** (Explorer, X-Ray, Deep-Dive): every PL-rated name in his book or his index, grouped by sector, with his weight vs the index, PL's call, what to ask, and the one-liner of PL facts.
+  - The ask follows fixed rules in `signals.ask_for` (PL rating × his position vs the index). Nothing is generated.
+- **Portfolio map** (Explorer, X-Ray; the Market Map on the Command Centre):
+  - Map or Table view, for all his funds or any single one.
+  - Clicking a sector zooms in. Clicking a stock opens a panel below the map showing which of his funds hold it, how much, PL's call, the ask, and the live price.
+- **Live prices:** controlled by the "Live Market Sync" switch in the sidebar.
+  - `assets/nse_symbols.csv` maps BB codes to NSE symbols. It was built once from Yahoo Finance search, keeping only listings whose name matches; edit it to add or fix a symbol.
+  - Quotes come from Yahoo Finance (may lag the exchange), are cached for 60 seconds, and fall back to an OFFLINE badge.
+  - "Upside at today's price" = PL target ÷ live price − 1.
+
+## Broker update: aliases, benchmarks, Financials, talking points, Call Sheet, model portfolio, result season
+
+**Tabs:** Command → **Call Sheet** → Compare → Explorer → X-Ray → Deep-Dive → Valuation → Data.
+
+**Names and aliases (`assets/aliases.csv`).** Columns `kind, primary, aliases`; aliases are separated by `|` or `/`.
+Every stock is automatically searchable by its name, short name, BB code, ticker and NSE symbol; your rows add more
+(e.g. `stock, HDFC Bank Ltd., HDFC Bank | HDFCB IN | HDFC`). An alias that fits two companies is never guessed: it is
+listed on the Data tab until a row picks the winner. When the index file and the fund file spell one company two
+ways, the name the funds hold most recently wins. Sector rows pool sectors when the data loads.
+
+**Financials.** Bank, Finance and Insurance are pooled into one sector, *Financials*, judged against Nifty Financial
+Services. Active share is computed stock by stock, so it does not change. The P/E median in the talking points stays at
+PL's own sub-sector (Banks, Insurance, NBFC), so a bank is never compared with an insurer.
+
+**Benchmarks.** Each fund is measured only against its own mandated index. The sidebar's *Benchmark* picker allows a
+custom comparison; a gold banner then shows on every page. Benchmarks appear on the X-Ray header, the Who-to-call
+cards, the Explorer fund table, the per-stock call table, Compare, the Call Sheet and the Data tab.
+
+**Five talking points** (Deep-Dive and Call Sheet) are fixed f-strings over `pl_coverage.csv` and the holdings:
+rating and target, P/E (FY26) vs the PL sub-sector median, ROE (FY27E), 1-month return (from the PL sheet), and
+over/underweight vs benchmark. A missing number says "not in PL coverage".
+
+**Call Sheet.** Left: a manager's AUM (disclosed funds only), funds and benchmarks, recent top buy and sell. Right: a
+stock (search by any alias), live price, PL call and target, the five points, the PL model weight and the fund-by-fund
+over/under. Below: **THE ASK**, one fixed sentence per rule (increase / build a position / reinforce / cut / no ask).
+Link format: `?page=callsheet&manager=Jitendra%20Arora&stock=HDFCBANK`.
+
+**PL Model Portfolio.** `modelport.py` reads the "Model Portfolio v/s Nifty" table from PL's India Strategy PDF in this
+folder (pdfplumber, by column position) into `assets/pl_model_portfolio.csv`, checking that each sector's stocks add up
+to its weight and that sectors add to ~100%. Shown on the Command Centre (PL model vs ICICI, by sector, with the names
+where the gap is largest) and beside every stock. Re-read a new PDF from the Data tab.
+
+**Result season.** Drop `earnings_calendar.csv` (columns `Ticker, Date, Quarter`) in this folder or upload it on the
+Data tab. Tickers may be BB codes, NSE symbols or names; dates `2026-12-15` or day-first `15/12/2026`. The Command
+Centre lists results due in the next 3 / 7 / 14 days with the funds more than 0.5pp over or under, PL's call, and
+CALL TODAY (today/tomorrow), CALL THIS WEEK (≤3 days) or PREP. Rows that do not match are listed on the Data tab.
+
+## Light theme, PL equity reports, and Call Sheet extras
+
+**Theme.** The dashboard is light: `#F5F6FA` page, white cards, navy text, deep-gold accents. Colours live in
+`ui/theme.py` (CSS + Plotly) and `.streamlit/config.toml` (Streamlit's own widgets and tables).
+
+**PL equity reports → talking points.** Put PL company reports (PDF) in `reports/`, or upload them on the Data tab
+under *PL equity reports*. Page 1 is read by fixed patterns (no AI) to pre-fill company, rating, target, CMP, date and
+the headline (the largest-font line). You check and correct the form, then save; nothing is saved without that step.
+Notes go to `assets/research_notes.csv` (newest per company wins; editable on the Data tab). When the sidebar switch
+*Advanced → Use saved PL reports* is on, a stock's Point 1, its PL call card and THE ASK use the report's rating and
+target, labelled with the report date, and a sixth line quotes the headline verbatim. Off = PL coverage sheet only.
+
+**Call Sheet extras.** *Best asks for <manager>* (PL Buy/Accumulate names furthest under the index × upside; one click
+loads a name), *Valuation vs PL peers* (P/E, P/B, ROE, upside against the largest names in the same PL sub-sector, with
+the sub-sector median), and *Download call note* (a plain-text note of the five points and THE ASK).
+
+## Live desk, number checks and the editorial redesign (14 Dec 2026)
+
+**Always live.** There is no Live switch any more. The dashboard runs live from the moment it opens: the parts below refresh on their own, without a page reload.
+
+| Part | Where | Refresh |
+|---|---|---|
+| Market tape: NIFTY 50, BANK NIFTY, SENSEX, Midcap, India VIX, USD/INR, US 10Y, Dollar index, Brent, Gold, Silver, S&P 500, NASDAQ | every page, under the tabs | 60 s |
+| Market pulse: India, overnight, macro boards, NSE sector bars, one plain line on the open | Command Centre 01 | 60 s |
+| The wire: headlines from the last 2 hours, plus overnight since the 15:30 close, tagged to themes and to the companies ICICI owns | Command Centre 02 | 2 min |
+| Live in the book: today's biggest movers among ICICI's top holdings; alerts for 52-week extremes and names through PL's target | Command Centre 04 | 60 s |
+| Live quote: CMP, day move, 52-week range, PL CMP and TP, upside at the live price | stock Deep-Dive, Call Sheet | 60 s |
+| In the news now: headlines that name the stock or its sector | stock and sector Deep-Dive, Call Sheet | 5 min |
+
+- **Sources.** Prices come from Yahoo Finance and may lag up to 15 minutes. After the close the quote reads LAST CLOSE.
+- **Feeds.** News comes from the RSS feeds listed on the Data tab, where you can add, remove or reset them. They are saved to `assets/feeds.json`, and to GitHub when configured.
+- **Defaults.** Mint, ET Markets, Business Standard, and two Google News searches (markets and policy; geopolitics, crude and the Fed).
+- **Fallback.** Every network call is wrapped. If the internet is down, the PL numbers still show and each live panel says it is offline.
+
+**Valuation labels.** Every multiple says which year it is and whether it is reported or estimated: "Trailing P/E (FY26A)" (actual reported), "Forward P/E (FY27E)" (PL estimate), and the same for P/B, EV/EBITDA, ROE, ROCE and EPS growth.
+- A year counts as A(ctual) once results are out, 60 days after 31 March. The years are read from the coverage sheet, not hard-coded.
+- When PL forecasts a loss, the forward P/E reads "loss", not n/a, and the talking points say so (HPCL and BPCL for FY27E today).
+
+**5 Things to Say on the Call.** This sits first on every stock page and Call Sheet, built from fixed templates over the sheet's numbers.
+1. Rating, TP, upside and CMP.
+2. Trailing P/E vs the PL sub-sector median, plus the forward P/E.
+3. ROE, ROCE and EPS growth. ROCE is left out for banks, insurers, AMCs and financial services, where the sheet's near-zero ROCE would read as an error.
+4. The 1-month return as of the PL sheet date.
+5. ICICI's positioning vs its own benchmarks, plus the PL Model Portfolio weight vs NIFTY 50.
+
+A missing item says "not in PL coverage".
+
+**PL Model Portfolio at stock and sector level.**
+- Each stock shows the model weight, the NIFTY 50 weight, the gap, the stance and ICICI's average weight.
+- Each sector shows the PDF's stance and the PDF pages that discuss it.
+- Names outside the model say "Not in PL Model Portfolio (large-cap NIFTY 50 model)".
+
+**PL model vs ICICI (Command Centre).**
+- The bars add to 100%: an "Other ICICI holdings" bar carries everything outside PL's 43 model names (other stocks, cash, debt).
+- There are two toggles: all funds or large-cap mandate funds, and total or normalized to PL's universe.
+- A totals line under the chart reconciles all three portfolios.
+- "ICICI holds more" lists only names where ICICI is genuinely heavier (by more than 0.05pp), never padded.
+- ICICI Bank and ICICI Lombard are flagged "Restricted, ICICI promoter group (IRDAI)": exposure is through ETFs only, so they are never pitched as an ask.
+
+**Number checks (Data tab).** These run on every load and list each problem rather than fixing it silently.
+- Bloomberg codes are matched to their company. 10 wrong codes on the Vedanta demerger names and Clean Science were found and cleared.
+- Sector spellings are checked.
+- Fund weights are checked to sum to 95–101%.
+- Stale disclosures are flagged. Multi Cap Growth last disclosed in Aug 2026.
+- Benchmark sums are checked.
+- Upside is checked against TP / CMP.
+- Buy or Accumulate names priced above target are listed (27 today).
+- Names PL forecasts at a loss are listed.
+- Duplicate rows are flagged.
+- Model sums are checked.
+- Live prices more than 15% away from PL's CMP are flagged.
+
+**Look.** The design is an editorial ledger: ivory paper, charcoal ink, navy, bronze, emerald and crimson; Fraunces headlines, Plus Jakarta text, IBM Plex Mono numbers.
+- Sections are numbered 01, 02 …
+- A live dot appears only on data that is actually live.
+- The Command Centre reads like a front page: the masthead, market pulse, the wire, who to call (with the Call of the Day), live in the book, result season, PL model vs ICICI, the skill matrix, and the market map (unchanged).
+
+**Running it all day.** `Start dashboard.bat` starts the dashboard on this PC. It stays live while that window is open. To have it running without a PC on, host it on Streamlit Community Cloud from a GitHub repo.
+
+## Top 5 asks, sources, macro alerts, corporate actions, motion (14 Dec 2026, evening)
+
+**Top 5 to buy and to sell** (X-Ray, for one fund or all of a manager's funds via the Scope switch):
+- **Buy** lists PL Buy/Accumulate names where they sit under their benchmark, ranked by gap (capped at 3pp) × upside.
+- **Sell** lists PL Reduce/Sell names they hold, ranked by weight × downside. If there are fewer than five, overweight names trading past PL's target fill the list as **TRIM**.
+- ICICI promoter-group names never appear.
+- Every reason is tagged with its source:
+  - **PL sheet**: as PL published it.
+  - **Holdings**: ICICI's disclosures vs the fund's own benchmark.
+  - **Our calc**: worked out here, e.g. the PL sub-sector median P/E.
+
+**Cheaper or dearer is our comparison, not PL's.** The sub-sector median is the median trailing P/E of every PL-covered name in the same PL sub-sector. Values within 2% of the median read "in line with". The Valuation Matrix and the 5 Things box both say this.
+
+**Urgency score (0–100).**
+- The score is 45% how much they traded, 20% new or exited names, and 35% the size of the PL pitch (upside × gap on their top 5 PL ideas).
+- Each part is a rank among the managers.
+- The Call of the Day card shows the three parts as bars, so the number can be checked.
+
+**Skill matrix.** Each quadrant carries its name and what to pitch:
+- **Stars**: above-median active share and beating the benchmark. Bring ideas that fit the bets already working.
+- **Quiet Winners**: pitch higher-conviction ideas.
+- **Stubborn**: challenge the biggest losing positions.
+- **Passive & Lagging**: bring fresh ideas.
+
+The dotted line is the fund house's median active share.
+
+**Symbols and labels.** A sidebar panel explains every symbol and label: ▲ ▼ ◆, the diamonds, the four groups, urgency, active share, pp, FY A/E, TRIM, RESTRICTED, LAST CLOSE, and the three source tags.
+
+**Macro alerts.**
+- Headlines from the last 18 hours on RBI and rates, the Fed, crude, war and geopolitics, tariffs, the rupee, inflation and growth, policy and flows, metals, gold and the monsoon. They are linked to sectors by fixed keyword rules (`webdata.THEMES`).
+- Each alert shows ICICI's average weight in those sectors vs the benchmarks, and the top three holdings there, whether PL covers them or not.
+- **Major** means the headline has a strong-move word (hike, cut, surge, crash, war, sanctions, record…). Major alerts appear as a banner on every page; the Command Centre lists all of them.
+- Nothing is labelled good or bad.
+- Google News items show the real publisher (Reuters, Bloomberg…), not news.google.com.
+
+**Corporate actions** (stock Deep-Dive, Call Sheet):
+- Dividends and splits/bonus issues for the last 3 years come from exchange records republished by Yahoo Finance. A bonus shows as a split ratio, new : old shares.
+- Deal, demerger, buyback, IPO and results headlines that name the company are tagged from the feeds.
+
+**Speed.**
+- Fund positions, flow summaries, sector picks and the Explorer columns are cached per window. `datastore.save()` clears every cache, so an edit never shows stale numbers.
+- The Data tab fetches its feeds in parallel.
+- Most tabs now switch in under a second once warm.
+
+**Motion** (`ui/fx.js`, CSS in `ui/theme.py` §13): a sliding tab indicator, pages that slide in from the side of the tab clicked, numbers that count up the first time they appear, a pointer spotlight and lift on cards, magnetic primary buttons, and a press feedback on buttons. All of it is interruptible transitions, and it is all off under the system's reduce-motion setting.

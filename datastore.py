@@ -1,0 +1,135 @@
+"""Where the holdings file lives, and how a change is saved.
+
+Two places, always in this order:
+
+1. Locally. The current icici_data.csv is copied to backups/ with a
+   timestamp, then overwritten. On a laptop that is the permanent copy and
+   the backup is the undo. On Streamlit Cloud the container's disk is wiped
+   on restart, so the local write only makes this session see the change.
+
+2. GitHub, when a token is configured (st.secrets["GITHUB_TOKEN"]). The file
+   is committed to the repo the app is deployed from, which is what makes a
+   change survive on Streamlit Cloud. Cloud redeploys after the commit,
+   which takes about a minute.
+
+Note: pipeline.py commits to master_data.csv, a file this app never reads.
+This module commits icici_data.csv itself, the file engine.load_holdings()
+loads, so a saved change is the change the app shows.
+
+Secrets (all optional except the token):
+    GITHUB_TOKEN   personal access token with contents:write on the repo
+    GITHUB_REPO    "owner/name"            default: pipeline.REPO_NAME
+    GITHUB_BRANCH  default "main"
+    GITHUB_PATH    default "icici_data.csv"
+"""
+from __future__ import annotations
+
+import os
+import shutil
+from datetime import datetime
+
+import pandas as pd
+import streamlit as st
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(HERE, "icici_data.csv")
+BACKUP_DIR = os.path.join(HERE, "backups")
+DEFAULT_REPO = "vedanttri28-dot/pl-final"
+
+
+def _secret(name, default=None):
+    try:
+        return st.secrets.get(name, default)
+    except Exception:          # no secrets.toml at all
+        return default
+
+
+def github_config():
+    tok = _secret("GITHUB_TOKEN")
+    if not tok:
+        return None
+    return dict(token=tok, repo=_secret("GITHUB_REPO", DEFAULT_REPO),
+                branch=_secret("GITHUB_BRANCH", "main"),
+                path=_secret("GITHUB_PATH", "icici_data.csv"))
+
+
+def read_raw():
+    """The holdings file exactly as stored: every cell a string, blanks kept."""
+    return pd.read_csv(DATA_FILE, dtype=str, keep_default_na=False,
+                       encoding="utf-8-sig")
+
+
+def _backup():
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    dst = os.path.join(BACKUP_DIR, f"icici_data_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    shutil.copy2(DATA_FILE, dst)
+    return dst
+
+
+def _commit(cfg, csv_text, message):
+    from github import Github, GithubException  # imported lazily: optional dep
+    repo = Github(cfg["token"]).get_repo(cfg["repo"])
+    folder = "/".join(cfg["path"].split("/")[:-1])
+    # The sha comes from the directory listing: it has no size limit, while
+    # fetching a >1 MB file as JSON does. A stale sha makes GitHub refuse the
+    # write, which is the protection against two people saving at once.
+    sha = None
+    try:
+        listing = repo.get_contents(folder, ref=cfg["branch"])
+    except GithubException as e:
+        if e.status != 404:          # 404: folder not in the repo yet
+            raise RuntimeError(f"GitHub read failed (HTTP {e.status}).") from e
+        listing = []
+    for item in (listing if isinstance(listing, list) else [listing]):
+        if item.path == cfg["path"]:
+            sha = item.sha
+    try:
+        if sha:
+            repo.update_file(cfg["path"], message, csv_text, sha, branch=cfg["branch"])
+        else:
+            repo.create_file(cfg["path"], message, csv_text, branch=cfg["branch"])
+    except GithubException as e:
+        raise RuntimeError(f"GitHub refused the write (HTTP {e.status}). If it mentions "
+                           f"the sha, someone else saved first: reload and try again.") from e
+
+
+def save_text(rel_path: str, text: str, message: str):
+    """Write a small text file next to the app (e.g. assets/feeds.json) and,
+    when GitHub is configured, commit it so it survives a Cloud restart."""
+    out = []
+    full = os.path.join(HERE, rel_path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    out.append(("ok", f"Saved {rel_path} locally."))
+    cfg = github_config()
+    if cfg:
+        try:
+            _commit(dict(cfg, path=rel_path.replace(os.sep, "/")), text, message)
+            out.append(("ok", f"Committed {rel_path} to {cfg['repo']}."))
+        except Exception as e:  # noqa: BLE001
+            out.append(("err", str(e)))
+    return out
+
+
+def save(df: pd.DataFrame, message: str):
+    """Back up, write locally, then commit to GitHub if configured.
+
+    Returns a list of (level, text) for the UI.
+    """
+    out = []
+    bk = _backup()
+    df.to_csv(DATA_FILE, index=False, encoding="utf-8-sig")
+    out.append(("ok", f"Local file updated · backup at backups/{os.path.basename(bk)}"))
+    cfg = github_config()
+    if cfg:
+        try:
+            _commit(cfg, df.to_csv(index=False), message)
+            out.append(("ok", f"Committed to {cfg['repo']}:{cfg['path']} — "
+                              "Streamlit Cloud will redeploy in about a minute."))
+        except Exception as e:  # noqa: BLE001 — shown to the user verbatim
+            out.append(("err", str(e)))
+    else:
+        out.append(("info", "No GITHUB_TOKEN configured: saved locally only."))
+    st.cache_data.clear()
+    return out

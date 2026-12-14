@@ -94,6 +94,7 @@ CAP_BUCKETS = [
 ]
 
 SECTOR_INDEX_MAP = {
+    "Financials": "Nifty Financial Services",   # Bank + Finance + Insurance, pooled
     "Bank": "NIFTY BANK",
     "Finance": "Nifty Financial Services",
     "Insurance": "Nifty Financial Services",
@@ -117,6 +118,64 @@ SECTOR_INDEX_MAP = {
 # ─────────────────────────────────────────────────────────────────────────────
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "icici_data.csv")
+
+
+_STOPW = {"ltd", "limited", "the", "and", "of", "co", "company", "corporation", "corp", "india", "inc", "plc"}
+
+
+def _same_company(a, b):
+    """Two spellings of one company: the first word agrees and most words
+    overlap, or assets/aliases.csv lists one as an alias of the other."""
+    import re as _re
+    import aliases as _A
+    tok = lambda x: [t for t in _re.sub(r"[^a-z0-9 ]", " ", str(x).lower().replace("&", " and ")).split()
+                     if t not in _STOPW]
+    ta, tb = tok(a), tok(b)
+    if ta and tb and ta[0][:5] == tb[0][:5] and len(set(ta) & set(tb)) / min(len(set(ta)), len(set(tb))) >= .5:
+        return True
+    na, nb = _A.norm(a), _A.norm(b)
+    for kind, prim, al in _A.rows():
+        if kind != "stock":
+            continue
+        names = {_A.norm(prim)} | {_A.norm(x) for x in al}
+        if na in names and nb in names:
+            return True
+    return False
+
+
+BB_FIXES = []          # (company, bad code, owner) found by clean_bb_codes, for the Data tab
+
+
+def clean_bb_codes(df):
+    """Blank a Bloomberg code on rows of a company it does not belong to.
+
+    The holdings file sometimes carries one company's code on another (the
+    Vedanta demerger entities arrived with QUESS IN, CUBK IN, ...), which
+    would attach the wrong PL rating. A code belongs to the company that
+    carries it on the most rows. Another company may share it only when the
+    two never appear on the same date (a rename: Macrotech -> Lodha).
+    Otherwise the code is blanked on its rows: no rating rather than the
+    wrong one.
+    """
+    BB_FIXES.clear()
+    if "BB code" not in df.columns:
+        return df
+    code = df["BB code"].astype("string").str.strip().str.upper()
+    ok = code.notna() & ~code.isin(["", "-", "NAN", "<NA>"])
+    sub = df[ok].assign(_c=code[ok])
+    for c, g in sub.groupby("_c"):
+        cos = g["Company"].value_counts()
+        if len(cos) < 2:
+            continue
+        owner = cos.index[0]
+        own_dates = set(g.loc[g["Company"] == owner, "Date"])
+        for co in cos.index[1:]:
+            if _same_company(co, owner):
+                continue
+            if set(g.loc[g["Company"] == co, "Date"]) & own_dates:
+                df.loc[ok & (code == c) & (df["Company"] == co), "BB code"] = ""
+                BB_FIXES.append((co, c, owner))
+    return df
 
 
 def load_holdings(path=None):
@@ -230,7 +289,12 @@ def load_holdings(path=None):
         df.attrs["dropped_index_rows"] = 0
     df = df[~df["Fund"].isin(BROKEN_INDICES)]
     df["Sector"] = df["Sector"].replace("", "Unclassified").fillna("Unclassified")
+    # One sector per alias group (assets/aliases.csv): Bank, Finance and
+    # Insurance are pooled into Financials before any weight is summed.
+    import aliases as _A
+    df["Sector"] = df["Sector"].map(_A.canon_sector)
     df = df[df["Company"].str.lower() != "nan"]
+    df = clean_bb_codes(df)
 
     # Every weight in the raw file is held directly. look_through() fills
     # this in for the part that arrives through an ETF, so a reader can
@@ -1008,6 +1072,17 @@ def positions(df, fund, date, bench_name, caps=None):
     sect = g.set_index("Company")["Sector"]
 
     uni = fw.index.union(bw.index)
+    # A benchmark name the fund does not own has no row in the fund's book,
+    # so its sector used to come back empty and was filed as "Unclassified".
+    # Summed across the index that produced a fake 5-8pp underweight in a
+    # sector that does not exist. The index rows carry the sector, so take
+    # it from there.
+    missing = uni.difference(sect.index)
+    if len(missing):
+        b = df[df["is_index"] & (df["Fund"] == bench_name)
+               & df["Company"].isin(missing)]
+        sect = pd.concat([sect, b.drop_duplicates("Company")
+                                 .set_index("Company")["Sector"]])
     r = pd.DataFrame(index=uni)
     r["fund_wt"] = fw.reindex(uni, fill_value=0.0)
     r["bench_wt"] = bw.reindex(uni, fill_value=0.0)
@@ -3368,7 +3443,7 @@ SECTOR_ALIASES = {
     "Mining": ["Minerals", "Coal", "Commodities", "Natural resources"],
     "Ship Building": ["Shipyards", "Defence", "Marine", "Shipping"],
     "Plastic Products": ["Plastics", "Packaging", "Polymers", "Pipes"],
-    "Diamond  &  Jewellery": ["Jewellery", "Diamonds", "Gems", "Gold",
+    "Diamond & Jewellery": ["Jewellery", "Diamonds", "Gems", "Gold",
                               "Luxury", "Titan"],
     "Aviation": ["Airlines", "Air travel", "Airports", "Travel"],
     "Abrasives": ["Industrial consumables", "Grinding", "Industrials"],

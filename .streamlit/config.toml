@@ -1,2 +1,27 @@
+# PL Capital · Institutional Sales — theme
+# Streamlit themes its own widgets and dataframes from this file, so the
+# palette lives here as well as in the app's CSS (ui/theme.py).
+
+[theme]
+base                      = "light"
+primaryColor              = "#0b1f3a"
+backgroundColor           = "#f6f3ec"
+secondaryBackgroundColor  = "#efe9df"
+textColor                 = "#1f1b16"
+linkColor                 = "#0b1f3a"
+borderColor               = "#e2dccf"
+showWidgetBorder          = true
+baseRadius                = "small"
+font                      = "sans-serif"
+
+[theme.sidebar]
+backgroundColor           = "#fdfbf7"
+secondaryBackgroundColor  = "#efe9df"
+borderColor               = "#e2dccf"
+
 [server]
+headless = true
 enableAgentApi = true
+
+[browser]
+gatherUsageStats = false

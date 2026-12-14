@@ -1,0 +1,735 @@
+"""Data layer for the PL Capital ICICI Pru terminal.
+
+All numeric heavy lifting comes from engine.py (tested): cleaning, ETF
+look-through, implied stock and index returns, cap buckets. This module
+assembles those pieces for the UI and adds:
+
+  * drift-adjusted trades (a weight change minus what the price move alone
+    would have done),
+  * a global time window and benchmark override that every view reads,
+  * the PRICING CHAIN.
+
+The pricing chain matters. Index constituent lists are missing for
+Jun-Sep 2025 and May 2026, so the engine prices those stretches as single
+multi-month periods (May->Oct 2025, Apr->Jun 2026). Compounding month by
+month over the fund dates would find no return for those months and treat
+them as flat. Every return series here compounds over the chain instead,
+which is continuous from the first month-end to the last.
+
+No financial figure is invented. Missing means NaN, and the UI prints n/a.
+"""
+from __future__ import annotations
+
+import os
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+import engine as E
+import refdata as R
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VALUATION_FILE = os.path.join(HERE, "valuation_data.csv")
+
+MANDATE = "Each fund's mandate"
+DEFAULT_BENCH = "NIFTY 50"
+MIN_TRADE_PP = 0.05
+CAP_ORDER = ["Large", "Mid", "Small", "Unlisted / Other"]
+
+# Sector -> the index it is judged against. Sectors not listed fall back to
+# the fund's own benchmark.
+SECTOR_BENCH = dict(E.SECTOR_INDEX_MAP)
+SECTOR_BENCH.update({"Retailing": "Nifty India Consumption",
+                     "Consumer Durables": "Nifty India Consumption"})
+
+# Benchmark override choices, in reading order: broad, size, sector.
+BENCH_CHOICES = [
+    "NIFTY 50", "NIFTY 100", "NIFTY 200", "NIFTY 500", "S&P Bse Sensex",
+    "S&P Bse 100", "S&P Bse 200", "S&P Bse 500", "NIFTY NEXT 50",
+    "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Smallcap 250",
+    "NIFTY BANK", "Nifty Financial Services", "NIFTY IT", "NIFTY AUTO",
+    "NIFTY PHARMA", "NIFTY FMCG", "NIFTY METAL", "NIFTY ENERGY",
+    "NIFTY REALTY", "NIFTY MEDIA",
+]
+SECTOR_INDICES = {"NIFTY BANK", "Nifty Financial Services", "NIFTY IT",
+                  "NIFTY AUTO", "NIFTY PHARMA", "NIFTY FMCG", "NIFTY METAL",
+                  "NIFTY ENERGY", "NIFTY REALTY", "NIFTY MEDIA"}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Core load
+# ─────────────────────────────────────────────────────────────────────────────
+@st.cache_data(show_spinner="Loading holdings, looking through ETFs, pricing…")
+def load_core():
+    raw = E.load_holdings()
+    etf_map, etf_unmapped = E.etf_mapping(raw)
+    idx_rets = E.index_returns(raw)
+    stk_rets = E.stock_returns(raw, idx_rets)
+    lt = E.look_through(raw, etf_map)
+    caps = E.cap_classification(lt)
+
+    funds = lt[~lt["is_index"]].copy()
+    funds["Cap"] = funds["Company"].map(caps).fillna("Unlisted / Other")
+    indices = sorted(lt[lt["is_index"]]["Fund"].unique())
+
+    mandate = R.mandate_map(indices)
+    fund_names = sorted(funds["Fund"].unique())
+    fund_bench = {f: mandate.get(f, DEFAULT_BENCH) for f in fund_names}
+    fund_fm = (funds.sort_values("Date").drop_duplicates("Fund", keep="last")
+                    .set_index("Fund")["FM"].to_dict())
+    fund_dates = {f: sorted(g["Date"].unique()) for f, g in funds.groupby("Fund")}
+
+    # One sector per company across fund AND index rows (fund label wins)
+    sector_all = (lt.sort_values(["is_index", "Date"], ascending=[False, False])
+                    .drop_duplicates("Company").set_index("Company")["Sector"].to_dict())
+
+    # The pricing chain: the anchor index's own return periods, which run
+    # unbroken from the first month-end to the last.
+    chain = sorted(idx_rets.get(E.ANCHOR_INDEX, {}).keys())
+
+    return dict(raw=raw, lt=lt, funds=funds, idx_rets=idx_rets,
+                stk_rets=stk_rets, caps=caps, etf_map=etf_map,
+                etf_unmapped=etf_unmapped,
+                etf_raw=raw[~raw["is_index"] & raw["Company"].isin(etf_map)],
+                fund_bench=fund_bench, fund_fm=fund_fm, fund_dates=fund_dates,
+                dates=sorted(funds["Date"].unique()), indices=indices,
+                sector_all=sector_all, chain=chain,
+                lut=E._ret_lookup(stk_rets))
+
+
+def bench_of(core, fund, override=MANDATE):
+    if override and override != MANDATE and override in core["indices"]:
+        return override
+    return core["fund_bench"][fund]
+
+
+def fund_date_at(core, fund, end):
+    """The fund's latest disclosure on or before `end`, or None."""
+    ds = [d for d in core["fund_dates"].get(fund, []) if d <= end]
+    return ds[-1] if ds else None
+
+
+def active_funds(core, end):
+    return sorted(f for f in core["fund_bench"] if fund_date_at(core, f, end) is not None)
+
+
+def chain_in(core, start, end):
+    """Chain periods lying wholly inside [start, end]."""
+    return [(a, b) for a, b in core["chain"] if a >= start and b <= end]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Valuations (valuation_data.csv if present, else PL coverage; never mocked)
+# ─────────────────────────────────────────────────────────────────────────────
+VAL_COLS = ["BB code", "Company", "pl_sector", "rating", "cmp", "tp", "upside",
+            "pe_trailing", "pe_current", "pe_forward", "pb", "pb_fwd", "ev_ebitda", "ev_ebitda_fwd", "div_yield",
+            "roe_trailing", "roe_forward", "roce_forward", "eps_cagr", "mcap_bn", "abs_1m", "rel_1m", "note", "source"]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Which year is each valuation column? Read from the sheet, never assumed.
+# ─────────────────────────────────────────────────────────────────────────────
+# column in our frame -> (coverage summary column or None, metric prefix in the
+# sheet's year columns, the year column to fall back to)
+_YEAR_OF = {"pe_trailing": ("pe_trailing", "pe_"), "pe_current": ("pe_current", "pe_"),
+            "pe_forward": ("pe_forward", "pe_"), "roe_forward": ("roe_forward", "roe_"),
+            "ev_ebitda_fwd": ("evebitda_forward", "ev_ebitda_"), "eps_cagr": ("eps_cagr", "eps_growth_")}
+VAL_NAMES = {"pe_trailing": "Trailing P/E", "pe_current": "Forward P/E", "pe_forward": "Forward P/E",
+             "pb": "Trailing P/B", "pb_fwd": "Forward P/B", "ev_ebitda": "Trailing EV/EBITDA",
+             "ev_ebitda_fwd": "Forward EV/EBITDA", "roe_trailing": "ROE", "roe_forward": "ROE",
+             "roce_forward": "ROCE", "eps_cagr": "EPS growth"}
+
+
+def sheet_date():
+    """The PL coverage sheet's date: when the file was last written."""
+    try:
+        return pd.Timestamp(os.path.getmtime(E.COVERAGE_PATH), unit="s").normalize()
+    except OSError:
+        return pd.Timestamp.today().normalize()
+
+
+def fy_tag(year, asof=None):
+    """'FY26A' when FY results are out by the sheet date (FY ends 31 Mar;
+    allow two months to report), else 'FY27E' (PL estimate)."""
+    asof = asof or sheet_date()
+    done = pd.Timestamp(int(year), 3, 31) + pd.Timedelta(days=60) <= asof
+    return f"FY{int(year) % 100:02d}{'A' if done else 'E'}"
+
+
+@st.cache_data(show_spinner=False)
+def val_years(key="v1"):
+    """{our column: 'FY26A' / 'FY27E' ...}, detected by matching each summary
+    column in pl_coverage.csv to the year column it equals."""
+    cov = E.load_coverage()
+    out = {}
+    if cov.empty:
+        return out
+    asof = sheet_date()
+    for col, (src, pre) in _YEAR_OF.items():
+        if src not in cov:
+            continue
+        best, hit = None, 0.0
+        for y in range(2020, 2035):
+            yc = f"{pre}{y}"
+            if yc in cov:
+                a, b = pd.to_numeric(cov[src], errors="coerce"), pd.to_numeric(cov[yc], errors="coerce")
+                m = a.notna() & b.notna()
+                share = float(np.isclose(a[m], b[m], rtol=1e-6, atol=1e-6).mean()) if m.any() else 0.0
+                if share > hit:
+                    best, hit = y, share
+        if best is not None and hit >= .9:
+            out[col] = fy_tag(best, asof)
+    yr = {"pb": E.FY_TRAILING, "ev_ebitda": E.FY_TRAILING, "pb_fwd": E.FY_CURRENT,
+          "roe_trailing": E.FY_TRAILING, "roce_forward": E.FY_CURRENT}
+    for col, y in yr.items():
+        out[col] = fy_tag(y, asof)
+    return out
+
+
+def vlabel(col, with_kind=False):
+    """'Trailing P/E (FY26A)' / 'Forward P/E (FY27E)' / 'ROE (FY27E)'."""
+    tag = val_years().get(col, "")
+    name = VAL_NAMES.get(col, col)
+    # the word follows the data: an estimate is never called trailing
+    if tag.endswith("E") and name.startswith("Trailing"):
+        name = name.replace("Trailing", "Forward", 1)
+    elif tag.endswith("A") and name.startswith("Forward"):
+        name = name.replace("Forward", "Trailing", 1)
+    lab = f"{name} ({tag})" if tag else name
+    if with_kind:
+        return lab, ("actual reported" if tag.endswith("A") else "PL estimate" if tag.endswith("E") else "")
+    return lab
+
+# A free-text analyst column, if the coverage sheet ever carries one. Matched
+# ignoring case, spaces and underscores. Its text is shown verbatim.
+NOTE_COLUMNS = ("thesis", "remark", "remarks", "rationale", "analystnote")
+
+
+def _note_column(df):
+    for c in df.columns:
+        if str(c).lower().replace(" ", "").replace("_", "") in NOTE_COLUMNS:
+            return c
+    return None
+
+
+def why_line(row, sector_median_pe=None):
+    """The one-liner beside a rating. Strictly data, never generated prose.
+
+    1. The analyst's own text, verbatim, when the coverage file has a
+       Thesis / Remark / Rationale / Analyst_Note column and it is filled.
+    2. Otherwise only the hard numbers we hold, e.g.
+       "Upside: +15.2% | PE: 18.0x (vs 22.0x Median) | ROE: 14.0%".
+       A missing number is left out, not estimated.
+
+    Returns (text, kind) with kind "note" or "facts" ("" when nothing).
+    """
+    if row is None:
+        return "", ""
+    note = row.get("note") if hasattr(row, "get") else None
+    if isinstance(note, str) and note.strip():
+        return note.strip(), "note"
+    parts = []
+    up, pe, roe = row.get("upside"), row.get("pe_trailing"), row.get("roe_forward")
+    if pd.notna(up):
+        parts.append(f"Upside: {up:+.1f}%")
+    if pd.notna(pe) and pe > 0:
+        med = (f" (vs {sector_median_pe:.1f}x Median)"
+               if sector_median_pe is not None and pd.notna(sector_median_pe) else "")
+        parts.append(f"{vlabel('pe_trailing')}: {pe:.1f}x{med}")
+    if pd.notna(roe):
+        parts.append(f"{vlabel('roe_forward')}: {roe:.1f}%")
+    return " | ".join(parts), ("facts" if parts else "")
+
+
+def sector_median_pe(val):
+    """{PL sector: median trailing PE} from the coverage file."""
+    if val.empty:
+        return {}
+    return val.groupby("pl_sector")["pe_trailing"].median().to_dict()
+
+
+@st.cache_data(show_spinner=False)
+def load_valuations():
+    if os.path.exists(VALUATION_FILE):
+        v = pd.read_csv(VALUATION_FILE)
+        low = {c.lower().replace(" ", "").replace("/", "").replace("_", ""): c
+               for c in v.columns}
+
+        def pick(*names):
+            return next((low[n] for n in names if n in low), None)
+        m = {"BB code": pick("bbcode", "ticker"), "Company": pick("company", "name"),
+             "pe_trailing": pick("pe", "trailingpe", "petrailing"),
+             "pb": pick("pb", "pbv", "pricetobook"), "ev_ebitda": pick("evebitda"),
+             "div_yield": pick("divyield", "dividendyield", "dy"),
+             "note": _note_column(v)}
+        out = pd.DataFrame({k: (v[c] if c else np.nan) for k, c in m.items()})
+        out["source"] = "valuation_data.csv"
+        for c in VAL_COLS:
+            if c not in out.columns:
+                out[c] = np.nan
+        out["BB code"] = out["BB code"].astype(str).str.strip().str.upper()
+        return out[VAL_COLS]
+
+    cov = E.load_coverage()
+    if cov.empty:
+        return pd.DataFrame(columns=VAL_COLS)
+    return pd.DataFrame({
+        "BB code": cov["ticker"], "Company": cov["company"],
+        "pl_sector": cov["pl_sector"], "rating": cov["rating"],
+        "cmp": cov["cmp"], "tp": cov["tp"], "upside": cov["upside"],
+        "pe_trailing": cov["pe_trailing"], "pe_current": cov.get("pe_current"), "pe_forward": cov.get("pe_forward"),
+        # years: see val_years() / vlabel(); FY2026 is the last year of actuals
+        "pb": cov.get(f"pbv_{E.FY_TRAILING}"), "pb_fwd": cov.get(f"pbv_{E.FY_CURRENT}"),
+        "ev_ebitda": cov.get(f"ev_ebitda_{E.FY_TRAILING}"), "ev_ebitda_fwd": cov.get("evebitda_forward"),
+        "div_yield": np.nan,                       # not in PL coverage
+        "roe_trailing": cov.get(f"roe_{E.FY_TRAILING}"), "roe_forward": cov.get("roe_forward"),
+        "roce_forward": cov.get(f"roce_{E.FY_CURRENT}"), "eps_cagr": cov.get("eps_cagr"),
+        "mcap_bn": cov.get("mcap_bn"),
+        "abs_1m": cov.get("abs_1m"), "rel_1m": cov.get("rel_1m"),
+        "note": cov[_note_column(cov)] if _note_column(cov) else np.nan,
+        "source": "PL Coverage",
+    })[VAL_COLS]
+
+
+def company_bb(core):
+    f = core["funds"].dropna(subset=["BB code"])
+    f = f[~f["BB code"].isin(["-", "", "NAN", "<NA>"])]
+    return (f.sort_values("Date").drop_duplicates("Company", keep="last")
+             .set_index("Company")["BB code"].to_dict())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Returns over the pricing chain
+# ─────────────────────────────────────────────────────────────────────────────
+@st.cache_data(show_spinner=False)
+def chain_bench_returns(_core, bench, key="v2"):
+    """{(d0, d1): %} for any index over the chain, from its constituents at
+    the nearest snapshot times each stock's implied return (engine method)."""
+    lut = _core["lut"]
+    b = _core["lt"][_core["lt"]["is_index"] & (_core["lt"]["Fund"] == bench)]
+    if b.empty:
+        return {}
+    by_date = {d: g.set_index("Company")["Weight"] for d, g in b.groupby("Date")}
+    snaps = sorted(by_date)
+    out = {}
+    for d0, d1 in _core["chain"]:
+        pick = E._nearest_snapshot(snaps, d0)
+        num = den = 0.0
+        for c, w in by_date[pick].items():
+            r = lut.get((c, d0, d1))
+            if r is not None:
+                num += w * r
+                den += w
+        if den > 0:
+            out[(d0, d1)] = num / den
+    return out
+
+
+@st.cache_data(show_spinner=False)
+def chain_fund_returns(_core, key="v2"):
+    """Holdings-based fund return per chain period: weights at the start of
+    the period times each stock's implied return, over the priced weight.
+    Columns: Fund, d0, d1, fund_ret, coverage."""
+    lut = _core["lut"]
+    f = _core["funds"]
+    rows = []
+    for d0, d1 in _core["chain"]:
+        for fund, g in f[f["Date"] == d0].groupby("Fund"):
+            num = den = 0.0
+            for c, w in zip(g["Company"], g["Weight"]):
+                r = lut.get((c, d0, d1))
+                if r is not None:
+                    num += w * r
+                    den += w
+            if den > 0:
+                rows.append((fund, d0, d1, num / den, 100 * den / g["Weight"].sum()))
+    return pd.DataFrame(rows, columns=["Fund", "d0", "d1", "fund_ret", "coverage"])
+
+
+def _compound(dates, rets, base=100.0):
+    v, out = base, [base]
+    for r in rets:
+        v = v * (1 + r / 100) if pd.notna(r) else np.nan
+        out.append(v)
+    return out
+
+
+def value_of_100(core, fund, bench, start, end):
+    """Fund vs benchmark, ₹100 at the first chain date in the window."""
+    per = chain_in(core, start, end)
+    fr = chain_fund_returns(core)
+    fr = fr[fr["Fund"] == fund].set_index(["d0", "d1"])["fund_ret"]
+    br = chain_bench_returns(core, bench)
+    per = [p for p in per if p in fr.index and p in br]
+    if not per:
+        return pd.DataFrame(columns=["Date", "Fund", "Benchmark"])
+    return pd.DataFrame({"Date": [per[0][0]] + [p[1] for p in per],
+                         "Fund": _compound(None, [fr[p] for p in per]),
+                         "Benchmark": _compound(None, [br[p] for p in per])})
+
+
+def stock_lines(core, company, sector, bench, start, end):
+    """Rebased lines: the stock, its sector index, and the benchmark.
+
+    Each series compounds only over periods where it is priced; a series
+    that cannot be priced for a period stops (NaN) rather than pretending it
+    was flat.
+    """
+    per = chain_in(core, start, end)
+    if not per:
+        return pd.DataFrame(), None
+    sec_idx = SECTOR_BENCH.get(sector)
+    lut = core["lut"]
+    out = {"Date": [per[0][0]] + [p[1] for p in per]}
+    out["Stock"] = _compound(None, [lut.get((company, *p), np.nan) for p in per])
+    if sec_idx and sec_idx != bench:
+        sr = chain_bench_returns(core, sec_idx)
+        out[sec_idx] = _compound(None, [sr.get(p, np.nan) for p in per])
+    br = chain_bench_returns(core, bench)
+    out[bench] = _compound(None, [br.get(p, np.nan) for p in per])
+    return pd.DataFrame(out), sec_idx
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Trades, net of passive drift
+# ─────────────────────────────────────────────────────────────────────────────
+@st.cache_data(show_spinner="Separating real trades from price drift…")
+def trades(_core, key="v2"):
+    """Every real trade per fund per disclosure period.
+
+        expected_i = w0_i * (1 + r_i) / (1 + R_p)     trade = w1_i - expected_i
+
+    r_i is the stock's implied return, R_p the book's. Where the period has
+    no implied return (inside a multi-month chain span) the stock is
+    assumed to have drifted with the book, i.e. expected = w0.
+
+    The outcome is judged over the chain period that STARTS at the trade's
+    disclosure date (next_ret, with d2 its end). Relative return vs a
+    benchmark is added later in trades_view(), so the benchmark override
+    does not force a recompute. Columns: Fund, FM, d0, d1, d2, Company,
+    Sector, Cap, w0, w1, raw_pp, trade_pp, action, next_ret
+    """
+    lut, funds = _core["lut"], _core["funds"]
+    sect, caps = _core["sector_all"], _core["caps"]
+    next_chain = {a: b for a, b in _core["chain"]}
+    rows = []
+    for f, g in funds.groupby("Fund"):
+        by_d = {d: s.set_index("Company")["Weight"] for d, s in g.groupby("Date")}
+        ds = sorted(by_d)
+        for i in range(1, len(ds)):
+            d0, d1 = ds[i - 1], ds[i]
+            d2 = next_chain.get(d1)
+            w0, w1 = by_d[d0], by_d[d1]
+            uni = w0.index.union(w1.index)
+            w0u = w0.reindex(uni, fill_value=0.0)
+            w1u = w1.reindex(uni, fill_value=0.0)
+            r = pd.Series([lut.get((c, d0, d1), np.nan) for c in uni], index=uni)
+            priced = r.notna() & (w0u > 0)
+            den = w0u[priced].sum()
+            Rp = (w0u[priced] * r[priced]).sum() / den if den > 0 else 0.0
+            expected = w0u * (1 + r.fillna(Rp) / 100) / (1 + Rp / 100)
+            trade = w1u - expected
+            for c in uni[trade.abs().to_numpy() >= MIN_TRADE_PP]:
+                a0, a1, t = float(w0u[c]), float(w1u[c]), float(trade[c])
+                rows.append((f, _core["fund_fm"].get(f, ""), d0, d1, d2, c,
+                             sect.get(c, "Unclassified"), caps.get(c, "Unlisted / Other"),
+                             a0, a1, a1 - a0, t,
+                             "New" if a0 == 0 and a1 > 0 else "Exit" if a1 == 0 and a0 > 0
+                             else "Add" if t > 0 else "Trim",
+                             lut.get((c, d1, d2), np.nan) if d2 is not None else np.nan))
+    return pd.DataFrame(rows, columns=[
+        "Fund", "FM", "d0", "d1", "d2", "Company", "Sector", "Cap", "w0", "w1",
+        "raw_pp", "trade_pp", "action", "next_ret"])
+
+
+def trades_view(core, tr, override, start, end):
+    """Trades disclosed inside the window, with outcome vs each fund's
+    (or the override) benchmark. Adds next_rel, pnl_bps, verdict."""
+    t = tr[(tr["d0"] >= start) & (tr["d1"] <= end)].copy()
+    if t.empty:
+        return t.assign(next_rel=[], pnl_bps=[], verdict=[])
+    benches = {f: bench_of(core, f, override) for f in t["Fund"].unique()}
+    rets = {b: chain_bench_returns(core, b) for b in set(benches.values())}
+    t["next_rel"] = [nr - rets[benches[f]].get((d1, d2), np.nan)
+                     if pd.notna(nr) and pd.notna(d2) else np.nan
+                     for f, d1, d2, nr in zip(t["Fund"], t["d1"], t["d2"], t["next_ret"])]
+    t["pnl_bps"] = t["trade_pp"] * t["next_rel"]
+    t["verdict"] = np.where(t["next_rel"].isna(),
+                            np.where(t["d2"].isna(), "Pending", "Unpriced"),
+                            np.where(t["pnl_bps"] > 0, "Hit", "Miss"))
+    return t
+
+
+def flow_trades(core, tview, end, lens):
+    """The trades the flow views read: the last disclosure period ending at
+    `end` ("latest") or the whole window ("window")."""
+    if lens == "window" or tview.empty:
+        return tview
+    return tview[tview["d1"] == end]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Positioning
+# ─────────────────────────────────────────────────────────────────────────────
+def positions(core, fund, end, override=MANDATE):
+    # Cached: Explorer and X-Ray ask for the same fund/month dozens of times a run.
+    # datastore.save() clears every cache, so an edit never shows a stale book.
+    return _positions(core, fund, end, override)
+
+
+@st.cache_data(show_spinner=False, max_entries=4000)
+def _positions(_core, fund, end, override):
+    core = _core
+    d = fund_date_at(core, fund, end)
+    if d is None:
+        return pd.DataFrame()
+    p = E.positions(core["lt"], fund, d, bench_of(core, fund, override), core["caps"])
+    if p.empty:
+        return p
+    g = core["funds"][(core["funds"]["Fund"] == fund) & (core["funds"]["Date"] == d)]
+    p["via_etf"] = p["Company"].map(g.set_index("Company")["via_etf"]).fillna(0.0)
+    # Belt and braces after the engine fix: one sector per name everywhere
+    p["Sector"] = p["Company"].map(core["sector_all"]).fillna(p["Sector"])
+    return p
+
+
+def sector_tilts(core, fund, end, override=MANDATE):
+    p = positions(core, fund, end, override)
+    if p.empty:
+        return p
+    s = p.groupby("Sector")[["fund_wt", "bench_wt"]].sum()
+    s["active_pp"] = s["fund_wt"] - s["bench_wt"]
+    return s.reset_index().sort_values("active_pp")
+
+
+@st.cache_data(show_spinner=False)
+def active_shares(_core, end, override, key="v2"):
+    out = {}
+    for f in _core["fund_bench"]:
+        d = fund_date_at(_core, f, end)
+        if d is not None:
+            out[f] = E.active_share(_core["lt"], f, d, bench_of(_core, f, override))
+    return out
+
+
+def cap_mix(core, fund, date):
+    g = core["funds"][(core["funds"]["Fund"] == fund) & (core["funds"]["Date"] == date)]
+    s = g.groupby("Cap")["Weight"].sum()
+    tot = s.sum()
+    return (s / tot * 100).reindex(CAP_ORDER).fillna(0.0) if tot else s
+
+
+def cap_shift(core, fund, start, end):
+    """Cap mix at the window's start vs its end, and Mid+Small change in pp."""
+    ds = [d for d in core["fund_dates"].get(fund, []) if start <= d <= end]
+    if len(ds) < 2:
+        return None
+    a, b = cap_mix(core, fund, ds[0]), cap_mix(core, fund, ds[-1])
+    down = (b.get("Mid", 0) + b.get("Small", 0)) - (a.get("Mid", 0) + a.get("Small", 0))
+    return dict(then=ds[0], now=ds[-1], mix_then=a, mix_now=b, down_pp=down)
+
+
+def cap_history(core, fund, start, end):
+    ds = [d for d in core["fund_dates"].get(fund, []) if start <= d <= end]
+    return pd.DataFrame([cap_mix(core, fund, d).rename(d) for d in ds])
+
+
+def sector_pick_vs_index(core, fund, start, end, override=MANDATE):
+    """Per sector: his picks vs the sector's own index, over the chain."""
+    lut = core["lut"]
+    per = chain_in(core, start, end)
+    g = core["funds"][core["funds"]["Fund"] == fund]
+    by_d = {d: s for d, s in g.groupby("Date")}
+    per = [p for p in per if p[0] in by_d]
+    last = fund_date_at(core, fund, end)
+    if not per or last is None:
+        return pd.DataFrame()
+    fb = bench_of(core, fund, override)
+    rows = []
+    for sector in by_d[last]["Sector"].unique():
+        idx_name = SECTOR_BENCH.get(sector, fb)
+        br = chain_bench_returns(core, idx_name)
+        vf = vb = 1.0
+        n = 0
+        for d0, d1 in per:
+            s = by_d[d0][by_d[d0]["Sector"] == sector]
+            num = den = 0.0
+            for c, w in zip(s["Company"], s["Weight"]):
+                r = lut.get((c, d0, d1))
+                if r is not None:
+                    num += w * r
+                    den += w
+            b = br.get((d0, d1))
+            if den <= 0 or b is None:
+                continue
+            vf *= 1 + num / den / 100
+            vb *= 1 + b / 100
+            n += 1
+        if n:
+            rows.append({"Sector": sector, "sector_index": idx_name,
+                         "fund_ret": (vf - 1) * 100, "index_ret": (vb - 1) * 100,
+                         "edge_pp": (vf - vb) * 100, "periods": n})
+    return pd.DataFrame(rows)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Misc
+# ─────────────────────────────────────────────────────────────────────────────
+def fund_aum(fund):
+    v = R.NAV_AUM.get(fund, {}).get("aum")
+    return float(v) if v else None
+
+
+def promoter_names(core):
+    return {c for c in core["funds"]["Company"].unique()
+            if any(t in str(c).upper() for t in E.PROMOTER_TOKENS)}
+
+
+def etf_holders(core, company, end):
+    """Which ETFs (by tracked index) bring this stock into the funds."""
+    lt = core["funds"]
+    g = lt[(lt["Company"] == company) & (lt["via_etf"] > 0)]
+    g = g[g["Date"] == g["Fund"].map(lambda f: fund_date_at(core, f, end))]
+    if g.empty:
+        return None
+    raw = core["etf_raw"]
+    idxs = sorted(set(core["etf_map"].values()))
+    names = sorted(raw["Company"].unique())
+    return dict(funds=g["Fund"].nunique(), avg_via=g["via_etf"].mean(),
+                indices=[i for i in idxs if company in set(
+                    core["lt"][core["lt"]["is_index"] & (core["lt"]["Fund"] == i)]["Company"])],
+                n_etfs=len(names))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Skill matrix: conviction (active share) vs result (excess return)
+# ─────────────────────────────────────────────────────────────────────────────
+def skill_points(core, start, end, override, ashare):
+    """One row per fund: active share at `end`, and its holdings-estimated
+    excess return vs its benchmark over the window (₹100 gap, in pp).
+
+    Excess is before fees and cash, and for an allocation fund it describes
+    the equity sleeve only; the chart says so.
+    """
+    rows = []
+    for f in active_funds(core, end):
+        b = bench_of(core, f, override)
+        v = value_of_100(core, f, b, start, end)
+        v = v.dropna(subset=["Fund", "Benchmark"]) if len(v) else v
+        if len(v) < 2 or not pd.notna(ashare.get(f)):
+            continue
+        rows.append(dict(Fund=f, FM=core["fund_fm"].get(f, ""), active_share=float(ashare[f]),
+                         excess_pp=float(v["Fund"].iloc[-1] - v["Benchmark"].iloc[-1]),
+                         fund_100=float(v["Fund"].iloc[-1]), bench_100=float(v["Benchmark"].iloc[-1]),
+                         aum=fund_aum(f), bench=b, periods=len(v) - 1))
+    return pd.DataFrame(rows)
+
+
+QUADRANTS = {
+    # (high conviction?, positive result?) -> (name, what a sales call does about it)
+    (True, True): ("Stars", "Feed the winners: bring ideas that fit the bets already working."),
+    (False, True): ("Quiet Winners", "Beating the index while hugging it: pitch higher-conviction ideas."),
+    (True, False): ("Stubborn", "Big bets, not paying: challenge the biggest losing positions."),
+    (False, False): ("Passive & Lagging", "Close to the index and behind it: bring fresh ideas."),
+}
+
+
+def quadrant(active_share, excess_pp, split):
+    return QUADRANTS[(active_share >= split, excess_pp >= 0)]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Sector view
+# ─────────────────────────────────────────────────────────────────────────────
+def sector_lines(core, sector, start, end):
+    """Rebased: the sector's own index (if the file has one), what the fund
+    house's holdings in the sector did (average across funds), and NIFTY 50.
+    Returns (DataFrame, sector index name or None)."""
+    per = chain_in(core, start, end)
+    if not per:
+        return pd.DataFrame(), None
+    lut, f = core["lut"], core["funds"]
+    book = []
+    for d0, d1 in per:
+        g = f[(f["Date"] == d0) & (f["Sector"] == sector)]
+        num = den = 0.0
+        for c, w in zip(g["Company"], g["Weight"]):
+            r = lut.get((c, d0, d1))
+            if r is not None:
+                num += w * r
+                den += w
+        book.append(num / den if den > 0 else np.nan)
+    out = {"Date": [per[0][0]] + [p[1] for p in per],
+           "ICICI Pru holdings": _compound(None, book)}
+    idx = SECTOR_BENCH.get(sector)
+    if idx and idx != DEFAULT_BENCH:
+        sr = chain_bench_returns(core, idx)
+        out[idx] = _compound(None, [sr.get(p, np.nan) for p in per])
+    br = chain_bench_returns(core, DEFAULT_BENCH)
+    out[DEFAULT_BENCH] = _compound(None, [br.get(p, np.nan) for p in per])
+    return pd.DataFrame(out), idx
+
+
+def sector_ownership(core, sector, end, override=MANDATE):
+    """Per fund: weight in the sector, its benchmark's weight, and the gap."""
+    rows = []
+    for fd in active_funds(core, end):
+        t = sector_tilts(core, fd, end, override)
+        if t.empty:
+            continue
+        r = t[t["Sector"] == sector]
+        fw = float(r["fund_wt"].sum()) if len(r) else 0.0
+        bw = float(r["bench_wt"].sum()) if len(r) else 0.0
+        if fw > 0 or bw > 0:
+            rows.append(dict(Fund=fd, FM=core["fund_fm"].get(fd, ""), fund_wt=fw, bench_wt=bw,
+                             active=fw - bw, bench=bench_of(core, fd, override)))
+    return pd.DataFrame(rows)
+
+
+def sectors(core):
+    return sorted(s for s in core["funds"]["Sector"].unique() if s and s != "Unclassified")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Explorer: one table that links Manager -> Fund -> Sector -> Stock
+# ─────────────────────────────────────────────────────────────────────────────
+def stock_window_returns(core, start, end):
+    """Each stock's compounded return (%) over the window's priced periods.
+    A stock missing a period is n/a rather than assumed flat."""
+    per = chain_in(core, start, end)
+    lut = core["lut"]
+    names = core["funds"]["Company"].unique()
+    out = {}
+    for c in names:
+        v = 1.0
+        for p in per:
+            r = lut.get((c, *p))
+            if r is None or pd.isna(r):
+                v = np.nan
+                break
+            v *= 1 + r / 100
+        out[c] = (v - 1) * 100 if pd.notna(v) else np.nan
+    return pd.Series(out, dtype=float)
+
+
+def link_table(core, ft, end, override, start):
+    """One row per (fund, stock) at each fund's latest date <= end:
+    FM, Fund, Sector, Company, weight, benchmark weight, gap, net trade in the
+    flow window, the stock's window return."""
+    rows = []
+    for fd in active_funds(core, end):
+        p = positions(core, fd, end, override)
+        if p.empty:
+            continue
+        p = p[(p["fund_wt"] > 0) | (p["bench_wt"] > 0.25)].copy()
+        p["Fund"], p["FM"] = fd, core["fund_fm"].get(fd, "")
+        rows.append(p[["FM", "Fund", "Sector", "Company", "fund_wt", "bench_wt", "active_wt"]])
+    if not rows:
+        return pd.DataFrame()
+    t = pd.concat(rows, ignore_index=True)
+    t["Sector"] = t["Sector"].fillna("Unclassified")
+    tr = ft.groupby(["Fund", "Company"])["trade_pp"].sum()
+    t["trade_pp"] = [tr.get((f, c), 0.0) for f, c in zip(t["Fund"], t["Company"])]
+    t["ret"] = t["Company"].map(stock_window_returns(core, start, end))
+    return t

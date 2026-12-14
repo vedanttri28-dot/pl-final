@@ -1,0 +1,56 @@
+kind,sector,name,mcap_bn,nifty_wt,pl_wt,stance,source,as_of
+sector,Automobiles,Automobiles,,6.4,5.0,Underweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Automobiles,Eicher Motors,2210.0,0.9,0.9,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Automobiles,Mahindra & Mahindra,4218.0,2.6,2.6,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Automobiles,Maruti Suzuki,4272.0,1.4,1.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Banks,Banks,,30.8,30.9,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Banks,Axis Bank,4292.0,3.4,3.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Banks,HDFC Bank,12650.0,10.6,9.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Banks,ICICI Bank,11522.0,9.8,10.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Banks,Kotak Mahindra Bank,5003.0,3.1,4.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Banks,State Bank of India,10671.0,3.9,3.9,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Cement and Metals,Cement and Metals,,5.6,5.6,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Cement and Metals,Hindalco Industries,2020.0,1.1,1.1,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Cement and Metals,Tata Steel,2256.0,1.3,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Cement and Metals,Ultratech Cement,3701.0,1.2,1.4,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Cement and Metals,JSW Steel,3269.0,1.1,1.1,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Cement and Metals,Jindal Stainless,604.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Capital Goods & Engineering,Capital Goods & Engineering,,7.7,11.0,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,Bharat Electronics,2955.0,1.2,2.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,Hindustan Aeronautics,3183.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,Larsen & Toubro,5793.0,4.1,3.7,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,Siemens,1285.0,,2.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,Polycab India,1137.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Capital Goods & Engineering,GE Vernova T&D India,1114.0,,1.3,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Consumer,Consumer,,11.3,11.5,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Britannia Industries,1173.0,,2.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Hindustan Unilever,4874.0,1.5,2.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,LG Electronics India,1167.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Pidilite Industries,1608.0,,1.3,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Titan Company,4183.0,1.7,1.2,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Marico,1194.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Consumer,Nestle India,2513.0,0.8,2.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Healthcare,Healthcare,,4.5,5.5,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Healthcare,Torrent Pharmaceuticals,1559.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Healthcare,Max Healthcare Institute,1013.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Healthcare,Sun Pharmaceutical Industries,4559.0,1.7,1.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Healthcare,Aster DM Quality Care,384.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Healthcare,Apollo Hospitals Enterprise,1257.0,0.8,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,IT,IT,,7.7,6.0,Underweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,IT,Infosys,4490.0,3.4,2.3,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,IT,LTM,1209.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,IT,Tata Consultancy Services,8476.0,2.1,1.8,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,IT,Tech Mahindra,1529.0,1.0,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Diversified Financials,Diversified Financials,,7.9,8.3,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Diversified Financials,Bajaj Finance,6785.0,2.6,3.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Diversified Financials,ICICI Prudential Asset Management Company,1459.0,,1.3,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Diversified Financials,Max Financial Services,483.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Diversified Financials,Shriram Finance,1831.0,1.2,2.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Diversified Financials,HDFC Asset Management Company,1152.0,,1.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Oil & Gas,Oil & Gas,,8.5,7.8,Underweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Oil & Gas,Reliance Industries,18615.0,7.8,7.8,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Telecom,Telecom,,5.5,6.0,Overweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Telecom,Bharti Airtel,12404.0,5.5,6.0,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+sector,Others,Others,,4.1,2.5,Underweight,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+stock,Others,Adani Port & SEZ,4417.0,1.3,2.5,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19
+cash,Cash,Cash,,,,,IndiaStrategy-19-11-26-PL (1).pdf,2026-11-19

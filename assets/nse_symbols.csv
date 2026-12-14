@@ -1,0 +1,437 @@
+BB code,company,symbol,matched_name
+360ONE IN,360 One Wam Ltd.,360ONE.NS,360 One Wam Limited
+AADHARHF IN,Aadhar Housing Finance Ltd.,AADHARHFC.NS,Aadhar Housing Finance Limited
+AAVAS IN,Aavas Financiers Ltd.,AAVAS.NS,Aavas Financiers Limited
+ABB IN,ABB India Ltd.,ABB.NS,ABB India Limited
+ABCAP IN,Aditya Birla Capital Ltd.,ABCAPITAL.NS,Aditya Birla Capital Limited
+ABFRL IN,Aditya Birla Fashion and Retail Ltd.,ABFRL.NS,Aditya Birla Fashion and Retail Limited
+ABLBL IN,Aditya Birla Lifestyle Brands Ltd.,ABLBL.NS,Aditya Birla Lifestyle Brands Limited
+ABSLAMC IN,Aditya Birla Sun Life AMC,ABSLAMC.NS,Aditya Birla Sun Life AMC Limited
+ACC IN,ACC Ltd.,ACC.NS,"ACC Limited (set by hand, verified)"
+ACEM IN,Ambuja Cements Ltd.,AMBUJACEM.NS,Ambuja Cements Limited
+ACMESOLA IN,Acme Solar Holdings Ltd.,ACMESOLAR.NS,ACME Solar Holdings Limited
+ACUTAAS IN,Acutaas Chemicals,ACUTAAS.NS,Acutaas Chemicals Limited
+ADANI IN,Adani Power Ltd.,ADANIPOWER.NS,Adani Power Limited
+ADANIENS IN,Adani Energy Solutions Ltd.,ADANIENSOL.NS,Adani Energy Solutions Limited
+ADE IN,Adani Enterprises Ltd.,ADANIENT.NS,Adani Enterprises Limited
+ADSEZ IN,Adani Ports and Special Economic Zone Ltd.,ADANIPORTS.NS,Adani Ports and Special Economic Zone Limited
+AEGISVOP IN,Aegis Vopak Terminals,AEGISVOPAK.NS,"Aegis Vopak Terminals Limited (set by hand, verified)"
+AFFLE IN,Affle (India) Ltd.,AFFLE.NS,"Affle 3i Limited (set by hand, verified)"
+AHLU IN,Ahluwalia Contracts (India),AHLUCONT.NS,Ahluwalia Contracts (India) Limited
+AJP IN,Ajanta Pharma,AJANTPHARM.NS,Ajanta Pharma Limited
+AKZO IN,Akzo Nobel India Ltd.,,left blank: JSW Dulux (possible rename) price does not reconcile; check by hand
+AL IN,Ashok Leyland Ltd.,ASHOKLEY.NS,Ashok Leyland Limited
+ALKEM IN,Alkem Laboratories Ltd.,ALKEM.NS,Alkem Laboratories Limited
+AMBER IN,Amber Enterprises India Ltd.,AMBER.NS,Amber Enterprises India Limited
+ANANDRAT IN,Anand Rathi Wealth Ltd.,ANANDRATHI.NS,Anand Rathi Wealth Limited
+ANTHEM IN,Anthem Biosciences Ltd.,ANTHEM.NS,Anthem Biosciences Limited
+APAT IN,APL Apollo Tubes Ltd.,APLAPOLLO.NS,APL Apollo Tubes Limited
+APHS IN,Apollo Hospitals Enterprise Ltd.,APOLLOHOSP.NS,Apollo Hospitals Enterprise Limited
+APNT IN,Asian Paints Ltd.,ASIANPAINT.NS,Asian Paints Limited
+APR IN,Apar Industries Ltd.,APARINDS.NS,APAR Industries Limited
+APTY IN,Apollo Tyres Ltd.,APOLLOTYRE.NS,Apollo Tyres Limited
+ARBP IN,Aurobindo Pharma Ltd.,AUROPHARMA.NS,Aurobindo Pharma Limited
+ARTO IN,Aarti Industries,AARTIIND.NS,Aarti Industries Limited
+ARVINDFA IN,Arvind Fashions Ltd.,ARVINDFASN.NS,Arvind Fashions Limited
+ARVND IN,Arvind Ltd.,ARVIND.NS,Arvind Limited
+ASBL IN,Ashoka Buildcon Ltd.,ASHOKA.NS,Ashoka Buildcon Limited
+ASKAUTOL IN,Ask Automative Ltd.,ASKAUTOLTD.NS,"ASK Automotive Limited (set by hand, verified)"
+ASTERDM IN,Aster DM Healthcare Ltd.,ASTERDM.NS,"Aster DM Quality Care Limited (set by hand, verified)"
+ASTRA IN,Astral Ltd.,ASTRAL.NS,Astral Limited
+ATGL IN,Adani Total Gas Ltd.,ATGL.NS,Adani Total Gas Limited
+ATHERENE IN,Ather Energy Ltd.,ATHERENERG.NS,Ather Energy Limited
+AUBANK IN,AU Small Finance Bank Ltd.,AUBANK.NS,AU Small Finance Bank Limited
+AVALON IN,Avalon Technologies,AVALON.NS,Avalon Technologies Limited
+AXSB IN,Axis Bank Ltd.,AXISBANK.NS,Axis Bank Limited
+BAF IN,Bajaj Finance Ltd.,BAJFINANCE.NS,Bajaj Finance Limited
+BAJAJHFL IN,Bajaj Housing Finance Ltd.,BAJAJHFL.NS,Bajaj Housing Finance Limited
+BANDHAN IN,Bandhan Bank Ltd.,BANDHANBNK.NS,Bandhan Bank Limited
+BATA IN,Bata India Ltd.,BATAINDIA.NS,Bata India Limited
+BDE IN,Blue Dart Express Ltd.,BLUEDART.NS,Blue Dart Express Limited
+BDL IN,Bharat Dynamics Ltd.,BDL.NS,Bharat Dynamics Limited
+BELRISE IN,Belrise Industries Ltd.,BELRISE.NS,Belrise Industries Limited
+BEML IN,BEML,BEML.NS,BEML Limited
+BHARTI IN,Bharti Airtel Ltd.,BHARTIARTL.NS,Bharti Airtel Limited
+BHARTIHE IN,Bharti Hexacom Ltd.,BHARTIHEXA.NS,Bharti Hexacom Limited
+BHE IN,Bharat Electronics Ltd.,BEL.NS,Bharat Electronics Limited
+BHEL IN,Bharat Heavy Electricals Ltd.,BHEL.NS,Bharat Heavy Electricals Limited
+BHFC IN,Bharat Forge Ltd.,BHARATFORG.NS,Bharat Forge Limited
+BIKAJI IN,Bikaji Foods International Ltd.,BIKAJI.NS,Bikaji Foods International Limited
+BIL IN,Balkrishna Industries Ltd.,BALKRISIND.NS,Balkrishna Industries Limited
+BIOS IN,Biocon Ltd.,BIOCON.NS,Biocon Limited
+BJAUT IN,Bajaj Auto Ltd.,BAJAJ-AUTO.NS,Bajaj Auto Limited
+BJE IN,Bajaj Electricals,BAJAJELEC.NS,Bajaj Electricals Limited
+BJFIN IN,Bajaj Finserv Ltd.,BAJAJFINSV.NS,Bajaj Finserv Ltd.
+BJHI IN,Bajaj Holdings & Investment Ltd.,BAJAJHLDNG.NS,Bajaj Holdings & Investment Limited
+BLSTR IN,Blue Star Ltd.,BLUESTARCO.NS,Blue Star Limited
+BOB IN,Bank Of Baroda,BANKBARODA.NS,Bank of Baroda Limited
+BOI IN,Bank Of India,BANKINDIA.NS,Bank of India
+BOMH IN,Bank Of Maharashtra,MAHABANK.NS,Bank of Maharashtra
+BONFIG IN,Bonfiglioli Transmissions Ltd.,BONFIG.NS,Bonfiglioli Transmissions Limited
+BOS IN,Bosch Ltd.,BOSCHLTD.NS,Bosch Limited
+BPCL IN,Bharat Petroleum Corporation Ltd.,BPCL.NS,Bharat Petroleum Corporation Limited
+BRGD IN,Brigade Enterprises Ltd.,BRIGADE.NS,"Brigade Enterprises Limited (set by hand, verified)"
+BRGR IN,Berger Paints India Ltd.,BERGEPAINT.NS,Berger Paints India Limited
+BRIT IN,Britannia Industries Ltd.,BRITANNIA.NS,Britannia Industries Limited
+BSE IN,BSE Ltd.,BSE.NS,BSE Limited
+CAMPUS IN,Campus Activewear Ltd.,CAMPUS.NS,Campus Activewear Limited
+CANF IN,Can Fin Homes,CANFINHOME.NS,Can Fin Homes Limited
+CANHLIFE IN,Canara HSBC Life Insurance Company Ltd.,CANHLIFE.NS,Canara HSBC Life Insurance Company Limited
+CBK IN,Canara Bank,CANBK.NS,Canara Bank
+CCRI IN,Container Corporation Of India Ltd.,CONCOR.NS,Container Corporation of India Limited
+CDSL IN,Central Depository Services (India) Ltd.,CDSL.NS,Central Depository Services (India) Limited
+CEIGALL IN,Ceigall India Ltd.,CEIGALL.NS,Ceigall India Limited
+CELLO IN,Cello World,CELLO.NS,Cello World Limited
+CESC IN,CESC Ltd.,CESC.NS,CESC Limited
+CGPOWER IN,CG Power and Industrial Solutions Ltd.,CGPOWER.NS,CG Power and Industrial Solutions Limited
+CHALET IN,Chalet hotels Ltd.,CHALET.NS,Chalet Hotels Limited
+CIFC IN,Cholamandalam Investment and Finance Company Ltd.,CHOLAFIN.NS,Cholamandalam Investment and Finance Company Limited
+CIPLA IN,Cipla Ltd.,CIPLA.NS,Cipla Limited
+CLEAN IN,Clean Science and Technology,CLEAN.NS,Clean Science and Technology Limited
+CLEANMAX IN,Clean Max Enviro Energy Solutions Ltd.,CLEANMAX.NS,Clean Max Enviro Energy Solutions Limited
+CLGT IN,Colgate-Palmolive (India) Ltd.,COLPAL.NS,Colgate-Palmolive (India) Limited
+COAL IN,Coal India Ltd.,COALINDIA.NS,Coal India Limited
+COCHIN IN,Cochin Shipyard Ltd.,COCHINSHIP.NS,Cochin Shipyard Limited
+COFORGE IN,Coforge Ltd.,COFORGE.NS,Coforge Limited
+CPBI IN,Century Plyboard (I),CENTURYPLY.NS,Century Plyboards (India) Limited
+CRAMC IN,Canara Robeco Asset Management Company,CRAMC.NS,Canara Robeco Asset Management Company Limited
+CRIN IN,Coromandel International Ltd.,COROMANDEL.NS,Coromandel International Limited
+CROMPTON IN,Crompton Greaves Consumer Electricals Ltd.,CROMPTON.NS,Crompton Greaves Consumer Electricals Limited
+CRS IN,Cera Sanitaryware,CERA.NS,Cera Sanitaryware Limited
+CU IN,Carborundum Universal Ltd.,CARBORUNIV.NS,Carborundum Universal Limited
+CUBK IN,City Union Bank Ltd.,CUB.NS,City Union Bank Limited
+CYIENTDL IN,Cyient DLM,CYIENTDLM.NS,Cyient DLM Limited
+CYL IN,Cyient,CYIENT.NS,Cyient Limited
+DABUR IN,Dabur India Ltd.,DABUR.NS,Dabur India Limited
+DALBHARA IN,Dalmia Bharat,DALBHARAT.NS,Dalmia Bharat Limited
+DBCL IN,D.B. Corp Ltd.,DBCORP.NS,"D. B. Corp Limited (set by hand, verified)"
+DBL IN,Dilip Buildcon,DBL.NS,Dilip Buildcon Limited
+DCBB IN,DCB Bank,DCBBANK.NS,DCB Bank Limited
+DELHIVER IN,Delhivery Ltd.,DELHIVERY.NS,Delhivery Limited
+DEVYANI IN,Devyani International Ltd.,DEVYANI.NS,Devyani International Limited
+DIVI IN,Divi's Laboratories Ltd.,DIVISLAB.NS,Divi's Laboratories Limited
+DIXON IN,Dixon Technologies (India) Ltd.,DIXON.NS,Dixon Technologies (India) Limited
+DLFU IN,DLF Ltd.,DLF.NS,DLF Limited
+DMART IN,Avenue Supermarts Ltd.,DMART.NS,Avenue Supermarts Limited
+DN IN,Deepak Nitrite,DEEPAKNTR.NS,Deepak Nitrite Limited
+DOMS IN,DOMS Industries,DOMS.NS,DOMS Industries Limited
+DRRD IN,Dr. Reddy's Laboratories Ltd.,DRREDDY.NS,Dr. Reddy's Laboratories Limited
+DTIF IN,Dhoot Industrial Finance Ltd.,,
+EIM IN,Eicher Motors Ltd.,EICHERMOT.NS,Eicher Motors Limited
+ELEQ IN,Elgi Equipments,ELGIEQUIP.NS,Elgi Equipments Limited
+ELLEN IN,Ellenbarrie Industrial Gases,ELLEN.NS,Ellenbarrie Industrial Gases Limited
+EMCURE IN,Emcure Pharmaceuticals Ltd.,EMCURE.NS,Emcure Pharmaceuticals Limited
+ENDU IN,Endurance Technologies Ltd.,ENDURANCE.NS,Endurance Technologies Limited
+ENGR IN,Engineers India Ltd.,ENGINERSIN.NS,Engineers India Limited
+ENRIN IN,Siemens Energy India,ENRIN.NS,Siemens Energy India Limited
+ERIS IN,Eris Lifesciences,ERIS.NS,Eris Lifesciences Limited
+ETERNAL IN,Eternal Ltd.,ETERNAL.NS,Eternal Limited
+ETHOSLTD IN,Ethos Ltd.,ETHOSLTD.NS,Ethos Limited
+EXID IN,Exide Industries Ltd.,EXIDEIND.NS,Exide Industries Limited
+FB IN,The Federal Bank Ltd.,FEDERALBNK.NS,The Federal Bank Limited
+FINEORG IN,Fine Organic Industries,FINEORG.NS,Fine Organic Industries Limited
+FLAIR IN,Flair Writing Industries,FLAIR.NS,Flair Writing Industries Limited
+FLUOROCH IN,Gujarat Fluorochemicals,FLUOROCHEM.NS,Gujarat Fluorochemicals Limited
+FNXP IN,Finolex Industries,FINPIPE.NS,Finolex Industries Limited
+FORH IN,Fortis Healthcare Ltd.,FORTIS.NS,Fortis Healthcare Limited
+FRACTAL IN,Fractal Analytics,FRACTAL.NS,Fractal Analytics Limited
+FSOL IN,Firstsource Solutions,FSL.NS,Firstsource Solutions Limited
+GAIL IN,GAIL (India) Ltd.,GAIL.NS,GAIL (India) Limited
+GCPL IN,Godrej Consumer Products Ltd.,GODREJCP.NS,Godrej Consumer Products Limited
+GESCO IN,The Great Eastern Shipping Company Ltd.,GESHIP.NS,The Great Eastern Shipping Company Limited
+GETD IN,GE T&D India Ltd.,GVT&D.NS,"GE Vernova T&D India Limited (renamed; set by hand, verified)"
+GEXP IN,Gokaldas Exports Ltd.,GOKEX.NS,Gokaldas Exports Limited
+GLAND IN,Gland Pharma Ltd.,GLAND.NS,Gland Pharma Limited
+GMRAIRPO IN,GMR Airports Ltd.,GMRAIRPORT.NS,GMR Airports Limited
+GNP IN,Glenmark Pharmaceuticals Ltd.,GLENMARK.NS,Glenmark Pharmaceuticals Limited
+GOCOLORS IN,Go Fashion (India) Ltd.,GOCOLORS.NS,Go Fashion (India) Limited
+GPL IN,Godrej Properties Ltd.,GODREJPROP.NS,Godrej Properties Limited
+GRASIM IN,Grasim Industries Ltd.,GRASIM.NS,Grasim Industries Limited
+GREENP IN,Greenpanel Industries,GREENPANEL.NS,Greenpanel Industries Limited
+GROWW IN,Billionbrains Garage Ventures Ltd.,GROWW.NS,Billionbrains Garage Ventures Limited
+GUJENERG IN,Gujarat Energy,GUJENERGY.NS,Gujarat Energy Limited
+GUJS IN,Gujarat State Petronet Ltd.,GSPL.NS,"Gujarat State Petronet Limited (set by hand, verified)"
+GVTD IN,GE Vernova T&D India,GVT&D.NS,GE Vernova T&D India Limited
+GWN IN,Grindwell Norton,GRINDWELL.NS,Grindwell Norton Limited
+HARSHA IN,Harsha Engineers International,HARSHA.NS,Harsha Engineers International Limited
+HAVL IN,Havells India Ltd.,HAVELLS.NS,Havells India Limited
+HCG IN,HealthCare Global Enterprises,HCG.NS,HealthCare Global Enterprises Limited
+HCLT IN,HCL Technologies Ltd.,HCLTECH.NS,HCL Technologies Limited
+HDBFS IN,HDB Financial Services Ltd.,HDBFS.NS,HDB Financial Services Limited
+HDFC IN,Housing Development Finance Corporation Ltd.,,
+HDFCAMC IN,HDFC Asset Management Company Ltd.,HDFCAMC.NS,HDFC Asset Management Company Limited
+HDFCB IN,HDFC Bank Ltd.,HDFCBANK.NS,HDFC Bank Limited
+HDFCLIFE IN,HDFC Life Insurance Co Ltd.,HDFCLIFE.NS,HDFC Life Insurance Company Limited
+HEXT IN,Hexaware Technologies Ltd.,HEXT.NS,Hexaware Technologies Limited
+HGINFRA IN,H.G. Infra Engineering,HGINFRA.NS,H.G. Infra Engineering Limited
+HMCL IN,Hero MotoCorp Ltd.,HEROMOTOCO.NS,Hero MotoCorp Limited
+HMN IN,Emami,EMAMILTD.NS,Emami Limited
+HNAL IN,Hindustan Aeronautics Ltd.,HAL.NS,Hindustan Aeronautics Limited
+HNDFDS IN,Hindustan Foods Ltd.,HNDFDS.NS,Hindustan Foods Limited
+HNDL IN,Hindalco Industries Ltd.,HINDALCO.NS,Hindalco Industries Limited
+HOMEFIRS IN,Home First Finance Company India Ltd.,HOMEFIRST.NS,Home First Finance Company India Limited
+HONASA IN,Honasa Consumer Ltd.,HONASA.NS,Honasa Consumer Limited
+HPCL IN,Hindustan Petroleum Corporation Ltd.,HINDPETRO.NS,Hindustan Petroleum Corporation Limited
+HUDCO IN,Housing & Urban Development Corporation Ltd.,HUDCO.NS,"Housing and Urban Development Corporation Limited (set by hand, verified)"
+HUVR IN,Hindustan Unilever Ltd.,HINDUNILVR.NS,Hindustan Unilever Limited
+HYUNDAI IN,Hyundai Motor India Ltd.,HYUNDAI.NS,Hyundai Motor India Limited
+HZ IN,Hindustan Zinc Ltd.,HINDZINC.NS,Hindustan Zinc Limited
+ICICIAMC IN,ICICI Prudential Asset Management Company,ICICIAMC.NS,ICICI Prudential Asset Management Company Limited
+ICICIBC IN,ICICI Bank Ltd.,ICICIBANK.NS,ICICI Bank Limited
+ICICIGI IN,ICICI Lombard General Insurance Company Ltd.,ICICIGI.NS,ICICI Lombard General Insurance Company Limited
+ICICILIF IN,ICICI Life Insurance,ICICILIFE.NS,ICICI Life Insurance Limited
+IDEA IN,Vodafone Idea Ltd.,IDEA.NS,Vodafone Idea Limited
+IDFCFB IN,IDFC First Bank Ltd.,IDFCFIRSTB.NS,IDFC First Bank Limited
+IEX IN,Indian Energy Exchange Ltd.,IEX.NS,Indian Energy Exchange Limited
+IGL IN,Indraprastha Gas,IGL.NS,Indraprastha Gas Limited
+IH IN,The Indian Hotels Company Ltd.,INDHOTEL.NS,The Indian Hotels Company Limited
+IIB IN,IndusInd Bank Ltd.,INDUSINDBK.NS,IndusInd Bank Limited
+IIFL IN,IIFL Finance Ltd.,IIFL.NS,IIFL Finance Limited
+IMAGICAA IN,Imagicaaworld Entertainment,IMAGICAA.NS,Imagicaaworld Entertainment Limited
+INBK IN,Indian Bank,INDIANB.NS,Indian Bank
+INDIASHL IN,India Shelter Finance Corporation Ltd.,INDIASHLTR.NS,India Shelter Finance Corporation Limited
+INDIGO IN,Interglobe Aviation Ltd.,INDIGO.NS,InterGlobe Aviation Limited
+INDUSTOW IN,Indus Towers Ltd.,INDUSTOWER.NS,Indus Towers Limited
+INFO IN,Infosys Ltd.,INFY.NS,Infosys Limited
+INFOE IN,Info Edge (India) Ltd.,NAUKRI.NS,Info Edge (India) Limited
+INGR IN,Ingersoll-Rand (India),INGERRAND.NS,Ingersoll-Rand (India) Limited
+IOCL IN,Indian Oil Corporation Ltd.,IOC.NS,Indian Oil Corporation Limited
+IPCA IN,Ipca Laboratories,IPCALAB.NS,Ipca Laboratories Limited
+IRCON IN,IRCON International,IRCON.NS,Ircon International Limited
+IRCTC IN,Indian Railway Catering and Tourism Corporation,IRCTC.NS,"Indian Railway Catering & Tourism Corporation Limited (set by hand, verified)"
+ITC IN,ITC Ltd.,ITC.NS,ITC Limited
+JAGP IN,Jagran Prakashan Ltd.,JAGRAN.NS,Jagran Prakashan Limited
+JBCP IN,JB Chemicals & Pharmaceuticals Ltd.,JBCHEPHARM.NS,"J. B. Chemicals & Pharmaceuticals Limited (set by hand, verified)"
+JDSL IN,Jindal Stainless,JSL.NS,Jindal Stainless Limited
+JINDALST IN,Jindal Steel Ltd.,JINDALSTEL.NS,Jindal Steel Limited
+JIOFIN IN,JIO Financial Services Ltd.,JIOFIN.NS,Jio Financial Services Limited
+JKCE IN,JK Cement,JKCEMENT.NS,"J.K. Cement Limited (set by hand, verified)"
+JKLC IN,JK Lakshmi Cement,JKLAKSHMI.NS,JK Lakshmi Cement Limited
+JLHL IN,Jupiter Life Line Hospitals,JLHL.NS,Jupiter Life Line Hospitals Limited
+JPL IN,Jio Platforms Ltd.,JPL.NS,Jio Platforms Limited
+JSAW IN,Jindal Saw Ltd.,JINDALSAW.NS,Jindal Saw Limited
+JSP IN,Jindal Steel & Power Ltd.,JINDALSTEL.NS,"Jindal Steel Limited (set by hand, verified)"
+JSTL IN,JSW Steel Ltd.,JSWSTEEL.NS,JSW Steel Limited
+JSW IN,JSW Energy Ltd.,JSWENERGY.NS,JSW Energy Limited
+JSWCEMEN IN,JSW Cement,JSWCEMENT.NS,JSW Cement Limited
+JSWINFRA IN,JSW Infrastructure,JSWINFRA.NS,JSW Infrastructure Limited
+JUBI IN,Jubilant FoodWorks Ltd.,JUBLFOOD.NS,Jubilant FoodWorks Limited
+JUBLINGR IN,Jubilant Ingrevia Ltd.,JUBLINGREA.NS,Jubilant Ingrevia Limited
+JUNIPER IN,Juniper Hotels Ltd.,JUNIPER.NS,Juniper Hotels Limited
+JYOTICNC IN,Jyoti CNC Automation Ltd.,JYOTICNC.NS,Jyoti CNC Automation Limited
+JYTI IN,Jyoti Ltd.,,"removed: search matched Jyoti CNC, a different company"
+KAYNES IN,Kaynes Technology India Ltd.,KAYNES.NS,Kaynes Technology India Limited
+KECI IN,KEC International Ltd.,KEC.NS,KEC International Limited
+KEII IN,KEI Industries Ltd.,KEI.NS,KEI Industries Limited
+KFINTECH IN,KFin Technologies Ltd.,KFINTECH.NS,KFin Technologies Limited
+KIMS IN,Krishna Institute of Medical Sciences Ltd,KIMS.NS,Krishna Institute of Medical Sciences Limited
+KJC IN,Kajaria Ceramics,KAJARIACER.NS,Kajaria Ceramics Limited
+KKC IN,Cummins India Ltd.,CUMMINSIND.NS,Cummins India Limited
+KKPC IN,Kirloskar Pneumatic Company,KIRLPNU.NS,Kirloskar Pneumatic Company Limited
+KMB IN,Kotak Mahindra Bank Ltd.,KOTAKBANK.NS,Kotak Mahindra Bank Limited
+KNPL IN,Kansai Nerolac Paints Ltd.,KANSAINER.NS,Kansai Nerolac Paints Limited
+KNRC IN,KNR Constructions,KNRCON.NS,KNR Constructions Limited
+KPIL IN,Kalpataru Projects International Ltd.,KPIL.NS,Kalpataru Projects International Limited
+KPITTECH IN,KPIT Technologies Ltd.,KPITTECH.NS,KPIT Technologies Limited
+KPP IN,Kalpataru Power Transmission Ltd.,KPIL.NS,"Kalpataru Projects International Limited (set by hand, verified)"
+KPR IN,K.P.R. Mill Ltd.,KPRMILL.NS,K.P.R. Mill Limited
+KVB IN,Karur Vysya Bank Ltd.,KARURVYSYA.NS,The Karur Vysya Bank Limited
+LANDMARK IN,Landmark Cars Ltd.,LANDMARK.NS,Landmark Cars Limited
+LATENTVI IN,Latent View Analytics,LATENTVIEW.NS,Latent View Analytics Limited
+LAURUS IN,Laurus Labs Ltd.,LAURUSLABS.NS,Laurus Labs Limited
+LEMONTRE IN,Lemon Tree Hotels,LEMONTREE.NS,Lemon Tree Hotels Limited
+LENSKART IN,Lenskart Solutions Ltd.,LENSKART.NS,Lenskart Solutions Limited
+LGEL IN,LG Electronics India Ltd.,LGEINDIA.NS,LG Electronics India Limited
+LICHF IN,LIC Housing Finance Ltd.,LICHSGFIN.NS,LIC Housing Finance Limited
+LICI IN,Life Insurance Corporation of India,LICI.NS,Life Insurance Corporation of India
+LMW IN,Lakshmi Machine Works Ltd.,LMW.NS,"LMW Limited (set by hand, verified)"
+LODHA IN,Lodha Developers Ltd.,LODHA.NS,Lodha Developers Limited
+LPC IN,Lupin Ltd.,LUPIN.NS,Lupin Limited
+LT IN,Larsen & Toubro Ltd.,LT.NS,Larsen & Toubro Limited
+LTF IN,L&T Finance Ltd.,LTF.NS,L&T Finance Limited
+LTFH IN,L&T Finance Holdings Ltd.,,
+LTM IN,LTM Ltd.,LTM.NS,LTM Limited
+LTTS IN,L&T Technology Services Ltd.,LTTS.NS,L&T Technology Services Limited
+LXCHEM IN,Laxmi Organic Industries,LXCHEM.NS,Laxmi Organic Industries Limited
+MAHGL IN,Mahanagar Gas,MGL.NS,Mahanagar Gas Limited
+MAHLIFE IN,Mahindra Lifespace Developers Ltd.,MAHLIFE.NS,Mahindra Lifespace Developers Limited
+MAHLOG IN,Mahindra Logistics,MAHLOG.NS,Mahindra Logistics Limited
+MANIPALH IN,Manipal Health Enterprises Ltd.,MANIPALHOS.NS,Manipal Health Enterprises Limited
+MANKIND IN,Mankind Pharma Ltd.,MANKIND.NS,Mankind Pharma Limited
+MANYAVAR IN,Vedant Fashions Ltd.,MANYAVAR.NS,Vedant Fashions Limited
+MAXF IN,Max Financial Services Ltd.,MFSL.NS,Max Financial Services Limited
+MAXHEALT IN,Max Healthcare Institute Ltd.,MAXHEALTH.NS,Max Healthcare Institute Limited
+MCX IN,Multi Commodity Exchange Of India Ltd.,MCX.NS,Multi Commodity Exchange of India Limited
+MEDANTA IN,Global Health,MEDANTA.NS,"Global Health Limited (set by hand, verified)"
+MEESHO IN,Meesho Ltd.,MEESHO.NS,Meesho Limited
+METROBRA IN,Metro Brands Ltd.,METROBRAND.NS,Metro Brands Limited
+MM IN,Mahindra & Mahindra Ltd.,M&M.NS,Mahindra & Mahindra Limited
+MMFS IN,Mahindra & Mahindra Financial Services Ltd.,M&MFIN.NS,Mahindra & Mahindra Financial Services Limited
+MOTHERSO IN,Samvardhana Motherson International Ltd.,MOTHERSON.NS,Samvardhana Motherson International Limited
+MPHL IN,Mphasis Ltd.,MPHASIS.NS,Mphasis Limited
+MRCO IN,Marico Ltd.,MARICO.NS,Marico Limited
+MRPL IN,Mangalore Refinery & Petrochemicals,MRPL.NS,"Mangalore Refinery and Petrochemicals Limited (set by hand, verified)"
+MSIL IN,Maruti Suzuki India Ltd.,MARUTI.NS,Maruti Suzuki India Limited
+MSS IN,Motherson Sumi Systems Ltd.,,
+MSUMI IN,Motherson Sumi Wiring India Ltd.,MSUMI.NS,Motherson Sumi Wiring India Limited
+MTARTECH IN,MTAR Technologies Ltd.,MTARTECH.NS,MTAR Technologies Limited
+MTCL IN,Mindtree Ltd.,,
+MTEP IN,Mold-tek Packaging,MOLDTKPAC.NS,Mold-Tek Packaging Limited
+MUTH IN,Muthoot Finance Ltd.,MUTHOOTFIN.NS,Muthoot Finance Limited
+NACL IN,National Aluminium Company Ltd.,NATIONALUM.NS,National Aluminium Company Limited
+NAM IN,Nippon Life India Asset Management,NAM-INDIA.NS,Nippon Life India Asset Management Limited
+NARH IN,Narayana Hrudayalaya Ltd.,NH.NS,Narayana Hrudayalaya Limited
+NAZARA IN,Nazara Technologies,NAZARA.NS,Nazara Technologies Limited
+NEST IN,Nestle India Ltd.,NESTLEIND.NS,"Nestlé India Limited (set by hand, verified)"
+NETWEB IN,Netweb Technologies India Ltd.,NETWEB.NS,Netweb Technologies India Limited
+NFIL IN,Navin Fluorine International Ltd.,NAVINFLUOR.NS,Navin Fluorine International Limited
+NHPC IN,NHPC Ltd.,NHPC.NS,NHPC Limited
+NJCC IN,NCC,NCC.NS,NCC Limited
+NMDC IN,NMDC Ltd.,NMDC.NS,NMDC Limited
+NOCIL IN,NOCIL,NOCIL.NS,NOCIL Limited
+NRBBR IN,NRB Bearings Ltd.,NRBBEARING.NS,NRB Bearings Limited
+NSE IN,National Stock Exchange of India,,
+NTPC IN,NTPC Ltd.,NTPC.NS,NTPC Limited
+NUVOCO IN,Nuvoco Vistas Corporation,NUVOCO.NS,Nuvoco Vistas Corporation Limited
+NYKAA IN,FSN E-Commerce Ventures Ltd.,NYKAA.NS,FSN E-Commerce Ventures Limited
+OBER IN,Oberoi Realty Ltd.,OBEROIRLTY.NS,Oberoi Realty Limited
+OFSS IN,Oracle Financial Services Software Ltd.,OFSS.NS,Oracle Financial Services Software Limited
+OINL IN,Oil India Ltd.,OIL.NS,Oil India Limited
+ONGC IN,Oil & Natural Gas Corporation Ltd.,ONGC.NS,"Oil and Natural Gas Corporation Limited (set by hand, verified)"
+OPI IN,Orient Paper & Industries Ltd.,ORIENTPPR.NS,Orient Paper & Industries Limited
+ORIENTEL IN,Orient Electric Ltd.,ORIENTELEC.NS,Orient Electric Limited
+PAG IN,Page Industries Ltd.,PAGEIND.NS,Page Industries Limited
+PARADEEP IN,Paradeep Phosphates,PARADEEP.NS,Paradeep Phosphates Limited
+PARASHLT IN,Paras Healthcare Ltd.,PARASHLTH.NS,Paras Healthcare Limited
+PARKHOTE IN,Apeejay Surrendra Park Hotels,PARKHOTELS.NS,Apeejay Surrendra Park Hotels Limited
+PAYTM IN,One97 Communications Ltd.,PAYTM.NS,One97 Communications Limited
+PCBL IN,PCBL Chemical,PCBL.NS,PCBL Chemical Limited
+PEPL IN,Prestige Estates Projects Ltd.,PRESTIGE.NS,Prestige Estates Projects Limited
+PGEL IN,PG Electroplast Ltd.,PGEL.NS,PG Electroplast Limited
+PGIL IN,Pearl Global Industries,PGIL.NS,Pearl Global Industries Limited
+PHNX IN,The Phoenix Mills Ltd.,PHOENIXLTD.NS,The Phoenix Mills Limited
+PI IN,PI Industries Ltd.,PIIND.NS,PI Industries Limited
+PIDI IN,Pidilite Industries Ltd.,PIDILITIND.NS,Pidilite Industries Limited
+PINELABS IN,Pine Labs Ltd.,PINELABS.NS,Pine Labs Limited
+PLNG IN,Petronet LNG,PETRONET.NS,Petronet LNG Limited
+PNB IN,Punjab National Bank,PNB.NS,Punjab National Bank
+PNCL IN,PNC Infratech Ltd.,PNCINFRA.NS,PNC Infratech Limited
+PNGJL IN,PN Gadgil Jewellers Ltd.,PNGJL.NS,"P N Gadgil Jewellers Limited (set by hand, verified)"
+POLICYBZ IN,PB Fintech Ltd.,POLICYBZR.NS,PB Fintech Limited
+POLYCAB IN,Polycab India Ltd.,POLYCAB.NS,Polycab India Limited
+POONAWAL IN,Poonawalla Fincorp Ltd.,POONAWALLA.NS,Poonawalla Fincorp Limited
+POWERIND IN,Hitachi Energy India Ltd.,POWERINDIA.NS,Hitachi Energy India Limited
+POWF IN,Power Finance Corporation Ltd.,PFC.NS,Power Finance Corporation Limited
+PRECAM IN,Precision Camshafts Ltd.,PRECAM.NS,Precision Camshafts Limited
+PREMIERE IN,Premier Energies Ltd.,PREMIERENE.NS,Premier Energies Limited
+PRJ IN,Praj Industries,PRAJIND.NS,Praj Industries Limited
+PRUDENT IN,Prudent Corporate Advisory Services,PRUDENT.NS,Prudent Corporate Advisory Services Limited
+PSPPL IN,PSP Projects,PSPPROJECT.NS,PSP Projects Limited
+PSYS IN,Persistent Systems Ltd.,PERSISTENT.NS,Persistent Systems Limited
+PVRINOX IN,PVR Inox Ltd.,PVRINOX.NS,PVR INOX Limited
+PVRL IN,PVR Ltd.,PVRINOX.NS,PVR INOX Limited
+PWGR IN,Power Grid Corporation Of India Ltd.,POWERGRID.NS,Power Grid Corporation of India Limited
+PWL IN,Physicswallah,PWL.NS,Physicswallah Limited
+QUESS IN,Vedanta Power Limited,VEDPOWER.NS,Vedanta Power Limited
+RAINBOW IN,Rainbow Children's Medicare,RAINBOW.NS,Rainbow Children's Medicare Limited
+RBA IN,Vedanta Aluminium Metal Limited,VAML.NS,Vedanta Aluminium Metal Limited
+RBK IN,RBL Bank Ltd.,RBLBANK.NS,RBL Bank Limited
+RDCK IN,Radico Khaitan Ltd.,RADICO.NS,Radico Khaitan Limited
+RECL IN,REC Ltd.,RECLTD.NS,REC Limited
+REDI IN,Redington (India) Ltd.,REDINGTON.NS,"Redington Limited (set by hand, verified)"
+RELIANCE IN,Reliance Industries Ltd.,RELIANCE.NS,Reliance Industries Limited
+RENTOMOJO IN,Rentomojo Ltd.,RENTOMOJO.NS,RENTOMOJO LIMITED
+RITE IN,RITES,RITES.NS,RITES Limited
+RRKABEL IN,R R Kabel,RRKABEL.NS,R R Kabel Limited
+RUSTOMJE IN,Keystone Realtors Ltd,RUSTOMJEE.NS,Keystone Realtors Limited
+RVNL IN,Rail Vikas Nigam,RVNL.NS,Rail Vikas Nigam Limited
+SADE IN,Sadbhav Engineering Ltd.,SADBHAV.NS,Sadbhav Engineering Limited
+SAGILITY IN,Sagility Ltd.,SAGILITY.NS,Sagility Limited
+SAIL IN,Steel Authority Of India Ltd.,SAIL.NS,Steel Authority of India Limited
+SAILIFE IN,Sai Life Sciences,SAILIFE.NS,Sai Life Sciences Limited
+SAMHI IN,Samhi Hotels,SAMHI.NS,SAMHI Hotels Limited
+SAPPHIRE IN,Vedanta Oil & Gas Limited,,
+SARE IN,Saregama India Ltd.,SAREGAMA.NS,Saregama India Limited
+SBFC IN,SBFC Finance Ltd.,SBFC.NS,SBFC Finance Limited
+SBICARD IN,SBI Cards And Payment Services Ltd.,SBICARD.NS,SBI Cards and Payment Services Limited
+SBIFUNDS IN,SBI Funds Management Ltd.,SBIFUNDS.NS,SBI Funds Management Limited
+SBILIFE IN,SBI Life Insurance Company Ltd.,SBILIFE.NS,SBI Life Insurance Company Limited
+SBIN IN,State Bank Of India,SBIN.NS,State Bank of India
+SENCO IN,Senco Gold Ltd.,SENCO.NS,Senco Gold Limited
+SFL IN,Sheela Foam Ltd.,SFL.NS,Sheela Foam Limited
+SHADOWF IN,Shadowfax Technologies Ltd.,SHADOWFAX.NS,Shadowfax Technologies Limited
+SHFL IN,Shriram Finance Ltd.,SHRIRAMFIN.NS,Shriram Finance Limited
+SHOP IN,Shoppers Stop Ltd.,SHOPERSTOP.NS,Shoppers Stop Limited
+SI IN,Supreme Industries Ltd.,SUPREMEIND.NS,The Supreme Industries Limited
+SIEM IN,Siemens Ltd.,SIEMENS.NS,Siemens Limited
+SII IN,Safari Industries (India),SAFARI.NS,Safari Industries (India) Limited
+SINP IN,Sadbhav Infrastructure Project Ltd.,SADBHIN.NS,Sadbhav Infrastructure Project Limited
+SJVN IN,SJVN Ltd.,SJVN.NS,SJVN Limited
+SOBHA IN,Sobha Ltd.,SOBHA.NS,Sobha Limited
+SOIL IN,Solar Industries India Ltd.,SOLARINDS.NS,Solar Industries India Limited
+SONACOMS IN,Sona BLW Precision Forgings Ltd.,SONACOMS.NS,Sona BLW Precision Forgings Limited
+SRCM IN,Shree Cement Ltd.,SHREECEM.NS,Shree Cement Limited
+SRF IN,SRF Ltd.,SRF.NS,SRF Limited
+SRIN IN,Sunteck Realty,SUNTECK.NS,Sunteck Realty Limited
+STARHEAL IN,Star Health and Allied Insurance Company Ltd.,STARHEALTH.NS,Star Health and Allied Insurance Company Limited
+SUDEEPPH IN,Sudeep Pharma,SUDEEPPHRM.NS,Sudeep Pharma Limited
+SUEL IN,Suzlon Energy Ltd.,SUZLON.NS,Suzlon Energy Limited
+SUF IN,Sundaram Finance Ltd.,SUNDARMFIN.NS,Sundaram Finance Limited
+SUNCLAY IN,Sundaram-Clayton Ltd.,SUNCLAY.NS,Sundaram-Clayton Limited
+SUNP IN,Sun Pharmaceutical Industries Ltd.,SUNPHARMA.NS,Sun Pharmaceutical Industries Limited
+SWIGGY IN,Swiggy Ltd.,SWIGGY.NS,Swiggy Limited
+SYRMA IN,Syrma SGS Technology,SYRMA.NS,Syrma SGS Technology Limited
+TATA IN,Tata Steel Ltd.,TATASTEEL.NS,Tata Steel Limited
+TATACAP IN,Tata Capital Ltd.,TATACAP.NS,Tata Capital Limited
+TATACONS IN,Tata Consumer Products Ltd.,TATACONSUM.NS,Tata Consumer Products Limited
+TATATECH IN,Tata Technologies,TATATECH.NS,Tata Technologies Limited
+TC IN,Thomas Cook (India) Ltd.,THOMASCOOK.NS,Thomas Cook (India) Limited
+TCIEXP IN,TCI Express,TCIEXP.NS,TCI Express Limited
+TCNSBR IN,TCNS Clothing Co. Ltd.,,
+TCOM IN,Tata Communications Ltd.,TATACOMM.NS,Tata Communications Limited
+TCS IN,Tata Consultancy Services Ltd.,TCS.NS,Tata Consultancy Services Limited
+TECHM IN,Tech Mahindra Ltd.,TECHM.NS,Tech Mahindra Limited
+TECHNOE IN,Techno Electric & Engineering Company Ltd.,TECHNOE.NS,Techno Electric & Engineering Company Limited
+TELX IN,Tata Elxsi Ltd.,TATAELXSI.NS,Tata Elxsi Limited
+TENNIND IN,Tenneco Clean Air India Ltd.,TENNIND.NS,Tenneco Clean Air India Limited
+TIINDIA IN,Tube Investments of India Ltd.,TIINDIA.NS,Tube Investments of India Limited
+TITAGARH IN,Titagarh Railsystems Ltd.,TITAGARH.NS,"Titagarh Rail Systems Limited (set by hand, verified)"
+TLNGR IN,Tilaknagar Industries Ltd.,TI.NS,Tilaknagar Industries Ltd.
+TMCV IN,Tata Motors Ltd.,TMCV.NS,"Tata Motors Ltd (commercial vehicles, post-demerger) - set by hand"
+TMKN IN,Timken India Ltd.,TIMKEN.NS,Timken India Limited
+TMPV IN,Tata Motors Passenger Vehicles Ltd.,TMPV.NS,Tata Motors Passenger Vehicles Limited
+TMX IN,Thermax,THERMAX.NS,Thermax Limited
+TPWR IN,Tata Power Company Ltd.,TATAPOWER.NS,The Tata Power Company Limited
+TRCL IN,The Ramco Cements Ltd.,RAMCOCEM.NS,The Ramco Cements Limited
+TRENT IN,Trent Ltd.,TRENT.NS,Trent Limited
+TRIV IN,Triveni Turbine,TRITURBINE.NS,Triveni Turbine Limited
+TRP IN,Torrent Pharmaceuticals Ltd.,TORNTPHARM.NS,Torrent Pharmaceuticals Limited
+TTAN IN,Titan Company Ltd.,TITAN.NS,Titan Company Limited
+TTCH IN,Tata Chemicals Ltd.,TATACHEM.NS,Tata Chemicals Limited
+TTMT/A IN,Tata Motors Ltd. - DVR Ordinary,,
+TVSHLTD IN,TVS Holdings Ltd.,TVSHLTD.NS,TVS Holdings Limited
+TVSL IN,TVS Motor Company Ltd.,TVSMOTOR.NS,TVS Motor Company Limited
+UBBL IN,United Breweries Ltd.,UBL.NS,United Breweries Limited
+UNBK IN,Union Bank Of India,UNIONBANK.NS,Union Bank of India
+UNITDSPR IN,United Spirits Ltd.,UNITDSPR.NS,United Spirits Limited
+UPLL IN,UPL Ltd.,UPL.NS,UPL Limited
+USM IN,Usha Martin,USHAMART.NS,Usha Martin Limited
+UTCEM IN,Ultratech Cement Ltd.,ULTRACEMCO.NS,UltraTech Cement Limited
+UTIAM IN,UTI Asset Management Company Ltd.,UTIAMC.NS,UTI Asset Management Company Limited
+VAMP IN,Voltamp Transformers Ltd.,VOLTAMP.NS,Voltamp Transformers Limited
+VBL IN,Varun Beverages Ltd.,VBL.NS,Varun Beverages Limited
+VEDL IN,Vedanta Ltd.,VEDL.NS,Vedanta Limited
+VIKRAMSO IN,Vikram Solar,VIKRAMSOLR.NS,Vikram Solar Limited
+VIP IN,V.I.P. Industries,VIPIND.NS,V.I.P. Industries Limited
+VMM IN,Vishal Mega Mart Ltd.,VMM.NS,Vishal Mega Mart Limited
+VO IN,Vinati Organics Ltd.,VINATIORGA.NS,Vinati Organics Limited
+VOLT IN,Voltas Ltd.,VOLTAS.NS,Voltas Limited
+WAAREEEN IN,Waaree Energies Ltd.,WAAREEENER.NS,Waaree Energies Limited
+WESTLIFE IN,Westlife Foodworld Ltd,WESTLIFE.NS,Westlife Foodworld Limited
+WLDL IN,Westlife Development Ltd.,WESTLIFE.NS,"Westlife Foodworld Limited (set by hand, verified)"
+WPRO IN,Wipro Ltd.,WIPRO.NS,Wipro Limited
+YES IN,Yes Bank Ltd.,YESBANK.NS,Yes Bank Limited
+Z IN,Zee Entertainment Enterprises,ZEEL.NS,Zee Entertainment Enterprises Limited
+ZEN IN,Zen Technologies Ltd.,ZENTEC.NS,Zen Technologies Limited
+ZETWERK IN,Zetwerk Manufacturing Businesses Ltd.,ZETWERK.NS,Zetwerk Manufacturing Businesses Limited
+ZYDUSLIF IN,Zydus Lifesciences Ltd.,ZYDUSLIFE.NS,Zydus Lifesciences Limited
