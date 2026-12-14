@@ -237,8 +237,17 @@ def load_holdings(path=None):
     # always tell a position somebody chose from one that came along inside
     # a wrapper.
     df["via_etf"] = 0.0
+    # The Bloomberg ticker is carried through because it is the only
+    # reliable key to PL's own research coverage: company name spellings
+    # differ between the two files, tickers do not.
+    if "BB code" in df.columns:
+        df["BB code"] = (df["BB code"].astype("string")
+                         .str.replace(r"\s+", " ", regex=True)
+                         .str.strip().str.upper())
+    else:
+        df["BB code"] = pd.NA
     return df[["Fund", "FM", "Company", "Sector", "Date", "Weight",
-               "is_index", "via_etf"]]
+               "is_index", "via_etf", "BB code"]]
 
 
 def _nearest_snapshot(dates, target):
@@ -392,17 +401,26 @@ def look_through(df, mapping):
         tot = cons["Weight"].sum()
         if tot <= 0:
             continue
-        for c in cons.itertuples(index=False):
-            part = r.Weight * c.Weight / tot
-            rows.append((r.Fund, r.FM, c.Company, c.Sector, r.Date,
-                         part, False, part))
+        # The ticker travels with the constituent, not the wrapper, so a
+        # name reached through an ETF still joins to PL's coverage. It is
+        # read by column rather than through itertuples, whose attribute
+        # names cannot carry the space in "BB code".
+        _co = list(cons["Company"])
+        _se = list(cons["Sector"])
+        _wt = list(cons["Weight"])
+        _bb = (list(cons["BB code"]) if "BB code" in cons.columns
+               else [None] * len(_co))
+        for _co_i, _se_i, _wt_i, _bb_i in zip(_co, _se, _wt, _bb):
+            part = r.Weight * _wt_i / tot
+            rows.append((r.Fund, r.FM, _co_i, _se_i, r.Date,
+                         part, False, part, _bb_i))
 
     if not rows:
         return df
 
     exploded = pd.DataFrame(
         rows, columns=["Fund", "FM", "Company", "Sector", "Date",
-                       "Weight", "is_index", "via_etf"])
+                       "Weight", "is_index", "via_etf", "BB code"])
 
     keep = keep.copy()
     if "via_etf" not in keep.columns:
@@ -416,12 +434,13 @@ def look_through(df, mapping):
     merged = (merged.groupby(["Fund", "Date", "Company"], as_index=False)
                     .agg(FM=("FM", "first"), Sector=("Sector", "first"),
                          Weight=("Weight", "sum"),
-                         via_etf=("via_etf", "sum")))
+                         via_etf=("via_etf", "sum"),
+                         **{"BB code": ("BB code", "first")}))
     merged["is_index"] = False
     if "via_etf" not in idx.columns:
         idx = idx.assign(via_etf=0.0)
     COLS = ["Fund", "FM", "Company", "Sector", "Date", "Weight", "is_index",
-            "via_etf"]
+            "via_etf", "BB code"]
     return pd.concat([merged[COLS], idx[COLS]], ignore_index=True)
 
 
@@ -3901,3 +3920,213 @@ def constrained_names(df, bench_name, promoter_tokens=PROMOTER_TOKENS,
     out = pd.DataFrame(rows)
     return (out.sort_values("index_wt", ascending=False).reset_index(drop=True)
             if not out.empty else out)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# PL'S OWN RESEARCH, JOINED TO WHAT THE MANAGERS HOLD
+#
+# The dashboard so far answers what a manager owns and whether it worked.
+# It could not answer the question a broker actually gets asked next, which
+# is "so what do you think of it". That answer has to come from PL's own
+# coverage, because a view this desk cannot source is a view it cannot sell.
+#
+# The join is on the Bloomberg ticker. Company name spellings differ between
+# the holdings file and the valuation sheet; tickers do not.
+#
+# Nothing here invents a recommendation. Every rating is PL's. All this does
+# is cross PL's rating with the manager's current position, which is the
+# only part a broker has to work out for himself before a call.
+# ═════════════════════════════════════════════════════════════════════════════
+COVERAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "pl_coverage.csv")
+
+# FY2026 ended March 2026 and is the last year of actuals in the December
+# 2026 sheet. FY2027 is the year in progress.
+FY_TRAILING, FY_CURRENT, FY_FORWARD = 2026, 2027, 2028
+
+POSITIVE_RATINGS = {"BUY", "ACCUMULATE"}
+NEGATIVE_RATINGS = {"REDUCE", "SELL"}
+
+
+def load_coverage(path=None):
+    """PL's coverage universe: rating, target price and the valuations.
+
+    Produced by parse_coverage.py from the valuation workbook. Returns an
+    empty frame rather than raising when the file is absent, so the app
+    runs without it and simply shows nothing where coverage would go.
+    """
+    p = path or COVERAGE_PATH
+    if not os.path.exists(p):
+        return pd.DataFrame()
+    cov = pd.read_csv(p)
+    if "ticker" in cov.columns:
+        cov["ticker"] = (cov["ticker"].astype("string")
+                         .str.replace(r"\s+", " ", regex=True)
+                         .str.strip().str.upper())
+    return cov
+
+
+def coverage_join(df, cov, fund=None, date=None, bench_name=None,
+                  caps=None, exclude=None):
+    """One book, with PL's view attached to every holding it has one for.
+
+    exclude is the set of names the fund is not free to hold, so they are
+    marked and kept out of any suggested action. Recommending that an
+    insurer's fund buy its own promoter is not advice, it is noise.
+    """
+    if cov is None or cov.empty:
+        return pd.DataFrame()
+    funds = df[~df["is_index"]]
+    if fund:
+        funds = funds[funds["Fund"] == fund]
+    if funds.empty:
+        return pd.DataFrame()
+    d = date or funds["Date"].max()
+    cur = funds[funds["Date"] == d].copy()
+    if cur.empty:
+        return pd.DataFrame()
+
+    if bench_name:
+        bw = bench_weights(df, bench_name, d)
+        cur["bench_wt"] = cur["Company"].map(bw).fillna(0.0)
+    else:
+        cur["bench_wt"] = np.nan
+    cur["active_pp"] = cur["Weight"] - cur["bench_wt"]
+    if "via_etf" not in cur.columns:
+        cur["via_etf"] = 0.0
+    cur["direct"] = (cur["Weight"] - cur["via_etf"]).clip(lower=0.0)
+
+    keep = ["ticker", "company", "pl_sector", "rating", "rating_rank",
+            "is_positive", "cmp", "tp", "upside", "pe_trailing",
+            "pe_current", "pe_forward", "roe_forward", "evebitda_forward",
+            "eps_cagr", "rel_12m", "abs_12m", "mcap_bn"]
+    keep = [c for c in keep if c in cov.columns]
+    out = cur.merge(cov[keep], left_on="BB code", right_on="ticker",
+                    how="left")
+    out["covered"] = out["rating"].notna()
+    ex = set(exclude or ())
+    out["constrained"] = out["Company"].isin(ex)
+    if caps:
+        out["Cap"] = out["Company"].map(caps).fillna("Unlisted / Other")
+    return out
+
+
+def coverage_actions(joined, ow_threshold=0.0):
+    """What to raise on the call, from PL's rating and his position.
+
+    Four states, and they are four different conversations:
+
+      Add        we like it, he is light or absent
+      Reinforce  we like it, he already owns it above the index
+      Trim       we do not like it, he owns it above the index
+      No action  we are neutral, or his position already matches the view
+
+    A name he cannot hold is excluded outright. So is anything without a
+    PL rating: silence is not a recommendation, it is a gap in coverage,
+    and the two should never look the same on a page.
+    """
+    if joined is None or joined.empty:
+        return pd.DataFrame()
+    j = joined[joined["covered"] & ~joined["constrained"]].copy()
+    if j.empty:
+        return j
+
+    r = j["rating"].astype(str).str.upper()
+    ow = j["active_pp"].fillna(0.0) > ow_threshold
+    held = j["Weight"].fillna(0.0) > 0.01
+
+    j["action"] = "No action"
+    j.loc[r.isin(POSITIVE_RATINGS) & ~ow, "action"] = "Add"
+    j.loc[r.isin(POSITIVE_RATINGS) & ow, "action"] = "Reinforce"
+    j.loc[r.isin(NEGATIVE_RATINGS) & ow, "action"] = "Trim"
+    j.loc[r.isin(NEGATIVE_RATINGS) & ~held, "action"] = "No action"
+
+    # Rank by how much is at stake: the upside we see, scaled by how far
+    # his position already sits from ours.
+    gap = (j["active_pp"].fillna(0.0)).abs().clip(upper=5.0)
+    j["priority"] = (j["upside"].fillna(0.0).abs() / 10.0) * (1 + gap)
+    j.loc[j["action"] == "No action", "priority"] = 0.0
+    return j.sort_values(["priority", "upside"], ascending=False)
+
+
+def coverage_gaps(df, cov, fund=None, date=None, min_wt=0.0,
+                  exclude=None):
+    """Two lists a broker needs and cannot get anywhere else.
+
+    held_uncovered  he owns it, PL has no view. Every row is a question we
+                    cannot answer on the phone, and a candidate for the
+                    next initiation.
+    covered_unheld  PL likes it, he owns none of it. These are the fresh
+                    pitches, and they are the easiest call to make because
+                    there is no past position to defend.
+    """
+    empty = (pd.DataFrame(), pd.DataFrame())
+    if cov is None or cov.empty:
+        return empty
+    funds = df[~df["is_index"]]
+    if fund:
+        funds = funds[funds["Fund"] == fund]
+    if funds.empty:
+        return empty
+    d = date or funds["Date"].max()
+    cur = funds[funds["Date"] == d]
+    ct = set(cov["ticker"].dropna())
+    ex = set(exclude or ())
+
+    held = (cur[~cur["BB code"].isin(ct) & ~cur["Company"].isin(ex)]
+            .groupby(["Company", "Sector", "BB code"], as_index=False)
+            .agg(weight=("Weight", "sum"), books=("Fund", "nunique")))
+    held = held[held["weight"] > min_wt].sort_values("weight",
+                                                     ascending=False)
+
+    owned = set(cur["BB code"].dropna())
+    unheld = cov[~cov["ticker"].isin(owned)
+                 & cov["rating"].astype(str).str.upper()
+                 .isin(POSITIVE_RATINGS)].copy()
+    cols = [c for c in ["company", "ticker", "pl_sector", "rating", "cmp",
+                        "tp", "upside", "pe_forward", "roe_forward",
+                        "rel_12m", "mcap_bn"] if c in unheld.columns]
+    unheld = unheld[cols].sort_values("upside", ascending=False)
+    return held.reset_index(drop=True), unheld.reset_index(drop=True)
+
+
+def book_valuation(joined, weight_col="Weight"):
+    """What the book costs, on PL's own numbers.
+
+    Portfolio P/E is the weighted harmonic mean, which is the only correct
+    way to average a ratio with price on top: it is the earnings yield of
+    the book, inverted. A simple average lets one expensive small position
+    drag the whole number somewhere the portfolio never went.
+
+    Computed over the rated part of the book only, and the share that
+    covers is returned alongside, because a multiple on 40% of a portfolio
+    is not the portfolio's multiple.
+    """
+    out = {"covered_pct": np.nan, "pe_trailing": np.nan,
+           "pe_current": np.nan, "pe_forward": np.nan,
+           "roe_forward": np.nan, "upside": np.nan, "names": 0}
+    if joined is None or joined.empty:
+        return out
+    total = float(joined[weight_col].sum())
+    if total <= 0:
+        return out
+
+    for key, col in (("pe_trailing", "pe_trailing"),
+                     ("pe_current", "pe_current"),
+                     ("pe_forward", "pe_forward")):
+        sub = joined[joined[col].notna() & (joined[col] > 0)]
+        w = sub[weight_col].astype(float)
+        if w.sum() > 0:
+            out[key] = float(w.sum() / (w / sub[col].astype(float)).sum())
+
+    for key in ("roe_forward", "upside"):
+        if key in joined.columns:
+            sub = joined[joined[key].notna()]
+            w = sub[weight_col].astype(float)
+            if w.sum() > 0:
+                out[key] = float((w * sub[key].astype(float)).sum() / w.sum())
+
+    rated = joined[joined["covered"]]
+    out["covered_pct"] = 100 * float(rated[weight_col].sum()) / total
+    out["names"] = int(rated["Company"].nunique())
+    return out
