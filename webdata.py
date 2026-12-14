@@ -73,6 +73,68 @@ def http_get(url, timeout=TIMEOUT):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+#  Live data never blocks a page: serve the last value, refresh behind it
+# ─────────────────────────────────────────────────────────────────────────────
+import threading
+
+_STORE = {}            # key -> (fetched_at, value); one per server process, shared by every session
+_JOBS = {}             # key -> threading.Event of the fetch running now
+_LOCK = threading.Lock()
+
+
+def _kick(key, thunk):
+    """Start one background fetch for key (never two at once). Returns its Event."""
+    with _LOCK:
+        if key in _JOBS:
+            return _JOBS[key]
+        ev = _JOBS[key] = threading.Event()
+
+    def run():
+        try:
+            _STORE[key] = (time.time(), thunk())
+        except Exception:
+            pass                                  # keep the last good value
+        finally:
+            with _LOCK:
+                _JOBS.pop(key, None)
+            ev.set()
+    threading.Thread(target=run, daemon=True, name=f"live:{key[0]}").start()
+    return ev
+
+
+def live(ttl, wait=2.5, default=None):
+    """Stale-while-revalidate. Fresh value: returned at once. Stale value: returned at once
+    while a background thread refreshes it. No value yet: wait up to `wait` seconds for the
+    first fetch, else return `default` (the next refresh of the panel fills it in).
+    So a page never waits on the internet for more than `wait` seconds, and usually 0."""
+    def deco(fn):
+        def wrapper(*a, **k):
+            key = (fn.__name__, a, tuple(sorted(k.items())))
+            hit = _STORE.get(key)
+            if hit and time.time() - hit[0] < ttl:
+                return hit[1]
+            ev = _kick(key, lambda: fn(*a, **k))
+            if hit:
+                return hit[1]
+            ev.wait(wait)
+            hit = _STORE.get(key)
+            return hit[1] if hit else default
+
+        def clear():
+            for k in [k for k in list(_STORE) if k[0] == fn.__name__]:
+                _STORE.pop(k, None)
+        wrapper.__wrapped__, wrapper.clear, wrapper.__name__ = fn, clear, fn.__name__
+        wrapper.__doc__ = fn.__doc__
+        return wrapper
+    return deco
+
+
+def seed(fn, args, value):
+    """Put a value fetched in bulk into another live function's store (e.g. quotes -> stock_quote)."""
+    _STORE[(fn.__name__, tuple(args), ())] = (time.time(), value)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 #  Logos
 # ─────────────────────────────────────────────────────────────────────────────
 @st.cache_data(show_spinner=False)
@@ -110,6 +172,12 @@ def logo_path(bb_code):
     miss = base + ".miss"
     if os.path.exists(miss) and time.time() - os.path.getmtime(miss) < MISS_TTL:
         return None
+    # Not on disk yet: download in the background; the monogram shows until it lands.
+    _kick(("logo", bb_code), lambda: _fetch_logo(domain, base, miss))
+    return None
+
+
+def _fetch_logo(domain, base, miss):
     answered = False
     for url, ext in [(f"https://www.google.com/s2/favicons?domain={domain}&sz=128", ".png"),
                      (f"https://icons.duckduckgo.com/ip3/{domain}.ico", ".ico")]:
@@ -156,7 +224,7 @@ def logo_html(company, bb_code, size=44):
 # ─────────────────────────────────────────────────────────────────────────────
 #  Live NIFTY 50
 # ─────────────────────────────────────────────────────────────────────────────
-@st.cache_data(ttl=60, show_spinner=False)
+@live(55, wait=2.5)
 def nifty_quote():
     """NIFTY 50 last price and day change, or None when offline.
 
@@ -164,7 +232,7 @@ def nifty_quote():
     quotes use); yfinance, if installed, only as a backup. Either way the
     quote is Yahoo's and can lag the exchange by a few minutes.
     """
-    q = stock_quote("^NSEI")
+    q = stock_quote.__wrapped__("^NSEI")
     if q is not None:
         return dict(q, source="Yahoo Finance")
     try:
@@ -278,7 +346,7 @@ def _when(text):
         return None
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@live(240, wait=3)
 def fetch_headlines(url, n=3):
     """Latest n headlines from an RSS/Atom feed or a web page.
 
@@ -375,7 +443,7 @@ def symbol_for(bb_code):
     return _symbols().get(str(bb_code).strip().upper()) or None
 
 
-@st.cache_data(ttl=60, show_spinner=False)
+@live(55, wait=2.5)
 def stock_quote(symbol):
     """Last price and day change for an NSE symbol, or None when offline."""
     if not symbol:
@@ -399,7 +467,7 @@ def stock_quote(symbol):
         return None
 
 
-@st.cache_data(ttl=6 * 3600, show_spinner=False)
+@live(6 * 3600, wait=2.5, default=[])
 def corp_events(symbol, years=3):
     """Dividends and splits/bonus for an NSE symbol over the last `years`, newest first, from
     the exchange data Yahoo republishes. [] when offline or none. Each: dict(date, kind, text)."""
@@ -427,6 +495,83 @@ def corp_events(symbol, years=3):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+#  NSE: board meetings (results), corporate actions, IPOs
+# ─────────────────────────────────────────────────────────────────────────────
+NSE = "https://www.nseindia.com"
+_NSE_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+           "Chrome/126 Safari/537.36")       # NSE refuses non-browser clients; generic, nothing personal
+
+
+def nse_json(path):
+    """GET an NSE JSON feed (verified TLS, OS trust store). None when NSE refuses or is offline."""
+    import http.cookiejar
+    try:
+        op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()),
+                                         urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        req = urllib.request.Request(NSE + path, headers={"User-Agent": _NSE_UA, "Referer": NSE + "/",
+                                                          "Accept": "application/json, text/plain, */*",
+                                                          "Accept-Language": "en-US,en;q=0.9"})
+        with op.open(req, timeout=TIMEOUT) as r:
+            return json.loads(r.read(MAX_BYTES)) if r.status == 200 else None
+    except Exception:
+        return None
+
+
+def _nse_date(x):
+    try:
+        return datetime.strptime(str(x).strip()[:11], "%d-%b-%Y")
+    except Exception:
+        return None
+
+
+@live(3 * 3600, wait=2.5, default=[])
+def nse_results():
+    """Upcoming board meetings that consider financial results: [dict(symbol, company, date, purpose)].
+    [] when NSE is unreachable."""
+    j = nse_json("/api/event-calendar")
+    out = []
+    for e in j if isinstance(j, list) else []:
+        text = f"{e.get('purpose', '')} {e.get('bm_desc', '')}"
+        d = _nse_date(e.get("date"))
+        if d and re.search(r"financial results|quarterly results|audited results|unaudited", text, re.I):
+            out.append(dict(symbol=str(e.get("symbol", "")).strip(), company=e.get("company", ""), date=d,
+                            purpose=str(e.get("purpose", "")).strip()))
+    return out
+
+
+@live(3 * 3600, wait=2.5, default={})
+def nse_corp_actions():
+    """Announced corporate actions (dividend, split, bonus, buyback, rights...), by symbol:
+    {symbol: [dict(subject, ex, record)]}. {} when NSE is unreachable."""
+    j = nse_json("/api/corporates-corporateActions?index=equities")
+    out = {}
+    for e in j if isinstance(j, list) else []:
+        sym = str(e.get("symbol", "")).strip().upper()
+        if sym:
+            out.setdefault(sym, []).append(dict(subject=str(e.get("subject", "")).strip(),
+                                                ex=_nse_date(e.get("exDate")), record=_nse_date(e.get("recDate"))))
+    return out
+
+
+@live(3 * 3600, wait=2.5, default=[])
+def nse_ipos():
+    """IPOs open now and coming up: [dict(name, symbol, status, start, end, price, kind, board)]."""
+    out, seen = [], set()
+    for path in ("/api/ipo-current-issue", "/api/all-upcoming-issues?category=ipo"):
+        j = nse_json(path)
+        for e in j if isinstance(j, list) else []:
+            k = (e.get("symbol"), e.get("issueStartDate"))
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(dict(name=e.get("companyName", ""), symbol=e.get("symbol", ""), status=e.get("status", ""),
+                            start=_nse_date(e.get("issueStartDate")), end=_nse_date(e.get("issueEndDate")),
+                            price=str(e.get("issuePrice") or "").replace("Rs.", "₹"), kind=e.get("issueType", ""),
+                            board="SME" if str(e.get("series", "")).upper() == "SME" else "Main board"))
+    return sorted(out, key=lambda x: x["start"] or datetime.max)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 #  The 9:15 board: many quotes at once, news from all feeds, links to the book
 # ─────────────────────────────────────────────────────────────────────────────
 TAPE = {
@@ -443,7 +588,7 @@ TAPE = {
 }
 
 
-@st.cache_data(ttl=60, show_spinner=False)
+@live(55, wait=3, default={})
 def quotes(symbols):
     """{symbol: quote or None} for many symbols, fetched in parallel. Never raises."""
     from concurrent.futures import ThreadPoolExecutor
@@ -452,13 +597,15 @@ def quotes(symbols):
         return {}
     try:
         with ThreadPoolExecutor(max_workers=min(16, len(syms))) as ex:
-            got = list(ex.map(lambda s: stock_quote(s), syms))
+            got = list(ex.map(stock_quote.__wrapped__, syms))
+        for sym, q in zip(syms, got):
+            seed(stock_quote, (sym,), q)
         return dict(zip(syms, got))
     except Exception:
         return {s: None for s in syms}
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@live(240, wait=4, default=([], []))
 def all_headlines(feeds, n_each=12):
     """Every feed's latest headlines, de-duplicated, newest first.
     Returns (items, offline_sources)."""
@@ -466,7 +613,7 @@ def all_headlines(feeds, n_each=12):
     items, offline, seen = [], [], set()
     try:
         with ThreadPoolExecutor(max_workers=max(1, min(8, len(feeds)))) as ex:
-            res = list(ex.map(lambda u: fetch_headlines(u, n_each), feeds))
+            res = list(ex.map(lambda u: fetch_headlines.__wrapped__(u, n_each), feeds))
     except Exception:
         return [], [urlparse(u).netloc for u in feeds]
     for r in res:
@@ -583,3 +730,19 @@ def link_headline(title, names, sectors=()):
                 re.search(r"(?<![a-z])" + re.escape(sname.lower()) + r"(?![a-z])", t):
             secs.append(sname)
     return dict(companies=cos, themes=themes, sectors=list(dict.fromkeys(secs)))
+
+
+TAPE_SYMS = tuple(dict.fromkeys(sym for g in TAPE.values() for _, sym in g))
+
+
+def prewarm(feeds, book_syms=()):
+    """Start every live fetch in the background at once (no waiting), so the first page
+    a broker opens already has prices, news and NSE data, or gets them within seconds."""
+    jobs = [(all_headlines, (tuple(feeds),)), (quotes, (TAPE_SYMS,)), (nse_results, ()),
+            (nse_corp_actions, ()), (nse_ipos, ())]
+    if book_syms:
+        jobs.append((quotes, (tuple(book_syms),)))
+    for f, a in jobs:
+        key = (f.__name__, a, ())
+        if key not in _STORE:
+            _kick(key, lambda f=f, a=a: f.__wrapped__(*a))

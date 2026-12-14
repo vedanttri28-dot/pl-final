@@ -231,3 +231,30 @@ The dotted line is the fund house's median active share.
 - Most tabs now switch in under a second once warm.
 
 **Motion** (`ui/fx.js`, CSS in `ui/theme.py` §13): a sliding tab indicator, pages that slide in from the side of the tab clicked, numbers that count up the first time they appear, a pointer spotlight and lift on cards, magnetic primary buttons, and a press feedback on buttons. All of it is interruptible transitions, and it is all off under the system's reduce-motion setting.
+
+## NSE data: results dates, announced corporate actions, IPOs
+
+Three NSE feeds are read every 3 hours (`webdata.nse_results`, `nse_corp_actions` and `nse_ipos`). Each falls back quietly if NSE refuses or is offline. BSE blocks automated requests, so it is not used.
+
+- **Result Season** fills itself from NSE's board-meeting calendar: every upcoming "Financial Results" meeting for a company ICICI holds. Each row is marked NSE or calendar file. `earnings_calendar.csv` still works as an addition or backup; when both list the same company and date, the file's row is kept. The window can now go to 30 or 45 days, because results meetings are usually announced weeks ahead.
+- **Corporate actions** on stock pages and the Call Sheet add NSE's announced actions (dividend, split, bonus, buyback, rights) with ex-date and record date, above the past dividends and splits from Yahoo.
+- **IPOs** on the Command Centre list issues open now and coming up, with dates, price band and main board vs SME. No view is given on any issue.
+
+## Why switching tabs no longer waits on the internet
+
+Every live fetch goes through `webdata.live()`: prices, news, NSE data, corporate events and logos. It works as stale-while-revalidate:
+- A fresh value comes back at once.
+- A stale value also comes back at once, while one background thread fetches the new one.
+- Only the very first fetch after a server start waits, and for at most 2.5–4 s.
+
+The store is shared by every browser tab and session on the server, so ten open tabs cost one fetch, not ten. `webdata.prewarm()` starts every fetch when the app opens. Logos download in the background, with a monogram until they arrive. Headline-to-company matching is cached per set of headlines.
+
+Measured in Chrome, switching through all 8 tabs:
+
+| State | Slowest tab |
+|---|---|
+| Cold | 4.6 s |
+| Warm | 3.0 s |
+| After the prices expire | 2.2 s |
+
+Before this change, a page could wait 30–40 s behind expired price and news fetches.

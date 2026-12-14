@@ -590,6 +590,23 @@ table.lux tbody tr td {{ transition: background-color .14s var(--ease); }}
 .mt-h:hover {{ text-decoration: underline; }}
 .mt-touch {{ display: flex; flex-direction: column; gap: 2px; font-size: .78rem; color: var(--muted); }}
 .mt-sec b {{ color: var(--ink); font-weight: 600; margin-right: 4px; }}
+
+/* ── 15. NSE: IPOs, announced actions, result source ─────────────────── */
+.ipo-row {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+@media (max-width: 1200px) {{ .ipo-row {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+.ipo {{ background: var(--card); border: 1px solid var(--hair); border-radius: 10px; padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }}
+.ipo:hover {{ transform: translateY(-2px); box-shadow: 0 14px 30px -20px rgba(31,27,22,.35); }}
+.ipo.live {{ border-top: 3px solid var(--green); }}
+.ipo-t {{ display: flex; justify-content: space-between; font-size: .74rem; }}
+.ipo-s {{ color: var(--muted); font-weight: 600; }} .ipo.live .ipo-s {{ color: var(--green); }}
+.ipo-b {{ color: var(--dim); }}
+.ipo-n {{ font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }}
+.ipo-m {{ font-family: var(--mono); font-size: .76rem; color: var(--ink); }}
+.ipo-k {{ font-size: .74rem; color: var(--dim); }}
+.ca li.ca-next {{ background: rgba(14,124,91,.05); }} .ca li.ca-next .ca-k {{ color: var(--green); font-weight: 600; }}
+.rs-src {{ font-size: .7rem; color: var(--dim); border: 1px solid var(--hair); border-radius: 4px; padding: 0 5px;
+  margin-left: 6px; font-weight: 400; }}
 </style>
 """
 

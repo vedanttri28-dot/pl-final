@@ -87,10 +87,12 @@
     });
   }
 
-  let pending = 0;
+  // Debounced: wait until the page stops changing for 120ms, so measuring the tab bar
+  // never forces a layout while Streamlit and Plotly are still drawing.
+  let timer = 0;
   const tick = () => {
-    if (pending) return;
-    pending = requestAnimationFrame(() => { pending = 0; tabs(); countUps(); });
+    clearTimeout(timer);
+    timer = setTimeout(() => requestAnimationFrame(() => { tabs(); countUps(); }), 120);
   };
   new MutationObserver(tick).observe(doc.body, { childList: true, subtree: true });
   addEventListener("resize", tick, { passive: true });

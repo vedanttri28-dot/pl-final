@@ -644,7 +644,7 @@ def market_tape():
     """The tape across the top of every page: India, overnight markets and
     macro, with day change and time. Refreshes itself every minute."""
     rows = W.TAPE["India"] + W.TAPE["Macro"] + W.TAPE["Overnight"]
-    qs = W.quotes(tuple(sym for _, sym in rows))
+    qs = W.quotes(W.TAPE_SYMS)            # one shared fetch with the pulse board
     cells, n_ok = [], 0
     for lab, sym in rows:
         q = qs.get(sym)
@@ -663,6 +663,7 @@ def market_tape():
                 f'<span class="tp-t">{now:%H:%M} IST</span></div>', unsafe_allow_html=True)
 
 
+W.prewarm(W.load_feeds())          # every live fetch starts now, in the background
 market_tape()
 if BENCH != D.MANDATE:
     st.markdown(f'<div class="bench-banner">◆ Custom comparison: <b>all funds vs {C.esc(BENCH)}</b>. '
@@ -825,13 +826,21 @@ def _news_names(key="v1"):
     return out
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=30)
+def _headline_links(titles):
+    """Companies, themes and sectors per headline. Cached per set of headlines, so the
+    matching runs once per news refresh, not on every page."""
+    names, secs = _news_names(), tuple(SECTORS)
+    return [W.link_headline(t, names, secs) for t in titles]
+
+
 def news(feeds):
     items, offline = W.all_headlines(feeds)
-    names, secs = _news_names(), tuple(SECTORS)
-    for it in items:
-        it.update(W.link_headline(it["title"], names, secs))
-    return items, offline
+    links = _headline_links(tuple(it["title"] for it in items))
+    return [{**it, **lk} for it, lk in zip(items, links)], offline
+
+
+news.clear = W.all_headlines.clear
 
 
 def news_now():
@@ -933,21 +942,47 @@ def macro_section():
 CORP_THEMES = ("IPOs", "M&A & stakes", "Demergers", "Payouts & buybacks", "Results")
 
 
+@st.fragment(run_every="1800s")
+def ipo_section():
+    """IPOs open now and coming up, from NSE. Facts only: dates, price band, board."""
+    ipos = W.nse_ipos()
+    if not ipos:
+        html('<p class="note">NSE\'s IPO list is unreachable right now.</p>')
+        return
+    today = _today()
+    cards = []
+    for x in ipos[:8]:
+        live = x["status"].lower() == "active" or (x["start"] and x["end"] and x["start"] <= today <= x["end"])
+        dates = (f'{x["start"]:%d %b} – {x["end"]:%d %b}' if x["start"] and x["end"] else "dates not out")
+        cards.append(f'<div class="ipo{" live" if live else ""}"><div class="ipo-t"><span class="ipo-s">'
+                     f'{"Open now" if live else "Upcoming"}</span><span class="ipo-b">{C.esc(x["board"])}</span></div>'
+                     f'<div class="ipo-n">{C.esc(x["name"])}</div><div class="ipo-m">{dates} · {C.esc(x["price"] or "price band not out")}'
+                     f'</div><div class="ipo-k">{C.esc(x["kind"])}</div></div>')
+    html('<div class="ipo-row">' + "".join(cards) + '</div>')
+    html('<p class="note">From NSE\'s current and upcoming issue lists, refreshed every 3 hours · SME issues are '
+         'marked · no view on any issue.</p>')
+
+
 def corp_actions(co):
     """Dividends and splits/bonus from exchange data (via Yahoo), plus any deal, demerger,
     buyback or results headline that names the company. Facts only, each with its date."""
     sym = W.symbol_for(BB.get(co))
     ev = W.corp_events(sym) if sym else []
+    nse = W.nse_corp_actions().get((sym or "").upper().removesuffix(".NS"), []) if sym else []
     items, _ = news_now()
     heads = [it for it in items if co in it["companies"] and set(it["themes"]) & set(CORP_THEMES)][:3]
-    if not ev and not heads:
+    if not ev and not heads and not nse:
         return
-    rows = "".join(f'<li><span class="ca-d">{e["date"]:%d %b %Y}</span><span class="ca-k">{e["kind"]}</span>'
+    rows = "".join(f'<li class="ca-next"><span class="ca-d">ex {a["ex"]:%d %b %Y}</span><span class="ca-k">Announced · NSE</span>'
+                   f'<span>{C.esc(a["subject"])}' + (f' · record date {a["record"]:%d %b}' if a["record"] else "")
+                   + '</span></li>' for a in nse if a["ex"])
+    rows += "".join(f'<li><span class="ca-d">{e["date"]:%d %b %Y}</span><span class="ca-k">{e["kind"]}</span>'
                    f'<span>{C.esc(e["text"])}</span></li>' for e in ev[:6])
     rows += "".join(f'<li><span class="ca-d">{_ago(it)} ago</span><span class="ca-k">{C.esc(next(t for t in it["themes"] if t in CORP_THEMES))}</span>'
                     f'<a href="{C.esc(it["link"])}" target="_blank" rel="noopener noreferrer">{C.esc(W.clean_title(it))}</a></li>'
                     for it in heads)
-    html(f'<div class="ca"><div class="col-k">Corporate actions</div><ul>{rows}</ul><div class="note">Dividends and '
+    html(f'<div class="ca"><div class="col-k">Corporate actions</div><ul>{rows}</ul><div class="note">Announced: NSE\'s '
+         'corporate-actions list (ex-date and record date) · past dividends and '
          'splits / bonus issues: exchange records via Yahoo Finance, last 3 years (a bonus shows as a split ratio, '
          'new : old shares) · deals, demergers and buybacks: headlines naming the company</div></div>')
 
@@ -1019,8 +1054,7 @@ def _board(title, rows, qs):
 
 @st.fragment(run_every="60s")
 def market_pulse():
-    syms = tuple(dict.fromkeys(sym for g in W.TAPE.values() for _, sym in g))
-    qs = W.quotes(syms)
+    qs = W.quotes(W.TAPE_SYMS)
     g = lambda lab, grp: next((qs.get(s) for l, s in W.TAPE[grp] if l == lab), None)
     bits = []
     for lab, grp in [("NIFTY 50", "India"), ("BANK NIFTY", "India"), ("INDIA VIX", "India")]:
@@ -1177,14 +1211,36 @@ def _calendar(path, mtime):
     return out
 
 
+def _nse_calendar():
+    """NSE's upcoming results board meetings, for the names ICICI holds."""
+    rows = [dict(Ticker=e["symbol"], Date=pd.Timestamp(e["date"]), Quarter=e["purpose"],
+                 company=_resolve_stock(e["symbol"]), problem="", src="NSE")
+            for e in W.nse_results()]
+    df = pd.DataFrame(rows, columns=["Ticker", "Date", "Quarter", "company", "problem", "src"])
+    return df[df["company"].notna()]
+
+
 def load_calendar():
-    """(frame, error). frame is None when the file is absent."""
-    if not os.path.exists(EARN_FILE):
-        return None, None
+    """(frame, error): NSE's results board meetings plus earnings_calendar.csv when present.
+    frame is None when neither has anything; error is the CSV's problem, if any."""
+    frames, err = [], None
+    if os.path.exists(EARN_FILE):
+        try:
+            frames.append(_calendar(EARN_FILE, os.path.getmtime(EARN_FILE)).assign(src="calendar file"))
+        except Exception as e:                               # a bad file must not stop the app
+            err = str(e)
     try:
-        return _calendar(EARN_FILE, os.path.getmtime(EARN_FILE)), None
-    except Exception as e:                                   # a bad file must not stop the app
-        return None, str(e)
+        nse = _nse_calendar()
+        if len(nse):
+            frames.append(nse)
+    except Exception:
+        pass
+    if not frames:
+        return None, err
+    cal = pd.concat(frames, ignore_index=True)
+    ok, bad = cal[cal["problem"] == ""], cal[cal["problem"] != ""]
+    ok = ok.drop_duplicates(["company", "Date"], keep="first")
+    return pd.concat([ok, bad], ignore_index=True), err
 
 
 def _today():
@@ -1194,18 +1250,19 @@ def _today():
 def result_season():
     days = ss.get("rs_days", 7)
     html(C.section("Result season", f"results due in the next {days} days × who is over / under the name · "
+                                    f"dates from NSE's board-meeting calendar, plus earnings_calendar.csv if uploaded · "
                                     f"positions as of {C.mon(end)}"))
     cal, err = load_calendar()
     if err:
-        html(f'<p class="note">Could not read earnings_calendar.csv: {C.esc(err)}</p>')
-        return
+        html(f'<p class="note">Could not read earnings_calendar.csv: {C.esc(err)}. Showing NSE dates only.</p>')
     if cal is None:
-        html('<p class="note">No earnings calendar yet. Drop <b>earnings_calendar.csv</b> (columns Ticker, Date, '
+        html('<p class="note">NSE\'s board-meeting calendar is unreachable right now and there is no earnings calendar '
+             'file. Drop <b>earnings_calendar.csv</b> (columns Ticker, Date, '
              'Quarter) in the app folder, or upload it on the Data tab. Tickers can be BB codes, NSE symbols or '
              'names. No dates are invented.</p>')
         return
     bind("rs_days")
-    st.segmented_control("Window", [3, 7, 14], key="w_rs_days", on_change=unbind, args=("rs_days",),
+    st.segmented_control("Window", [3, 7, 14, 30, 45], key="w_rs_days", on_change=unbind, args=("rs_days",),
                          format_func=lambda d: f"Next {d} days", label_visibility="collapsed")
     today = _today()
     ok = cal[(cal["problem"] == "") & (cal["Date"] >= today) & (cal["Date"] <= today + pd.Timedelta(days=days))]
@@ -1250,7 +1307,8 @@ def result_season():
         c1, c2 = st.columns([5, 1.4], gap="small", vertical_alignment="center")
         with c1:
             html(f'<div class="rs-row {cls}"><span class="rs-tag">{tag}</span><div><div class="rs-h">'
-                 f'{C.esc(short(r.company))} reports {when}{q}</div><div class="rs-b">{body}</div></div></div>')
+                 f'{C.esc(short(r.company))} reports {when}{q} <span class="rs-src">{C.esc(r.src)}</span></div>'
+                 f'<div class="rs-b">{body}</div></div></div>')
         with c2:
             if rows:
                 fm = core["fund_fm"].get(rows[0][0], "")
@@ -1466,6 +1524,8 @@ def page_command():
     the_wire()
     html(C.section("Macro alerts", "rates, crude, war, tariffs, rupee, inflation · tied to the sectors ICICI owns"))
     macro_section()
+    html(C.section("IPOs", "open now and coming up on NSE"))
+    ipo_section()
     html(C.section("Who to call", f"ranked by urgency: how much they traded, new or exited names, and gaps vs PL "
                                   f"research · {FLOW_LABEL}"))
     call_of_the_day()
@@ -3200,15 +3260,18 @@ def data_sources():
                 st.info("Saved. Restart the app (or clear the cache) for the change to apply everywhere.")
 
     # Earnings calendar
-    html(C.section("Earnings calendar", "earnings_calendar.csv · Ticker, Date, Quarter · feeds Result season"))
+    html(C.section("Earnings calendar", "NSE's board-meeting calendar (automatic, every 3 hours) plus an optional "
+                                        "earnings_calendar.csv · Ticker, Date, Quarter · feeds Result season"))
     cal, err = load_calendar()
     if err:
         st.error(f"earnings_calendar.csv could not be read: {err}")
-    elif cal is None:
-        html('<p class="note">No calendar yet. Upload one below.</p>')
+    if cal is None:
+        html('<p class="note">NSE is unreachable and there is no calendar file. Upload one below.</p>')
     else:
         bad = cal[cal["problem"] != ""]
-        html(C.kpi_row([C.kpi("Rows", f"{len(cal)}"), C.kpi("Matched", f"{len(cal) - len(bad)}"),
+        n_nse = int((cal["src"] == "NSE").sum())
+        html(C.kpi_row([C.kpi("From NSE", f"{n_nse}", "results meetings for names ICICI holds"),
+                        C.kpi("Rows", f"{len(cal)}"), C.kpi("Matched", f"{len(cal) - len(bad)}"),
                         C.kpi("Not matched", f"{len(bad)}", "listed below" if len(bad) else "none",
                               cls="dn" if len(bad) else "")]))
         if len(bad):
@@ -3653,3 +3716,7 @@ macro_banner()
 {"Command Centre": page_command, "Call Sheet": page_callsheet, "Explorer": page_explorer, "Manager X-Ray": page_manager, "Deep-Dive": page_deepdive,
  "Compare": page_compare, "Valuation Matrix": page_valuation, "Data": page_data}[ss.page]()
 url_commit()
+try:                                   # after the page is drawn: warm the book's prices for the next view
+    W.prewarm(W.load_feeds(), tuple(x for x in _house_top(end)["Company"].map(lambda c: W.symbol_for(BB.get(c))) if x))
+except Exception:
+    pass
