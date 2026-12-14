@@ -315,8 +315,8 @@ MANDATE = R.mandate_map(set(BENCH_ALL))
 # sidebar for whoever goes looking. Depth is now something you choose,
 # rather than something the screen imposes.
 DEEP = ["Command Centre", "Fund Profile", "Compare", "Valuation",
-        "Call List", "Stock Ownership", "Sector Ownership",
-        "Positioning Map", "Data Desk", "Method"]
+        "Call List", "Research Coverage", "Stock Ownership",
+        "Sector Ownership", "Positioning Map", "Data Desk", "Method"]
 ENTITY = ["Manager", "Fund", "Stock", "Sector", "Index", "House"]
 
 if "route" not in st.session_state:
@@ -525,6 +525,8 @@ SRC_OFFICIAL = (f"ICICI Pru Life ULIP performance disclosure, as at {R.AS_AT} "
                 f"(official, net of charges)")
 SRC_HOLDINGS = ("monthly ULIP holdings disclosures, icici_data.csv "
                 "(derived analytics)")
+SRC_COVER = ("PL valuation sheet, 11 December 2026 "
+             "(ratings, targets and estimates are PL Research)")
 SRC_VAL = (f"NSE published index P/E, P/B and dividend yield, {R.VALUATION_AS_AT}; "
            f"5-year medians from indexpe.in")
 SRC_DERIVED = ("stock returns derived from index weight drift, anchored to "
@@ -1553,6 +1555,207 @@ def tilt_block(funds, who, by="Sector", key="tilt", top=16, nlines=5):
         </div>""", unsafe_allow_html=True)
 
 
+@st.cache_data(show_spinner=False)
+def _coverage():
+    return E.load_coverage()
+
+
+COV = _coverage()
+
+
+def _why(r):
+    """One line a broker can read off the screen, all of it PL's own.
+
+    The rating is left out because it already has a column of its own;
+    what belongs here is the case behind it.
+    """
+    bits = []
+    u = r.get("upside")
+    if u == u and u is not None:
+        bits.append(f"{u:+.0f}% to target")
+    t, f = r.get("pe_trailing"), r.get("pe_forward")
+    if t == t and f == f and t and f:
+        bits.append(f"{t:.0f}x FY{E.FY_TRAILING % 100} to {f:.0f}x "
+                    f"FY{E.FY_FORWARD % 100}")
+    ro = r.get("roe_forward")
+    if ro == ro and ro is not None:
+        bits.append(f"RoE {ro:.0f}%")
+    rel = r.get("rel_12m")
+    if rel == rel and rel is not None:
+        bits.append(f"{rel:+.0f}% vs index 12m")
+    return " · ".join(b for b in bits if b and b != "nan")
+
+
+def coverage_block(fund, bench, date, key="cov"):
+    """What PL can actually say about this book.
+
+    Everything here is PL's own published view crossed with his current
+    position. Nothing is invented: the rating is ours, the target is ours,
+    the valuations are ours, and the only thing computed is whether his
+    weight already agrees with us.
+    """
+    if COV.empty:
+        st.caption("No coverage file loaded. Upload a PL valuation sheet "
+                   "on the Data Desk and this fills in.")
+        return
+
+    j = E.coverage_join(df, COV, fund, date, bench, CAPS, FORCED)
+    if j.empty:
+        st.caption("No holdings to match against coverage for this book.")
+        return
+    acts = E.coverage_actions(j)
+    val = E.book_valuation(j)
+    held_unc, cov_unheld = E.coverage_gaps(df, COV, fund, date, 0.05, FORCED)
+
+    k = st.columns(4)
+    kpi(k[0], "Book we can speak to", fmt(val["covered_pct"], "%", 0),
+        f"{val['names']} of his names are rated", TEXT)
+    kpi(k[1], f"Trailing P/E", fmt(val["pe_trailing"], "x", 1),
+        f"FY{E.FY_TRAILING % 100} actual &middot; weighted harmonic", TEXT)
+    kpi(k[2], f"Forward P/E", fmt(val["pe_forward"], "x", 1),
+        f"FY{E.FY_FORWARD % 100} estimate &middot; our numbers", TEXT)
+    kpi(k[3], "Upside to our targets", fmt(val["upside"], "%", 1, True),
+        "weighted across the rated book")
+
+    _n = {a: int((acts["action"] == a).sum()) for a in
+          ("Add", "Reinforce", "Trim")} if not acts.empty else {}
+    tabs = [f"Add ({_n.get('Add', 0)})",
+            f"Reinforce ({_n.get('Reinforce', 0)})",
+            f"Trim ({_n.get('Trim', 0)})",
+            f"We don't cover ({len(held_unc)})",
+            f"He doesn't own ({len(cov_unheld)})"]
+    pick = st.segmented_control("Coverage", tabs, default=tabs[0],
+                                key=f"{key}_seg",
+                                label_visibility="collapsed")
+    pick = pick or tabs[0]
+
+    def _acttab(name, lead):
+        sub = acts[acts["action"] == name].copy()
+        if sub.empty:
+            st.caption(f"Nothing falls into {name.lower()} for this book.")
+            return
+        st.markdown(f'<div class="qa" style="margin-left:0;">{lead}</div>',
+                    unsafe_allow_html=True)
+        sub["why"] = [ _why(r) for _, r in sub.iterrows() ]
+        z = sub[["Company", "Weight", "active_pp", "rating", "cmp", "tp",
+                 "upside", "pe_trailing", "pe_forward", "why"]].copy()
+        for _c in ("Weight", "active_pp", "cmp", "tp", "upside",
+                   "pe_trailing", "pe_forward"):
+            z[_c] = pd.to_numeric(z[_c], errors="coerce")
+        z.columns = ["Company", "He holds (%)", "Active (pp)", "Our call",
+                     "CMP", "Target", "Upside (%)",
+                     f"P/E FY{E.FY_TRAILING % 100}",
+                     f"P/E FY{E.FY_FORWARD % 100}", "Why"]
+        hit = table_pick(z, "Company", height=min(460, 70 + 36 * len(z)),
+                         key=f"{key}_{name}",
+                         column_config={
+                             "He holds (%)": st.column_config.NumberColumn(
+                                 format="%.2f"),
+                             "Active (pp)": st.column_config.NumberColumn(
+                                 format="%+.2f",
+                                 help="Against his own mandated benchmark. "
+                                      "Negative means he is light versus "
+                                      "the index, which is the opening."),
+                             "CMP": st.column_config.NumberColumn(
+                                 format="%.0f",
+                                 help="Our price as at the valuation sheet "
+                                      "date, not live."),
+                             "Target": st.column_config.NumberColumn(
+                                 format="%.0f"),
+                             "Upside (%)": st.column_config.NumberColumn(
+                                 format="%+.1f"),
+                             f"P/E FY{E.FY_TRAILING % 100}":
+                                 st.column_config.NumberColumn(
+                                     format="%.1f",
+                                     help="Last reported full year."),
+                             f"P/E FY{E.FY_FORWARD % 100}":
+                                 st.column_config.NumberColumn(
+                                     format="%.1f",
+                                     help="Our estimate. The gap between "
+                                          "the two columns is the earnings "
+                                          "growth we are underwriting."),
+                             "Why": st.column_config.TextColumn(width=300)})
+        if hit:
+            goto("Stock", hit)
+        src(SRC_COVER)
+
+    if pick.startswith("Add"):
+        _acttab("Add", "We rate these Buy or Accumulate and he is at or "
+                       "below the index weight. Most room to move, so this "
+                       "is the list to work down.")
+    elif pick.startswith("Reinforce"):
+        _acttab("Reinforce", "He is already overweight and we agree. No "
+                             "persuading to do, so lead with supply, blocks "
+                             "and corporate access rather than the thesis.")
+    elif pick.startswith("Trim"):
+        _acttab("Trim", "We rate these Reduce or Sell and he owns them above "
+                        "the index. The hardest call of the four, and the "
+                        "one that earns the most credit when it lands.")
+    elif pick.startswith("We don't cover"):
+        if held_unc.empty:
+            st.caption("Every name in this book has a PL view.")
+        else:
+            st.markdown(f'<div class="qa" style="margin-left:0;">He owns '
+                        f'these and we have no published view, so there is '
+                        f'nothing to say if he asks. Each row is a '
+                        f'candidate for the next initiation, ordered by how '
+                        f'much he owns.</div>', unsafe_allow_html=True)
+            z = held_unc[["Company", "Sector", "BB code", "weight",
+                          "books"]].copy()
+            z.columns = ["Company", "Sector", "Ticker", "Weight (%)",
+                         "Books holding it"]
+            hit = table_pick(z, "Company", height=min(460, 70 + 36 * len(z)),
+                             key=f"{key}_unc", column_config={
+                                 "Weight (%)":
+                                     st.column_config.NumberColumn(
+                                         format="%.2f"),
+                                 "Books holding it":
+                                     st.column_config.NumberColumn(
+                                         format="%d")})
+            if hit:
+                goto("Stock", hit)
+    else:
+        if cov_unheld.empty:
+            st.caption("He already owns everything we rate positively.")
+        else:
+            st.markdown('<div class="qa" style="margin-left:0;">We rate '
+                        'these Buy or Accumulate and he owns none of them. '
+                        'The easiest call to make, because there is no past '
+                        'position to defend. Sorted by our own upside.</div>',
+                        unsafe_allow_html=True)
+            z = cov_unheld.head(40).copy()
+            cols = {"company": "Company", "pl_sector": "Our sector",
+                    "rating": "Our call", "cmp": "CMP", "tp": "Target",
+                    "upside": "Upside (%)",
+                    "pe_forward": f"P/E FY{E.FY_FORWARD % 100}",
+                    "roe_forward": "RoE (%)", "rel_12m": "vs index 12m (%)",
+                    "mcap_bn": "MCap (INR bn)"}
+            z = z[[c for c in cols if c in z.columns]].rename(columns=cols)
+            table(z, height=min(460, 70 + 36 * len(z)), column_config={
+                "CMP": st.column_config.NumberColumn(format="%.0f"),
+                "Target": st.column_config.NumberColumn(format="%.0f"),
+                "Upside (%)": st.column_config.NumberColumn(format="%+.1f"),
+                f"P/E FY{E.FY_FORWARD % 100}":
+                    st.column_config.NumberColumn(format="%.1f"),
+                "RoE (%)": st.column_config.NumberColumn(format="%.1f"),
+                "vs index 12m (%)": st.column_config.NumberColumn(
+                    format="%+.1f",
+                    help="Share price against the index over 12 months, "
+                         "from our own sheet. A big negative beside a Buy "
+                         "is the pitch: we still like it and it has been "
+                         "sold off."),
+                "MCap (INR bn)": st.column_config.NumberColumn(
+                    format="%,.0f")})
+            src(SRC_COVER)
+
+    if int(j["constrained"].sum()):
+        st.caption(f"{int(j['constrained'].sum())} name"
+                   f"{'' if int(j['constrained'].sum()) == 1 else 's'} in "
+                   f"this book are left out of every list above, because "
+                   f"IRDAI caps an insurer's exposure to its own promoter "
+                   f"group and he is not free to act on a view there.")
+
+
 def portfolio_block(fund, bench, date, chg=None, key="pf"):
     """The whole book, in one place, with the ETF split made visible.
 
@@ -2324,6 +2527,11 @@ elif KIND == "Manager":
           "and see who else on the street is in it.")
     tilt_block(hb, CS_M, by="Company", key=f"mstkT_{abs(hash(CS_M)) % 9973}",
                top=18)
+
+    qhead(3, f"So what can we actually tell him about {CS_F}?",
+          "Our own published rating and target on every name in this book, "
+          "crossed with how he is already positioned.")
+    coverage_block(CS_F, bname, DATE, key=f"cvm_{abs(hash(CS_F)) % 9973}")
 
     deeper(f"The long detail on {CS_F}")
 
@@ -4520,6 +4728,76 @@ elif VIEW == "Positioning Map":
 #  9  DATA DESK — feeding it new months, forever, without me
 # ═════════════════════════════════════════════════════════════════════════════
 elif VIEW == "Data Desk":
+    sect("Load a new valuation sheet", "der")
+    lede("Drop in the next PL valuation workbook and the ratings, targets "
+         "and estimates behind every coverage panel refresh. It reads the "
+         "PLValuation sheet by name and the price performance from the "
+         "second tab. Nothing is saved until you download the file below "
+         "and commit it, so a bad upload cannot break the live app.")
+    _vx = st.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx"],
+                           key="covup",
+                           help="The same sheet the research desk "
+                                "circulates. 122 columns is fine, it only "
+                                "reads the ones it needs.")
+    if _vx is not None:
+        try:
+            import parse_coverage as PC
+            _new = PC.parse(_vx)
+        except Exception as _e:
+            st.error(f"Could not read that workbook. {_e}")
+            _new = pd.DataFrame()
+        if not _new.empty:
+            _c = st.columns(4)
+            kpi(_c[0], "Stocks covered", f"{len(_new)}",
+                f"across {_new['pl_sector'].nunique()} sectors", TEXT)
+            kpi(_c[1], "Buy or Accumulate", f"{int(_new['is_positive'].sum())}",
+                f"{100 * _new['is_positive'].mean():.0f}% of the universe",
+                TEXT)
+            kpi(_c[2], "Median upside",
+                fmt(float(_new["upside"].median()), "%", 1, True),
+                "to our own targets")
+            kpi(_c[3], "Median forward P/E",
+                fmt(float(_new["pe_forward"].median()), "x", 1),
+                f"FY{E.FY_FORWARD % 100} estimate", TEXT)
+
+            if not COV.empty:
+                _j = _new[["ticker", "rating", "tp"]].merge(
+                    COV[["ticker", "rating", "tp"]], on="ticker",
+                    how="inner", suffixes=("_new", "_old"))
+                _chg = _j[_j["rating_new"].astype(str).str.upper()
+                          != _j["rating_old"].astype(str).str.upper()]
+                if not _chg.empty:
+                    st.warning(f"**{len(_chg)} ratings changed since the "
+                               f"sheet currently loaded.** Those are the "
+                               f"calls worth ringing round about first.",
+                               icon=":material/campaign:")
+                    _n = _chg.merge(_new[["ticker", "company"]], on="ticker",
+                                    how="left")[["company", "rating_old",
+                                                 "rating_new", "tp_old",
+                                                 "tp_new"]]
+                    _n.columns = ["Company", "Was", "Now", "Old target",
+                                  "New target"]
+                    table(_n, height=min(360, 60 + 36 * len(_n)),
+                          column_config={
+                              "Old target": st.column_config.NumberColumn(
+                                  format="%.0f"),
+                              "New target": st.column_config.NumberColumn(
+                                  format="%.0f")})
+                else:
+                    st.info("No rating changes against the sheet currently "
+                            "loaded.")
+
+            table(_new[["company", "pl_sector", "rating", "cmp", "tp",
+                        "upside", "pe_trailing", "pe_forward"]].head(12),
+                  height=330)
+            st.download_button(
+                "Download pl_coverage.csv", _new.to_csv(index=False).encode(),
+                file_name="pl_coverage.csv", mime="text/csv",
+                key="covdl", type="primary")
+            st.caption("Commit that file to the repo next to app.py and the "
+                       "coverage panels pick it up on the next restart.")
+    st.markdown("<div class='csrule'></div>", unsafe_allow_html=True)
+
     sect("Add a month")
     lede("Drop in next month's holdings workbook and this checks it against "
          "every trap that has actually bitten this data before, tells you "
@@ -5113,6 +5391,14 @@ elif KIND == "Fund":
           "separated from the part that arrived inside an ETF. Click any "
           "row to open that name.")
     portfolio_block(FV, _bn, DATE, chg=_chg_f, key=f"pf_{abs(hash(FV)) % 9973}")
+
+    qhead(5, "So what can we actually tell him?",
+          f"Our own published view on every name he owns, as at the "
+          f"valuation sheet of 11 December 2026. Nothing here is invented: "
+          f"the rating, the target and the estimates are PL Research. The "
+          f"only thing worked out is whether his weight already agrees "
+          f"with us.")
+    coverage_block(FV, _bn, DATE, key=f"cv_{abs(hash(FV)) % 9973}")
 
     deeper("The long detail")
     with st.expander("His biggest active positions", expanded=False):
@@ -6288,6 +6574,174 @@ elif VIEW == "Sector Ownership":
         jump("Sector attribution", "Positioning Map", None, stretch=True)
     with _d[3]:
         jump("The house as a whole", "House", None, stretch=True)
+
+
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+elif VIEW == "Research Coverage":
+    sect("What we cover, against what they own", "der")
+    lede("Two universes meet here. They hold whatever they like; we have "
+         "published a view on 248 names. Where the two overlap we can have "
+         "a conversation, and where they do not we either have nothing to "
+         "say or nobody to say it to. This page is the overlap, measured.")
+
+    if COV.empty:
+        st.caption("No coverage file loaded. Upload a PL valuation sheet on "
+                   "the Data Desk.")
+    else:
+        _ct = set(COV["ticker"].dropna())
+        _cur = df[~df["is_index"] & (df["Date"] == DATE)].copy()
+        _cur["covd"] = _cur["BB code"].isin(_ct)
+        _w = _cur.groupby("Fund")["Weight"].sum()
+        _mw = _cur[_cur["covd"]].groupby("Fund")["Weight"].sum()
+        _pct = (100 * _mw / _w).dropna()
+
+        _k = st.columns(4)
+        kpi(_k[0], "Names we rate", f"{len(_ct)}",
+            f"{int(COV['is_positive'].sum())} of them Buy or Accumulate",
+            TEXT)
+        kpi(_k[1], "Of what they own", fmt(_pct.mean(), "%", 0),
+            "of the average book, by weight", TEXT)
+        kpi(_k[2], "Their names we rate",
+            f"{int(_cur[_cur['covd']]['Company'].nunique())} of "
+            f"{int(_cur['Company'].nunique())}", "at the latest snapshot",
+            TEXT)
+        _unowned = len(_ct - set(df[~df["is_index"]]["BB code"].dropna()))
+        kpi(_k[3], "We rate, nobody owns", f"{_unowned}",
+            "names with no position anywhere on this desk", GOLD)
+
+        _v = st.segmented_control(
+            "View", ["Coverage by book", "What they own that we rate",
+                     "What they own that we don't", "Our ideas nobody owns"],
+            default="Coverage by book", key="rcv",
+            label_visibility="collapsed")
+
+        if _v == "Coverage by book":
+            _g = _pct.sort_values()
+            _f = go.Figure(go.Bar(
+                x=_g.values, y=_g.index, orientation="h",
+                marker_color=[GOLD if v >= 60 else RED for v in _g.values],
+                hovertemplate="%{y}<br>%{x:.1f}% of the book "
+                              "covered<extra></extra>"))
+            _f.update_layout(title="How much of each book we can speak to",
+                             xaxis_title="% of the book we have a view on")
+            st.caption("Click a bar to open that fund. Gold is above 60%, "
+                       "which is roughly where a call stops running into "
+                       "questions we cannot answer.")
+            _h = chart_pick(_f, key="rc_bar", axis="y",
+                            height=max(320, 22 * len(_g)), legend=False,
+                            source=f"{SRC_HOLDINGS}; {SRC_COVER}")
+            if _h:
+                goto("Fund", _h)
+
+        elif _v == "What they own that we rate":
+            _m = (_cur[_cur["covd"]]
+                  .groupby(["Company", "BB code"], as_index=False)
+                  .agg(weight=("Weight", "sum"), books=("Fund", "nunique")))
+            _m["weight"] = _m["weight"] / max(_cur["Fund"].nunique(), 1)
+            _m = _m.merge(COV[["ticker", "rating", "upside", "pe_trailing",
+                               "pe_forward", "rel_12m"]],
+                          left_on="BB code", right_on="ticker", how="left")
+            _m = _m.sort_values("weight", ascending=False).head(60)
+            _z = _m[["Company", "books", "weight", "rating", "upside",
+                     "pe_trailing", "pe_forward", "rel_12m"]].copy()
+            _z.columns = ["Company", "Books", "Desk weight (%)", "Our call",
+                          "Upside (%)", f"P/E FY{E.FY_TRAILING % 100}",
+                          f"P/E FY{E.FY_FORWARD % 100}", "vs index 12m (%)"]
+            st.caption("The desk's biggest positions that we have a view "
+                       "on. Click a row to open the name.")
+            _h = table_pick(_z, "Company", height=460, key="rc_rated",
+                            column_config={
+                                "Books": st.column_config.NumberColumn(
+                                    format="%d"),
+                                "Desk weight (%)":
+                                    st.column_config.NumberColumn(
+                                        format="%.2f"),
+                                "Upside (%)": st.column_config.NumberColumn(
+                                    format="%+.1f"),
+                                f"P/E FY{E.FY_TRAILING % 100}":
+                                    st.column_config.NumberColumn(
+                                        format="%.1f"),
+                                f"P/E FY{E.FY_FORWARD % 100}":
+                                    st.column_config.NumberColumn(
+                                        format="%.1f"),
+                                "vs index 12m (%)":
+                                    st.column_config.NumberColumn(
+                                        format="%+.1f")})
+            if _h:
+                goto("Stock", _h)
+            src(f"{SRC_HOLDINGS}; {SRC_COVER}")
+
+        elif _v == "What they own that we don't":
+            _u = (_cur[~_cur["covd"]]
+                  .groupby(["Company", "Sector", "BB code"], as_index=False)
+                  .agg(weight=("Weight", "sum"), books=("Fund", "nunique")))
+            _u["weight"] = _u["weight"] / max(_cur["Fund"].nunique(), 1)
+            _u = _u[~_u["Company"].isin(ETF_MAP)]
+            _u = _u.sort_values("weight", ascending=False).head(60)
+            st.markdown(f"""<div class="note">
+            <b>{len(_u)} names the desk holds and we have published nothing
+            on.</b> Every one is a question a broker cannot answer on the
+            phone. Ranked by how much of the desk's money sits in them, so
+            the top of this list is where the next initiation earns most.
+            </div>""", unsafe_allow_html=True)
+            _z = _u[["Company", "Sector", "BB code", "weight",
+                     "books"]].copy()
+            _z.columns = ["Company", "Sector", "Ticker", "Desk weight (%)",
+                          "Books holding it"]
+            _h = table_pick(_z, "Company", height=430, key="rc_gap",
+                            column_config={
+                                "Desk weight (%)":
+                                    st.column_config.NumberColumn(
+                                        format="%.2f"),
+                                "Books holding it":
+                                    st.column_config.NumberColumn(
+                                        format="%d")})
+            if _h:
+                goto("Stock", _h)
+            src(SRC_HOLDINGS)
+
+        else:
+            _owned = set(df[~df["is_index"]]["BB code"].dropna())
+            _idea = COV[~COV["ticker"].isin(_owned)
+                        & COV["is_positive"]].copy()
+            st.markdown(f"""<div class="note">
+            <b>{len(_idea)} names we rate Buy or Accumulate that no book on
+            this desk holds, in any month of the file.</b> These are the
+            cleanest calls available: our own view, and no past position for
+            anyone to defend. Sorted by the upside we ourselves published.
+            </div>""", unsafe_allow_html=True)
+            _cols = {"company": "Company", "pl_sector": "Our sector",
+                     "rating": "Our call", "cmp": "CMP", "tp": "Target",
+                     "upside": "Upside (%)",
+                     "pe_forward": f"P/E FY{E.FY_FORWARD % 100}",
+                     "roe_forward": "RoE (%)", "rel_12m": "vs index 12m (%)",
+                     "mcap_bn": "MCap (INR bn)"}
+            _z = (_idea.sort_values("upside", ascending=False)
+                  [[c for c in _cols if c in _idea.columns]]
+                  .rename(columns=_cols).head(60))
+            table(_z, height=460, column_config={
+                "CMP": st.column_config.NumberColumn(format="%.0f"),
+                "Target": st.column_config.NumberColumn(format="%.0f"),
+                "Upside (%)": st.column_config.NumberColumn(format="%+.1f"),
+                f"P/E FY{E.FY_FORWARD % 100}":
+                    st.column_config.NumberColumn(format="%.1f"),
+                "RoE (%)": st.column_config.NumberColumn(format="%.1f"),
+                "vs index 12m (%)": st.column_config.NumberColumn(
+                    format="%+.1f"),
+                "MCap (INR bn)": st.column_config.NumberColumn(
+                    format="%,.0f")})
+            src(SRC_COVER)
+
+    deeper("Go deeper")
+    _d = st.columns(3)
+    with _d[0]:
+        jump("Who to ring", "Call List", None, stretch=True)
+    with _d[1]:
+        jump("The house as a whole", "House", None, stretch=True)
+    with _d[2]:
+        jump("Load a new valuation sheet", "Data Desk", None, stretch=True)
 
 
 st.caption("PL Alpha Radar · Prabhudas Lilladher institutional sales desk · "
