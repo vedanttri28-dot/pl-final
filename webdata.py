@@ -862,16 +862,95 @@ def bse_results():
     return out
 
 
-def results_calendar():
-    """Upcoming result dates, BSE first and NSE for anything BSE did not list. Each row says which exchange."""
-    seen, out = set(), []
-    for src, rows in (("BSE", bse_results()), ("NSE", nse_results())):
-        for e in rows or []:
-            k = (re.sub(r"[^A-Z0-9]", "", e["symbol"].upper()), e["date"].date())
-            if k in seen:
-                continue
-            seen.add(k)
-            out.append({**e, "src": src})
+_RES_RX = re.compile(r"financial results|quarterly results|audited results|unaudited|results? of the company", re.I)
+
+
+def _nse_board_meetings(start, end):
+    """NSE corporate board-meeting intimations (filed by the company) whose text mentions results."""
+    from urllib.parse import quote
+    j = nse_json(f"/api/corporate-board-meetings?index=equities&from_date={quote(start)}&to_date={quote(end)}")
+    out = []
+    for e in j if isinstance(j, list) else []:
+        d = _nse_date(e.get("bm_date"))
+        if d and _RES_RX.search(f"{e.get('bm_purpose', '')} {e.get('bm_desc', '')}"):
+            out.append(dict(symbol=str(e.get("bm_symbol", "")).strip(), company=e.get("sm_name", ""), date=d,
+                            purpose="Board meeting: results", src="NSE board meeting", link=e.get("ixbrl") or ""))
+    return out
+
+
+@live(3 * 3600, wait=3, default=[])
+def nse_board_results(start, end):
+    return _nse_board_meetings(start, end)
+
+
+def _yahoo_opener():
+    import http.cookiejar
+    op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()),
+                                     urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    try:
+        op.open(urllib.request.Request("https://fc.yahoo.com", headers={"User-Agent": _NSE_UA}), timeout=TIMEOUT)
+    except Exception:
+        pass                                   # a 404 here still sets the cookie
+    crumb = op.open(urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb",
+                                           headers={"User-Agent": _NSE_UA}), timeout=TIMEOUT).read().decode().strip()
+    return op, crumb
+
+
+@live(12 * 3600, wait=6, default={})
+def yahoo_earnings(symbols):
+    """{symbol: (date, is_estimate)} for NSE symbols (tuple, without .NS) from Yahoo's calendarEvents.
+    {} when Yahoo is unreachable."""
+    from concurrent.futures import ThreadPoolExecutor
+    try:
+        op, crumb = _yahoo_opener()
+    except Exception:
+        return {}
+
+    def one(sym):
+        try:
+            u = (f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}.NS"
+                 f"?modules=calendarEvents&crumb={crumb}")
+            j = json.loads(op.open(urllib.request.Request(u, headers={"User-Agent": _NSE_UA}), timeout=TIMEOUT).read())
+            ev = j["quoteSummary"]["result"][0]["calendarEvents"]["earnings"]
+            ds = ev.get("earningsDate") or []
+            if not ds:
+                return None
+            return sym, (datetime.fromtimestamp(int(ds[0]["raw"]), IST).replace(tzinfo=None),
+                         bool(ev.get("isEarningsDateEstimate")))
+        except Exception:
+            return None
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        got = [g for g in ex.map(one, symbols) if g]
+    return dict(got)
+
+
+def results_calendar(symbols=()):
+    """Upcoming result dates from every source that answers, in this order of trust:
+    BSE forthcoming results -> NSE event calendar -> NSE board-meeting intimations -> Yahoo Finance.
+    One row per (symbol, date); each row keeps the source it came from in 'src'."""
+    now = datetime.now(IST)
+    start, end = f"{now:%d-%m-%Y}", f"{now + timedelta(days=75):%d-%m-%Y}"
+    seen_sym_date, have_sym, out = set(), set(), []
+
+    def add(e, src):
+        sym = re.sub(r"[^A-Z0-9]", "", str(e["symbol"]).upper())
+        k = (sym, e["date"].date())
+        if k in seen_sym_date:
+            return
+        seen_sym_date.add(k)
+        have_sym.add(sym)
+        out.append({**e, "src": src})
+    for e in bse_results() or []:
+        add(e, "BSE")
+    for e in nse_results() or []:
+        add(e, "NSE event calendar")
+    for e in nse_board_results(start, end) or []:
+        add(e, "NSE board meeting")
+    missing = tuple(sorted(s for s in symbols if re.sub(r"[^A-Z0-9]", "", s.upper()) not in have_sym))
+    for sym, (d, est) in (yahoo_earnings(missing) if missing else {}).items():
+        if d >= now.replace(tzinfo=None) - timedelta(days=1):
+            add(dict(symbol=sym, company=sym, date=d, purpose="Earnings date"),
+                "Yahoo Finance (estimate)" if est else "Yahoo Finance")
     return out
 
 
@@ -887,5 +966,9 @@ def past_results(start, end):
         d = _nse_date(e.get("date"))
         if d and re.search(r"financial results|quarterly results|audited results|unaudited", text, re.I):
             out.append(dict(symbol=str(e.get("symbol", "")).strip(), company=e.get("company", ""), date=d,
-                            purpose=str(e.get("purpose", "")).strip(), src="NSE"))
+                            purpose=str(e.get("purpose", "")).strip(), src="NSE event calendar"))
+    seen = {(o["symbol"], o["date"].date()) for o in out}
+    for e in _nse_board_meetings(start, end):
+        if (e["symbol"], e["date"].date()) not in seen:
+            out.append(e)
     return out

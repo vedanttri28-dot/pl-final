@@ -1460,11 +1460,19 @@ def _calendar(path, mtime):
     return out
 
 
+@st.cache_data(show_spinner=False, ttl=6 * 3600)
+def _held_symbols():
+    """NSE symbols of every name the funds hold now, for the per-stock Yahoo fallback."""
+    cur, _ = _current_book()
+    syms = {(W.symbol_for(BB.get(c)) or "").replace(".NS", "") for c in cur["Company"].unique() if BB.get(c)}
+    return tuple(sorted(x for x in syms if x))
+
+
 def _nse_calendar():
     """Upcoming results board meetings (BSE first, NSE for the rest), for the names ICICI holds."""
     rows = [dict(Ticker=e["symbol"], Date=pd.Timestamp(e["date"]), Quarter=e["purpose"],
                  company=_resolve_stock(e["symbol"]) or _resolve_stock(e.get("company", "")), problem="", src=e["src"])
-            for e in W.results_calendar()]
+            for e in W.results_calendar(_held_symbols())]
     df = pd.DataFrame(rows, columns=["Ticker", "Date", "Quarter", "company", "problem", "src"])
     return df[df["company"].notna()]
 
@@ -1528,19 +1536,19 @@ def last_year_results():
         T.polish(fig, height=220, title="Held names reporting each week, one year ago", legend=False)
         chart(fig, key="ly_rs_bar")
         t = pd.DataFrame({"Date": pd.to_datetime(df["date"]).dt.strftime("%a %d %b %Y"), "Company": df["company"].map(short),
-                          "Symbol": df["symbol"], "Purpose (NSE)": df["purpose"],
+                          "Symbol": df["symbol"], "Purpose": df["purpose"], "Source": df["src"],
                           "House gap today (bps)": [round((g.loc[c, "fund_wt"] - g.loc[c, "bench_wt"]) * 100)
                                                     if c in g.index else None for c in df["company"]],
                           "PL rating today": [_rating_of(c) for c in df["company"]]})
         st.dataframe(t, hide_index=True, width="stretch", height=min(520, 38 + 35 * len(t)))
-        html(f'<p class="note">{len(t)} results by names the funds hold, from NSE\'s event calendar for the same weeks a '
+        html(f'<p class="note">{len(t)} results by names the funds hold, from NSE\'s event calendar and board-meeting filings (Source column) for the same weeks a '
              'year ago · gap = average fund weight minus benchmark weight today.</p>')
 
 
 def result_season():
     days = ss.get("rs_days", 7)
     html(C.section("Result season", f"results due in the next {days} days × who is over / under the name · "
-                                    f"dates from BSE's forthcoming-results list first, NSE's board-meeting calendar for the rest, plus earnings_calendar.csv if uploaded · "
+                                    f"sources, in order: BSE · NSE event calendar · NSE board-meeting filings · Yahoo Finance · earnings_calendar.csv if uploaded · each row names its source · "
                                     f"positions as of {C.mon(end)}"))
     cal, err = load_calendar()
     if err:
