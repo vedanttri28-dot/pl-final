@@ -995,6 +995,10 @@ def chart(fig, key=None, on_select=None, table=None):
     kw = dict(key=key, on_select=on_select, selection_mode="points") if on_select else {"key": key}
     tab_c, tab_t = st.tabs(["Chart", "Table"])
     with tab_c:
+        try:
+            _chart_find(fig, key)
+        except Exception:
+            pass                      # the search is a convenience; the chart always draws
         st.plotly_chart(fig, width="stretch", config=T.PLOT_CONFIG, **kw)
     with tab_t:
         try:
@@ -1014,6 +1018,50 @@ def chart(fig, key=None, on_select=None, table=None):
                          height=min(520, 38 + 35 * len(df)))
             st.download_button("Download CSV", df.to_csv(index=False).encode(), f"{key or 'chart'}.csv",
                                key=f"dlc_{key or id(fig)}_{len(df)}", type="tertiary")
+
+
+def _chart_find(fig, key):
+    """'Find on this chart': type-ahead over the chart's own rows, lines or points. Picks stay bright, the rest fade."""
+    d = list(fig.data)
+    if not d or not key:
+        return
+    t0, kind, labels = d[0], d[0].type, []
+    if kind == "heatmap":
+        labels = [str(v) for v in (t0.y if t0.y is not None else [])]
+    elif kind == "bar" and len(d) == 1:
+        labels = [str(v) for v in ((t0.y if t0.orientation == "h" else t0.x) or [])]
+    elif kind == "scatter":
+        lines = [t for t in d if t.mode and "lines" in t.mode and t.name]
+        if len(lines) >= 6:
+            kind, labels = "lines", [t.name for t in lines]
+        elif t0.customdata is not None and len(t0.customdata) and isinstance(t0.customdata[0][0], str):
+            kind, labels = "points", [str(r[0]) for r in t0.customdata]
+    uniq = list(dict.fromkeys(l for l in labels if l))
+    if len(uniq) < 6:
+        return
+    picks = st.multiselect("Find on this chart", uniq, key=f"cf_{key}", label_visibility="collapsed",
+                           placeholder=f"🔍  Find on this chart: type any of the {len(uniq)} names, pick several")
+    if not picks:
+        return
+    P = set(picks)
+    if kind == "heatmap":
+        for i, v in enumerate(labels):
+            if v not in P:
+                fig.add_shape(type="rect", xref="paper", x0=0, x1=1, yref="y", y0=i - .5, y1=i + .5,
+                              fillcolor="rgba(246,243,236,.8)", line_width=0, layer="above")
+        fig.update_yaxes(tickmode="array", tickvals=labels, ticktext=[f"<b>▶ {v}</b>" if v in P else v for v in labels])
+    elif kind == "bar":
+        t0.marker.opacity = [1 if v in P else .18 for v in labels]
+    elif kind == "lines":
+        for t in d:
+            if t.name in P:
+                t.update(opacity=1, line=dict(width=4))
+            elif t.mode and "lines" in t.mode:
+                t.update(opacity=.12)
+    elif kind == "points":
+        t0.marker.opacity = [1 if v in P else .15 for v in labels]
+        t0.marker.size = [16 if v in P else 7 for v in labels]
+        t0.text = [v if v in P else "" for v in labels]
 
 
 def html(s):
@@ -2186,12 +2234,21 @@ def market_map(funds, key, who):
 
     mk = f"{key}_colour"
     ss.setdefault(mk, "Over / underweight")
+    shk = f"{key}_show"
+    ss.setdefault(shk, "What they hold")
     with st.container(horizontal=True, vertical_alignment="center", key=f"{key}_mmbar"):
         html('<p class="pill-k" style="margin:0">View</p>')
         st.segmented_control("View", ["Map", "Table"], key=vkey, label_visibility="collapsed")
         html('<p class="pill-k" style="margin:0 0 0 18px">Colour tiles by</p>')
         st.segmented_control("Colour", ["Over / underweight", "Buying / selling", "What to ask"], key=mk,
                              label_visibility="collapsed")
+    with st.container(horizontal=True, vertical_alignment="center", key=f"{key}_mmshow"):
+        html('<p class="pill-k" style="margin:0">Show</p>')
+        st.segmented_control("Show", ["What they hold", "+ rest of the benchmark", "+ every listed company"], key=shk,
+                             label_visibility="collapsed",
+                             help="What they hold: the funds' holdings. + rest of the benchmark: also every company in "
+                                  "the funds' benchmarks they don't hold (tile = index weight). + every listed company: "
+                                  "also every NSE-listed company in each sector, held by nobody (small tiles).")
     st.selectbox("Sector · type to search", opts, key=wk, on_change=_on_filter, label_visibility="collapsed",
                  format_func=lambda x: x if x == "All sectors" else f"{x}  ·  {float(sec.get(x, 0)):.1f}%")
     by_ask = ss.get(mk) == "What to ask"
@@ -2205,6 +2262,37 @@ def market_map(funds, key, who):
     gap_sec = ((bk.groupby("Sector")["fund_wt"].sum() - bk.groupby("Sector")["bench_wt"].sum()) / nb * 100
                if len(bk) else pd.Series(dtype=float))
 
+    mode = ss.get(shk) or "What they hold"
+    held_ = view.groupby("Company").agg(Sector=("Sector", "first"), w=("Weight", "sum"), pp=("avg_pp", "sum"))
+    tiles = held_.assign(bw=0.0, kind="held")
+    if mode != "What they hold" and len(bk):
+        bb = bk.groupby("Company").agg(Sector=("Sector", "first"), fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
+        bb[["fw", "bw"]] /= nb
+        if ss[fkey]:
+            bb = bb[bb["Sector"] == ss[fkey]]
+        tiles["bw"] = bb["bw"].reindex(tiles.index).fillna(0.0)
+        extra = bb[~bb.index.isin(tiles.index) & (bb["bw"] > 0)]
+        tiles = pd.concat([tiles, pd.DataFrame({"Sector": extra["Sector"], "w": 0.0, "pp": 0.0, "bw": extra["bw"],
+                                                "kind": "basket"})])
+    if mode == "+ every listed company" and len(UNIV):
+        u = UNIV[~UNIV["house_co"].isin(set(tiles.index))]
+        u = u[u["sector"] == ss[fkey]] if ss[fkey] else u
+        pos_ = np.maximum(tiles["w"], tiles["bw"])
+        tiny = max(float(pos_[pos_ > 0].quantile(.05)) if (pos_ > 0).any() else .01, .003) * .6
+        tiles = pd.concat([tiles, pd.DataFrame({"Sector": u["sector"].values, "w": 0.0, "pp": 0.0, "bw": 0.0,
+                                                "kind": "listed"},
+                                               index=[r.house_co or f"NSE:{r.symbol}" for r in u.itertuples()])])
+        tiles = tiles[~tiles.index.duplicated()]
+        tiles["size"] = np.where(tiles["kind"] == "listed", tiny, np.maximum(tiles["w"], tiles["bw"]))
+    else:
+        tiles["size"] = np.maximum(tiles["w"], tiles["bw"])
+    n_k = tiles["kind"].value_counts()
+    if mode != "What they hold":
+        html(f'<p class="note">{int(n_k.get("held", 0))} held · {int(n_k.get("basket", 0))} more in their benchmarks, '
+             'not held' + (f' · {int(n_k.get("listed", 0))} more NSE-listed, held by nobody here and in no benchmark '
+                           '(small grey tiles; size means nothing)' if mode == "+ every listed company" else "")
+             + ' · tile size = the larger of their weight and the index weight</p>')
+
     if (ss.get(vkey) or "Map") == "Table":
         _portfolio_table(scope_t, view, key, ask, rat)
     else:
@@ -2212,29 +2300,44 @@ def market_map(funds, key, who):
         glim = max(float(np.nanpercentile(np.abs(gap_co.reindex(view["Company"]).fillna(0)), 90)) if len(view) else 10, 5)
         gfmt = lambda b: f"{b:+,.0f} bps {'over' if b > 0 else 'under' if b < 0 else 'vs'} index"
         ids, labels, parents, values, colors, cdata, texts = [], [], [], [], [], [], []
-        for s_, g in view.groupby("Sector"):
-            ids.append(f"S::{s_}"); labels.append(s_); parents.append("")
-            values.append(g["Weight"].sum())
+        # an explicit, light root: the implicit one draws as a dark band across the top
+        ids.append("ROOT"); labels.append(""); parents.append(""); values.append(float(tiles["size"].sum()))
+        colors.append(0.0); cdata.append(["root", "", 0.0, "", "", "", "", ""]); texts.append("")
+        for s_, g in tiles.groupby("Sector"):
+            ids.append(f"S::{s_}"); labels.append(s_); parents.append("ROOT")
+            values.append(g["size"].sum())
             sg = float(gap_sec.get(s_, 0.0))
+            gw = g["size"].where(g["size"] > 0, 1e-9)
             if by_ask:
-                sc = [ASK_SCORE.get(ask.get(c, ""), 0.0) for c in g["Company"]]
-                colors.append(float(np.average(sc, weights=g["Weight"])) if len(sc) else 0.0)
+                sc = [ASK_SCORE.get(ask.get(c, ""), 0.0) for c in g.index]
+                colors.append(float(np.average(sc, weights=gw)) if len(sc) else 0.0)
             elif by_gap:
                 colors.append(float(np.clip(sg, -glim * 3, glim * 3)))
             else:
-                colors.append(float(np.clip(g["avg_pp"].sum(), -lim, lim)))
-            cdata.append(["sector", s_, g["avg_pp"].sum() * 100, "", "", "", gfmt(sg)])
-            texts.append(gfmt(sg))
-            for r in g.itertuples(index=False):
-                a = ask.get(r.Company, "")
-                ids.append(f"C::{r.Company}"); labels.append(short(r.Company)); parents.append(f"S::{s_}")
-                values.append(r.Weight)
-                cg = float(gap_co.get(r.Company, 0.0))
+                colors.append(float(np.clip(g["pp"].sum(), -lim, lim)))
+            cdata.append(["sector", s_, g["pp"].sum() * 100, "", "", "", gfmt(sg), f"{g['w'].sum():.2f}%"])
+            texts.append(f"{g['w'].sum():.2f}% held<br>{gfmt(sg)}")
+            for c, r in g.iterrows():
+                if r["kind"] == "listed":
+                    ur = UNIV_ROW.get(c) if c.startswith("NSE:") else UNIV_BY_HOUSE.get(c)
+                    nm = short(c) if not c.startswith("NSE:") else (ur.company if ur is not None else c[4:])
+                    ids.append(f"L::{c}"); labels.append(nm); parents.append(f"S::{s_}"); values.append(r["size"])
+                    colors.append(0.0)
+                    cdata.append(["listed", c, 0.0, "—", _rating_of(c) or "not covered", "",
+                                  "not held here · not in their benchmarks", "0%"])
+                    texts.append("listed · held by nobody here")
+                    continue
+                a = ask.get(c, "")
+                ids.append(f"C::{c}"); labels.append(short(c)); parents.append(f"S::{s_}")
+                values.append(r["size"])
+                cg = float(gap_co.get(c, 0.0))
                 colors.append(ASK_SCORE.get(a, 0.0) if by_ask else float(np.clip(cg, -glim, glim)) if by_gap
-                              else float(np.clip(r.avg_pp, -lim, lim)))
-                cdata.append(["stock", r.Company, r.avg_pp * 100, a or "—", rat.get(r.Company, "") or "not covered",
-                              pos.get(r.Company, ""), gfmt(cg)])
-                texts.append(gfmt(cg) + (f"<br>{ASK_TAG.get(a, '')}" if ASK_TAG.get(a) else ""))
+                              else float(np.clip(r["pp"], -lim, lim)))
+                wtxt = f"{r['w']:.2f}%" + (f" · index {r['bw']:.2f}%" if r["bw"] else "")
+                cdata.append(["stock", c, r["pp"] * 100, a or "—", rat.get(c, "") or _rating_of(c) or "not covered",
+                              pos.get(c, ""), gfmt(cg), wtxt])
+                texts.append((f"{r['w']:.2f}%<br>" if r["kind"] == "held" else f"not held · index {r['bw']:.2f}%<br>")
+                             + gfmt(cg) + (f"<br>{ASK_TAG.get(a, '')}" if ASK_TAG.get(a) else ""))
         if by_ask:
             cmin, cmax = -1, 1
             scale = [[0, "#E8857F"], [0.2, "#F4C2BC"], [0.5, "#F1F3F7"], [0.8, "#B4DDC6"], [1, "#5DBB8A"]]
@@ -2246,24 +2349,28 @@ def market_map(funds, key, who):
             scale = [[0, "#E8857F"], [0.5, "#F1F3F7"], [1, "#5DBB8A"]]
         fig = pgo.Figure(pgo.Treemap(
             ids=ids, labels=labels, parents=parents, values=values, branchvalues="total", customdata=cdata,
-            text=texts, maxdepth=2, tiling=dict(pad=3),
+            text=texts, maxdepth=3, tiling=dict(pad=3),
             marker=dict(colors=colors, cmid=0, cmin=cmin, cmax=cmax, colorscale=scale,
                         line=dict(color="#FFFFFF", width=2), pad=dict(t=26, l=4, r=4, b=4)),
-            texttemplate="<b>%{label}</b><br>%{value:.2f}%<br>%{text}", textfont=dict(family="Inter", color=INK, size=13),
-            hovertemplate="<b>%{label}</b><br>Weight %{value:.2f}% · %{customdata[6]}<br>Net buying %{customdata[2]:+,.1f} bps"
+            texttemplate="<b>%{label}</b><br>%{text}",
+            textfont=dict(family="Plus Jakarta Sans, Segoe UI, sans-serif", color=INK, size=13),
+            hovertemplate="<b>%{label}</b><br>Weight %{customdata[7]} · %{customdata[6]}<br>Net buying %{customdata[2]:+,.1f} bps"
                           "<br>PL: %{customdata[4]}<br>Ask: %{customdata[3]} · %{customdata[5]}<extra></extra>",
             pathbar=dict(visible=False), root=dict(color="rgba(0,0,0,0)")))
         T.polish(fig, height=600 if not ss[fkey] else 520, legend=False)
         fig.update_layout(uniformtext=dict(minsize=10, mode="hide"), margin=dict(l=0, r=0, t=6, b=0))
         # The figure's key changes with the zoom, so Plotly never keeps a stale
         # click-zoom from an earlier view (that is what "pulled back" before).
-        tkey = f"{key}_tree_{ss[fkey] or 'all'}_{len(scope_t)}_{hash(scope_t) % 9973}"
+        tkey = f"{key}_tree_{ss[fkey] or 'all'}_{len(scope_t)}_{hash(scope_t) % 9973}_{mode[:3]}"
 
         def _on_tree():
             p = _points(tkey)
             if not p:
                 return
             cd, pid = _custom(p[0]), str(p[0].get("id", ""))
+            if (len(cd) > 1 and cd[0] == "listed") or pid.startswith("L::"):
+                go("Deep-Dive", "stock", cd[1] if len(cd) > 1 else pid[3:])
+                return
             stock = cd[1] if len(cd) > 1 and cd[0] == "stock" else pid[3:] if pid.startswith("C::") else None
             sector = cd[1] if len(cd) > 1 and cd[0] == "sector" else pid[3:] if pid.startswith("S::") else None
             if stock:
@@ -2275,24 +2382,32 @@ def market_map(funds, key, who):
         html('<p class="note">' + (
             '<span class="up">green = ask them to buy / accumulate</span> · <span class="gd">dark gold = hold</span> · '
             '<span class="dn">red = ask them to reduce / sell</span>' if by_ask else
-            '<span class="up">green = being bought</span> · <span class="dn">red = being sold</span>') +
-            f' · {FLOW_LABEL}</p>')
+            ('<span class="up">green = overweight vs their index</span> · <span class="dn">red = underweight, or in the '
+             'index and not held</span> · grey = in line, or listed and held by nobody here' if by_gap else
+             '<span class="up">green = being bought</span> · <span class="dn">red = being sold</span>')) +
+            ('' if by_gap else f' · {FLOW_LABEL}') + '</p>')
 
     # Quick picks for the biggest names (same as clicking a tile)
     topn = view.sort_values("Weight", ascending=False).head(12)
     pk = f"{key}_pick"
 
-    def _on_pick():
+    allv = tiles.sort_values("size", ascending=False)
+    kind_w = {"held": "held", "basket": "in their benchmark, not held", "listed": "listed, held by nobody here"}
+
+    def _on_pick_any():
         v = ss.get(pk)
         ss[pk] = None
-        if v:
+        if v and allv.loc[v, "kind"] == "listed":
+            go("Deep-Dive", "stock", v)
+        elif v:
             ss[skey] = v
 
-    allv = view.sort_values("Weight", ascending=False).drop_duplicates("Company").set_index("Company")["Weight"]
-    st.selectbox(f"Find any of the {len(allv)} stocks on this map", list(allv.index), index=None, key=pk,
-                 on_change=_on_pick, placeholder="Type a name or symbol…",
-                 format_func=lambda c: f"{stock_label(c)} · {float(allv.get(c, 0)):.2f}%"
-                                       + (f" · {ask[c]}" if ask.get(c) else ""))
+    st.selectbox(f"Find any of the {len(allv)} companies on this map", list(allv.index), index=None, key=pk,
+                 on_change=_on_pick_any, placeholder="🔍  Type a name or symbol…",
+                 format_func=lambda c: (any_label(c) if c.startswith("NSE:") else stock_label(c))
+                 + f" · {kind_w.get(allv.loc[c, 'kind'], '')}"
+                 + (f" · {float(allv.loc[c, 'w']):.2f}%" if allv.loc[c, "w"] else "")
+                 + (f" · {ask[c]}" if ask.get(c) else ""))
     if ss[skey]:
         _stock_panel(ss[skey], scope_t, key, ask, pos, rat, who)
     elif ss[fkey]:
@@ -3287,19 +3402,26 @@ def _ot_key(bench, pick):
 
 
 def _lines(series, title, key, ytitle="bps", height=380):
-    """series: {name: pd.Series indexed by Timestamp}. Connected lines with markers, zero line."""
+    """series: {name: pd.Series indexed by Timestamp}. Connected lines, zero line. Any number of lines:
+    past twelve the legend moves to a scrolling column on the right and hover shows one line at a time."""
     fig = pgo.Figure()
+    many = len(series) > 12
     for i, (n, s_) in enumerate(series.items()):
         s_ = s_.dropna()
         if s_.empty:
             continue
-        fig.add_scatter(x=[f"{d:%b %y}" for d in s_.index], y=s_.values, name=n, mode="lines+markers",
-                        line=dict(width=2.4, color=T.SERIES[i % len(T.SERIES)]), connectgaps=True,
+        fig.add_scatter(x=[f"{d:%b %y}" for d in s_.index], y=s_.values, name=n,
+                        mode="lines" if many else "lines+markers",
+                        line=dict(width=1.4 if many else 2.4, color=T.SERIES[i % len(T.SERIES)]), connectgaps=True,
                         hovertemplate="%{y:+,.1f} " + ytitle + "<extra>" + n + "</extra>")
     fig.add_hline(y=0, line=dict(color="rgba(15,27,45,.35)", width=1))
     fig.update_yaxes(title=ytitle, tickformat="+,.0f")
-    T.polish(fig, height=height, title=title)
-    fig.update_layout(hovermode="x unified")
+    T.polish(fig, height=max(height, 560) if many else height, title=title)
+    if many:
+        fig.update_layout(hovermode="closest", margin=dict(t=60, r=8),
+                          legend=dict(orientation="v", x=1.01, y=1, yanchor="top", font=dict(size=10)))
+    else:
+        fig.update_layout(hovermode="x unified")
     chart(fig, key=key)
 
 
@@ -3401,10 +3523,10 @@ def bets_section(fund, bench, d_from=None, d_to=None, label="", psec=(), pstk=()
                {**_paths(att, psec, "Sector"), **_paths(att, pstk, "Company")}.items()}
         _lines(ser, "Running profit / loss of what you searched, month by month", key=f"bets_run_{fund}")
     else:
-        top = pd.concat([stk.nlargest(3, "added"), stk.nsmallest(3, "added")])["Company"]
+        top = stk.reindex(stk["added"].abs().sort_values(ascending=False).index)["Company"]
         ser = {short(n): p_["cum"] for n, p_ in _paths(att, top, "Company").items()}
-        _lines(ser, "Running profit / loss: the three best and three worst stock bets (search to pick your own)",
-               key=f"bets_run_{fund}")
+        _lines(ser, f"Running profit / loss of every stock bet ({len(ser)}) · biggest first · "
+                    "use Find on this chart to pick some out", key=f"bets_run_{fund}")
     measure("rel")
 
 
@@ -3618,10 +3740,11 @@ def history_section(fm, fund):
                         f"Every sector ({len(sp)}): over / underweight vs {bench} (bps) · {plabel}", hi=psec),
                   key=f"hist_sec_heat_{len(sp)}", table=_trend_table(sp))
             measure("gap")
-            top = [s_ for s_ in psec if s_ in sp.index] or list(sp.index[:6])
+            top = [s_ for s_ in psec if s_ in sp.index] or list(sp.index)
             _lines({s_: pd.Series(sp.loc[s_].values, index=pdates) for s_ in top},
                    "Your sectors, month by month (gap vs benchmark)" if psec else
-                   "The six biggest sector bets at the end of the period, month by month", key="hist_sec_lines")
+                   f"Every sector bet ({len(top)}), month by month · biggest at the end of the period first · "
+                   "use Find on this chart to pick some out", key="hist_sec_lines")
     with t2:
         secs_ = ["All sectors"] + sorted(h["Sector"].dropna().unique())
         sf = st.selectbox("Sector", secs_, key=f"hist_stk_sec_{pick}", label_visibility="collapsed")
@@ -3644,10 +3767,11 @@ def history_section(fm, fund):
                         hi=[short(c) for c in pstk]),
                   key=f"hist_stk_heat_{sf}_{len(names)}", table=_trend_table(kp))
             measure("gap")
-            follow = pstk or names[:5]
+            follow = [c for c in pstk if c in set(names)] or names
             _lines({short(c): hh[hh["Company"] == c].set_index("Date")["gap_bps"].reindex(pdates) for c in follow},
                    "Your stocks, month by month (gap vs benchmark)" if pstk else
-                   "The five biggest stock bets at the end of the period (search to pick your own)", key="hist_stk_lines")
+                   f"Every stock bet ({len(follow)}), month by month · biggest at the end of the period first · "
+                   "use Find on this chart to pick some out", key=f"hist_stk_lines_{sf}")
             if len(pstk) == 1:
                 g = h[h["Company"] == pstk[0]].set_index("Date").reindex(pdates)
                 _lines({f"{pick} weight": g["fund_wt"], f"{bench} weight": g["bench_wt"]},

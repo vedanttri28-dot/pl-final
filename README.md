@@ -366,3 +366,14 @@ Every chart says how it is measured:
 - returns are rebuilt from the disclosed holdings: before fees, no trading within a month.
 
 The **portfolio search** under the X-Ray pickers (and in the Explorer once a manager is picked) opens any sector or stock in that manager's funds in place.
+
+## Find on this chart, whole-pool market map
+
+- **Find on this chart:** every chart with six or more rows, lines or labelled points has a type-ahead box on its Chart side. Pick names and they stay bright while the rest fade (heatmap rows, bars, lines, scatter points). The Table side keeps its own search.
+- **Every line:** the month-by-month line charts in X-Ray → Over time draw every sector and every stock, biggest bet at the end of the period first, not the top few. Past twelve lines the legend becomes a scrolling column.
+- **Market map → Show** (Command Centre, Explorer, X-Ray; whole house or any one fund):
+  - *What they hold*;
+  - *+ rest of the benchmark*: every company in the funds' benchmarks they don't hold, tile = index weight;
+  - *+ every listed company*: also every NSE-listed company in each sector, held by nobody and in no benchmark, as small grey tiles. Click one to open its page.
+
+  The map's finder searches everything on the map. Tiles coloured by over/underweight are now captioned that way (the caption used to say bought/sold).
