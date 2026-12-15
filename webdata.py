@@ -129,6 +129,11 @@ def live(ttl, wait=2.5, default=None):
     return deco
 
 
+def ready(fn, *args):
+    """True once fn(*args) has a stored value (fresh or stale)."""
+    return (fn.__name__, args, ()) in _STORE
+
+
 def seed(fn, args, value):
     """Put a value fetched in bulk into another live function's store (e.g. quotes -> stock_quote)."""
     _STORE[(fn.__name__, tuple(args), ())] = (time.time(), value)
@@ -346,7 +351,7 @@ def _when(text):
         return None
 
 
-@live(240, wait=3)
+@live(240, wait=3, default={"ok": False, "items": [], "source": "", "loading": True})
 def fetch_headlines(url, n=3):
     """Latest n headlines from an RSS/Atom feed or a web page.
 

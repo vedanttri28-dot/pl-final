@@ -66,6 +66,17 @@ def load_core():
     etf_map, etf_unmapped = E.etf_mapping(raw)
     idx_rets = E.index_returns(raw)
     stk_rets = E.stock_returns(raw, idx_rets)
+    # Months with no index snapshot (Nov 2026 so far) have no implied stock returns, so
+    # every price move would read as a trade. assets/price_returns.csv fills those
+    # periods from Yahoo adjusted closes; an index-implied return always wins.
+    try:
+        px = pd.read_csv(os.path.join(os.path.dirname(__file__), "assets", "price_returns.csv"),
+                         parse_dates=["d0", "d1"])
+        px = px.merge(stk_rets[["Company", "d0", "d1"]], how="left", indicator=True)
+        px = px[px["_merge"] == "left_only"].drop(columns=["_merge", "source"]).assign(n_sources=1, extreme=False)
+        stk_rets = pd.concat([stk_rets, px], ignore_index=True)
+    except FileNotFoundError:
+        pass
     lt = E.look_through(raw, etf_map)
     caps = E.cap_classification(lt)
 

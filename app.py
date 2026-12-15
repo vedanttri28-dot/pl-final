@@ -610,7 +610,10 @@ with st.sidebar:
                 ("RESTRICTED", "ICICI promoter group (IRDAI): ETF exposure only, never an ask"),
                 ("LAST CLOSE", "market shut: the price is the last close, not live"),
                 ("PL sheet / Holdings / Our calc", "where a number came from: PL as published, ICICI's disclosures, "
-                                                   "or worked out here from those")]
+                                                   "or worked out here from those"),
+                ("Macro: <theme>", "a macro headline in the last 48h touches this stock's sector; details under the "
+                                   "PL call on its page"),
+                ("Every formula", "Data tab → How every number is worked out")]
         st.markdown('<dl class="keys">' + "".join(f'<dt>{C.esc(k)}</dt><dd>{C.esc(v)}</dd>' for k, v in keys)
                     + '</dl>', unsafe_allow_html=True)
 
@@ -879,6 +882,45 @@ def _house_book(end, bench):
     return b.reset_index()
 
 
+def macro_hits(co, hours=48):
+    """Macro headlines from the last `hours` that name the company or are tied to its sector
+    by the fixed theme -> sector rules in webdata.THEMES. Newest first."""
+    try:
+        items, _ = news_now()
+    except Exception:
+        return []
+    sec = core["sector_all"].get(co)
+    return [it for it in W.macro_alerts(items, hours=hours) if co in it["companies"] or (sec and sec in it["sectors"])]
+
+
+def macro_watch(co, compact=False):
+    """Shown next to every PL call: new macro news that touches this stock, newer than PL's coverage file,
+    so the call may not reflect it. Not a view on whether it helps or hurts."""
+    hits = macro_hits(co)
+    if not hits:
+        return "" if compact else ('<div class="mw mw-none"><b>Macro watch</b> No macro headline in the last 48h names '
+                                   'this stock or its sector.</div>')
+    asof = D.sheet_date()
+    newer = [it for it in hits if it.get("ts") is not None and pd.Timestamp(it["ts"]).tz_localize(None) > asof]
+    if compact:
+        it = hits[0]
+        return (f'<span class="mw-chip{" major" if it["major"] else ""}" title="{C.esc(W.clean_title(it))} ({C.esc(W.publisher(it))})">'
+                f'Macro: {C.esc(it["macro"][0])} · {_ago(it)} ago</span>')
+    lis = "".join(
+        f'<li>{"<span class=mt-major>Major</span> " if it["major"] else ""}<span class="mt-th">{C.esc(" · ".join(it["macro"][:2]))}</span> '
+        f'<a href="{C.esc(it["link"])}" target="_blank" rel="noopener noreferrer">{C.esc(W.clean_title(it))}</a> '
+        f'<span class="mu">{C.esc(W.publisher(it))} · {pd.Timestamp(it["ts"]).tz_convert("Asia/Kolkata"):%d %b %H:%M} · '
+        f'{"names the company" if co in it["companies"] else "tied to " + C.esc(core["sector_all"].get(co, ""))}</span></li>'
+        for it in hits[:3])
+    shown = f'{len(hits)} headline{"s" if len(hits) > 1 else ""} match{"" if len(hits) > 1 else "es"}' + (
+        f", newest 3 shown. " if len(hits) > 3 else ". ")
+    tail = shown + (f'{len(newer)} of the {len(hits)} {"is" if len(newer) == 1 else "are"} newer than the PL coverage '
+                    f'file ({asof:%d %b %Y}), so the PL call above may not reflect {"it" if len(newer) == 1 else "them"}. '
+                    if newer else "")
+    return (f'<div class="mw"><b>Macro watch</b><ul>{lis}</ul><div class="note">{tail}Matched by fixed keyword '
+            f'rules (theme → sector); no judgement on whether it helps or hurts the call.</div></div>')
+
+
 def _touches(it, book):
     """The sectors a macro headline is tied to (fixed keyword rules) and ICICI's exposure there."""
     out = []
@@ -963,28 +1005,54 @@ def ipo_section():
          'marked · no view on any issue.</p>')
 
 
+@st.fragment(run_every="15s")
 def corp_actions(co):
-    """Dividends and splits/bonus from exchange data (via Yahoo), plus any deal, demerger,
-    buyback or results headline that names the company. Facts only, each with its date."""
-    sym = W.symbol_for(BB.get(co))
-    ev = W.corp_events(sym) if sym else []
-    nse = W.nse_corp_actions().get((sym or "").upper().removesuffix(".NS"), []) if sym else []
+    """Every corporate action for one company, one row each, each with its date, the company
+    and its tickers, the action, the detail and where it came from. Facts only.
+    Re-checks every 15s, so a feed that was still loading when the page drew fills in."""
+    bb = BB.get(co) or ""
+    sym = W.symbol_for(bb)
+    nse_sym = (sym or "").upper().removesuffix(".NS")
+    who = f'{C.esc(short(co))}<span class="ca-tk">{C.esc(bb or "no BB code")}' + (f" · NSE {C.esc(nse_sym)}" if nse_sym else "") + "</span>"
+    rows, pending = [], []
+    if sym:
+        for a in W.nse_corp_actions().get(nse_sym, []):
+            when = f'ex {a["ex"]:%d %b %Y}' if a["ex"] else "ex-date not set"
+            rec = f' · record date {a["record"]:%d %b %Y}' if a["record"] else " · record date not set"
+            rows.append((a["ex"] or pd.Timestamp.max, f'<li class="ca-next"><span class="ca-d">{when}</span><span class="ca-c">{who}</span>'
+                         f'<span class="ca-k">Announced</span><span>{C.esc(a["subject"])}{rec}</span><span class="ca-s">NSE</span></li>'))
+        if not W.ready(W.nse_corp_actions):
+            pending.append("NSE")
+        for e in W.corp_events(sym)[:6]:
+            rows.append((e["date"].replace(tzinfo=None), f'<li><span class="ca-d">{e["date"]:%d %b %Y}</span><span class="ca-c">{who}</span>'
+                         f'<span class="ca-k">{e["kind"]}</span><span>{C.esc(e["text"])}</span><span class="ca-s">Yahoo (exchange record)</span></li>'))
+        if not W.ready(W.corp_events, sym):
+            pending.append("Yahoo")
     items, _ = news_now()
-    heads = [it for it in items if co in it["companies"] and set(it["themes"]) & set(CORP_THEMES)][:3]
-    if not ev and not heads and not nse:
-        return
-    rows = "".join(f'<li class="ca-next"><span class="ca-d">ex {a["ex"]:%d %b %Y}</span><span class="ca-k">Announced · NSE</span>'
-                   f'<span>{C.esc(a["subject"])}' + (f' · record date {a["record"]:%d %b}' if a["record"] else "")
-                   + '</span></li>' for a in nse if a["ex"])
-    rows += "".join(f'<li><span class="ca-d">{e["date"]:%d %b %Y}</span><span class="ca-k">{e["kind"]}</span>'
-                   f'<span>{C.esc(e["text"])}</span></li>' for e in ev[:6])
-    rows += "".join(f'<li><span class="ca-d">{_ago(it)} ago</span><span class="ca-k">{C.esc(next(t for t in it["themes"] if t in CORP_THEMES))}</span>'
-                    f'<a href="{C.esc(it["link"])}" target="_blank" rel="noopener noreferrer">{C.esc(W.clean_title(it))}</a></li>'
-                    for it in heads)
-    html(f'<div class="ca"><div class="col-k">Corporate actions</div><ul>{rows}</ul><div class="note">Announced: NSE\'s '
-         'corporate-actions list (ex-date and record date) · past dividends and '
-         'splits / bonus issues: exchange records via Yahoo Finance, last 3 years (a bonus shows as a split ratio, '
-         'new : old shares) · deals, demergers and buybacks: headlines naming the company</div></div>')
+    for it in [it for it in items if co in it["companies"] and set(it["themes"]) & set(CORP_THEMES)][:3]:
+        ts = pd.Timestamp(it["ts"]).tz_convert("Asia/Kolkata") if it.get("ts") is not None else None
+        when = f'{ts:%d %b %Y %H:%M}' if ts is not None else "date not given"
+        rows.append((ts.tz_localize(None) if ts is not None else pd.Timestamp.min,
+                     f'<li><span class="ca-d">{when}</span><span class="ca-c">{who}</span><span class="ca-k">'
+                     f'{C.esc(next(t for t in it["themes"] if t in CORP_THEMES))} (headline)</span>'
+                     f'<a href="{C.esc(it["link"])}" target="_blank" rel="noopener noreferrer">{C.esc(W.clean_title(it))}</a>'
+                     f'<span class="ca-s">{C.esc(W.publisher(it))}</span></li>'))
+    if not sym:
+        pending_note = "No NSE symbol is mapped for this BB code (assets/nse_symbols.csv), so NSE and Yahoo can't be asked."
+    elif pending:
+        pending_note = f"Still loading from {' and '.join(pending)}; this list fills in within a few seconds."
+    else:
+        pending_note = "" if rows else "No dividend, split, bonus, buyback or deal on record for the last 3 years."
+    rows.sort(key=lambda r: r[0], reverse=True)
+    head = ('<li class="ca-h"><span>Date</span><span>Company / ticker</span><span>Action</span><span>Detail</span>'
+            '<span>Source</span></li>')
+    html(f'<div class="ca"><div class="col-k">Corporate actions: {C.esc(short(co))} ({C.esc(bb or "no BB code")})</div>'
+         f'<ul>{head}{"".join(r[1] for r in rows)}</ul>'
+         + (f'<div class="note">{pending_note}</div>' if pending_note else "")
+         + '<div class="note">Announced (green): NSE\'s corporate-actions list, with ex-date and record date. '
+           'Past dividends and splits / bonus issues: exchange records republished by Yahoo Finance, last 3 years; '
+           'a bonus shows as a split ratio, new : old shares. Headlines: news naming the company, with publish time (IST).'
+           '</div></div>')
 
 
 def _ago(it):
@@ -1888,6 +1956,7 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
          f'{C.rating_badge(v["rating"] if v is not None else None)} '
          + (f'<span class="ask {ASK_STYLE.get(a, ASK_STYLE[""])[0]}">{ASK_STYLE.get(a, ASK_STYLE[""])[1]}</span>' if a else "")
          + f' <span class="mu">{C.esc(pos.get(co, ""))}</span></div></div></div></div>')
+    html(macro_watch(co))
     live_quote(co)
     why, kind = D.why_line(v, SECTOR_MED.get(v["pl_sector"]) if v is not None else None)
     if why:
@@ -2029,7 +2098,7 @@ def top_moves(funds, who, n=5):
                     f'<p class="note">{empty}</p></div>')
         rows = "".join(
             f'<li><span class="mv-n">{i}</span><div><div class="mv-co">{C.esc(short(r.Company))} '
-            f'<span class="ask {ASK_STYLE.get(r.ask, ("b-ask-red", ""))[0]}">{r.ask}</span></div>'
+            f'<span class="ask {ASK_STYLE.get(r.ask, ("b-ask-red", ""))[0]}">{r.ask}</span>{macro_watch(r.Company, True)}</div>'
             f'<div class="mv-why">{_reasons(r, bench)}</div></div></li>'
             for i, r in enumerate(df.itertuples(index=False), 1))
         return f'<div class="mv"><div class="mv-h">{title}</div><div class="mv-s">{sub}</div><ol>{rows}</ol></div>'
@@ -2748,6 +2817,7 @@ def stock_view():
     html('<div class="co-head">' + W.logo_html(co, BB.get(co), size=56) + '<div>'
          + C.page_header(short(co), "", f'{C.esc(sector)} · {cap} cap · {C.esc(BB.get(co, "no BB code"))} &nbsp; '
                          f'{C.rating_badge(v["rating"] if v is not None else None)}{price}') + '</div></div>')
+    html(macro_watch(co))
     house = D.active_funds(core, end)
     fw, bw, _ = position_of(co, house)
     ev, rpt = effective_val(co)
@@ -3410,6 +3480,88 @@ def number_checks():
                 st.dataframe(c["table"], hide_index=True, width="stretch", height=min(360, 38 + 35 * len(c["table"])))
 
 
+# Every number on the dashboard: what it is, the formula, the source, the thresholds.
+# Written from the code that computes it; update this list when a rule changes.
+METHOD = [
+    ("Holdings and benchmarks", [
+        ("Fund weight", "The fund's disclosed % of assets in the stock, as published. ETFs are looked through: an ETF's "
+         "weight is spread over the index it tracks (ETF weight × index weight), shown as 'via ETF'.",
+         "ICICI monthly disclosures (icici_data.csv); index weights from the same file"),
+        ("Benchmark weight", "The stock's weight in the fund's mandated benchmark on the same month-end. If that month "
+         "has no index snapshot, the latest earlier snapshot is used (listed under Number checks).",
+         "Index rows of icici_data.csv; mandate from the Summary sheet"),
+        ("Active weight / gap (pp)", "Fund weight − benchmark weight. Overweight above +0.1pp, underweight below −0.1pp, "
+         "neutral in between. Across several funds: the simple average over the funds.", "Our calc"),
+        ("Active share (%)", "½ × Σ |fund weight − benchmark weight|, after rescaling both sides to 100% so cash and "
+         "debt don't count as 'underweight everything'. 0% = index copy, 100% = nothing in common.",
+         "Our calc (Cremers & Petajisto definition)"),
+        ("Sector weight", "Sum of fund (or benchmark) weights by sector. One sector per company for all months: the "
+         "most recent label wins; Bank, Finance and Insurance are pooled as Financials (assets/aliases.csv).", "Our calc"),
+        ("Cap bucket", "Large if in NIFTY 50 / NIFTY 100 / BSE LargeCap / BSE 100; else Mid if in a midcap index; "
+         "else Small if in a smallcap index; else 'Unlisted / Other'. Latest snapshot of each index.", "Index rows"),
+    ]),
+    ("Buying and selling", [
+        ("Trade (pp)", "New weight − expected weight, where expected = old weight × (1 + stock return) ÷ (1 + book "
+         "return). A weight change that the price move explains is not a trade. Below 0.05pp is ignored.",
+         "Our calc; stock returns implied by index weight drift, or Yahoo adjusted closes where no snapshot exists"),
+        ("New / Exit / Add / Trim", "New: 0 → held. Exit: held → 0. Otherwise Add if trade > 0, Trim if < 0.", "Our calc"),
+        ("Hit / Miss", "After a trade, the stock's return over the next period minus the benchmark's. Hit if the trade "
+         "and that relative return have the same sign. 'Pending' until the next month's data exists.", "Our calc"),
+        ("Hit rate", "Hits ÷ (hits + misses), pending trades excluded.", "Our calc"),
+        ("Stock return", "From two index snapshots: (w1 ÷ w0) × (1 + index return) − 1, median across every index "
+         "holding the stock. A return outside −95% to +300%, or one flagged as a probable corporate action, is left out.", "Our calc from index rows"),
+    ]),
+    ("Scores and rankings", [
+        ("Urgency score (1–100)", f"100 × ({S.W_FLOW:.0%} × rank of gross traded pp + {S.W_CONVICTION:.0%} × rank of "
+         f"names opened or exited + {S.W_PITCH:.0%} × rank of PL pitch size). Each rank is the manager's percentile "
+         "among all managers, so the score is relative: 100 = most of everything this month.", "Our calc"),
+        ("PL pitch size", "Sum over the manager's top 5 PL ideas of |PL upside %| × |average active weight|, the "
+         "weight capped at 3pp. PITCH = PL Buy/Accumulate and underweight by more than 0.05pp; WARN = PL "
+         "Reduce/Sell and overweight by more than 0.05pp. ICICI promoter-group names excluded.", "PL coverage + our calc"),
+        ("Top 5 to buy", "PL Buy/Accumulate, positive upside, under the benchmark by more than 0.05pp; ranked by "
+         "min(how far under, 3pp) × upside %.", "PL coverage + holdings"),
+        ("Top 5 to sell", "PL Reduce/Sell names held above 0.005%; ranked by weight held × max(downside %, 1). If fewer "
+         "than 5, overweights (> 0.05pp) already above PL's target (negative upside) fill in as TRIM, ranked by "
+         "overweight × downside.", "PL coverage + holdings"),
+        ("Skill quadrant", "x = active share; y = the fund's holdings-based return minus its benchmark's over the window "
+         "(₹100 grown, before fees). Split at the house median active share and at 0 excess: Stars, Quiet Winners, "
+         "Stubborn, Passive & Lagging.", "Our calc"),
+    ]),
+    ("Valuation and PL calls", [
+        ("PL rating, CMP, target, upside", "As published in the PL coverage sheet. Upside = target ÷ CMP − 1 "
+         "(checked on every load).", "pl_coverage.csv"),
+        ("P/E, P/B, EV/EBITDA, ROE, ROCE", "As published by PL. The year of each column is read from the sheet "
+         "(FY26A once results are out, else FY27E). ROCE is not shown for financials.", "pl_coverage.csv"),
+        ("Cheaper / dearer / in line", "Stock's trailing P/E against the median trailing P/E of its PL sector. Within "
+         "±2% of the median reads 'in line with'.", "Our calc from pl_coverage.csv"),
+        ("Macro watch", "Macro headlines from the last 48h whose theme maps to the stock's sector (fixed keyword "
+         "table, webdata.THEMES) or that name the company. Flagged when newer than the PL coverage file, as the call "
+         "may not reflect it. No view on whether it helps or hurts. 'Major' = a strong-move word in the headline "
+         "(hike, cut, record, war, sanction…).", "News feeds + fixed rules"),
+    ]),
+    ("Live and calendar data", [
+        ("Prices and tape", "Yahoo Finance quotes, refreshed every ~60s in the background; can lag the exchange a few "
+         "minutes. LAST CLOSE when the market is shut.", "Yahoo Finance"),
+        ("Result season", "NSE board-meeting calendar, meetings whose purpose mentions financial results, for names "
+         "ICICI holds; plus earnings_calendar.csv if uploaded. A fund is named when its position is more than ±0.5pp "
+         "from its benchmark.", "NSE + holdings"),
+        ("Corporate actions", "Announced: NSE corporate-actions list (ex-date, record date). Past: dividends and "
+         "splits / bonus from exchange records via Yahoo, 3 years. Headlines naming the company.", "NSE, Yahoo, news"),
+        ("IPOs", "NSE current and upcoming issue lists: dates, price band, main board / SME. No view on any issue.", "NSE"),
+    ]),
+]
+
+
+def method_section():
+    html(C.section("How every number is worked out", "each metric, its formula, where it comes from · "
+                                                     "'Our calc' means worked out here from the sources named"))
+    for grp, rows in METHOD:
+        with st.expander(grp, expanded=False):
+            html('<table class="method"><tr><th>Metric</th><th>Formula / rule</th><th>Source</th></tr>'
+                 + "".join(f'<tr><td>{C.esc(a)}</td><td>{C.esc(b)}</td><td>{C.esc(c)}</td></tr>' for a, b, c in rows)
+                 + '</table>')
+
+
 def page_data():
     crumbs("Command Centre", "Data")
     html(C.page_header("Data", "Manager", "add a month, fix a bad row, manage the news feed"))
@@ -3424,6 +3576,7 @@ def page_data():
     for lvl, msg in ss.pop("_save_msgs", []):
         (st.success if lvl == "ok" else st.error if lvl == "err" else st.info)(msg)
     number_checks()
+    method_section()
 
     # Append
     html(C.section("Add a month", "drop the monthly CSV or Excel · nothing is saved until you press Save"))
@@ -3439,7 +3592,7 @@ def page_data():
             if not clean.empty:
                 rows = E.to_csv_rows(clean)
                 rows = rows.where(rows.notna(), "").astype(str).replace({"None": "", "nan": ""})
-                dts = pd.to_datetime(raw_df["Date"], dayfirst=True, errors="coerce")
+                dts = pd.to_datetime(raw_df["Date"], format="mixed", dayfirst=True, errors="coerce")
                 prev = raw_df[dts == dts.max()]
                 pw = pd.to_numeric(prev["Weight"].str.rstrip("%"), errors="coerce")
                 pm = dict(zip(zip(prev["Fund"], prev["Company"]), pw))
@@ -3474,7 +3627,7 @@ def page_data():
         if not u.lower().startswith(("http://", "https://")):
             st.error("Enter a full http(s) URL.")
         else:
-            r = W.fetch_headlines(u)
+            r = W.fetch_headlines.__wrapped__(u)
             if r["ok"]:
                 ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json(feeds + [u]), f"feeds: add {r['source']}")
                 news.clear()
@@ -3486,9 +3639,10 @@ def page_data():
         fetched = list(ex.map(W.fetch_headlines, feeds))
     for i, (u, r) in enumerate(zip(feeds, fetched)):
         fc = st.columns([5, 1], vertical_alignment="center")
-        status = '<span class="badge b-buy">LIVE</span>' if r["ok"] else '<span class="badge b-na">OFFLINE</span>'
+        status = ('<span class="badge b-buy">LIVE</span>' if r["ok"] else
+                  '<span class="badge b-hold">LOADING</span>' if r.get("loading") else '<span class="badge b-na">OFFLINE</span>')
         lines = "".join(f'<div class="d">· {C.esc(W.clean_title(it))}</div>' for it in r["items"])
-        fc[0].markdown(f'<div class="hm" style="display:block"><div class="n">{C.esc(r["source"])} {status}</div>'
+        fc[0].markdown(f'<div class="hm" style="display:block"><div class="n">{C.esc(r["source"] or u)} {status}</div>'
                        f'<div class="d">{C.esc(u)}</div>{lines}</div>', unsafe_allow_html=True)
         if fc[1].button("Remove", key=f"feed_rm_{i}", width="stretch"):
             ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json([x for x in feeds if x != u]),

@@ -523,7 +523,7 @@ table.cs tr.cs-sec td .gd {{ font-family: var(--serif); font-size: 1rem; }}
 .keys dd {{ margin: 2px 0 0 0; color: var(--muted); line-height: 1.45; }}
 .ca {{ margin: 20px 0; }}
 .ca ul {{ list-style: none; margin: 0; padding: 0; }}
-.ca li {{ display: grid; grid-template-columns: 110px 140px minmax(0, 1fr); gap: 12px; padding: 8px 0;
+.ca li {{ display: grid; grid-template-columns: 128px 190px 150px minmax(0, 1fr) 150px; gap: 12px; padding: 8px 6px;
   border-bottom: 1px solid var(--hair-soft); font-size: .86rem; align-items: baseline; }}
 .ca-d {{ font-family: var(--mono); color: var(--dim); font-size: .78rem; }}
 .ca-k {{ color: var(--gold); font-size: .8rem; }}
@@ -607,6 +607,24 @@ table.lux tbody tr td {{ transition: background-color .14s var(--ease); }}
 .ca li.ca-next {{ background: rgba(14,124,91,.05); }} .ca li.ca-next .ca-k {{ color: var(--green); font-weight: 600; }}
 .rs-src {{ font-size: .7rem; color: var(--dim); border: 1px solid var(--hair); border-radius: 4px; padding: 0 5px;
   margin-left: 6px; font-weight: 400; }}
+.ca li.ca-h {{ font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); padding-top: 4px; }}
+.ca-c {{ font-weight: 600; font-size: .84rem; overflow-wrap: anywhere; }}
+.ca-tk {{ display: block; font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--dim); }}
+.ca-s {{ font-size: .74rem; color: var(--dim); }}
+@media (max-width: 1100px) {{ .ca li {{ grid-template-columns: 110px minmax(0, 1fr); }} .ca li.ca-h {{ display: none; }} }}
+.mw {{ margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--gold); background: rgba(176,128,52,.06);
+  border-radius: 0 8px 8px 0; font-size: .84rem; }}
+.mw.mw-none {{ border-left-color: var(--hair); background: transparent; color: var(--dim); }}
+.mw ul {{ margin: 6px 0 2px; padding-left: 18px; }} .mw li {{ margin: 3px 0; }}
+.mw a {{ color: var(--ink) !important; }}
+.mw-chip {{ margin-left: 6px; font-size: .7rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--gold);
+  color: var(--gold); white-space: nowrap; }}
+.mw-chip.major {{ border-color: var(--red); color: var(--red); }}
+table.method {{ width: 100%; border-collapse: collapse; font-size: .84rem; }}
+table.method th {{ text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dim);
+  border-bottom: 1px solid var(--hair); padding: 6px 8px; }}
+table.method td {{ vertical-align: top; padding: 8px; border-bottom: 1px solid var(--hair-soft); line-height: 1.45; }}
+table.method td:first-child {{ font-weight: 600; width: 190px; }} table.method td:last-child {{ color: var(--dim); width: 230px; }}
 </style>
 """
 

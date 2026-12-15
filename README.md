@@ -258,3 +258,17 @@ Measured in Chrome, switching through all 8 tabs:
 | After the prices expire | 2.2 s |
 
 Before this change, a page could wait 30–40 s behind expired price and news fetches.
+
+## November 2026 data, data fixes, method page
+
+- **Nov 2026 holdings** came from `ICICI Pru Nov 2026.xlsx`. All 24 funds were loaded, 3,107 rows dated 30-11-2026.
+  - Each sheet was matched to its fund by holdings overlap with October (92–95% each, one-to-one), and each fund's total matches the sheet's "Total" line.
+  - Six sheets in the workbook are old 2020 snapshots and were skipped: "Pension RICH Fund ", "Maximiser Fund V", "Flexi Growth Fund IV", "Flexi Growth Fund", "Health Flexi Growth Fund ", "Pension Dynamic P E Fund".
+- **Nov benchmark:** the workbook has no index weights, so Nov active weights use the 30 Oct 2026 index snapshot. Number checks lists this.
+- **Nov stock returns** (used to tell trades from price moves) come from Yahoo adjusted closes, 30 Oct → 30 Nov, saved in `assets/price_returns.csv`. 287 of 295 names are priced. NIFTY rose 13.4% that month, so raw weight changes would have looked like heavy buying.
+- **Fixed: Multi Cap Growth Fund, Oct 2026.** Its 179 rows carried running dates (31-10-2026, 01-11-2026 … 27-04-2027) and were re-dated 30-10-2026.
+- **Fixed: dates in mixed formats.** The file mixes `30-10-2026`, `30-Sep-2025` and `30-Oct-26`, and a single inferred format had silently dropped 1,575 benchmark rows. The lost rows included NIFTY 500 for Oct 2026 and NIFTY 50 / Midcap 100 / NIFTY100 ESG / BSE 100 for mid-2025. Every date is now read in its own format, in the engine, the upload pipeline and the Data tab.
+- **Still missing from the source:** Jan 2026 and Sep 2026 for every fund, and Jun 2026 for Flexi Growth Fund IV. Number checks shows these.
+- **Data tab → How every number is worked out** lists every metric with its formula, source and thresholds.
+- **Macro watch** appears under every PL call (stock pages, Call Sheet) and as a chip on the Top 5 cards. It covers macro headlines from the last 48h tied to the stock's sector or naming it, and flags those newer than the PL coverage file. It gives no view on whether a headline helps or hurts.
+- **Corporate actions** are now titled with the company and BB code. Each row shows the date, company and tickers, action, detail and source. The block re-checks every 15s while NSE or Yahoo is still loading. An action with no ex-date yet is shown, not dropped. Headlines carry their publish time.

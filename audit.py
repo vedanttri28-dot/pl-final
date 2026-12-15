@@ -57,6 +57,49 @@ def run(core, val, model=None):
                     f"than {ld.max():%b %Y}." if len(stale) else f"All funds disclosed {ld.max():%b %Y}.",
                     stale.dt.strftime("%b %Y").rename("Latest").reset_index() if len(stale) else None))
 
+    # 4b. Months with no disclosure at all, and funds that skip a month
+    ds = sorted(f["Date"].unique())
+    months = pd.period_range(pd.Timestamp(ds[0]).to_period("M"), pd.Timestamp(ds[-1]).to_period("M"), freq="M")
+    have = {pd.Timestamp(d).to_period("M") for d in ds}
+    gone = [m for m in months if m not in have]
+    out.append(_chk("No month missing from the holdings file", "info" if gone else "ok",
+                    f"No ICICI disclosure is on file for {', '.join(m.strftime('%b %Y') for m in gone)}. Trades across "
+                    "that gap are read over two months (e.g. Aug → Oct), so they cover both months' buying." if gone else
+                    "Every month from the first to the last is on file."))
+    fm = f.groupby("Fund")["Date"].apply(lambda s: [pd.Timestamp(d).strftime("%b %Y") for d in ds if d not in set(s)
+                                                    and d >= s.min()])
+    fm = fm[fm.str.len() > 0]
+    out.append(_chk("Every fund in every month", "info" if len(fm) else "ok",
+                    f"{len(fm)} fund(s) skip a month that other funds disclosed." if len(fm) else
+                    "Every fund is on file for every month since it started.",
+                    fm.str.join(", ").rename("Missing").reset_index() if len(fm) else None))
+
+    # 4c. Benchmark snapshot older than the fund month it is compared with
+    idx = core["lt"][core["lt"]["is_index"]] if "is_index" in core["lt"] else None
+    if idx is not None and len(idx):
+        lastb = idx.groupby("Fund")["Date"].max()
+        used = sorted(set(core["fund_bench"].values()))
+        old = [(b, lastb.get(b)) for b in used if b in lastb.index and lastb[b] < ds[-1]]
+        out.append(_chk("Benchmark weights as of the latest month", "info" if old else "ok",
+                        f"{len(old)} benchmark(s) have no {pd.Timestamp(ds[-1]):%b %Y} snapshot in the file, so the "
+                        f"{pd.Timestamp(ds[-1]):%b %Y} active weights use each one's latest earlier snapshot. Add the "
+                        "index weights for the month to the holdings file to bring them level." if old else
+                        "Every benchmark in use has weights for the latest month.",
+                        pd.DataFrame([(b, pd.Timestamp(d).strftime("%d %b %Y")) for b, d in old],
+                                     columns=["Benchmark", "Weights as of"]) if old else None))
+
+    # 4d. Price returns filled from Yahoo where no index snapshot implies one
+    import os
+    pr = os.path.join(os.path.dirname(__file__), "assets", "price_returns.csv")
+    if os.path.exists(pr):
+        px = pd.read_csv(pr)
+        per = px.groupby(["d0", "d1"]).size().reset_index(name="Names priced")
+        out.append(_chk("Stock returns for months without an index snapshot", "info",
+                        "Buying and selling is price-adjusted: a weight change the stock's own return explains is "
+                        "not a trade. Where the file has no index snapshot to imply returns, they come from Yahoo "
+                        "adjusted closes (assets/price_returns.csv); names with no price drift with the book.",
+                        per.rename(columns={"d0": "From", "d1": "To"})))
+
     # 5. Benchmarks add to 100%
     ix = core["lt"][core["lt"]["is_index"]]
     s = ix[ix["Date"] == ix.groupby("Fund")["Date"].transform("max")].groupby("Fund")["Weight"].sum()

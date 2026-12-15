@@ -327,7 +327,7 @@ def clean(df):
     if "Date" in df.columns:
         # dayfirst because this source writes 03-04-2025 meaning 3 April.
         # ISO dates are detected regardless, so it is safe for both.
-        parsed = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
+        parsed = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
         bad = int(parsed.isna().sum())
         if bad:
             notes.append(f"{bad} rows had an unreadable date and were "
@@ -381,8 +381,9 @@ def merge(history, new):
     # nothing, and every upload doubles the file.
     for frame in (history, new):
         if "Date" in frame.columns:
+            # dayfirst + per-row format: 03-04-2025 is 3 April here, and the file mixes formats
             frame["Date"] = pd.to_datetime(
-                frame["Date"], errors="coerce").dt.strftime("%Y-%m-%d")
+                frame["Date"], format="mixed", dayfirst=True, errors="coerce").dt.strftime("%Y-%m-%d")
         if "BB code" in frame.columns:
             frame["BB code"] = frame["BB code"].astype("string")
 

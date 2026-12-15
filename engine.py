@@ -184,7 +184,7 @@ def load_holdings(path=None):
         path = DATA_PATH
     df = pd.read_csv(path, encoding="utf-8-sig")
 
-    df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
+    df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df = df.dropna(subset=["Date", "Company"])
 
     # Months are appended to the bottom of this file as they arrive, so the
@@ -2624,7 +2624,7 @@ def ingest_month(new, existing=None):
     for c in ["Fund", "FM", "Company", "Sector", "Company_icici format"]:
         df[c] = (df[c].astype(str).str.replace("\xa0", "", regex=False)
                  .str.strip())
-    df["Date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
+    df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df["Weight"] = pd.to_numeric(
         df["Weight"].astype(str).str.rstrip("%").str.strip(), errors="coerce")
 
