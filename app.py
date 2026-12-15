@@ -292,7 +292,7 @@ def stock_label(co):
 # ─────────────────────────────────────────────────────────────────────────────
 #  State
 # ─────────────────────────────────────────────────────────────────────────────
-PAGES = ["Command Centre", "Call Sheet", "Compare", "Explorer", "Manager X-Ray", "Deep-Dive", "Valuation Matrix", "Data"]
+PAGES = ["Command Centre", "Call Sheet", "Explorer", "Manager X-Ray", "Deep-Dive", "Valuation Matrix", "Compare", "Data"]
 TAB = {"Command Centre": "Command", "Call Sheet": "Call Sheet", "Explorer": "Explorer", "Manager X-Ray": "X-Ray",
        "Deep-Dive": "Deep-Dive", "Compare": "Compare", "Valuation Matrix": "Valuation", "Data": "Data"}
 SLUG = {"Command Centre": "command", "Call Sheet": "callsheet", "Explorer": "explore", "Manager X-Ray": "xray",
@@ -589,8 +589,9 @@ def pl_public_block(co=None, sector=None):
     for r in g.itertuples(index=False):
         call = (f'<b>{C.esc(r.rating)}</b>' + (f' · CMP ₹{float(r.cmp):,.0f}' if r.cmp else "")
                 + (f' · TP ₹{float(r.tp):,.0f}' if r.tp else "")) if r.rating else ""
-        rows.append(f'<li><span class="nw-t">{r.when:%d %b %Y}</span><a href="{C.esc(r.url)}" target="_blank" '
-                    f'rel="noopener noreferrer">{C.esc(r.headline or r.file)}</a><span class="nw-s">{call}</span></li>')
+        head_ = re.sub(r"^[A-Z][a-z]+ \d{1,2}, \d{4}\s*", "", r.headline or "") or r.file   # date is in its own column
+        rows.append(f'<li class="plr"><span class="nw-t">{r.when:%d %b %Y}</span><a href="{C.esc(r.url)}" target="_blank" '
+                    f'rel="noopener noreferrer">{C.esc(head_)} ↗</a><span class="nw-s">{call}</span></li>')
     vs = ""
     if co and v is not None and len(g) and g.iloc[0]["rating"]:
         sheet = str(v.get("rating") or "").upper()
@@ -3043,6 +3044,8 @@ def page_explorer():
             st.button("Clear all", key="x_clr_all", on_click=x_clear)
         else:
             html('<p class="note" style="margin:0">Nothing selected · showing the whole fund house</p>')
+    if ss.get("x_fm") in MANAGERS:
+        portfolio_search(ss.x_fm, _funds_of(ss.x_fm))
 
     _x_verdict(t)
 
@@ -3103,10 +3106,233 @@ def _heat(z, x, y, title, unit="bps", height=None, fmt=",.0f"):
         texttemplate="%{text}", textfont=dict(size=10, family="IBM Plex Mono"),
         hovertemplate="<b>%{y}</b> · %{x}<br>%{z:" + fmt + "} " + unit + "<extra></extra>",
         colorbar=dict(title=unit, thickness=10, len=.7)))
-    T.polish(fig, height=height or max(320, 26 * len(y) + 90), title=title, legend=False)
-    fig.update_xaxes(side="top", tickfont=dict(size=11))
+    h_ = height or max(320, 26 * len(y) + 120)
+    T.polish(fig, height=h_, title=title, legend=False)
+    fig.update_layout(margin=dict(l=8, r=8, t=96, b=8), title=dict(y=1, yanchor="top", pad=dict(t=8)))
+    fig.update_traces(colorbar=dict(len=min(1.0, 360 / h_), y=1, yanchor="top", thickness=10, title="bps"))
+    fig.update_xaxes(side="top", tickfont=dict(size=11), tickangle=0, tickmode="array", tickvals=list(x),
+                     ticktext=[str(v).replace(" ", "<br>", 1) for v in x])   # "Apr<br>25": months never run together
     fig.update_yaxes(autorange="reversed", tickfont=dict(size=11))
     return fig
+
+
+MEASURE = {
+    "gap": "<b>How it is measured:</b> gap = the fund's weight − the same name's weight in the fund's own benchmark, "
+           "at each month-end, in bps (100 bps = 1%). Positive = overweight, negative = underweight.",
+    "rel": "<b>How it is measured:</b> added = for each month, the gap at the start of the month × (the stock's "
+           "price return − the benchmark's return that month), summed over the timeline, in bps of fund return. "
+           "A bet paid off if it added more than zero. Gap = fund weight − benchmark weight. Relative return "
+           "(in the table and on hover) = price return vs the benchmark, compounded; a sector's return is its "
+           "stocks' index-weighted return.",
+    "perf": "<b>How it is measured:</b> fund and benchmark returns are rebuilt from the disclosed holdings at each "
+            "month-start and the month's stock returns (before fees, no intra-month trading); beat by = fund − benchmark, in bps.",
+}
+
+
+def measure(kind):
+    html(f'<p class="note measure">{MEASURE[kind]}</p>')
+
+
+def _bets(fund, d_from=None, d_to=None):
+    """Over the window: per stock and per sector, average gap (bps), relative return (%), added (bps)."""
+    att = D.fund_attribution(core, fund, BENCH)
+    if att.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    if d_from is not None:
+        att = att[(att["d0"] >= pd.Timestamp(d_from)) & (att["d1"] <= pd.Timestamp(d_to))]
+    if att.empty:
+        return pd.DataFrame(), pd.DataFrame()
+    h = D.fund_history(core, fund, BENCH)[["Date", "Company", "bench_wt", "fund_wt"]]
+    a = att.merge(h, left_on=["d0", "Company"], right_on=["Date", "Company"], how="left")
+    a["rel"] = (1 + a["ret"] / 100) / (1 + a["bench_ret"] / 100)
+    stk = a.groupby("Company").agg(Sector=("Sector", "first"), gap=("gap_bps", "mean"), rel=("rel", "prod"),
+                                   added=("contrib_bps", "sum"), months=("d1", "nunique"),
+                                   fund_wt=("fund_wt", "last"), bench_wt=("bench_wt", "last"))
+    stk["rel"] = (stk["rel"] - 1) * 100
+    # sector return inside the benchmark (index-weighted; fund-weighted where the index has none)
+    def _sec(g):
+        w = g["bench_wt"].where(g["bench_wt"] > 0, g["fund_wt"]).fillna(0)
+        r = float((w * g["ret"]).sum() / w.sum()) if w.sum() > 0 else np.nan
+        return pd.Series({"r": r, "Rb": float(g["bench_ret"].iloc[0]), "gap": float(g["gap_bps"].sum()),
+                          "added": float(g["contrib_bps"].sum())})
+    per = a.groupby(["Sector", "d0"]).apply(_sec, include_groups=False).reset_index()
+    per["relf"] = (1 + per["r"] / 100) / (1 + per["Rb"] / 100)
+    sec = per.groupby("Sector").agg(gap=("gap", "mean"), rel=("relf", "prod"), added=("added", "sum"),
+                                    months=("d0", "nunique"))
+    sec["rel"] = (sec["rel"] - 1) * 100
+    return stk.reset_index(), sec.reset_index()
+
+
+def _verdict(gap, added):
+    """One rule everywhere: a bet paid off if it added to the fund's return vs its benchmark."""
+    side = "overweight" if gap > 0 else "underweight" if gap < 0 else "in line"
+    if added > 0.05:
+        return f"Paid off · {side}"
+    if added < -0.05:
+        return f"Hurt · {side}"
+    return f"No effect · {side}"
+
+
+def bets_scatter(df, label_col, title, key, n_labels=18):
+    """x = average gap (bps), y = what the bet added (bps), colour = same sign; relative return on hover."""
+    if df.empty:
+        return
+    d = df.dropna(subset=["gap", "added"]).copy()
+    d["Verdict"] = [_verdict(g, a) for g, a in zip(d["gap"], d["added"])]
+    big = d["added"].abs().max() or 1
+    lab = set(d.reindex(d["added"].abs().sort_values(ascending=False).index).head(n_labels)[label_col])
+    fig = pgo.Figure()
+    fig.add_scatter(x=d["gap"], y=d["added"], mode="markers+text",
+                    text=[short(x) if x in lab else "" for x in d[label_col]], textposition="top center",
+                    textfont=dict(size=10, color=INK),
+                    marker=dict(size=9, color=[GREEN if v > 0 else RED for v in d["added"]],
+                                opacity=.75, line=dict(color="#FFFFFF", width=1)),
+                    customdata=np.stack([d[label_col].map(short), d["rel"].round(1), d["Verdict"]], axis=-1),
+                    hovertemplate="<b>%{customdata[0]}</b><br>gap %{x:+,.0f} bps · added %{y:+,.1f} bps"
+                                  "<br>relative return %{customdata[1]}%<br>%{customdata[2]}<extra></extra>")
+    fig.add_hline(y=0, line=dict(color="rgba(15,27,45,.35)", width=1))
+    fig.add_vline(x=0, line=dict(color="rgba(15,27,45,.35)", width=1))
+    for x_, y_, t_, c_ in [(.99, .99, "OVERWEIGHT PAID OFF", GREEN), (.01, .99, "UNDERWEIGHT PAID OFF", GREEN),
+                           (.99, .01, "OVERWEIGHT HURT", RED), (.01, .01, "UNDERWEIGHT HURT", RED)]:
+        fig.add_annotation(xref="paper", yref="paper", x=x_, y=y_, text=t_, showarrow=False,
+                           xanchor="right" if x_ > .5 else "left", yanchor="top" if y_ > .5 else "bottom",
+                           font=dict(size=10, color=c_), opacity=.75)
+    fig.update_xaxes(title="average gap vs benchmark (bps)", ticksuffix="", zeroline=False)
+    fig.update_yaxes(title="what the bet added to the fund vs benchmark (bps)", zeroline=False)
+    T.polish(fig, height=520, title=title, legend=False)
+    tbl = d.assign(**{label_col: d[label_col].map(short)}).sort_values("added", ascending=False)
+    tbl = tbl.rename(columns={"gap": "Avg gap (bps)", "rel": "Relative return %", "added": "Added (bps)",
+                              "months": "Months"}).round(1)
+    chart(fig, key=key, table=tbl)
+
+
+def bets_section(fund, bench):
+    stk, sec = _bets(fund, start, end)
+    if stk.empty:
+        html('<p class="note">No priced months for this fund in the timeline window.</p>')
+        return
+    def rate(df):
+        d = df[(df["gap"].abs() >= 5)]
+        return int((d["added"] > 0.05).sum()), len(d), float(df["added"].sum())
+    gs, ns, tot = rate(stk)
+    gq, nq, _ = rate(sec)
+    html(C.kpi_row([
+        C.kpi("Sector bets that paid off", f"{gq} of {nq}", f"{gq / nq:.0%} of sectors with a gap of 5 bps or more" if nq else "",
+              cls="up" if nq and gq / nq >= .5 else "dn"),
+        C.kpi("Stock bets that paid off", f"{gs} of {ns}", f"{gs / ns:.0%} of names with a gap of 5 bps or more" if ns else "",
+              cls="up" if ns and gs / ns >= .5 else "dn"),
+        C.kpi("What the bets added", f"{tot:+,.0f} bps", f"to {fund}'s return vs {bench}, {C.mon(start)} – {C.mon(end)}",
+              cls=C.sign_cls(tot)),
+    ]))
+    bets_scatter(sec, "Sector", f"{fund}: did the sector bets pay off? vs {bench} (biggest 14 labelled; hover any)",
+                 key=f"bets_sec_{fund}", n_labels=14)
+    bets_scatter(stk, "Company", f"{fund}: did the stock bets pay off? vs {bench} (biggest 14 labelled; hover any)",
+                 key=f"bets_stk_{fund}", n_labels=14)
+    measure("rel")
+
+
+def portfolio_search(fm, funds):
+    """Type any sector or stock in this manager's funds (held, or in their benchmarks): its detail opens right here."""
+    bk = _book(tuple(sorted(funds)), end, BENCH)
+    if bk.empty:
+        return
+    n = max(1, len(funds))
+    co_g = bk.groupby("Company").agg(Sector=("Sector", "first"), fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
+    co_g[["fw", "bw"]] /= n
+    sec_g = co_g.groupby("Sector")[["fw", "bw"]].sum()
+    opts = [f"SEC::{x}" for x in sec_g.sort_values("fw", ascending=False).index] + \
+           list(co_g.sort_values("fw", ascending=False).index)
+    lab = {f"SEC::{x}": f"▦  {x}  ·  sector  ·  {r.fw:.1f}% vs {r.bw:.1f}% ({(r.fw - r.bw) * 100:+,.0f} bps)"
+           for x, r in sec_g.iterrows()}
+    lab.update({c: f"{stock_label(c)}  ·  {r.Sector}  ·  {r.fw:.2f}% vs {r.bw:.2f}% ({(r.fw - r.bw) * 100:+,.0f} bps)"
+                for c, r in co_g.iterrows()})
+    k = f"pf_search_{fm}"
+    st.selectbox(f"Find any sector or stock in {fm}'s portfolio", opts, index=None, key=k,
+                 format_func=lambda x: lab.get(x, x), placeholder=f"🔍  Search {len(sec_g)} sectors and {len(co_g)} stocks "
+                 f"in {fm.split()[0]}'s {n} fund{'s' if n > 1 else ''} (held or in their benchmarks)…")
+    pick = ss.get(k)
+    if not pick:
+        return
+    with st.container(border=True, key=f"pf_focus_{fm}"):
+        if pick.startswith("SEC::"):
+            _focus_sector(pick[5:], funds, bk)
+        else:
+            _focus_stock(pick, funds, bk)
+        st.button("Close", key=f"pf_close_{fm}", on_click=lambda: ss.__setitem__(k, None), type="tertiary")
+
+
+def _focus_lines(funds, series_of, title, key):
+    fig = pgo.Figure()
+    for i, f in enumerate(funds):
+        s_ = series_of(f)
+        if s_ is None or s_.empty:
+            continue
+        fig.add_scatter(x=_mon_cols(s_.index), y=s_.values, name=f, mode="lines+markers",
+                        line=dict(width=2.4, shape="spline", color=T.SERIES[i % len(T.SERIES)]),
+                        hovertemplate="%{y:+,.0f} bps<extra>" + f + "</extra>")
+    fig.add_hline(y=0, line=dict(color="rgba(15,27,45,.35)", width=1))
+    fig.update_yaxes(ticksuffix=" bps", tickformat="+,.0f")
+    T.polish(fig, height=340, title=title)
+    fig.update_layout(hovermode="x unified")
+    chart(fig, key=key)
+
+
+def _focus_stock(co, funds, bk):
+    g = bk[bk["Company"] == co]
+    v = val_for(co)
+    html(f'<h3 class="pf-h">{C.esc(short(co))} <span>{C.esc(core["sector_all"].get(co, ""))} · '
+         f'PL {C.esc(str(v["rating"]).upper()) if v is not None and C.nz(v["rating"]) else "not covered"}</span></h3>')
+    rows = []
+    for f in funds:
+        h = g[g["Fund"] == f]
+        fw, bw = float(h["fund_wt"].sum()), float(h["bench_wt"].sum())
+        stk, _ = _bets(f, start, end)
+        r = stk.set_index("Company").loc[co] if len(stk) and co in set(stk["Company"]) else None
+        rows.append(dict(Fund=f, Benchmark=D.bench_of(core, f, BENCH), **{"Fund wt %": round(fw, 2),
+                    "Benchmark wt %": round(bw, 2), "Gap (bps)": round((fw - bw) * 100),
+                    "Relative return %": round(float(r["rel"]), 1) if r is not None else None,
+                    "Added (bps)": round(float(r["added"]), 1) if r is not None else None,
+                    "Verdict": _verdict(fw - bw, float(r["added"])) if r is not None else "not priced"}))
+    t = pd.DataFrame(rows)
+    st.dataframe(t, hide_index=True, width="stretch")
+    def ser(f):
+        h = D.fund_history(core, f, BENCH)
+        x = h[h["Company"] == co].set_index("Date")["gap_bps"]
+        return x.reindex(sorted(core["fund_dates"].get(f, [])))
+    _focus_lines(funds, ser, f"{short(co)}: gap vs each fund's benchmark, month by month", key=f"pf_stk_{co}")
+    measure("gap")
+    with st.container(horizontal=True):
+        st.button(f"Deep-Dive {short(co)} →", key=f"pf_dd_{co}", on_click=go, args=("Deep-Dive", "stock", co))
+        st.button("Call Sheet →", key=f"pf_cs_{co}", on_click=go, args=("Call Sheet", "stock", co))
+
+
+def _focus_sector(sec, funds, bk):
+    g = bk[bk["Sector"] == sec]
+    html(f'<h3 class="pf-h">{C.esc(sec)} <span>sector · {g["Company"].nunique()} stocks held or in the benchmarks</span></h3>')
+    def ser(f):
+        h = D.fund_history(core, f, BENCH)
+        x = h[h["Sector"] == sec].groupby("Date")["gap_bps"].sum()
+        return x.reindex(sorted(core["fund_dates"].get(f, [])))
+    _focus_lines(funds, ser, f"{sec}: gap vs each fund's benchmark, month by month", key=f"pf_sec_{sec}")
+    n = max(1, len(funds))
+    t = g.groupby("Company").agg(fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
+    t[["fw", "bw"]] /= n
+    t["gap"] = (t["fw"] - t["bw"]) * 100
+    added = {}
+    for f in funds:
+        stk, _ = _bets(f, start, end)
+        for c_, a_ in zip(stk.get("Company", []), stk.get("added", [])):
+            added[c_] = added.get(c_, 0.0) + float(a_) / n
+    t["added"] = t.index.map(lambda c_: added.get(c_))
+    t = t.sort_values("gap", ascending=False)
+    out = pd.DataFrame({"Stock": [short(c_) for c_ in t.index], "Avg fund wt %": t["fw"].round(2).values,
+                        "Avg benchmark wt %": t["bw"].round(2).values, "Gap (bps)": t["gap"].round(0).values,
+                        "Added over window (bps)": t["added"].round(1).values,
+                        "PL rating": [_rating_of(c_) or "—" for c_ in t.index]})
+    html(f'<p class="pill-k">Every stock in {C.esc(sec)} across {n} fund{"s" if n > 1 else ""} · averaged per fund</p>')
+    st.dataframe(out, hide_index=True, width="stretch", height=min(520, 38 + 35 * len(out)))
+    measure("gap")
+    st.button(f"Open the {sec} sector →", key=f"pf_sv_{sec}", on_click=go, args=("Deep-Dive", "sector", sec))
 
 
 def _trend_table(piv):
@@ -3193,7 +3419,10 @@ def history_section(fm, fund):
         html('<p class="note">No holdings on file for this fund.</p>')
         return
     dates = sorted(h["Date"].unique())
-    t1, t2, t3, t4 = st.tabs(["Sectors over time", "Stocks over time", "What each bet earned", "Fund vs benchmark"])
+    t1, t2, t5, t3, t4 = st.tabs(["Sectors over time", "Stocks over time", "Did the bets pay off?", "What each bet earned",
+                                  "Fund vs benchmark"])
+    with t5:
+        bets_section(pick, bench)
     with t1:
         sp = h.groupby(["Sector", "Date"])["gap_bps"].sum().unstack().reindex(columns=dates)
         sp = sp[(sp.abs().max(axis=1) >= 10)]
@@ -3201,6 +3430,7 @@ def history_section(fm, fund):
         sp.columns = _mon_cols(dates)
         chart(_heat(sp, list(sp.columns), list(sp.index), f"{pick}: sector over / underweight vs {bench} (bps)"),
               key="hist_sec_heat", table=_trend_table(sp))
+        measure("gap")
         top = list(sp.index[:6])
         fig = pgo.Figure()
         for i, sname in enumerate(top):
@@ -3214,13 +3444,30 @@ def history_section(fm, fund):
         chart(fig, key="hist_sec_lines")
     with t2:
         latest = h[h["Date"] == dates[-1]]
-        names = list(latest.reindex(latest["gap_bps"].abs().sort_values(ascending=False).index)["Company"].head(25))
-        kp = h[h["Company"].isin(names)].pivot_table(index="Company", columns="Date", values="gap_bps", aggfunc="sum")
-        kp = kp.reindex(index=names, columns=dates)
-        kp.index = [short(c) for c in kp.index]
-        kp.columns = _mon_cols(dates)
-        chart(_heat(kp, list(kp.columns), list(kp.index), f"{pick}: the 25 biggest stock bets today, month by month (bps)"),
-              key="hist_stk_heat", table=_trend_table(kp))
+        c1_, c2_ = st.columns([2, 3])
+        secs_ = ["All sectors"] + sorted(h["Sector"].dropna().unique())
+        sf = c1_.selectbox("Sector", secs_, key=f"hist_stk_sec_{pick}", label_visibility="collapsed")
+        qf = c2_.text_input("Search", key=f"hist_stk_q_{pick}", placeholder="🔍  Search a stock…",
+                            label_visibility="collapsed")
+        hh = h if sf == "All sectors" else h[h["Sector"] == sf]
+        if qf:
+            hh = hh[hh["Company"].str.contains(qf, case=False, regex=False) | hh["Company"].map(short).str.contains(qf, case=False, regex=False)]
+        lat = hh[hh["Date"] == dates[-1]]
+        ever = hh.groupby("Company")["gap_bps"].apply(lambda s_: s_.abs().max())
+        names = list(lat.reindex(lat["gap_bps"].abs().sort_values(ascending=False).index)["Company"]) + \
+            [c for c in ever.sort_values(ascending=False).index if c not in set(lat["Company"])]
+        names = [c for c in names if ever.get(c, 0) >= 1]
+        if not names:
+            html('<p class="note">No stock matches.</p>')
+        else:
+            kp = hh[hh["Company"].isin(names)].pivot_table(index="Company", columns="Date", values="gap_bps", aggfunc="sum")
+            kp = kp.reindex(index=names, columns=dates)
+            kp.index = [short(c) for c in kp.index]
+            kp.columns = _mon_cols(dates)
+            chart(_heat(kp, list(kp.columns), list(kp.index),
+                        f"{pick}: every stock bet ({len(names)}), month by month vs {bench} (bps) · biggest gap today first"),
+                  key=f"hist_stk_heat_{sf}_{len(names)}", table=_trend_table(kp))
+            measure("gap")
         allco = sorted(h["Company"].unique(), key=lambda c: -float(latest.set_index("Company")["fund_wt"].get(c, 0)))
         sel = st.selectbox("Follow one stock", allco, key="hist_stk_pick", format_func=short)
         g = h[h["Company"] == sel].set_index("Date").reindex(dates)
@@ -3360,6 +3607,7 @@ def page_manager():
     html('<div class="bm-row">' + bench_tag(f"{fund} — {bench}")
          + (bench_tag(mix, f"Across {fm.split()[0]}'s {len(_funds_of(fm))} funds") if mix != bench else "")
          + '</div>')
+    portfolio_search(fm, _funds_of(fm))
 
     hr = S.hit_rate(TV, fund)
     cs = D.cap_shift(core, fund, start, end)
@@ -4740,9 +4988,6 @@ def page_callsheet():
         house = D.active_funds(core, end)
         hfw, _, _ = position_of(co, house)
         model_block(co, house_fw=hfw, who=first, who_fw=fw)
-        in_the_news(company=co)
-        corp_actions(co)
-        peer_valuation(co, v)
         if len(per) > 1:
             lim = max(0.5, float(per["gap"].abs().max()))
             body = "".join(f'<tr><td><div class="cs-co">{C.esc(r.Fund)}</div><div class="cs-sub">vs {C.esc(r.Benchmark)}</div></td>'
@@ -4751,6 +4996,10 @@ def page_callsheet():
             html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Fund by fund</th><th class="num">Fund</th>'
                  f'<th class="num">Its benchmark</th><th>Over / under</th></tr></thead><tbody>{body}</tbody></table></div>')
 
+    # full width under both columns: these are long and made the right column run on alone
+    in_the_news(company=co)
+    corp_actions(co)
+    peer_valuation(co, v)
     ask, sentence = S.the_ask(first, short(co), v, fw, bw, bench_words)
     if co in PROMOTER:
         ask, sentence = "RESTRICTED", (f"{short(co)} is an ICICI promoter-group company: IRDAI limits ICICI Pru Life's "

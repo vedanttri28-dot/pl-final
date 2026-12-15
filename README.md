@@ -344,3 +344,13 @@ A company the dashboard already knows keeps its dashboard sector. Any other comp
 - **Coverage sheet:** never changed automatically.
 
 **Result season.** Fully automatic: BSE → NSE event calendar → NSE board-meeting filings → Yahoo Finance, refreshed in the background, each row labelled with its source.
+
+## Did the bets pay off? (Manager X-Ray)
+
+- **Portfolio search** under the manager and fund pickers (also in the Explorer once a manager is picked). Type any sector or stock in that manager's funds, held or in their benchmarks. It opens right there: the gap per fund month by month, and what the bet added.
+- **Over time → Did the bets pay off?** For the chosen fund, every sector and stock bet: average gap (x) against what it added to the fund's return vs its benchmark (y). A bet "paid off" if it added more than zero. Counts and the total are shown above the charts.
+- **Stocks over time** shows every stock, not the top 25, with a sector filter and a search box.
+- Every chart in this section has a "How it is measured" line:
+  - gap = fund weight − benchmark weight at month-end, in bps;
+  - added = Σ over months of gap at the month's start × (stock return − benchmark return that month);
+  - relative return = price return vs the benchmark, compounded; a sector's return is its stocks' index-weighted return.

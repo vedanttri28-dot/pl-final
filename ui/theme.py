@@ -162,6 +162,10 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .marquee .track {{ display: inline-flex; gap: 32px; white-space: nowrap; animation: scroll 120s linear infinite; }}
 .marquee:hover .track {{ animation-play-state: paused; }}
 @keyframes scroll {{ from {{ transform: translateX(0); }} to {{ transform: translateX(-50%); }} }}
+.note.measure {{ background: var(--card); border-left: 3px solid var(--gold, #B08D57); padding: 8px 12px;
+  border-radius: 0 8px 8px 0; margin: 6px 0 18px; }}
+.pf-h {{ font-size: 1.15rem; margin: 2px 0 10px; }}
+.pf-h span {{ font-size: .8rem; color: var(--dim); font-weight: 400; margin-left: 8px; }}
 .about-box {{ background: var(--card); border-radius: 12px; padding: 14px 18px; margin: 4px 0 16px;
   box-shadow: 0 0 0 1px rgba(31,27,22,.07), 0 1px 2px rgba(31,27,22,.05); }}
 .about-box p {{ margin: 0 0 6px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }}
@@ -227,6 +231,7 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
   font-size: .87rem; color: var(--muted); }}
 .themes li b {{ font-family: var(--mono); font-weight: 400; color: var(--ink); }}
 .innews {{ margin: 16px 0; padding: 16px 20px; background: var(--card); border: 1px solid var(--hair); border-radius: 12px; }}
+.innews li.plr {{ grid-template-columns: 96px minmax(0,1fr) auto; }} .innews li.plr .nw-t {{ white-space: nowrap; }}
 .innews ul {{ list-style: none; margin: 8px 0; padding: 0; }}
 .innews li {{ display:grid; grid-template-columns: 40px minmax(0,1fr) auto; gap: 12px; padding: 8px 0;
   border-bottom: 1px solid var(--hair-soft); font-size: .9rem; }}
@@ -340,11 +345,11 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .lux-wrap {{ max-height: 640px; overflow: auto; border-top: 1px solid var(--ink); margin-bottom: 14px; }}
 table.lux {{ border-collapse: collapse; width: 100%; font-size: .87rem; }}
 table.lux th {{ position: sticky; top: 0; z-index: 2; background: var(--bg); color: var(--muted);
-  font-weight: 500; font-size: .78rem; text-align: right; padding: 12px 12px 8px 12px;
-  border-bottom: 1px solid var(--hair); white-space: nowrap; letter-spacing: 0; text-transform: none; }}
+  font-weight: 500; font-size: .78rem; text-align: right; padding: 12px 8px 8px 8px; vertical-align: bottom;
+  border-bottom: 1px solid var(--hair); white-space: normal; min-width: 56px; letter-spacing: 0; text-transform: none; }}
 table.lux th[title] {{ cursor: help; text-decoration: underline dotted var(--dim); text-underline-offset: 4px; }}
 table.lux th:first-child, table.lux td:first-child {{ text-align: left; }}
-table.lux td {{ padding: 12px; border-bottom: 1px solid var(--hair-soft); text-align: right; white-space: nowrap;
+table.lux td {{ padding: 11px 8px; border-bottom: 1px solid var(--hair-soft); text-align: right; white-space: nowrap;
   color: var(--ink); font-family: var(--mono); font-size: .84rem; }}
 table.lux td:first-child {{ font-family: var(--sans); font-size: .87rem; }}
 table.lux tbody tr:hover td {{ background: rgba(31,27,22,.03); }}
@@ -617,7 +622,14 @@ table.lux tbody tr td {{ transition: background-color .14s var(--ease); }}
 .ca-c {{ font-weight: 600; font-size: .84rem; overflow-wrap: anywhere; }}
 .ca-tk {{ display: block; font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--dim); }}
 .ca-s {{ font-size: .74rem; color: var(--dim); }}
-@media (max-width: 1100px) {{ .ca li {{ grid-template-columns: 110px minmax(0, 1fr); }} .ca li.ca-h {{ display: none; }} }}
+/* the table reflows by the width it is given (a column, a panel), not by the window */
+.ca {{ container-type: inline-size; }}
+@container (max-width: 900px) {{
+  .ca li {{ grid-template-columns: 104px minmax(0, 1fr) !important; row-gap: 2px; }}
+  .ca li.ca-h {{ display: none; }}
+  .ca li > :nth-child(n+3) {{ grid-column: 2; }}
+  .ca-s {{ font-size: .72rem; }}
+}}
 .mw {{ margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--gold); background: rgba(176,128,52,.06);
   border-radius: 0 8px 8px 0; font-size: .84rem; }}
 .mw.mw-none {{ border-left-color: var(--hair); background: transparent; color: var(--dim); }}
