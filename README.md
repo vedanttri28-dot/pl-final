@@ -319,3 +319,28 @@ They appear on the X-Ray, and on the Data tab for every fund.
 **The whole BSE 500.** All 500 constituents are included, whether or not any fund holds them and whether or not PL covers them. They come from the workbook's latest `S&P Bse 500` weights (31 Aug 2026).
 - *Valuation Matrix → The whole BSE 500.* A map sized by index weight and coloured by status (held and covered / held only / PL only / neither), with a filterable table and a jump to any name.
 - *Deep-Dive.* The picker covers every BSE 500 name, every ICICI holding and PL coverage (559 companies). A name no fund holds is marked as such.
+
+## Every listed company, search everywhere, automatic PL research
+
+**Every NSE-listed company (`assets/universe.csv`, built by `py build_universe.py`).** 2,651 companies, each from three sources:
+- NSE's equity list: symbol, name, ISIN, listing date.
+- niftyindices.com: NSE's industry and index membership (Total Market, Microcap 250, NIFTY 500).
+- Yahoo Finance's company profile: industry and the first two sentences of the business description.
+
+A company the dashboard already knows keeps its dashboard sector. Any other company gets the dashboard sector that most companies in its industry already sit in. Rerun the script to refresh; it keeps what it already has.
+
+**Search.**
+- The sidebar search covers every sector and every listed company and jumps straight to its page.
+- The Deep-Dive pickers search everything.
+- The market map's sector and stock pickers are type-to-search.
+- Every chart table with more than 12 rows has its own search box.
+
+**Every listed company in a sector.** Shown on each sector page, and below the market map when you click a sector. It is searchable, with filters (held by ICICI / PL covers / neither) and a short description of each company. A company no ICICI file or PL sheet carries gets its own page: what it is, its price, news by week, and its peers.
+
+**PL public research (`pl_reports.py`).**
+- **Fetching:** the app checks plindia.com/research every 6 hours in the background and downloads new PDFs to `reports/public/`. The PDFs stay out of git.
+- **Reading:** page 1 of each PDF is read with fixed patterns: rating, CMP and TP from PL's header line, plus the date and headline. Results are saved in `assets/pl_public_reports.csv`.
+- **Where they appear:** a stock page shows the newest reports and flags when they differ from the coverage sheet. Sector pages show sector reports. The Data tab lists every PDF.
+- **Coverage sheet:** never changed automatically.
+
+**Result season.** Fully automatic: BSE → NSE event calendar → NSE board-meeting filings → Yahoo Finance, refreshed in the background, each row labelled with its source.

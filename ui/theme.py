@@ -162,6 +162,10 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .marquee .track {{ display: inline-flex; gap: 32px; white-space: nowrap; animation: scroll 120s linear infinite; }}
 .marquee:hover .track {{ animation-play-state: paused; }}
 @keyframes scroll {{ from {{ transform: translateX(0); }} to {{ transform: translateX(-50%); }} }}
+.about-box {{ background: var(--card); border-radius: 12px; padding: 14px 18px; margin: 4px 0 16px;
+  box-shadow: 0 0 0 1px rgba(31,27,22,.07), 0 1px 2px rgba(31,27,22,.05); }}
+.about-box p {{ margin: 0 0 6px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }}
+.about-box span {{ font-size: .72rem; color: var(--dim); }}
 @media (prefers-reduced-motion: reduce) {{ .marquee .track {{ animation: none; }} }}
 .live-dot {{ width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: 0 0 6px;
   display: inline-block; animation: live 2.4s var(--ease) infinite; }}
@@ -645,8 +649,13 @@ details.wk ul.wire {{ margin: 6px 0 10px; }}
 .perf-row b {{ font-family: var(--mono); font-size: 1.05rem; }} .perf-row em {{ font-style: normal; font-size: .74rem; }}
 /* ── 17. Finish: type rendering, wrapping, figures that do not jiggle ───── */
 html, body, [class*="st-"] {{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }}
-h1, h2, h3, .sec h2, .rs-h, .ph-t {{ text-wrap: balance; }}
-p, .note, .rs-b, .why, li {{ text-wrap: pretty; }}
+.sec h2, .rs-h, .ph-t {{ text-wrap: balance; }}
+.note, .rs-b, .why, .sec .cap {{ text-wrap: pretty; }}
+[data-testid="stSlider"] *, [data-testid="stSliderThumbValue"], [data-testid="stSliderTickBarMin"],
+[data-testid="stSliderTickBarMax"] {{ white-space: nowrap !important; text-wrap: nowrap !important; }}
+.rail-range {{ font-family: var(--mono); font-size: .72rem; color: var(--ink); margin: 2px 0 0 0;
+  font-variant-numeric: tabular-nums; }}
+.rail-range span {{ display: block; color: var(--dim); font-family: var(--sans, inherit); font-size: .7rem; }}
 .kpi, .kpi b, .kpi .v, .rs-row, .lux td, [data-testid="stMetricValue"], [data-testid="stDataFrame"] {{ font-variant-numeric: tabular-nums; }}
 /* tabs: a quiet underline that slides, not a jump */
 .stTabs [data-baseweb="tab-highlight"] {{ transition: transform .22s cubic-bezier(.2,.8,.2,1), width .22s cubic-bezier(.2,.8,.2,1); }}

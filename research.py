@@ -116,13 +116,16 @@ def extract(data, names):
     found["company"] = best or ""
     notes.append(f"Company: {best}" if best else "Company: not recognised, pick it below")
 
+    # PL's own header, letter-spaced: "R A T I N G BUY | C M P INR 269 | T P INR 321"
+    hdr = re.search(r"R\s?A\s?T\s?I\s?N\s?G\s+(" + "|".join(RATINGS) + r")\s*\|\s*C\s?M\s?P\s*" + _CUR + _NUM
+                    + r"\s*\|\s*T\s?P\s*" + _CUR + _NUM, up)
     m = re.search(r"RATING\s*[:\-|]?\s*(" + "|".join(RATINGS) + r")\b", up) or \
         re.search(r"\b(" + "|".join(RATINGS) + r")\b", up)
-    found["rating"] = m.group(1) if m else ""
+    found["rating"] = hdr.group(1) if hdr else (m.group(1) if m else "")
     m = re.search(r"\b(?:TP|TARGET PRICE|TARGET)\s*[:\-|]?\s*" + _CUR + _NUM, up)
-    found["tp"] = _num(m.group(1)) if m else None
-    m = re.search(r"\b(?:CMP|CURRENT MARKET PRICE|PRICE)\s*[:\-|]?\s*" + _CUR + _NUM, up)
-    found["cmp"] = _num(m.group(1)) if m else None
+    found["tp"] = _num(hdr.group(3)) if hdr else (_num(m.group(1)) if m else None)
+    m = re.search(r"\b(?:CMP|CURRENT MARKET PRICE|(?<!TARGET )PRICE)\s*[:\-|]?\s*" + _CUR + _NUM, up)
+    found["cmp"] = _num(hdr.group(2)) if hdr else (_num(m.group(1)) if m else None)
     m = (re.search(_MON + r"\s+\d{1,2},\s*\d{4}", text) or re.search(r"\d{1,2}\s+" + _MON + r",?\s+\d{4}", text)
          or re.search(r"\d{1,2}[-/]\d{1,2}[-/]\d{4}", text))
     d = pd.to_datetime(m.group(0), dayfirst=True, errors="coerce") if m else pd.NaT

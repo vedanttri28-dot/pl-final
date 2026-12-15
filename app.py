@@ -57,6 +57,10 @@ SECTOR_MED = D.sector_median_pe(val)
 MANAGERS = sorted(set(core["fund_fm"].values()))
 FUNDS = sorted(core["fund_fm"])
 SECTORS = D.sectors(core)
+UNIV = D.market_universe(core)                 # every NSE-listed company (assets/universe.csv)
+ALL_SECTORS = D.all_sectors(core)
+UNIV_ROW = {f"NSE:{r.symbol}": r for r in UNIV.itertuples(index=False)} if len(UNIV) else {}
+UNIV_BY_HOUSE = {r.house_co: r for r in UNIV.itertuples(index=False) if r.house_co} if len(UNIV) else {}
 short = S.short
 MGR_COLORS = dict(zip(MANAGERS, [GOLD, BLUE, "#0E9384", "#D9822B", "#7C4DDB", "#D6457E"]))
 
@@ -443,7 +447,8 @@ def url_apply():
             ss.cs_stock = co
     ent, ident = url.get("entity"), url.get("id")
     if ent == "stock":
-        go(page, "stock", _resolve_stock(ident))
+        go(page, "stock", _resolve_stock(ident) or (f"NSE:{str(ident).upper()}" if f"NSE:{str(ident).upper()}"
+                                                    in UNIV_ROW else str(ident) if str(ident) in UNIV_ROW else None))
     elif ent == "sector" and ident in SECTORS:
         go(page, "sector", ident)
     elif ent in ("manager", "fund"):
@@ -507,6 +512,194 @@ def _custom(p):
     return list(cd) if isinstance(cd, (list, tuple)) else ([cd] if cd is not None else [])
 
 
+@st.cache_data(show_spinner=False)
+def _search_index(key="v1"):
+    """(options, labels) for the global search: every sector, every company the funds / indices know,
+    every other NSE-listed company."""
+    opts, lab = [], {}
+    for sname in ALL_SECTORS:
+        k = f"SEC::{sname}"
+        n = int((UNIV["sector"] == sname).sum()) if len(UNIV) else 0
+        opts.append(k)
+        lab[k] = f"▦  {sname}  ·  sector" + (f"  ·  {n} listed companies" if n else "")
+    for co in sorted(core["sector_all"], key=lambda c: short(c).lower()):
+        opts.append(co)
+        lab[co] = f"{stock_label(co)}  ·  {core['sector_all'].get(co, '')}"
+    for r in UNIV.itertuples(index=False) if len(UNIV) else []:
+        if not r.house_co:
+            k = f"NSE:{r.symbol}"
+            opts.append(k)
+            lab[k] = f"{r.company}  ·  {r.symbol}  ·  {r.sector}"
+    return opts, lab
+
+
+# ── PL's public research (plindia.com/research), fetched and read in the background ───────────
+import pl_reports as PLR
+
+PL_SECTOR_OF_CODE = {"AUTOMOBILES": "Automobile & Ancillaries", "BANKS": "Financials", "AMC": "Financials",
+                     "INSURANCE": "Financials", "LIFEINSURANCE": "Financials", "BUILDINGMATERIAL": "Construction Materials",
+                     "CEMENT": "Construction Materials", "CAPITALGOODS": "Capital Goods", "CHEMICALS": "Chemicals",
+                     "CONSUMER": "FMCG", "HOSPITALS": "Healthcare", "IT": "IT", "OILGAS": "Crude Oil",
+                     "RETAIL": "Retailing", "INFRASTRUCTURE": "Infrastructure"}
+
+
+@W.live(6 * 3600, wait=0.2, default=0)
+def _pl_public_refresh():
+    """Look for new PDFs on plindia.com and read them; returns the file's mtime. Never raises."""
+    try:
+        cov = E.load_coverage()
+        b = {str(t).replace(" IN", "").strip().upper(): t for t in cov["ticker"].dropna()}
+        PLR.refresh(names=_report_names(), bb_of_code=b, company_of_bb={bb: c for c, bb in BB.items()})
+    except Exception:
+        pass
+    return os.path.getmtime(PLR.OUT) if os.path.exists(PLR.OUT) else 0
+
+
+@st.cache_data(show_spinner=False)
+def _pl_public(mtime):
+    t = pd.read_csv(PLR.OUT, dtype=str, keep_default_na=False) if os.path.exists(PLR.OUT) else pd.DataFrame()
+    if len(t):
+        t["when"] = pd.to_datetime(t["report_date"].where(t["report_date"] != "", t["file_date"]), errors="coerce")
+        t["sector_hint"] = [PL_SECTOR_OF_CODE.get(c.split("-")[-1], "") for c in t["code"]]
+        # a rating on page 1 of a sector report belongs to some stock inside it, not to the sector
+        t.loc[t["kind"] != "company", ["rating", "cmp", "tp"]] = ""
+    return t
+
+
+def pl_public():
+    _pl_public_refresh()                          # background; serves the file as it is meanwhile
+    return _pl_public(os.path.getmtime(PLR.OUT) if os.path.exists(PLR.OUT) else 0)
+
+
+def pl_public_block(co=None, sector=None):
+    """The newest PL public reports for a company or a sector, with links, beside the coverage sheet's call."""
+    t = pl_public()
+    if t.empty:
+        return
+    if co:
+        bb = BB.get(co, "")
+        g = t[(t["bb"] == bb) & (bb != "")] if bb else t.iloc[0:0]
+    else:
+        g = t[t["sector_hint"] == sector]
+    if g.empty:
+        return
+    g = g.sort_values("when", ascending=False).head(4)
+    v = val_for(co) if co else None
+    rows = []
+    for r in g.itertuples(index=False):
+        call = (f'<b>{C.esc(r.rating)}</b>' + (f' · CMP ₹{float(r.cmp):,.0f}' if r.cmp else "")
+                + (f' · TP ₹{float(r.tp):,.0f}' if r.tp else "")) if r.rating else ""
+        rows.append(f'<li><span class="nw-t">{r.when:%d %b %Y}</span><a href="{C.esc(r.url)}" target="_blank" '
+                    f'rel="noopener noreferrer">{C.esc(r.headline or r.file)}</a><span class="nw-s">{call}</span></li>')
+    vs = ""
+    if co and v is not None and len(g) and g.iloc[0]["rating"]:
+        sheet = str(v.get("rating") or "").upper()
+        newest = g.iloc[0]["rating"]
+        vs = (f' · newest report says <b>{C.esc(newest)}</b>, coverage sheet says <b>{C.esc(sheet or "—")}</b>'
+              + (" · <span class='dn'>they differ</span>" if sheet and sheet != newest else ""))
+    html(f'<div class="innews"><div class="in-k">PL public research{vs}</div><ul>{"".join(rows)}</ul>'
+         '<div class="note">Read automatically from plindia.com/research (page 1, fixed patterns, no AI) · '
+         'refreshed every 6 hours · open the PDF for the full report</div></div>')
+
+
+def any_label(x):
+    return _search_index()[1].get(x, x)
+
+
+def _on_gsearch(wkey):
+    v = ss.get(wkey)
+    ss[wkey] = None
+    if not v:
+        return
+    if v.startswith("SEC::"):
+        go("Deep-Dive", "sector", v[5:])
+    else:
+        go("Deep-Dive", "stock", v)
+
+
+def search_box(wkey, label="Search any stock or sector", help_=None):
+    """One searchable box over all sectors and all ~2,600 listed companies; picking one opens it."""
+    st.selectbox(label, _search_index()[0], index=None, key=wkey, format_func=any_label,
+                 on_change=_on_gsearch, args=(wkey,), placeholder="🔍  Search",
+                 label_visibility="collapsed", help=help_)
+
+
+def universe_table(sector, key, highlight=None):
+    """Every NSE-listed company in a sector (not only what the funds hold or PL covers), searchable,
+    with a few words on each and a jump to its page."""
+    if UNIV.empty:
+        return
+    u = UNIV[UNIV["sector"] == sector]
+    if u.empty:
+        return
+    cur, _ = _current_book()
+    nf = cur.groupby("Company")["Fund"].nunique()
+    html(C.section(f"Every listed company in {C.esc(sector)}",
+                   f"{len(u)} NSE-listed names, held or not, covered or not · sources: NSE equity list, "
+                   "niftyindices industry, Yahoo Finance company profile"))
+    c1, c2 = st.columns([3, 2])
+    q = c1.text_input("Search this sector", key=f"ut_q_{key}", placeholder="Search name, symbol, industry or words…",
+                      label_visibility="collapsed")
+    show = c2.segmented_control("Filter", ["All", "Held by ICICI", "PL covers", "Neither"], default="All",
+                                key=f"ut_f_{key}", label_visibility="collapsed")
+    held = [int(nf.get(h, 0)) if h else 0 for h in u["house_co"]]
+    pl = [(_rating_of(h) or "") if h else "" for h in u["house_co"]]
+    t = pd.DataFrame({"Company": u["company"].values, "NSE": u["symbol"].values, "Industry": u["industry"].values,
+                      "ICICI funds": held, "PL rating": [p or "—" for p in pl],
+                      "In indices": u["indices"].values, "About (Yahoo Finance)": u["about"].values,
+                      "_key": [h or f"NSE:{sy}" for h, sy in zip(u["house_co"], u["symbol"])]})
+    if q:
+        m = t.drop(columns="_key").apply(lambda c: c.astype(str).str.contains(q, case=False, regex=False)).any(axis=1)
+        t = t[m]
+    if show == "Held by ICICI":
+        t = t[t["ICICI funds"] > 0]
+    elif show == "PL covers":
+        t = t[t["PL rating"] != "—"]
+    elif show == "Neither":
+        t = t[(t["ICICI funds"] == 0) & (t["PL rating"] == "—")]
+    t = t.sort_values(["ICICI funds", "Company"], ascending=[False, True])
+    st.dataframe(t.drop(columns="_key"), hide_index=True, width="stretch", height=min(460, 38 + 35 * max(len(t), 1)),
+                 column_config={"About (Yahoo Finance)": st.column_config.TextColumn(width="large"),
+                                "ICICI funds": st.column_config.NumberColumn(format="%d")})
+    ok_ = f"ut_open_{key}"
+    ss[ok_] = None
+
+    def _open():
+        if ss.get(ok_):
+            go("Deep-Dive", "stock", ss[ok_])
+    lab = dict(zip(t["_key"], t["Company"] + "  ·  " + t["NSE"]))
+    st.selectbox(f"Open any of these {len(t)}", list(t["_key"]), index=None, key=ok_, on_change=_open,
+                 format_func=lambda k: lab.get(k, k), placeholder="Open a company's page…")
+
+
+def listed_stock_view(key):
+    """A company none of the ICICI files or PL's sheet carries: what it is, its price, its news, its peers."""
+    r = UNIV_ROW.get(key)
+    if r is None:
+        html('<p class="note">Company not found in the listed universe.</p>')
+        return
+    crumbs("Command Centre", "Deep-Dive", r.sector, r.company)
+    html(C.page_header(r.company, "", f"{C.esc(r.sector)} · {C.esc(r.industry or 'industry not given')} · "
+                                      f"NSE {C.esc(r.symbol)} · ISIN {C.esc(r.isin)} · listed {C.esc(r.listed)}"))
+    html('<div class="note" style="margin:2px 0 12px"><b>Not in any ICICI Pru fund, not in the indices in the ICICI '
+         'workbook and not on PL\'s coverage sheet.</b> Shown so every listed company can be looked up.</div>')
+    if r.about:
+        html(f'<div class="about-box"><p>{C.esc(r.about)}</p><span>Yahoo Finance company profile'
+             + (f' · <a href="{C.esc(r.website)}" target="_blank" rel="noopener noreferrer">{C.esc(r.website)}</a>'
+                if r.website.startswith("http") else "") + '</span></div>')
+    q = W.stock_quote(f"{r.symbol}.NS")
+    if q:
+        html(C.kpi_row([C.kpi("Last price", C.rupee(q["price"]), f'{q["time"]:%d %b %H:%M} IST · Yahoo Finance'),
+                        C.kpi("Today", f'{q["pct"]:+.2f}%', f'{q["chg"]:+,.2f}', cls=C.sign_cls(q["pct"])),
+                        C.kpi("52-week range", f'{C.rupee(q["lo52"])} – {C.rupee(q["hi52"])}' if q["hi52"] else "n/a",
+                              "low – high", small=True),
+                        C.kpi("Indices", C.esc(r.indices or "none of NIFTY 500 / Total Market / Microcap 250"),
+                              "niftyindices.com lists", small=True)]))
+    html(C.section("News, week by week", f"every headline naming {C.esc(r.company)}"))
+    news_by_week(r.company)
+    universe_table(r.sector, f"peers_{r.symbol}", highlight=key)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  Sidebar: the timeline up front, everything else tucked away
 # ─────────────────────────────────────────────────────────────────────────────
@@ -516,13 +709,19 @@ with st.sidebar:
     ss["live"] = True                     # always live: quotes and news refresh themselves
     st.markdown('<p class="rail-live"><span class="live-dot"></span>Live · every 60s</p>',
                 unsafe_allow_html=True)
+    search_box("gsearch_sb", help_="Every sector and every NSE-listed company (about 2,600), "
+                                   "not only what the funds hold or PL covers")
     st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
               on_click=lambda: ss.__setitem__("_open_rating", True),
               help="Record a new PL rating / target for any company; it replaces the coverage sheet's call "
                    "everywhere until a newer sheet is loaded")
     st.markdown('<p class="rail-k">Timeline</p>', unsafe_allow_html=True)
     st.select_slider("Timeline", options=DATES, value=(DATES[0], DATES[-1]), key="win",
-                     format_func=C.mon, label_visibility="collapsed")
+                     format_func=lambda d: pd.Timestamp(d).strftime("%b %y"), label_visibility="collapsed")
+    _w0, _w1 = ss.win
+    st.markdown(f'<p class="rail-range">{pd.Timestamp(_w0):%b %Y} → {pd.Timestamp(_w1):%b %Y} '
+                f'<span>{sum(1 for d in DATES if _w0 <= d <= _w1)} months on file</span></p>',
+                unsafe_allow_html=True)
     st.markdown('<p class="rail-k">Benchmark</p>', unsafe_allow_html=True)
     st.selectbox("Benchmark", [D.MANDATE] + [b for b in D.BENCH_CHOICES if b in core["indices"]],
                  key="bench", label_visibility="collapsed",
@@ -804,6 +1003,11 @@ def chart(fig, key=None, on_select=None, table=None):
         if df is None or df.empty:
             st.caption("No numbers behind this chart.")
         else:
+            if len(df) > 12:
+                q_ = st.text_input("Search this table", key=f"tq_{key or id(fig)}", placeholder="Search…",
+                                   label_visibility="collapsed")
+                if q_:
+                    df = df[df.apply(lambda c: c.astype(str).str.contains(q_, case=False, regex=False)).any(axis=1)]
             num = df.select_dtypes("number").columns
             st.dataframe(df.style.format({c: "{:,.2f}" for c in num}, na_rep="—"), hide_index=True, width="stretch",
                          height=min(520, 38 + 35 * len(df)))
@@ -1987,7 +2191,8 @@ def market_map(funds, key, who):
         html('<p class="pill-k" style="margin:0 0 0 18px">Colour tiles by</p>')
         st.segmented_control("Colour", ["Over / underweight", "Buying / selling", "What to ask"], key=mk,
                              label_visibility="collapsed")
-    st.pills("Sector", opts, key=wk, on_change=_on_filter, label_visibility="collapsed")
+    st.selectbox("Sector · type to search", opts, key=wk, on_change=_on_filter, label_visibility="collapsed",
+                 format_func=lambda x: x if x == "All sectors" else f"{x}  ·  {float(sec.get(x, 0)):.1f}%")
     by_ask = ss.get(mk) == "What to ask"
     by_gap = ss.get(mk) == "Over / underweight"
     view = comp if not ss[fkey] else comp[comp["Sector"] == ss[fkey]]
@@ -2082,14 +2287,16 @@ def market_map(funds, key, who):
         if v:
             ss[skey] = v
 
-    names = list(topn["Company"])
-    st.pills("Show", names, key=pk, on_change=_on_pick, label_visibility="collapsed",
-             format_func=lambda c: f"{short(c)} · {float(topn.set_index('Company').loc[c, 'Weight']):.1f}%"
-                                   + (f" · {ask[c]}" if ask.get(c) else ""))
+    allv = view.sort_values("Weight", ascending=False).drop_duplicates("Company").set_index("Company")["Weight"]
+    st.selectbox(f"Find any of the {len(allv)} stocks on this map", list(allv.index), index=None, key=pk,
+                 on_change=_on_pick, placeholder="Type a name or symbol…",
+                 format_func=lambda c: f"{stock_label(c)} · {float(allv.get(c, 0)):.2f}%"
+                                       + (f" · {ask[c]}" if ask.get(c) else ""))
     if ss[skey]:
         _stock_panel(ss[skey], scope_t, key, ask, pos, rat, who)
     elif ss[fkey]:
         _sector_panel(ss[fkey], scope_t, key, who)
+        universe_table(ss[fkey], f"mm_{key}_{ss[fkey]}")
 
 
 @st.cache_data(show_spinner=False)
@@ -3310,17 +3517,18 @@ def stock_view():
     cur, last_dates = _current_book()
     owned = set(cur["Company"].unique())
     bse = D.universe(core)
-    covered = {c for c, b in BB.items() if b in VAL_BY_BB.index} if not VAL_BY_BB.empty else set()
-    # every name an ICICI fund holds, every BSE 500 constituent, every PL-covered name we can place
-    held = sorted(owned | set(bse["Company"]) | (covered & set(core["sector_all"])), key=lambda c: short(c).lower())
+    held = [o for o in _search_index()[0] if not o.startswith("SEC::")]   # every company we know of
     if ss.stock not in held:
         ss.stock = "HDFC Bank Ltd." if "HDFC Bank Ltd." in held else held[0]
     c1, _ = st.columns([2, 4])
     with c1:
         bind("stock")
-        st.selectbox(f"Search any of {len(held)} companies · every BSE 500 name, every ICICI holding, PL coverage",
-                     held, key="w_stock", on_change=unbind, args=("stock",), format_func=stock_label)
+        st.selectbox(f"Search any of {len(held)} companies · every NSE-listed name, every ICICI holding, PL coverage",
+                     held, key="w_stock", on_change=unbind, args=("stock",), format_func=any_label)
     co = ss.stock
+    if co.startswith("NSE:"):
+        listed_stock_view(co)
+        return
     if co not in owned:
         html(f'<div class="note" style="margin:2px 0 10px"><b>No ICICI Pru fund holds {C.esc(short(co))} today.</b> '
              + ("PL covers it. " if val_for(co) is not None else "PL does not cover it. ")
@@ -3352,6 +3560,7 @@ def stock_view():
     model_block(co, house_fw=fw)
     in_the_news(company=co)
     corp_actions(co)
+    pl_public_block(co=co)
     pl_years_block(co)
     html(C.section("News, week by week", f"every headline naming {C.esc(short(co))}, grouped Monday to Sunday"))
     news_by_week(co)
@@ -3543,13 +3752,19 @@ def who_to_call_on_stock(co, v):
 
 
 def sector_view():
-    if ss.sector not in SECTORS:
-        ss.sector = "Financials" if "Financials" in SECTORS else SECTORS[0]
+    if ss.sector not in ALL_SECTORS:
+        ss.sector = "Financials" if "Financials" in ALL_SECTORS else ALL_SECTORS[0]
     c1, _ = st.columns([2, 4])
     with c1:
         bind("sector")
-        st.selectbox("Sector", SECTORS, key="w_sector", on_change=unbind, args=("sector",))
+        st.selectbox("Sector · type to search", ALL_SECTORS, key="w_sector", on_change=unbind, args=("sector",),
+                     format_func=lambda x: x + ("" if x in SECTORS else "  ·  no ICICI holdings"))
     sec = ss.sector
+    if sec not in SECTORS:
+        crumbs("Command Centre", "Deep-Dive", sec)
+        html(C.page_header(sec, "", "no ICICI Pru fund or workbook index holds this sector · listed companies only"))
+        universe_table(sec, f"sv_{sec}")
+        return
     crumbs("Command Centre", "Deep-Dive", sec)
     lines, idx = D.sector_lines(core, sec, start, end)
     own = _sector_own(sec, end, BENCH)
@@ -3572,6 +3787,8 @@ def sector_view():
     ]))
     sector_model_block(sec)
     in_the_news(sector=sec)
+    pl_public_block(sector=sec)
+    universe_table(sec, f"sv_{sec}")
 
     html(C.section("Sector vs market", "₹100 at the start of the window"))
     if len(lines) > 1:
@@ -4253,6 +4470,15 @@ def page_data():
         (st.success if lvl == "ok" else st.error if lvl == "err" else st.info)(msg)
     number_checks()
     method_section()
+    pp_ = pl_public()
+    if len(pp_):
+        html(C.section("PL public research", f"{len(pp_)} PDFs from plindia.com/research, fetched and read "
+                                             "automatically every 6 hours · page 1 only, fixed patterns"))
+        show_ = pp_.sort_values("when", ascending=False)[["when", "kind", "company", "code", "rating", "cmp", "tp",
+                                                          "headline", "url", "read_note"]]
+        st.dataframe(show_.assign(when=show_["when"].dt.strftime("%d %b %Y")), hide_index=True, width="stretch",
+                     height=420, column_config={"url": st.column_config.LinkColumn("PDF", display_text="open"),
+                                                "headline": st.column_config.TextColumn(width="large")})
     fs, tsx = D.factsheet(), D.top_sectors()
     if len(fs):
         html(C.section("ICICI workbook", f"everything from the monthly workbook besides holdings · {C.esc(fs['Month'].iloc[0])}"))

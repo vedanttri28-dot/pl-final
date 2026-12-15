@@ -21,6 +21,7 @@ No financial figure is invented. Missing means NaN, and the UI prints n/a.
 from __future__ import annotations
 
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -874,3 +875,59 @@ def universe(core, index=UNIVERSE_INDEX):
     last = ix[ix["Date"] == ix["Date"].max()]
     return last.groupby("Company", as_index=False).agg(Sector=("Sector", "first"), **{"BB code": ("BB code", "first")},
                                                        Weight=("Weight", "sum"), Date=("Date", "first"))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Every listed company (assets/universe.csv, built by build_universe.py)
+# ─────────────────────────────────────────────────────────────────────────────
+def _norm_name(x):
+    x = re.sub(r"[^a-z0-9 ]", " ", str(x).lower())
+    x = re.sub(r"\b(limited|ltd|the|co|company|corporation|corp|india|inc)\b", " ", x)
+    return re.sub(r"\s+", " ", x).strip()
+
+
+@st.cache_data(show_spinner=False)
+def market_universe(_core, key="v1"):
+    """One row per NSE-listed company: symbol, name, house name (when the funds or indices know it),
+    dashboard sector, industry, a few words (Yahoo profile), indices, source.
+
+    Sector: the dashboard's own sector when the company is already known; otherwise NSE's industry
+    (or Yahoo's) mapped to the dashboard sector most companies of that industry already sit in;
+    otherwise NSE's / Yahoo's own label as it is."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "universe.csv")
+    if not os.path.exists(p):
+        return pd.DataFrame()
+    u = pd.read_csv(p, dtype=str, keep_default_na=False)
+    sec_all = _core["sector_all"]
+    syms = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "nse_symbols.csv")
+    by_sym = {}
+    if os.path.exists(syms):
+        s = pd.read_csv(syms, dtype=str, keep_default_na=False)
+        by_sym = {r.symbol.replace(".NS", "").upper(): r.company for r in s.itertuples() if r.company in sec_all}
+    by_name = {}
+    for c in sec_all:
+        by_name.setdefault(_norm_name(c), c)
+    u["house_co"] = [by_sym.get(sy.upper()) or by_name.get(_norm_name(n)) or ""
+                     for sy, n in zip(u["symbol"], u["company"])]
+    u["industry"] = np.where(u["nse_industry"] != "", u["nse_industry"], u["yahoo_industry"])
+    known = u[u["house_co"] != ""].assign(sector=lambda d: d["house_co"].map(sec_all))
+
+    def vote(col):
+        k = known[known[col] != ""]
+        return (k.groupby([col, "sector"]).size().reset_index(name="n").sort_values("n", ascending=False)
+                .drop_duplicates(col).set_index(col)["sector"].to_dict()) if len(k) else {}
+    v_nse, v_y = vote("nse_industry"), vote("yahoo_industry")
+    sec = []
+    for r in u.itertuples(index=False):
+        sec.append(sec_all.get(r.house_co) if r.house_co else
+                   v_nse.get(r.nse_industry) or v_y.get(r.yahoo_industry) or r.nse_industry or r.yahoo_sector
+                   or "Unclassified")
+    u["sector"] = sec
+    return u
+
+
+def all_sectors(_core):
+    """Dashboard sectors plus every sector the listed universe adds."""
+    u = market_universe(_core)
+    extra = set(u["sector"]) if len(u) else set()
+    return sorted(set(sectors(_core)) | extra)
