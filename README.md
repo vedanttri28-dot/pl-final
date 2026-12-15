@@ -345,12 +345,24 @@ A company the dashboard already knows keeps its dashboard sector. Any other comp
 
 **Result season.** Fully automatic: BSE → NSE event calendar → NSE board-meeting filings → Yahoo Finance, refreshed in the background, each row labelled with its source.
 
-## Did the bets pay off? (Manager X-Ray)
+## Over time (Manager X-Ray)
 
-- **Portfolio search** under the manager and fund pickers (also in the Explorer once a manager is picked). Type any sector or stock in that manager's funds, held or in their benchmarks. It opens right there: the gap per fund month by month, and what the bet added.
-- **Over time → Did the bets pay off?** For the chosen fund, every sector and stock bet: average gap (x) against what it added to the fund's return vs its benchmark (y). A bet "paid off" if it added more than zero. Counts and the total are shown above the charts.
-- **Stocks over time** shows every stock, not the top 25, with a sector filter and a search box.
-- Every chart in this section has a "How it is measured" line:
-  - gap = fund weight − benchmark weight at month-end, in bps;
-  - added = Σ over months of gap at the month's start × (stock return − benchmark return that month);
-  - relative return = price return vs the benchmark, compounded; a sector's return is its stocks' index-weighted return.
+One control bar drives all five tabs for the fund picked in the pills:
+
+- **Period:** 1M, 3M, 6M, 1Y, all on file, or Custom (any from → to month-end). This is the section's own period, separate from the sidebar timeline.
+- **Find sectors or stocks:** a type-ahead box. Matches drop down as you type, and you can pick several. What you pick moves to the top of every heatmap and stays bright while everything else fades. It is also drawn as connected month-by-month lines.
+- **Key:** what the benchmark is, what gap means, and what green/red mean (overweight/underweight on the gap charts, profit/loss on the earned charts).
+- **How it did over time:** ₹100 at the start of the period in each searched stock and its sector (index-weighted inside the benchmark), the fund, the benchmark, and the manager's funds on average. Missing prices show as gaps, never guesses.
+
+Tabs:
+- **Sectors over time / Stocks over time:** every sector and every stock, gap vs benchmark per month.
+- **Did the bets pay off?** Each bet's average gap (x) against its profit/loss (y). Searched names get their month-by-month path, plus a running profit/loss line.
+- **What each bet earned:** profit/loss per month for every sector and every stock.
+- **Fund vs benchmark:** ₹100 growth, and a bar for each month's profit or loss.
+
+Every chart says how it is measured:
+- **gap** = fund weight − benchmark weight, at month-end, in bps;
+- **profit/loss** = Σ over months of the gap at the month's start × (stock return − benchmark return that month);
+- returns are rebuilt from the disclosed holdings: before fees, no trading within a month.
+
+The **portfolio search** under the X-Ray pickers (and in the Explorer once a manager is picked) opens any sector or stock in that manager's funds in place.

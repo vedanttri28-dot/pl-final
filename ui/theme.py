@@ -166,6 +166,11 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
   border-radius: 0 8px 8px 0; margin: 6px 0 18px; }}
 .pf-h {{ font-size: 1.15rem; margin: 2px 0 10px; }}
 .pf-h span {{ font-size: .8rem; color: var(--dim); font-weight: 400; margin-left: 8px; }}
+.ot-key {{ display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 14px; margin: 6px 0 14px; background: var(--card);
+  border: 1px solid var(--hair); border-radius: 10px; font-size: .8rem; color: var(--muted); }}
+.ot-key b {{ color: var(--ink); font-weight: 600; margin-right: 4px; }}
+.ot-key i {{ display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: -1px; }}
+.ot-key i.g {{ background: #0E7C5B; }} .ot-key i.r {{ background: #C8373D; }}
 .about-box {{ background: var(--card); border-radius: 12px; padding: 14px 18px; margin: 4px 0 16px;
   box-shadow: 0 0 0 1px rgba(31,27,22,.07), 0 1px 2px rgba(31,27,22,.05); }}
 .about-box p {{ margin: 0 0 6px; line-height: 1.55; color: var(--ink); text-wrap: pretty; }}
@@ -713,6 +718,9 @@ def polish(fig: go.Figure, height=380, legend=True, title=None) -> go.Figure:
         title=dict(text=title, x=0, xanchor="left",
                    font=dict(family=SERIF_PLOT, size=17, color=INK)) if title else None,
     )
+    if title and legend:   # title on top, legend on its own row under it: they never overlap
+        fig.update_layout(margin=dict(t=96), title=dict(y=1, yref="container", yanchor="top", pad=dict(t=10)),
+                          legend=dict(y=1.02, yanchor="bottom"))
     axis = dict(showgrid=True, gridcolor="rgba(31,27,22,.06)", gridwidth=1, zeroline=False, showline=False,
                 tickfont=dict(family="IBM Plex Mono, monospace", color=DIM, size=11), title_font=dict(color=MUTED))
     fig.update_xaxes(**axis)
