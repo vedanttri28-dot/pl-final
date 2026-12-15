@@ -98,6 +98,14 @@ def load_core():
     # The pricing chain: the anchor index's own return periods, which run
     # unbroken from the first month-end to the last.
     chain = sorted(idx_rets.get(E.ANCHOR_INDEX, {}).keys())
+    # Extend the chain past the last index snapshot with periods priced from Yahoo closes
+    # (assets/price_returns.csv), so the latest fund month (Nov 2026) has returns too.
+    if chain and "source" not in stk_rets.columns:
+        extra = (stk_rets[stk_rets["d0"] >= chain[-1][1]][["d0", "d1"]].drop_duplicates()
+                 .sort_values("d0").itertuples(index=False, name=None))
+        for d0, d1 in extra:
+            if d0 == chain[-1][1]:
+                chain.append((d0, d1))
 
     return dict(raw=raw, lt=lt, funds=funds, idx_rets=idx_rets,
                 stk_rets=stk_rets, caps=caps, etf_map=etf_map,
@@ -587,7 +595,28 @@ def sector_pick_vs_index(core, fund, start, end, override=MANDATE):
 # ─────────────────────────────────────────────────────────────────────────────
 #  Misc
 # ─────────────────────────────────────────────────────────────────────────────
+@st.cache_data(show_spinner=False)
+def factsheet(key="v1"):
+    """ICICI's own monthly Summary sheet, one row per fund (assets/fund_factsheet.csv):
+    AUM in ₹ mn, equity % and debt % this month and last, benchmark as ICICI names it."""
+    p = os.path.join(os.path.dirname(__file__), "assets", "fund_factsheet.csv")
+    return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame()
+
+
+@st.cache_data(show_spinner=False)
+def top_sectors(key="v1"):
+    """Each fund's factsheet 'Top 10 Sectors' (NIC industry classes, as ICICI publishes them)."""
+    p = os.path.join(os.path.dirname(__file__), "assets", "fund_top_sectors.csv")
+    return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame()
+
+
 def fund_aum(fund):
+    """AUM in ₹ crore: ICICI's latest Summary sheet (₹ mn ÷ 10), else the older reference figure."""
+    fs = factsheet()
+    if len(fs):
+        hit = fs[fs["Fund"] == fund]
+        if len(hit):
+            return float(hit["AUM_mn"].iloc[-1]) / 10
     v = R.NAV_AUM.get(fund, {}).get("aum")
     return float(v) if v else None
 
@@ -744,3 +773,104 @@ def link_table(core, ft, end, override, start):
     t["trade_pp"] = [tr.get((f, c), 0.0) for f, c in zip(t["Fund"], t["Company"])]
     t["ret"] = t["Company"].map(stock_window_returns(core, start, end))
     return t
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  History: every fund, every month (never averaged across funds)
+# ─────────────────────────────────────────────────────────────────────────────
+@st.cache_data(show_spinner=False, max_entries=200)
+def fund_history(_core, fund, override=MANDATE, key="v1"):
+    """One row per (month, company) the fund or its benchmark holds: Date, Company, Sector,
+    fund_wt, bench_wt (%), gap_bps. Each month uses that month's own disclosure."""
+    rows = []
+    for d in _core["fund_dates"].get(fund, []):
+        p = positions(_core, fund, d, override)
+        if len(p):
+            rows.append(p[["Company", "Sector", "fund_wt", "bench_wt"]].assign(Date=d))
+    if not rows:
+        return pd.DataFrame(columns=["Date", "Company", "Sector", "fund_wt", "bench_wt", "gap_bps"])
+    h = pd.concat(rows, ignore_index=True)
+    h["gap_bps"] = (h["fund_wt"] - h["bench_wt"]) * 100
+    return h
+
+
+@st.cache_data(show_spinner=False, max_entries=200)
+def fund_attribution(_core, fund, override=MANDATE, key="v1"):
+    """Per month and stock: what the fund's bet added vs its benchmark, in bps.
+    active contribution = (fund weight − index weight at the start of the month) × (stock return − index return).
+    Columns: d0, d1, Company, Sector, gap_bps, ret, bench_ret, contrib_bps. Months with no price are left out."""
+    lut, bench = _core["lut"], bench_of(_core, fund, override)
+    br = chain_bench_returns(_core, bench)
+    h = fund_history(_core, fund, override)
+    if h.empty:
+        return pd.DataFrame()
+    by_d = {d: g for d, g in h.groupby("Date")}
+    out = []
+    for d0, d1 in _core["chain"]:
+        if d0 not in by_d or (d0, d1) not in br:
+            continue
+        g = by_d[d0]
+        r = g["Company"].map(lambda c: lut.get((c, d0, d1), np.nan))
+        ok = r.notna()
+        if not ok.any():
+            continue
+        Rb = br[(d0, d1)]
+        c = (g["fund_wt"] - g["bench_wt"]) / 100 * (r - Rb) * 100      # bps of fund return
+        out.append(pd.DataFrame({"d0": d0, "d1": d1, "Company": g["Company"], "Sector": g["Sector"],
+                                 "gap_bps": g["gap_bps"], "ret": r, "bench_ret": Rb, "contrib_bps": c})[ok])
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+
+
+@st.cache_data(show_spinner=False, max_entries=200)
+def fund_monthly(_core, fund, override=MANDATE, key="v1"):
+    """Per chain period: fund return, benchmark return (%), excess (bps), active share at the start (%)."""
+    bench = bench_of(_core, fund, override)
+    fr = chain_fund_returns(_core)
+    fr = fr[fr["Fund"] == fund].set_index(["d0", "d1"])["fund_ret"]
+    br = chain_bench_returns(_core, bench)
+    h = fund_history(_core, fund, override)
+    ash = {}
+    for d, g in h.groupby("Date"):
+        fw, bw = g["fund_wt"], g["bench_wt"]
+        if fw.sum() > 0 and bw.sum() > 0:
+            ash[d] = 50 * (fw / fw.sum() * 100 - bw / bw.sum() * 100).abs().sum() / 100
+    rows = [dict(d0=a, d1=b, fund_ret=fr[(a, b)], bench_ret=br[(a, b)], excess_bps=(fr[(a, b)] - br[(a, b)]) * 100,
+                 active_share=ash.get(a, np.nan))
+            for a, b in _core["chain"] if (a, b) in fr.index and (a, b) in br]
+    return pd.DataFrame(rows, columns=["d0", "d1", "fund_ret", "bench_ret", "excess_bps", "active_share"])
+
+
+def mandate_caps(core, funds, override=MANDATE):
+    """The cap buckets a set of funds may be pitched new names in: {"Mid"} when every fund's
+    benchmark is a midcap index, {"Small"} for smallcap, else None (no restriction)."""
+    benches = {bench_of(core, f, override) for f in funds}
+    if not benches:
+        return None
+    low = {b.lower().replace(" ", "") for b in benches}
+    if all("midcap" in b or "mid" in b and "cap" in b for b in low):
+        return {"Mid"}
+    if all("smallcap" in b for b in low):
+        return {"Small"}
+    return None
+
+
+UNIVERSE_INDEX = "S&P Bse 500"
+
+
+def all_bb(core):
+    """Company -> BB code from index rows as well as fund rows (fund rows win)."""
+    lt = core["lt"].dropna(subset=["BB code"])
+    lt = lt[~lt["BB code"].astype(str).str.upper().isin(["-", "", "NAN", "<NA>"])]
+    out = lt.sort_values("Date").drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
+    return {**out, **company_bb(core)}
+
+
+def universe(core, index=UNIVERSE_INDEX):
+    """Every constituent of the BSE 500 at its latest snapshot: Company, Sector, BB code, index weight, Date."""
+    lt = core["lt"]
+    ix = lt[lt["Fund"] == index]
+    if ix.empty:
+        return pd.DataFrame(columns=["Company", "Sector", "BB code", "Weight", "Date"])
+    last = ix[ix["Date"] == ix["Date"].max()]
+    return last.groupby("Company", as_index=False).agg(Sector=("Sector", "first"), **{"BB code": ("BB code", "first")},
+                                                       Weight=("Weight", "sum"), Date=("Date", "first"))

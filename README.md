@@ -272,3 +272,50 @@ Before this change, a page could wait 30–40 s behind expired price and news fe
 - **Data tab → How every number is worked out** lists every metric with its formula, source and thresholds.
 - **Macro watch** appears under every PL call (stock pages, Call Sheet) and as a chip on the Top 5 cards. It covers macro headlines from the last 48h tied to the stock's sector or naming it, and flags those newer than the PL coverage file. It gives no view on whether a headline helps or hurts.
 - **Corporate actions** are now titled with the company and BB code. Each row shows the date, company and tickers, action, detail and source. The block re-checks every 15s while NSE or Yahoo is still loading. An action with no ex-date yet is shown, not dropped. Headlines carry their publish time.
+
+## December 2026 additions
+
+**Units.** Every gap and difference is in basis points (bps). 100 bps = 1 percentage point.
+
+**Every chart has a table.** Each chart has Chart and Table tabs. The table reads straight off the chart's own data, and each one has a CSV download.
+
+**Manager X-Ray → Over time.** This is per fund and never averaged across funds. Pick one fund, or "Every fund side by side".
+
+| View | What it shows |
+|---|---|
+| Sectors over time | Heatmap of sector gap vs the fund's benchmark (bps) for each month. Lines for the six biggest bets. Trend table: first, latest, change, lowest, highest, months over and under, and building / cutting / steady. |
+| Stocks over time | Heatmap for the 25 biggest stock bets. A picker shows any one stock's fund weight against index weight. |
+| What each bet earned | Active contribution = (fund wt − index wt at the start of the month) × (stock return − benchmark return). Shown by sector per month, and as best and worst stocks. |
+| Fund vs benchmark | Monthly holdings-based return of the fund and its benchmark, the excess in bps, and active share. |
+| Every fund | Excess bps heatmap per fund, active-share lines, and each fund's sector gaps for the latest month. |
+
+Months missing from the ICICI files (Jan 2026, Sep 2026) are bridged by one two-month period. November 2026 prices come from `assets/price_returns.csv` (Yahoo adjusted close, 373 of 598 names; the unpriced ones are 0.7% of an average book).
+
+**ICICI factsheet.** These come from the workbook's Summary sheet and each fund's own sheet:
+- AUM (₹ mn), equity and debt % this month and last, and the benchmark name as ICICI writes it, in `assets/fund_factsheet.csv`.
+- The fund's Top 10 sectors (NIC classes), in `assets/fund_top_sectors.csv`.
+
+They appear on the X-Ray, and on the Data tab for every fund.
+
+**Market map.** The default colour is over or underweight vs the index, in bps, and every tile is labelled.
+
+**Mid-cap mandate.** A fund whose benchmark is a midcap index is pitched only names that are mid cap or in that index. A buy outside that range is shown as "Outside mandate" and left out of the top 5 and the pitch ideas. Sells and trims on names it already holds stay. Smallcap mandates work the same way.
+
+**Stock Deep-Dive.**
+- *PL numbers, every year.* FY24A to FY29E for every per-year column in `pl_coverage.csv`: revenue, EBITDA, PAT, EPS, EPS growth, BV, ROE, ROCE, P/E, P/BV, EV/EBITDA, EV/Sales, EV and market cap. It also shows the 1/3/6/12-month absolute and relative returns.
+- *News, week by week.* Google News search over 1, 3, 6 or 12 months, grouped Monday to Sunday, oldest week first (switchable).
+
+**Valuation Matrix → Every year, every name.** Pick one metric to see FY24 to FY29 for all companies. You can download the whole PL sheet with all columns.
+
+**Rating updates.**
+- "＋ Add rating update" sits at the top of the sidebar, on every stock page and on the Data tab.
+- Updates are saved to `assets/research_notes.csv` and replace the coverage sheet's call until a newer sheet is loaded.
+
+**Result season.**
+- Upcoming dates come from BSE's forthcoming-results list first, with NSE's board-meeting calendar filling in. Each row is tagged with its exchange.
+- "Last year's result season" lists the held names that reported in the same weeks a year earlier (NSE event calendar).
+- Every exchange call is wrapped. Offline means an empty list, never a crash.
+
+**The whole BSE 500.** All 500 constituents are included, whether or not any fund holds them and whether or not PL covers them. They come from the workbook's latest `S&P Bse 500` weights (31 Aug 2026).
+- *Valuation Matrix → The whole BSE 500.* A map sized by index weight and coloured by status (held and covered / held only / PL only / neither), with a filterable table and a jump to any name.
+- *Deep-Dive.* The picker covers every BSE 500 name, every ICICI holding and PL coverage (559 companies). A name no fund holds is marked as such.

@@ -5,7 +5,7 @@ emitted on one line on purpose: Streamlit's Markdown renderer turns an
 indented line inside an HTML block into a code block.
 
 Units are enforced here and nowhere else:
-    %   weights            pp  deltas          x  multiples
+    %   weights           bps  deltas (1pp = 100 bps)          x  multiples
     ₹ cr AUM               bps P&L impact
 """
 from __future__ import annotations
@@ -38,7 +38,8 @@ def pct(x, d=2):
 
 
 def pp(x, d=2):
-    return f"{x:+.{d}f}pp" if nz(x) else "n/a"
+    """A percentage-point difference shown in basis points (1pp = 100 bps). d is kept for old callers."""
+    return f"{x * 100:+,.0f} bps" if nz(x) else "n/a"
 
 
 def mult(x, d=1):

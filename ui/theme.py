@@ -50,6 +50,8 @@ RED = "#C0392B"
 SIDEBAR_W = 272
 TOPBAR_H = 56
 
+# Distinct series for multi-line charts (navy, bronze, teal, rust, violet, rose, olive, slate)
+SERIES = [NAVY, GOLD_FILL, "#0E9384", "#C2652B", "#6E4BC2", "#C2416F", "#6B7A2A", "#5B6577"]
 CAP_COLORS = {"Large": NAVY, "Mid": GOLD_FILL, "Small": "#9C5B2E", "Unlisted / Other": "#C9C1B4"}
 
 SERIF = "'Fraunces', Georgia, serif"
@@ -625,6 +627,37 @@ table.method th {{ text-align: left; font-size: .7rem; text-transform: uppercase
   border-bottom: 1px solid var(--hair); padding: 6px 8px; }}
 table.method td {{ vertical-align: top; padding: 8px; border-bottom: 1px solid var(--hair-soft); line-height: 1.45; }}
 table.method td:first-child {{ font-weight: 600; width: 190px; }} table.method td:last-child {{ color: var(--dim); width: 230px; }}
+/* ── 16. News by week, history ─────────────────────────────────────────── */
+.wk-list {{ display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }}
+details.wk {{ background: var(--card); border-radius: 10px; padding: 2px 14px;
+  box-shadow: 0 0 0 1px rgba(31,27,22,.07), 0 1px 2px rgba(31,27,22,.05); }}
+details.wk summary {{ display: grid; grid-template-columns: 170px 1fr auto; gap: 12px; align-items: baseline;
+  padding: 10px 0; cursor: pointer; list-style: none; font-variant-numeric: tabular-nums; }}
+details.wk summary::-webkit-details-marker {{ display: none; }}
+details.wk summary span {{ color: var(--dim); font-size: .8rem; }}
+details.wk summary em {{ font-style: normal; font-size: .76rem; color: var(--gold); font-weight: 600; }}
+details.wk[open] summary {{ border-bottom: 1px solid var(--hair-soft); }}
+details.wk ul.wire {{ margin: 6px 0 10px; }}
+.perf-row {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 4px 0 18px; }}
+.perf-row div {{ background: var(--card); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column;
+  box-shadow: 0 0 0 1px rgba(31,27,22,.07), 0 1px 2px rgba(31,27,22,.05); font-variant-numeric: tabular-nums; }}
+.perf-row span {{ font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }}
+.perf-row b {{ font-family: var(--mono); font-size: 1.05rem; }} .perf-row em {{ font-style: normal; font-size: .74rem; }}
+/* ── 17. Finish: type rendering, wrapping, figures that do not jiggle ───── */
+html, body, [class*="st-"] {{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }}
+h1, h2, h3, .sec h2, .rs-h, .ph-t {{ text-wrap: balance; }}
+p, .note, .rs-b, .why, li {{ text-wrap: pretty; }}
+.kpi, .kpi b, .kpi .v, .rs-row, .lux td, [data-testid="stMetricValue"], [data-testid="stDataFrame"] {{ font-variant-numeric: tabular-nums; }}
+/* tabs: a quiet underline that slides, not a jump */
+.stTabs [data-baseweb="tab-highlight"] {{ transition: transform .22s cubic-bezier(.2,.8,.2,1), width .22s cubic-bezier(.2,.8,.2,1); }}
+.stTabs [data-baseweb="tab"] {{ min-height: 40px; }}
+/* the rating-update action: findable at a glance */
+.st-key-sb_add_rating button {{ box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -6px rgba(138,106,47,.55); letter-spacing: .01em; }}
+[class*="st-key-add_rating_"] button {{ border: 1px dashed var(--gold) !important; color: var(--gold) !important; background: var(--gold-soft, rgba(184,147,74,.08)) !important; }}
+[class*="st-key-add_rating_"] button:hover {{ background: rgba(184,147,74,.16) !important; }}
+/* heatmap / chart cards breathe the same as the rest */
+[data-testid="stPlotlyChart"] {{ border-radius: 12px; }}
+@media (prefers-reduced-motion: reduce) {{ *, *::before, *::after {{ transition-duration: .01ms !important; animation-duration: .01ms !important; }} }}
 </style>
 """
 

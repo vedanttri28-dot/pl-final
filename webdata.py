@@ -751,3 +751,141 @@ def prewarm(feeds, book_syms=()):
         key = (f.__name__, a, ())
         if key not in _STORE:
             _kick(key, lambda f=f, a=a: f.__wrapped__(*a))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  News history for one company (Google News search, month by month)
+# ─────────────────────────────────────────────────────────────────────────────
+def _gnews_month(query, start, end):
+    from urllib.parse import quote_plus
+    url = (f"https://news.google.com/rss/search?q={quote_plus(query)}+after:{start:%Y-%m-%d}+before:{end:%Y-%m-%d}"
+           "&hl=en-IN&gl=IN&ceid=IN:en")
+    res = http_get(url)
+    if not res or res[0] != 200 or not res[1]:
+        return []
+    out = []
+    for it in _parse_xml(res[1], url):
+        ts = _when(it["date"])
+        if ts is None:
+            continue
+        out.append(dict(title=it["title"][:220], link=it["link"], date=it["date"][:40],
+                        source="news.google.com", ts=ts))
+    return out
+
+
+@live(6 * 3600, wait=6, default=[])
+def news_history(name, months=6):
+    """Headlines naming `name` over the last `months`, oldest first, de-duplicated by title.
+    One Google News search per calendar month (each returns up to ~100). [] when offline."""
+    from concurrent.futures import ThreadPoolExecutor
+    now = datetime.now(IST).replace(tzinfo=None)
+    edges = [(now.replace(day=1) - pd_offset(i)) for i in range(months, -1, -1)]
+    spans = [(edges[i], edges[i + 1] if i + 1 < len(edges) else now) for i in range(len(edges))]
+    spans[-1] = (edges[-1], now + timedelta(days=1))
+    q = name if name.startswith('"') else f'"{name}"'
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        got = list(ex.map(lambda se: _gnews_month(q, *se), spans))
+    seen, out = set(), []
+    for it in sorted((x for g in got for x in g), key=lambda x: x["ts"]):
+        k = re.sub(r"[^a-z0-9]", "", clean_title(it).lower())[:70]
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(it)
+    return out
+
+
+def pd_offset(months_back):
+    """A timedelta-like step back by whole calendar months from the 1st (no pandas needed here)."""
+    class _M:
+        def __init__(self, n): self.n = n
+        def __rsub__(self, d):
+            y, m = d.year, d.month - self.n
+            while m <= 0:
+                m += 12; y -= 1
+            return d.replace(year=y, month=m, day=1)
+    return _M(months_back)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  BSE: forthcoming results (preferred over NSE), and last year's result dates
+# ─────────────────────────────────────────────────────────────────────────────
+BSE_API = "https://api.bseindia.com/BseIndiaAPI/api"
+
+
+def bse_json(path):
+    """GET a BSE India API feed (verified TLS, OS trust store). None when BSE refuses or is offline."""
+    try:
+        req = urllib.request.Request(BSE_API + path, headers={
+            "User-Agent": _NSE_UA, "Referer": "https://www.bseindia.com/", "Origin": "https://www.bseindia.com",
+            "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT, context=ssl.create_default_context()) as r:
+            return json.loads(r.read(MAX_BYTES)) if r.status == 200 else None
+    except Exception:
+        return None
+
+
+def _any_date(x):
+    s = str(x or "").strip()
+    for fmt in ("%d %b %Y", "%d-%b-%Y", "%d/%m/%Y", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d", "%d %B %Y", "%d-%m-%Y"):
+        try:
+            return datetime.strptime(s[:len(datetime(2026, 12, 15).strftime(fmt))] if "T" not in fmt else s[:19], fmt)
+        except Exception:
+            continue
+    return None
+
+
+def _pick(d, *names):
+    low = {str(k).lower(): v for k, v in d.items()}
+    for n in names:
+        v = low.get(n.lower())
+        if v not in (None, ""):
+            return v
+    return None
+
+
+@live(3 * 3600, wait=2.5, default=[])
+def bse_results():
+    """BSE's forthcoming results list: [dict(symbol, company, date, purpose, scrip)]. [] when BSE is unreachable."""
+    j = bse_json("/Corpforthresults/w")
+    rows = j if isinstance(j, list) else (j.get("Table") or j.get("Table1") or []) if isinstance(j, dict) else []
+    out = []
+    for e in rows:
+        if not isinstance(e, dict):
+            continue
+        d = _any_date(_pick(e, "meeting_date", "MeetingDate", "Date", "BM_DT", "result_date"))
+        sym = _pick(e, "short_name", "scrip_id", "SCRIP_ID", "symbol", "ShortName")
+        if d and sym:
+            out.append(dict(symbol=str(sym).strip(), company=str(_pick(e, "Long_Name", "LONG_NAME", "scrip_name",
+                                                                       "company") or sym).strip(),
+                            date=d, purpose="Results (BSE)", scrip=str(_pick(e, "scrip_Code", "SCRIP_CD") or "")))
+    return out
+
+
+def results_calendar():
+    """Upcoming result dates, BSE first and NSE for anything BSE did not list. Each row says which exchange."""
+    seen, out = set(), []
+    for src, rows in (("BSE", bse_results()), ("NSE", nse_results())):
+        for e in rows or []:
+            k = (re.sub(r"[^A-Z0-9]", "", e["symbol"].upper()), e["date"].date())
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append({**e, "src": src})
+    return out
+
+
+@live(24 * 3600, wait=4, default=[])
+def past_results(start, end):
+    """Result board meetings between two dates (strings dd-mm-YYYY), from NSE's event calendar,
+    e.g. last year's season. [] when NSE is unreachable."""
+    from urllib.parse import quote
+    j = nse_json(f"/api/event-calendar?index=equities&from_date={quote(start)}&to_date={quote(end)}")
+    out = []
+    for e in j if isinstance(j, list) else []:
+        text = f"{e.get('purpose', '')} {e.get('bm_desc', '')}"
+        d = _nse_date(e.get("date"))
+        if d and re.search(r"financial results|quarterly results|audited results|unaudited", text, re.I):
+            out.append(dict(symbol=str(e.get("symbol", "")).strip(), company=e.get("company", ""), date=d,
+                            purpose=str(e.get("purpose", "")).strip(), src="NSE"))
+    return out

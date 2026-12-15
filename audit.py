@@ -115,7 +115,7 @@ def run(core, val, model=None):
         mis = val[(calc - val["upside"]).abs() > 0.5]
         out.append(_chk("PL upside equals TP ÷ CMP", "flag" if len(mis) else "ok",
                         f"{len(mis)} rows where the sheet's upside disagrees with its own TP and CMP" if len(mis) else
-                        f"All {val['upside'].notna().sum()} upsides recompute from TP and CMP within 0.5pp.",
+                        f"All {val['upside'].notna().sum()} upsides recompute from TP and CMP within 50 bps.",
                         mis[["Company", "cmp", "tp", "upside"]] if len(mis) else None))
         # 7. Buy / Accumulate already through target
         thru = val[val["rating"].astype(str).str.upper().isin(["BUY", "ACCUMULATE"]) & (val["upside"] < 0)]
@@ -148,7 +148,7 @@ def run(core, val, model=None):
         out.append(_chk("PL model portfolio adds up", "ok" if ok else "flag",
                         f"PL weights {pl_sum:.1f}% · NIFTY 50 sector weights {nf_sum:.1f}% · "
                         f"stocks add up to their sector in {len(sec) - len(g)} of {len(sec)} sectors.",
-                        g.rename("Sector minus its stocks (pp)").reset_index() if len(g) else None))
+                        g.rename("Sector minus its stocks (bps)").reset_index() if len(g) else None))
         un = stk[stk["company"].isna()] if "company" in stk else pd.DataFrame()
         out.append(_chk("PL model names matched to holdings", "flag" if len(un) else "ok",
                         f"{len(un)} model names not matched" if len(un) else f"All {len(stk)} model names matched.",
