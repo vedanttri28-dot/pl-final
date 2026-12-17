@@ -1,0 +1,8 @@
+2013-06 Index Pension Fund: 1 return figures for 2 periods; not stored
+2013-06 Top 300 Pension Fund: 1 return figures for 2 periods; not stored
+2013-06 Money Market Pension Fund: 1 return figures for 2 periods; not stored
+2013-06 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2013-06 Equity Pension Fund: asset-mix actuals add to 100.42, not 100
+2013-06 Equity Pension Fund: Equity & Equity Related Instruments at 100.21% is outside its mandate 80.0-100.0%
+2013-06 RGF150611: launch_date not found in the PDF, stored as null
+2013-06: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

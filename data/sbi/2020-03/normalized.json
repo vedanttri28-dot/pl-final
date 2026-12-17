@@ -1,0 +1,3099 @@
+{
+ "provider": "sbi",
+ "month": "2020-03",
+ "as_of": "2020-03-31",
+ "products": [
+  {
+   "uin": "111L090V02",
+   "product": "UIN 111L090V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money",
+    "Growth",
+    "Balanced",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L072V03",
+   "product": "UIN 111L072V03",
+   "name_readable": false,
+   "funds": [
+    "Equity Elite II",
+    "Bond",
+    "Money",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF019100210EQTELI2FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L073V03",
+   "product": "UIN 111L073V03",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money",
+    "Growth",
+    "Balanced",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L094V02",
+   "product": "UIN 111L094V02",
+   "name_readable": false,
+   "funds": [
+    "Equity Pension II",
+    "Bond",
+    "Market"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF027300513PEEQIT2FND111"
+   ]
+  },
+  {
+   "uin": "111L095V02",
+   "product": "UIN 111L095V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money",
+    "Growth",
+    "Balanced",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L070V02",
+   "product": "UIN 111L070V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Balanced"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111"
+   ]
+  },
+  {
+   "uin": "111L100V03",
+   "product": "UIN 111L100V03",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111"
+   ]
+  },
+  {
+   "uin": "111L107V02",
+   "product": "UIN 111L107V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money",
+    "Growth",
+    "Balanced",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L125V02",
+   "product": "UIN 111L125V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Money",
+    "Growth",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L124V02",
+   "product": "UIN 111L124V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Growth",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L077V03",
+   "product": "UIN 111L077V03",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money",
+    "Balanced",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Corporate"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  }
+ ],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 95.22,
+     "aum_cr": 13011.75
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 4.78,
+     "aum_cr": 652.51
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 18,
+     "debt_funds": 13,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -22.46,
+     "6m": -23.74,
+     "1y": -23.71,
+     "2y": -8.03,
+     "3y": -2.12,
+     "si": 13.75
+    },
+    "benchmark": {
+     "1m": -23.25,
+     "6m": -25.07,
+     "1y": -26.03,
+     "2y": -7.8,
+     "3y": -2.14,
+     "si": 10.11
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 13664.26,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 71.2159,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V02",
+    "111L070V02",
+    "111L100V03",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.09,
+     "aum_cr": 21223.3
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.91,
+     "aum_cr": 1096.62
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.45,
+     "6m": 4.69,
+     "1y": 10.65,
+     "2y": 8.78,
+     "3y": 7.26,
+     "si": 8.79,
+     "4y": 8.19,
+     "5y": 7.95
+    },
+    "benchmark": {
+     "1m": 0.71,
+     "6m": 5.86,
+     "1y": 12.65,
+     "2y": 9.64,
+     "3y": 8.11,
+     "si": 7.45,
+     "4y": 8.85,
+     "5y": 8.73
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 22319.92,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 36.0952,
+   "nav_date": "2020-03-31",
+   "modified_duration": 4.77,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [
+    "111L090V02",
+    "111L072V03",
+    "111L073V03",
+    "111L094V02",
+    "111L095V02",
+    "111L070V02",
+    "111L100V03",
+    "111L107V02",
+    "111L077V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 63.45,
+     "aum_cr": 607.02
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 35.35,
+     "aum_cr": 338.25
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 1.2,
+     "aum_cr": 11.48
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Sandip Bansal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -14.1,
+     "6m": -13.97,
+     "1y": -13.04,
+     "2y": -1.99,
+     "3y": 1.62,
+     "si": 10.07
+    },
+    "benchmark": {
+     "1m": -16.29,
+     "6m": -16.38,
+     "1y": -15.45,
+     "2y": -2.44,
+     "3y": 1.17,
+     "si": 8.45
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 956.75,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 39.6823,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "Long-term capital appreciation through investment primarily in",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V02",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 44.61,
+     "aum_cr": 4101.95
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 52.32,
+     "aum_cr": 4810.93
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.07,
+     "aum_cr": 282.53
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -10.83,
+     "6m": -9.65,
+     "1y": -6.77,
+     "2y": 1.04,
+     "3y": 3.59,
+     "si": 9.47
+    },
+    "benchmark": {
+     "1m": -11.53,
+     "6m": -10.29,
+     "1y": -7.9,
+     "2y": 1.09,
+     "3y": 3.27,
+     "si": 8.53
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 9195.41,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 36.5765,
+   "nav_date": null,
+   "modified_duration": 5.08,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V03",
+    "111L073V03",
+    "111L095V02",
+    "111L070V02",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 89.35,
+     "aum_cr": 790.55
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.21,
+     "aum_cr": 46.1
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.44,
+     "aum_cr": 48.13
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -20.83,
+     "6m": -22.05,
+     "1y": -21.42,
+     "2y": -6.45,
+     "3y": -1.2,
+     "si": 6.09
+    },
+    "benchmark": {
+     "1m": -18.63,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 3.99
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 884.78,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 20.5644,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.8,
+     "aum_cr": 820.1
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.2,
+     "aum_cr": 1.67
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -20.66,
+     "6m": -24.18,
+     "1y": -25.08,
+     "2y": -8.21,
+     "3y": -2.57,
+     "si": 4.93
+    },
+    "benchmark": {
+     "1m": -23.25,
+     "6m": -25.07,
+     "1y": -26.03,
+     "2y": -7.8,
+     "3y": -2.14,
+     "si": 4.91
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 821.77,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 16.3752,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 77.39,
+     "aum_cr": 503.99
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 22.61,
+     "aum_cr": 147.28
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -16.61,
+     "6m": -17.22,
+     "1y": -16.16,
+     "2y": -3.17,
+     "3y": 1.67,
+     "si": 7.91
+    },
+    "benchmark": {
+     "1m": -18.63,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 5.69
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 651.27,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 21.7936,
+   "nav_date": "2020-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V02",
+    "111L107V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -12.57,
+     "6m": -12.45,
+     "1y": -12.19,
+     "2y": -2.81,
+     "3y": 1.21,
+     "si": 6.1
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 17.6203,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation through dynamic asset",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    },
+    {
+     "band": "15 ≥ and < 18",
+     "equity_min": 60,
+     "equity_max": 90
+    }
+   ],
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF020060910DLYPRO1FND111",
+   "fund_name": "Daily Protect Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 2134.17
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.47,
+     "6m": 2.55,
+     "1y": 5.96,
+     "2y": 6.41,
+     "3y": 6.53,
+     "si": 6.92
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2134.17,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 18.9737,
+   "nav_date": "2020-03-31",
+   "modified_duration": 0.35,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 80.06,
+     "aum_cr": 5.85
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.14,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 19.8,
+     "aum_cr": 1.45
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -17.19,
+     "6m": -18.09,
+     "1y": -16.71,
+     "2y": -2.8,
+     "3y": 1.9,
+     "si": 9.2
+    },
+    "benchmark": {
+     "1m": -18.63,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 4.04
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 7.31,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 29.0121,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "For long-term capital appreciation through higher exposure in",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite Fund II",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 73.33,
+     "aum_cr": 2633.73
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.21,
+     "aum_cr": 79.41
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 24.46,
+     "aum_cr": 878.65
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -17.68,
+     "6m": -18.31,
+     "1y": -17.54,
+     "2y": -4.66,
+     "3y": 0.32,
+     "si": 7.48
+    },
+    "benchmark": {
+     "1m": -18.63,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 6.58
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 3591.79,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 20.7973,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF014080309FLEXPR1FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.37
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.18,
+     "6m": 1.45,
+     "1y": 3.45,
+     "2y": 4.44,
+     "3y": 4.81,
+     "si": 10.92
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.37,
+   "launch_date": "2009-03-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 31.5043,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF014080110FLEXPR2FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.11
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 18,
+     "debt_funds": 13,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.23,
+     "6m": 2.52,
+     "1y": 5.02,
+     "2y": 5.55,
+     "3y": 6.17,
+     "si": 8.72
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.11,
+   "launch_date": "2010-01-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 23.521,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 93.55,
+     "aum_cr": 350.75
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.76,
+     "aum_cr": 2.84
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 5.69,
+     "aum_cr": 21.32
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 17,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopal Nawandhar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -22.52,
+     "6m": -24.36,
+     "1y": -25.58,
+     "2y": -8.82,
+     "3y": -2.48,
+     "si": 7.2
+    },
+    "benchmark": {
+     "1m": -23.25,
+     "6m": -25.07,
+     "1y": -26.03,
+     "2y": -7.8,
+     "3y": -2.14,
+     "si": 5.24
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 374.91,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 25.0638,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 91.96,
+     "aum_cr": 367.8
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 8.04,
+     "aum_cr": 32.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.13,
+     "6m": 5.06,
+     "1y": 11.62,
+     "2y": 9.76,
+     "3y": 8.22,
+     "si": 9.24,
+     "4y": 8.94,
+     "5y": 8.61
+    },
+    "benchmark": {
+     "1m": 0.71,
+     "6m": 5.86,
+     "1y": 12.65,
+     "2y": 9.64,
+     "3y": 8.11,
+     "si": 7.94,
+     "4y": 8.85,
+     "5y": 8.73
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 399.96,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 32.1504,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 64.6,
+     "aum_cr": 98.9
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 33.48,
+     "aum_cr": 51.24
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 1.92,
+     "aum_cr": 2.94
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Sandip Bansal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -14.16,
+     "6m": -14.0,
+     "1y": -13.13,
+     "2y": -2.03,
+     "3y": 1.71,
+     "si": 8.7
+    },
+    "benchmark": {
+     "1m": -16.29,
+     "6m": -16.38,
+     "1y": -15.45,
+     "2y": -2.44,
+     "3y": 1.17,
+     "si": 5.08
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 29.8982,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide long-term capital appreciation through investments",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 49.04,
+     "aum_cr": 40.75
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 44.64,
+     "aum_cr": 37.08
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 6.32,
+     "aum_cr": 5.25
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -9.87,
+     "6m": -8.32,
+     "1y": -4.89,
+     "2y": 2.82,
+     "3y": 4.88,
+     "si": 10.13
+    },
+    "benchmark": {
+     "1m": -11.53,
+     "6m": -10.29,
+     "1y": -7.9,
+     "2y": 1.09,
+     "3y": 3.27,
+     "si": 7.03
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 83.08,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 35.4642,
+   "nav_date": "2020-03-31",
+   "modified_duration": 4.58,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.99,
+     "aum_cr": 94.18
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.13,
+     "aum_cr": 4.75
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 13.88,
+     "aum_cr": 15.95
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -18.29,
+     "6m": -18.67,
+     "1y": -18.21,
+     "2y": -4.14,
+     "3y": 0.66,
+     "si": 6.59
+    },
+    "benchmark": {
+     "1m": 63.0,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 3.99
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 114.88,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 21.7855,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 97.12,
+     "aum_cr": 24.54
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 2.88,
+     "aum_cr": 0.73
+    }
+   ],
+   "managers": [
+    {
+     "name": "Deveshkumar Dokwal",
+     "equity_funds": 7,
+     "debt_funds": 0,
+     "balanced_funds": 6,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -20.54,
+     "6m": -24.11,
+     "1y": -24.86,
+     "2y": -8.02,
+     "3y": -2.42,
+     "si": 5.4
+    },
+    "benchmark": {
+     "1m": -23.25,
+     "6m": -25.07,
+     "1y": -26.03,
+     "2y": -7.8,
+     "3y": -2.14,
+     "si": 4.9
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 25.27,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 17.1143,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 74.82,
+     "aum_cr": 127.52
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 25.18,
+     "aum_cr": 42.91
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -16.15,
+     "6m": -17.01,
+     "1y": -15.76,
+     "2y": -2.77,
+     "3y": 1.83,
+     "si": 7.61
+    },
+    "benchmark": {
+     "1m": -18.63,
+     "6m": -19.76,
+     "1y": -19.97,
+     "2y": -4.66,
+     "3y": -0.12,
+     "si": 5.69
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 170.43,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 21.1404,
+   "nav_date": "2020-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF020040311DLYPRO2FND111",
+   "fund_name": "Daily Protect Fund II",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 1218.18
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.82,
+     "6m": 3.07,
+     "1y": 6.38,
+     "2y": 6.82,
+     "3y": 6.82,
+     "si": 8.38
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1218.18,
+   "launch_date": "2011-03-04",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 20.773,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF023090311RETGRT1FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 70.77,
+     "aum_cr": 114.5
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 29.23,
+     "aum_cr": 47.29
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.86,
+     "6m": 3.98,
+     "1y": 8.25,
+     "2y": 7.94,
+     "3y": 7.3,
+     "si": 7.95
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 161.79,
+   "launch_date": "2011-03-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 20.0163,
+   "nav_date": "2020-03-31",
+   "modified_duration": 1.0,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF023210611RETGRT2FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.74,
+     "aum_cr": 69.78
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 18.26,
+     "aum_cr": 15.59
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.71,
+     "6m": 3.91,
+     "1y": 8.15,
+     "2y": 7.68,
+     "3y": 6.95,
+     "si": 8.03
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 85.37,
+   "launch_date": "2011-06-21",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 19.719,
+   "nav_date": "2020-03-31",
+   "modified_duration": 1.17,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF020010911DLYPRO3FND111",
+   "fund_name": "Daily Protect Fund III",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 1.91,
+     "aum_cr": 98.26
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 98.09,
+     "aum_cr": 5048.41
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.2,
+     "6m": 2.52,
+     "1y": 5.5,
+     "2y": 6.58,
+     "3y": 6.77,
+     "si": 10.17
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 5146.67,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 22.9757,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.87,
+     "aum_cr": 2.03
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.13,
+     "aum_cr": 232.1
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.42,
+     "6m": 2.86,
+     "1y": 6.28,
+     "2y": 6.6,
+     "3y": 6.48,
+     "si": 7.18
+    },
+    "benchmark": {
+     "1m": 0.8,
+     "6m": 3.12,
+     "1y": 6.69,
+     "2y": 6.92,
+     "3y": 6.89,
+     "si": 7.36
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 234.13,
+   "launch_date": "2006-02-01",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 26.6996,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 1.19,
+     "aum_cr": 0.4
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 98.81,
+     "aum_cr": 33.3
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.42,
+     "6m": 2.81,
+     "1y": 6.23,
+     "2y": 6.58,
+     "3y": 6.48,
+     "si": 7.81
+    },
+    "benchmark": {
+     "1m": 0.8,
+     "6m": 3.12,
+     "1y": 6.69,
+     "2y": 6.92,
+     "3y": 6.89,
+     "si": 7.47
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 33.7,
+   "launch_date": "2008-03-20",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 24.7228,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "Guaranteed Pension Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 11.32
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.13,
+     "6m": 5.1,
+     "1y": 9.99,
+     "2y": 9.03,
+     "3y": 7.22,
+     "si": 7.56
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 11.32,
+   "launch_date": "2011-02-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 19.4817,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "To m aximise the investment return subject to a guaranteed^ return",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 97.72,
+     "aum_cr": 4403.66
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.28,
+     "aum_cr": 102.62
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 6,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.77,
+     "6m": 3.56,
+     "1y": 7.45,
+     "2y": 7.4,
+     "3y": 6.44,
+     "si": 7.02
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-04-11",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 92.84,
+     "aum_cr": 1124.76
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.01,
+     "aum_cr": 0.06
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 7.15,
+     "aum_cr": 86.62
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 17,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -21.99,
+     "6m": -23.58,
+     "1y": -24.31,
+     "2y": -7.85,
+     "3y": -1.69,
+     "si": 6.53
+    },
+    "benchmark": {
+     "1m": -23.25,
+     "6m": -25.07,
+     "1y": -26.03,
+     "2y": -7.8,
+     "3y": -2.14,
+     "si": 5.47
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1211.44,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 14.8309,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L094V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 32
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.8,
+     "aum_cr": 6501.18
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.2,
+     "aum_cr": 284.98
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.7,
+     "6m": 4.14,
+     "1y": 8.74,
+     "2y": 7.69,
+     "3y": 6.44,
+     "si": 8.84,
+     "4y": 7.61,
+     "5y": 7.56
+    },
+    "benchmark": {
+     "1m": 0.71,
+     "6m": 5.86,
+     "1y": 12.65,
+     "2y": 9.64,
+     "3y": 8.11,
+     "si": 9.66,
+     "4y": 8.85,
+     "5y": 8.73
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 6786.16,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 16.9465,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide relatively safe and less",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 33
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 1.45,
+     "aum_cr": 5.12
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 98.55,
+     "aum_cr": 348.74
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.4,
+     "6m": 2.68,
+     "1y": 5.87,
+     "2y": 6.26,
+     "3y": 6.16,
+     "si": 7.08
+    },
+    "benchmark": {
+     "1m": 0.8,
+     "6m": 3.12,
+     "1y": 6.69,
+     "2y": 6.92,
+     "3y": 6.89,
+     "si": 7.55
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 353.86,
+   "launch_date": "2014-01-10",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 15.308,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to park the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 34
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinued Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 67.36,
+     "aum_cr": 416.86
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 32.64,
+     "aum_cr": 201.96
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 6,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.84,
+     "6m": 3.88,
+     "1y": 8.43,
+     "2y": 7.95,
+     "3y": 6.21,
+     "si": 8.09
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2014-08-22",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 35
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 85.03,
+     "aum_cr": 156.82
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 14.97,
+     "aum_cr": 27.61
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -15.79,
+     "6m": -17.1,
+     "1y": -18.25,
+     "2y": -8.68,
+     "3y": -3.72,
+     "si": 0.63
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L072V03",
+    "111L073V03",
+    "111L095V02",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 36
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "Midcap Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 89.79,
+     "aum_cr": 1583.88
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 10.21,
+     "aum_cr": 180.11
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -23.74,
+     "6m": -18.94,
+     "1y": -20.74,
+     "2y": -9.28,
+     "3y": -2.04,
+     "si": 4.15
+    },
+    "benchmark": {
+     "1m": -30.28,
+     "6m": -26.97,
+     "1y": -35.9,
+     "2y": -21.01,
+     "3y": -12.04,
+     "si": -3.64
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 11.6607,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V03",
+    "111L095V02",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 37
+   }
+  },
+  {
+   "sfin": "ULIF032290618BONDOPTFND111",
+   "fund_name": "Bond Optimiser Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 14.3,
+     "aum_cr": 4.3
+    },
+    {
+     "asset": "Debt",
+     "min": 75.0,
+     "max": 100.0,
+     "actual": 79.33,
+     "aum_cr": 23.84
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 6.37,
+     "aum_cr": 1.91
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 2,
+     "debt_funds": 7,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -3.74,
+     "6m": -0.22,
+     "1y": 19.33,
+     "2y": null,
+     "3y": null,
+     "si": 26.55
+    },
+    "benchmark": {
+     "1m": -4.24,
+     "6m": -0.76,
+     "1y": 4.15,
+     "2y": null,
+     "3y": null,
+     "si": 6.08
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 30.05,
+   "launch_date": "2019-01-31",
+   "benchmark": "NIFTY 50 20% CompBEX 80%",
+   "risk_profile": "Low To Medium",
+   "nav": 13.1626,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn returns higher than pure fixed",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V03",
+    "111L073V03",
+    "111L095V02",
+    "111L107V02",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 38
+   }
+  },
+  {
+   "sfin": "ULIF033290618CORBONDFND111",
+   "fund_name": "Corporate Bond Fund",
+   "as_of": "2020-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 70.0,
+     "max": 100.0,
+     "actual": 90.87,
+     "aum_cr": 20.86
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 30.0,
+     "actual": 9.13,
+     "aum_cr": 2.1
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.51,
+     "6m": 5.34,
+     "1y": 13.81,
+     "2y": null,
+     "3y": null,
+     "si": 13.39
+    },
+    "benchmark": {
+     "1m": 0.65,
+     "6m": 5.81,
+     "1y": 12.09,
+     "2y": null,
+     "3y": null,
+     "si": 12.87
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 22.96,
+   "launch_date": "2019-02-01",
+   "benchmark": "Crisil Medium term Gilt Index 20% Crisil Medium term AAA index 80%",
+   "risk_profile": "Low To Medium",
+   "nav": 11.5752,
+   "nav_date": "2020-03-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn steady income for policy",
+   "provider": "sbi",
+   "month": "2020-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+    "page": 39
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/539609/Final%2BSBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2020.pdf/9c22b415-ee85-d3dd-d7ba-6b6e928e3b26?version=1.1&t=1765090703693&download=true",
+  "sha256": "4ca67ca099367080a58b76c8d5c87abbd96f5a23bb806e400d5bbc5bfc9dd686",
+  "file": "2020-03\\raw\\ulip_newsletter.pdf"
+ }
+}

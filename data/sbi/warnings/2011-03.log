@@ -1,0 +1,20 @@
+2011-03 P/E Managed Fund: fund return fytd is NA in the PDF, stored as null
+2011-03 Daily Protect Fund: fund return fytd is NA in the PDF, stored as null
+2011-03 Daily Protect Fund: asset-mix actuals add to 97.30, not 100
+2011-03 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2011-03 Money Market Fund: benchmark return 2y is NA in the PDF, stored as null
+2011-03 Money Market Fund: benchmark return 3y is NA in the PDF, stored as null
+2011-03 Money Market Fund: benchmark return 4y is NA in the PDF, stored as null
+2011-03 Money Market Fund: benchmark return 5y is NA in the PDF, stored as null
+2011-03 Money Market Fund: benchmark return si is NA in the PDF, stored as null
+2011-03 Money Market Pension Fund: benchmark return 2y is NA in the PDF, stored as null
+2011-03 Money Market Pension Fund: benchmark return 3y is NA in the PDF, stored as null
+2011-03 Money Market Pension Fund: benchmark return si is NA in the PDF, stored as null
+2011-03 Guaranteed Pension Fund (GPF070211): fund return fytd is NA in the PDF, stored as null
+2011-03 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2011-03 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2011-03 Return Guarantee Fund (RGF): launch_date not found in the PDF, stored as null
+2011-03 Return Guarantee Fund (RGF): fund return fytd is NA in the PDF, stored as null
+2011-03 Return Guarantee Fund (RGF): fund return 1y is NA in the PDF, stored as null
+2011-03 Return Guarantee Fund (RGF): fund return si is NA in the PDF, stored as null
+2011-03: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

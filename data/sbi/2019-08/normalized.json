@@ -1,0 +1,3094 @@
+{
+ "provider": "sbi",
+ "month": "2019-08",
+ "as_of": "2019-08-31",
+ "products": [
+  {
+   "uin": "111L090V01",
+   "product": "UIN 111L090V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L072V02",
+   "product": "Smart Elite",
+   "name_readable": true,
+   "funds": [
+    "Equity Elite II",
+    "Bond",
+    "Money Market",
+    "Balanced"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF019100210EQTELI2FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L073V02",
+   "product": "UIN 111L073V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L094V01",
+   "product": "UIN 111L094V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond Pension II",
+    "Money Market Pension II"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF028300513PENBON2FND111",
+    "ULIF029300513PEMNYM2FND111"
+   ]
+  },
+  {
+   "uin": "111L095V01",
+   "product": "UIN 111L095V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L070V02",
+   "product": "UIN 111L070V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Balanced"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111"
+   ]
+  },
+  {
+   "uin": "111L100V02",
+   "product": "UIN 111L100V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L107V01",
+   "product": "UIN 111L107V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111"
+   ]
+  },
+  {
+   "uin": "111L125V01",
+   "product": "UIN 111L125V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L124V01",
+   "product": "UIN 111L124V01",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L077V02",
+   "product": "UIN 111L077V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111"
+   ]
+  }
+ ],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 93.26,
+     "aum_cr": 13022.35
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 6.74,
+     "aum_cr": 941.39
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 18,
+     "debt_funds": 13,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.28,
+     "6m": 2.89,
+     "1y": -5.54,
+     "2y": 3.49,
+     "3y": 7.14,
+     "si": 16.1
+    },
+    "benchmark": {
+     "1m": -0.85,
+     "6m": 2.14,
+     "1y": -5.63,
+     "2y": 5.43,
+     "3y": 7.85,
+     "si": 12.43
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 13963.74,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 89.0752,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L094V01",
+    "111L095V01",
+    "111L070V02",
+    "111L100V02",
+    "111L107V01",
+    "111L125V01",
+    "111L124V01",
+    "111L077V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.16,
+     "aum_cr": 18091.29
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.84,
+     "aum_cr": 920.4
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.35,
+     "6m": 7.87,
+     "1y": 13.4,
+     "2y": 6.59,
+     "3y": 7.17,
+     "si": 8.83,
+     "4y": 8.3,
+     "5y": 9.17
+    },
+    "benchmark": {
+     "1m": 0.5,
+     "6m": 8.26,
+     "1y": 13.31,
+     "2y": 6.93,
+     "3y": 7.72,
+     "si": 7.34,
+     "4y": 8.71,
+     "5y": 9.37
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 19011.69,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 34.5476,
+   "nav_date": "2019-08-31",
+   "modified_duration": 4.73,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L095V01",
+    "111L070V02",
+    "111L100V02",
+    "111L107V01",
+    "111L077V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 60.85,
+     "aum_cr": 576.04
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 34.48,
+     "aum_cr": 326.37
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.67,
+     "aum_cr": 44.18
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Sandip Bansal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.02,
+     "6m": 4.29,
+     "1y": 0.16,
+     "2y": 5.12,
+     "3y": 7.9,
+     "si": 11.57
+    },
+    "benchmark": {
+     "1m": -0.43,
+     "6m": 4.04,
+     "1y": -0.1,
+     "2y": 6.04,
+     "3y": 7.98,
+     "si": 10.02
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 946.59,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 45.175,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "Long-term capital appreciation through investment primarily in",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01",
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 46.69,
+     "aum_cr": 3569.47
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 50.04,
+     "aum_cr": 3825.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.27,
+     "aum_cr": 249.92
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.31,
+     "6m": 5.6,
+     "1y": 3.65,
+     "2y": 6.13,
+     "3y": 8.17,
+     "si": 10.54
+    },
+    "benchmark": {
+     "1m": -0.15,
+     "6m": 5.27,
+     "1y": 3.66,
+     "2y": 6.38,
+     "3y": 7.98,
+     "si": 9.61
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 7644.39,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 39.6448,
+   "nav_date": "2019-08-31",
+   "modified_duration": 5.13,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L095V01",
+    "111L070V02",
+    "111L107V01",
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 79.99,
+     "aum_cr": 1005.49
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 9.72,
+     "aum_cr": 122.19
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.29,
+     "aum_cr": 129.29
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.1,
+     "6m": 2.49,
+     "1y": -3.73,
+     "2y": 4.79,
+     "3y": 7.73,
+     "si": 8.32
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 5.89
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1256.97,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 25.323,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01",
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.73,
+     "aum_cr": 1151.4
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.27,
+     "aum_cr": 3.08
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.26,
+     "6m": 0.95,
+     "1y": -7.65,
+     "2y": 4.1,
+     "3y": 6.57,
+     "si": 7.82
+    },
+    "benchmark": {
+     "1m": -0.85,
+     "6m": 2.14,
+     "1y": -5.63,
+     "2y": 5.43,
+     "3y": 7.85,
+     "si": 7.96
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1154.48,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 20.6855,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 72.63,
+     "aum_cr": 548.76
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 27.37,
+     "aum_cr": 206.74
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.6,
+     "6m": 2.55,
+     "1y": -2.93,
+     "2y": 6.23,
+     "3y": 8.66,
+     "si": 10.1
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 8.12
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 755.5,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 25.3118,
+   "nav_date": "2019-08-31",
+   "modified_duration": 0.01,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.17,
+     "6m": 1.94,
+     "1y": -3.58,
+     "2y": 3.55,
+     "3y": 5.89,
+     "si": 7.73
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 19.5262,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation through dynamic asset",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    },
+    {
+     "band": "15 ≥ and < 18",
+     "equity_min": 60,
+     "equity_max": 90
+    }
+   ],
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF020060910DLYPRO1FND111",
+   "fund_name": "Daily Protect Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 2186.08
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.59,
+     "6m": 3.89,
+     "1y": 6.79,
+     "2y": 5.92,
+     "3y": 6.8,
+     "si": 7.03
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2186.08,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 18.4275,
+   "nav_date": "2019-08-31",
+   "modified_duration": 0.88,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 80.11,
+     "aum_cr": 7.66
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.12,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 19.77,
+     "aum_cr": 1.89
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.12,
+     "6m": 4.07,
+     "1y": -2.31,
+     "2y": 6.39,
+     "3y": 9.5,
+     "si": 11.21
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 5.95
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 9.56,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 34.0025,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "For long-term capital appreciation through higher exposure in",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite Fund II",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 74.68,
+     "aum_cr": 2445.23
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.15,
+     "aum_cr": 135.91
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 21.17,
+     "aum_cr": 693.38
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.13,
+     "6m": 2.91,
+     "1y": -4.0,
+     "2y": 5.12,
+     "3y": 7.73,
+     "si": 9.86
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 9.11
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 3274.52,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 24.5778,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF014080309FLEXPR1FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.44
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.3,
+     "6m": 2.75,
+     "1y": 4.63,
+     "2y": 4.69,
+     "3y": 5.5,
+     "si": 11.38
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.44,
+   "launch_date": "2009-03-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 30.9629,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF014080110FLEXPR2FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 7.19,
+     "aum_cr": 151.71
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 92.81,
+     "aum_cr": 1959.49
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 18,
+     "debt_funds": 13,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.4,
+     "6m": 3.11,
+     "1y": 4.33,
+     "2y": 5.27,
+     "3y": 6.35,
+     "si": 8.91
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2111.2,
+   "launch_date": "2010-01-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 22.7971,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 95.21,
+     "aum_cr": 493.94
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.54,
+     "aum_cr": 2.83
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 4.25,
+     "aum_cr": 22.02
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 17,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopal Nawandhar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.28,
+     "6m": 1.8,
+     "1y": -7.43,
+     "2y": 3.39,
+     "3y": 7.59,
+     "si": 9.55
+    },
+    "benchmark": {
+     "1m": -0.85,
+     "6m": 2.14,
+     "1y": -5.63,
+     "2y": 5.43,
+     "3y": 7.85,
+     "si": 7.58
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 518.79,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 31.6691,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 92.12,
+     "aum_cr": 395.7
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.88,
+     "aum_cr": 33.86
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.21,
+     "6m": 8.84,
+     "1y": 14.52,
+     "2y": 7.62,
+     "3y": 7.94,
+     "si": 9.27,
+     "4y": 8.98,
+     "5y": 9.78
+    },
+    "benchmark": {
+     "1m": 0.5,
+     "6m": 8.26,
+     "1y": 13.31,
+     "2y": 6.93,
+     "3y": 7.72,
+     "si": 7.83,
+     "4y": 8.71,
+     "5y": 9.37
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 429.56,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 30.6422,
+   "nav_date": "2019-08-31",
+   "modified_duration": 5.53,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 62.18,
+     "aum_cr": 120.96
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 33.42,
+     "aum_cr": 65.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.4,
+     "aum_cr": 8.55
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Sandip Bansal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.01,
+     "6m": 4.23,
+     "1y": -1.15,
+     "2y": 5.21,
+     "3y": 8.08,
+     "si": 10.25
+    },
+    "benchmark": {
+     "1m": -0.43,
+     "6m": 4.04,
+     "1y": -0.1,
+     "2y": 6.04,
+     "3y": 7.98,
+     "si": 6.59
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 34.0264,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide long-term capital appreciation through investments",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 45.18,
+     "aum_cr": 44.56
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 47.57,
+     "aum_cr": 46.93
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.25,
+     "aum_cr": 7.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.33,
+     "6m": 5.75,
+     "1y": 3.87,
+     "2y": 6.97,
+     "3y": 9.0,
+     "si": 11.17,
+     "4y": 9.71,
+     "5y": 9.24
+    },
+    "benchmark": {
+     "1m": -0.15,
+     "6m": 5.27,
+     "1y": 3.66,
+     "2y": 6.38,
+     "3y": 7.98,
+     "si": 8.12,
+     "4y": 8.8,
+     "5y": 8.29
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 98.65,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 37.725,
+   "nav_date": "2019-08-31",
+   "modified_duration": 4.46,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 76.48,
+     "aum_cr": 115.6
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.7,
+     "aum_cr": 11.64
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 15.82,
+     "aum_cr": 23.91
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.04,
+     "6m": 2.39,
+     "1y": -3.61,
+     "2y": 5.29,
+     "3y": 8.36,
+     "si": 8.48
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 5.89
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 151.15,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 25.7413,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 97.82,
+     "aum_cr": 35.31
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 2.18,
+     "aum_cr": 0.79
+    }
+   ],
+   "managers": [
+    {
+     "name": "Deveshkumar Dokwal",
+     "equity_funds": 7,
+     "debt_funds": 0,
+     "balanced_funds": 6,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.25,
+     "6m": 1.08,
+     "1y": -7.4,
+     "2y": 4.25,
+     "3y": 6.71,
+     "si": 8.32
+    },
+    "benchmark": {
+     "1m": -0.85,
+     "6m": 2.14,
+     "1y": -5.63,
+     "2y": 5.43,
+     "3y": 7.85,
+     "si": 7.96
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 36.1,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 21.5839,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 74.69,
+     "aum_cr": 165.29
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 25.31,
+     "aum_cr": 56.0
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.62,
+     "6m": 2.85,
+     "1y": -3.3,
+     "2y": 6.33,
+     "3y": 8.71,
+     "si": 9.74
+    },
+    "benchmark": {
+     "1m": -0.56,
+     "6m": 2.5,
+     "1y": -2.98,
+     "2y": 5.93,
+     "3y": 7.83,
+     "si": 8.12
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 221.29,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 24.4574,
+   "nav_date": "2019-08-31",
+   "modified_duration": 0.01,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF020040311DLYPRO2FND111",
+   "fund_name": "Daily Protect Fund II",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 2.03,
+     "aum_cr": 25.07
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 97.97,
+     "aum_cr": 1211.93
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.6,
+     "6m": 4.2,
+     "1y": 6.41,
+     "2y": 5.86,
+     "3y": 6.71,
+     "si": 8.53
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1237.0,
+   "launch_date": "2011-03-04",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 20.0608,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF023090311RETGRT1FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 76.45,
+     "aum_cr": 123.64
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 23.55,
+     "aum_cr": 38.09
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.74,
+     "6m": 4.54,
+     "1y": 9.7,
+     "2y": 6.91,
+     "3y": 7.33,
+     "si": 7.96
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 161.73,
+   "launch_date": "2011-03-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 19.1586,
+   "nav_date": "2019-08-31",
+   "modified_duration": 1.31,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF023210611RETGRT2FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.32,
+     "aum_cr": 70.09
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.68,
+     "aum_cr": 14.03
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.87,
+     "6m": 4.79,
+     "1y": 9.98,
+     "2y": 6.49,
+     "3y": 7.02,
+     "si": 8.08
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 84.12,
+   "launch_date": "2011-06-21",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 18.9085,
+   "nav_date": "2019-08-31",
+   "modified_duration": 1.55,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF020010911DLYPRO3FND111",
+   "fund_name": "Daily Protect Fund III",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 8.56,
+     "aum_cr": 452.24
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 91.44,
+     "aum_cr": 4831.03
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.58,
+     "6m": 4.2,
+     "1y": 5.17,
+     "2y": 5.67,
+     "3y": 7.03,
+     "si": 10.5
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 5283.27,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 22.2477,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.68,
+     "aum_cr": 5.04
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.32,
+     "aum_cr": 182.97
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.53,
+     "6m": 3.37,
+     "1y": 7.05,
+     "2y": 6.6,
+     "3y": 6.8,
+     "si": 7.23
+    },
+    "benchmark": {
+     "1m": 0.59,
+     "6m": 3.56,
+     "1y": 7.49,
+     "2y": 7.08,
+     "3y": 6.97,
+     "si": 7.4
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 188.01,
+   "launch_date": "2006-02-01",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 25.8166,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Money Market",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L095V01",
+    "111L100V02",
+    "111L125V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 6.31,
+     "aum_cr": 1.4
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 93.69,
+     "aum_cr": 20.83
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.52,
+     "6m": 3.51,
+     "1y": 7.1,
+     "2y": 6.6,
+     "3y": 6.82,
+     "si": 7.91
+    },
+    "benchmark": {
+     "1m": 0.59,
+     "6m": 3.56,
+     "1y": 7.49,
+     "2y": 7.08,
+     "3y": 6.97,
+     "si": 7.53
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 22.24,
+   "launch_date": "2008-03-20",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 23.9185,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "Guaranteed Pension Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 11.02
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.62,
+     "6m": 5.88,
+     "1y": 13.11,
+     "2y": 6.34,
+     "3y": 6.72,
+     "si": 7.46
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 11.02,
+   "launch_date": "2011-02-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 18.517,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "To m aximise the investment return subject to a guaranteed^ return",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 96.12,
+     "aum_cr": 3815.63
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.88,
+     "aum_cr": 154.06
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 6,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.55,
+     "6m": 4.31,
+     "1y": 9.89,
+     "2y": 6.35,
+     "3y": 6.51,
+     "si": 7.04
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-04-11",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 93.21,
+     "aum_cr": 1060.32
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.01,
+     "aum_cr": 0.06
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 6.78,
+     "aum_cr": 77.15
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 17,
+     "debt_funds": 12,
+     "balanced_funds": 14,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.23,
+     "6m": 2.31,
+     "1y": -5.83,
+     "2y": 4.23,
+     "3y": 7.69,
+     "si": 11.56
+    },
+    "benchmark": {
+     "1m": -0.85,
+     "6m": 2.14,
+     "1y": -5.63,
+     "2y": 5.43,
+     "3y": 7.85,
+     "si": 10.82
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1137.53,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 18.5397,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 32
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 94.03,
+     "aum_cr": 4545.74
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.97,
+     "aum_cr": 288.68
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.32,
+     "6m": 6.81,
+     "1y": 12.06,
+     "2y": 5.63,
+     "3y": 6.52,
+     "si": 9.06,
+     "4y": 7.94,
+     "5y": 8.87
+    },
+    "benchmark": {
+     "1m": 0.5,
+     "6m": 8.26,
+     "1y": 13.31,
+     "2y": 6.93,
+     "3y": 7.72,
+     "si": 9.6,
+     "4y": 8.71,
+     "5y": 9.37
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 4834.42,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 16.3124,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide relatively safe and less",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [
+    "111L094V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 33
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.05,
+     "aum_cr": 5.15
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.95,
+     "aum_cr": 245.84
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.5,
+     "6m": 3.16,
+     "1y": 6.7,
+     "2y": 6.29,
+     "3y": 6.52,
+     "si": 7.23
+    },
+    "benchmark": {
+     "1m": 0.59,
+     "6m": 3.56,
+     "1y": 7.49,
+     "2y": 7.08,
+     "3y": 6.97,
+     "si": 7.67
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 250.99,
+   "launch_date": "2014-01-10",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 14.8316,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to park the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Money Market",
+   "products": [
+    "111L094V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 34
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinued Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 70.59,
+     "aum_cr": 335.97
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 29.41,
+     "aum_cr": 140.0
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 6,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.58,
+     "6m": 4.96,
+     "1y": 10.67,
+     "2y": 5.25,
+     "3y": 5.5,
+     "si": 8.19
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2014-08-22",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 35
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 83.0,
+     "aum_cr": 141.07
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 17.0,
+     "aum_cr": 28.89
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 23,
+     "debt_funds": 12,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh kumar",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.13,
+     "6m": -0.79,
+     "1y": -11.5,
+     "2y": -1.11,
+     "3y": 2.73,
+     "si": 5.47
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L107V01",
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 36
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "Midcap Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 85.2,
+     "aum_cr": 1407.42
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 14.8,
+     "aum_cr": 244.41
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 21,
+     "debt_funds": 12,
+     "balanced_funds": 13,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.63,
+     "6m": 0.24,
+     "1y": -9.77,
+     "2y": 0.43,
+     "3y": 6.22,
+     "si": 10.42
+    },
+    "benchmark": {
+     "1m": -1.69,
+     "6m": -6.39,
+     "1y": -21.43,
+     "2y": -7.46,
+     "3y": 0.61,
+     "si": 4.82
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 13.7277,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Pure Equity",
+   "products": [
+    "111L107V01",
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 37
+   }
+  },
+  {
+   "sfin": "ULIF032290618BONDOPTFND111",
+   "fund_name": "Bond Optimiser Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt",
+     "min": 75.0,
+     "max": 100.0,
+     "actual": 85.2,
+     "aum_cr": 0.56
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 14.8,
+     "aum_cr": 0.1
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 2,
+     "debt_funds": 7,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.11,
+     "6m": 28.03,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": 29.01
+    },
+    "benchmark": {
+     "1m": 0.24,
+     "6m": 7.08,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": 7.03
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.66,
+   "launch_date": "2019-01-31",
+   "benchmark": "-",
+   "risk_profile": "Low To Medium",
+   "nav": 12.901,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn returns higher than pure fixed",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Hybrid",
+   "products": [
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 38
+   }
+  },
+  {
+   "sfin": "ULIF033290618CORBONDFND111",
+   "fund_name": "Corporate Bond Fund",
+   "as_of": "2019-08-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 70.0,
+     "max": 100.0,
+     "actual": 89.58,
+     "aum_cr": 2.47
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 30.0,
+     "actual": 10.42,
+     "aum_cr": 0.29
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 16,
+     "debt_funds": 12,
+     "balanced_funds": 12,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.55,
+     "6m": 9.83,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": 9.78
+    },
+    "benchmark": {
+     "1m": 1.18,
+     "6m": 7.54,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": 8.44
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2.76,
+   "launch_date": "2019-02-01",
+   "benchmark": "-",
+   "risk_profile": "Low To Medium",
+   "nav": 10.9778,
+   "nav_date": "2019-08-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn steady income for policy holders",
+   "provider": "sbi",
+   "month": "2019-08",
+   "classification": "Debt",
+   "products": [
+    "111L125V01",
+    "111L124V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+    "page": 39
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/540444/SBI%2BLife%2BULIP%2BNews%2BLetter%2BAugust%2B2019.pdf/d6d8137e-fa14-271a-1f39-ae0363b09b20?version=1.1&t=1765091104283&download=true",
+  "sha256": "83c0573d818a76a044e35bc4112e96ee4c1cdd26a61faea454de7285ac7cf2b3",
+  "file": "2019-08\\raw\\ulip_newsletter.pdf"
+ }
+}

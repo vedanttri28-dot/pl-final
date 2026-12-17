@@ -1,0 +1,82 @@
+{
+ "Equity Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Equity Optimiser Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Index Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Top 300 Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Equity Elite Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Equity Elite II Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Equity Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Equity Optimiser Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Index Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Top 300 Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (80%) LiquiFEX (20%)",
+  "note": null
+ },
+ "Equity Pension Fund II": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Pure Fund": {
+  "index": "NIFTY 50",
+  "printed": "NA",
+  "note": "no equity index in the printed benchmark; NIFTY 50 used"
+ },
+ "Midcap Fund": {
+  "index": "Nifty Midcap 100",
+  "printed": "NIFTY Free Float Midcap 100",
+  "note": null
+ },
+ "Bluechip Fund": {
+  "index": "NIFTY 100",
+  "printed": "Nifty 100",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50",
+  "note": null
+ },
+ "Flexicap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500",
+  "note": null
+ }
+}

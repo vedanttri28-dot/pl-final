@@ -1,0 +1,9 @@
+2011-05 Daily Protect Fund: asset-mix actuals add to 173.05, not 100
+2011-05 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2011-05 Money Market Fund: benchmark return 3y is NA in the PDF, stored as null
+2011-05 Money Market Fund: benchmark return 4y is NA in the PDF, stored as null
+2011-05 Money Market Fund: benchmark return 5y is NA in the PDF, stored as null
+2011-05 Money Market Fund: benchmark return si is NA in the PDF, stored as null
+2011-05 Money Market Pension Fund: benchmark return 3y is NA in the PDF, stored as null
+2011-05 Money Market Pension Fund: benchmark return si is NA in the PDF, stored as null
+2011-05: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

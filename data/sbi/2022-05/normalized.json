@@ -1,0 +1,2613 @@
+{
+ "provider": "sbi",
+ "month": "2022-05",
+ "as_of": "2022-05-31",
+ "products": [],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.16,
+     "aum_cr": 35796.8
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.94
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.84,
+     "aum_cr": 302.97
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 14,
+     "debt_funds": 11,
+     "balanced_funds": 10,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -3.38,
+     "6m": -4.3,
+     "1y": 4.93,
+     "2y": 28.9,
+     "3y": 11.29,
+     "si": 15.88,
+     "4y": 10.38,
+     "5y": 10.27
+    },
+    "benchmark": {
+     "1m": -3.03,
+     "6m": -2.35,
+     "1y": 6.43,
+     "2y": 31.57,
+     "3y": 11.63,
+     "si": 12.99,
+     "4y": 11.48,
+     "5y": 11.51
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 36100.71,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 129.8889,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 92.45,
+     "aum_cr": 23186.47
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.55,
+     "aum_cr": 1893.53
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.11,
+     "6m": -1.77,
+     "1y": 0.72,
+     "2y": 2.84,
+     "3y": 5.69,
+     "si": 8.2,
+     "4y": 7.01,
+     "5y": 5.9
+    },
+    "benchmark": {
+     "1m": -1.35,
+     "6m": -2.04,
+     "1y": 0.64,
+     "2y": 3.39,
+     "3y": 6.52,
+     "si": 7.07,
+     "4y": 7.54,
+     "5y": 6.5
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 25080.01,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 39.407,
+   "nav_date": "2022-05-31",
+   "modified_duration": 3.63,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "G rowth Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 68.19,
+     "aum_cr": 1327.49
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 28.51,
+     "aum_cr": 554.99
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.3,
+     "aum_cr": 64.24
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 19,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.33,
+     "6m": -2.98,
+     "1y": 4.7,
+     "2y": 22.28,
+     "3y": 11.36,
+     "si": 11.9,
+     "4y": 10.75,
+     "5y": 10.32
+    },
+    "benchmark": {
+     "1m": -2.49,
+     "6m": -2.04,
+     "1y": 4.96,
+     "2y": 22.78,
+     "3y": 10.66,
+     "si": 10.58,
+     "4y": 10.78,
+     "5y": 10.4
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1946.72,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 64.1798,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "Long-term capital appreciation through investment primarily in",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 48.73,
+     "aum_cr": 9560.42
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 46.43,
+     "aum_cr": 9110.53
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.84,
+     "aum_cr": 949.53
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.03,
+     "6m": -2.06,
+     "1y": 3.58,
+     "2y": 15.83,
+     "3y": 9.35,
+     "si": 10.55
+    },
+    "benchmark": {
+     "1m": -2.15,
+     "6m": -1.94,
+     "1y": 3.85,
+     "2y": 17.07,
+     "3y": 9.74,
+     "si": 9.92
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 19620.48,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 52.3427,
+   "nav_date": "2022-05-31",
+   "modified_duration": 3.66,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.41,
+     "aum_cr": 1339.13
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.94,
+     "aum_cr": 15.44
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.65,
+     "aum_cr": 290.38
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.03,
+     "6m": -2.42,
+     "1y": 8.31,
+     "2y": 27.33,
+     "3y": 10.61,
+     "si": 9.34,
+     "4y": 10.14,
+     "5y": 10.17
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 7.41,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1644.95,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 36.0627,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.06,
+     "aum_cr": 122.45
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.94,
+     "aum_cr": 1.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.75,
+     "6m": -1.04,
+     "1y": 7.52,
+     "2y": 30.82,
+     "3y": 12.61,
+     "si": 9.77
+    },
+    "benchmark": {
+     "1m": -3.03,
+     "6m": -2.35,
+     "1y": 6.43,
+     "2y": 31.57,
+     "3y": 11.63,
+     "si": 9.69
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 123.61,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 31.778,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 78.7,
+     "aum_cr": 909.31
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 21.3,
+     "aum_cr": 246.12
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.15,
+     "6m": -1.92,
+     "1y": 7.49,
+     "2y": 26.52,
+     "3y": 13.48,
+     "si": 11.46,
+     "4y": 12.2,
+     "5y": 12.16
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 9.41,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1155.43,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 38.4269,
+   "nav_date": "2022-05-31",
+   "modified_duration": 0.0,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.12,
+     "6m": -3.26,
+     "1y": 2.52,
+     "2y": 15.12,
+     "3y": 8.45,
+     "si": 8.46
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 25.9277,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation through dynamic asset",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    },
+    {
+     "band": "15 ≥ and < 18",
+     "equity_min": 60,
+     "equity_max": 90
+    }
+   ],
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 79.02,
+     "aum_cr": 9.7
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.09,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 20.89,
+     "aum_cr": 2.56
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 16,
+     "debt_funds": 10,
+     "balanced_funds": 12,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Raghavanj",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.82,
+     "6m": -1.91,
+     "1y": 15.96,
+     "2y": 34.34,
+     "3y": 16.91,
+     "si": 13.0,
+     "4y": 15.28,
+     "5y": 14.72
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 7.47,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 12.27,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 57.204,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "For long-term capital appreciation through higher exposure in",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite Fund II",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 79.73,
+     "aum_cr": 7214.92
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.52,
+     "aum_cr": 952.03
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 9.75,
+     "aum_cr": 882.23
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 5,
+     "debt_funds": 4,
+     "balanced_funds": 6,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.22,
+     "6m": -1.82,
+     "1y": 6.39,
+     "2y": 25.12,
+     "3y": 11.13,
+     "si": 10.78,
+     "4y": 10.2,
+     "5y": 10.42
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 10.19,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 9049.18,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 35.254,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF014080309FLEXPR1FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.06
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 4,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.2,
+     "6m": 0.92,
+     "1y": 1.67,
+     "2y": 1.51,
+     "3y": 1.98,
+     "si": 9.32
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.06,
+   "launch_date": "2009-03-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 32.5243,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF014080110FLEXPR2FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.03
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 4,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.25,
+     "6m": 1.21,
+     "1y": 2.27,
+     "2y": 2.12,
+     "3y": 2.81,
+     "si": 7.53
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.03,
+   "launch_date": "2010-01-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 24.5976,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.61,
+     "aum_cr": 483.12
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.01,
+     "aum_cr": 0.04
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.38,
+     "aum_cr": 1.84
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 19,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.77,
+     "6m": -3.22,
+     "1y": 7.29,
+     "2y": 31.86,
+     "3y": 12.34,
+     "si": 10.74,
+     "4y": 11.19,
+     "5y": 11.17
+    },
+    "benchmark": {
+     "1m": -3.03,
+     "6m": -2.35,
+     "1y": 6.43,
+     "2y": 31.57,
+     "3y": 11.63,
+     "si": 9.04,
+     "4y": 11.48,
+     "5y": 11.51
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 485.0,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 48.0255,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 87.5,
+     "aum_cr": 317.5
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 12.5,
+     "aum_cr": 45.36
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.37,
+     "6m": -1.66,
+     "1y": 0.09,
+     "2y": 2.93,
+     "3y": 6.0,
+     "si": 8.5,
+     "4y": 7.37,
+     "5y": 6.42
+    },
+    "benchmark": {
+     "1m": -1.35,
+     "6m": -2.04,
+     "1y": 0.64,
+     "2y": 3.39,
+     "3y": 6.52,
+     "si": 7.44,
+     "4y": 7.54,
+     "5y": 6.5
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 362.86,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 35.0871,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 70.11,
+     "aum_cr": 130.16
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 27.62,
+     "aum_cr": 51.29
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.27,
+     "aum_cr": 4.22
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 19,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.45,
+     "6m": -3.25,
+     "1y": 4.69,
+     "2y": 22.98,
+     "3y": 11.78,
+     "si": 10.93
+    },
+    "benchmark": {
+     "1m": -2.49,
+     "6m": -2.04,
+     "1y": 4.96,
+     "2y": 22.78,
+     "3y": 10.66,
+     "si": 7.79
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 48.927,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide long-term capital appreciation through investments",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 50.6,
+     "aum_cr": 42.46
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 44.34,
+     "aum_cr": 37.2
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.06,
+     "aum_cr": 4.25
+    }
+   ],
+   "managers": [
+    {
+     "name": "Divesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Raghavan",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.09,
+     "6m": -3.18,
+     "1y": 4.01,
+     "2y": 15.87,
+     "3y": 10.32,
+     "si": 11.26,
+     "4y": 10.39,
+     "5y": 9.9
+    },
+    "benchmark": {
+     "1m": -2.15,
+     "6m": -1.94,
+     "1y": 3.85,
+     "2y": 17.07,
+     "3y": 9.74,
+     "si": 8.72,
+     "4y": 10.08,
+     "5y": 9.47
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 83.91,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 51.074,
+   "nav_date": "2022-05-31",
+   "modified_duration": 4.36,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.54,
+     "aum_cr": 123.6
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 1.35,
+     "aum_cr": 2.05
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.11,
+     "aum_cr": 25.93
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.82,
+     "6m": -2.23,
+     "1y": 7.65,
+     "2y": 26.96,
+     "3y": 12.27,
+     "si": 9.8,
+     "4y": 11.44,
+     "5y": 11.46
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 7.41,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 151.58,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 38.3044,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.37,
+     "aum_cr": 30.67
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.63,
+     "aum_cr": 0.19
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.75,
+     "6m": -0.97,
+     "1y": 7.92,
+     "2y": 30.76,
+     "3y": 12.61,
+     "si": 10.16
+    },
+    "benchmark": {
+     "1m": -3.03,
+     "6m": -2.35,
+     "1y": 6.43,
+     "2y": 31.57,
+     "3y": 11.63,
+     "si": 9.7
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 30.86,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 33.1199,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "To p 300 Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 80.69,
+     "aum_cr": 147.93
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 19.31,
+     "aum_cr": 35.39
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.25,
+     "6m": -2.0,
+     "1y": 7.75,
+     "2y": 26.87,
+     "3y": 13.76,
+     "si": 11.25,
+     "4y": 12.51,
+     "5y": 12.35
+    },
+    "benchmark": {
+     "1m": -2.33,
+     "6m": -1.35,
+     "1y": 6.11,
+     "2y": 25.76,
+     "3y": 10.62,
+     "si": 9.41,
+     "4y": 10.6,
+     "5y": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 183.32,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 37.4204,
+   "nav_date": "2022-05-31",
+   "modified_duration": 0.0,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF020040311DLYPRO2FND111",
+   "fund_name": "Daily Protect Fund II",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.04
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.25,
+     "6m": 1.29,
+     "1y": 2.35,
+     "2y": 2.39,
+     "3y": 3.72,
+     "si": 7.27
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.04,
+   "launch_date": "2011-03-04",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 22.0316,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF020010911DLYPRO3FND111",
+   "fund_name": "Daily Protect Fund III",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 0.1
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 5,
+     "debt_funds": 4,
+     "balanced_funds": 6,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.25,
+     "6m": 1.22,
+     "1y": 4.29,
+     "2y": 4.01,
+     "3y": 4.57,
+     "si": 8.97
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 0.1,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 25.186,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 334.62
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.34,
+     "6m": 1.77,
+     "1y": 3.41,
+     "2y": 3.54,
+     "3y": 4.32,
+     "si": 6.69
+    },
+    "benchmark": {
+     "1m": -0.06,
+     "6m": 1.58,
+     "1y": 3.4,
+     "2y": 3.46,
+     "3y": 4.55,
+     "si": 6.87
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 334.62,
+   "launch_date": "2006-02-01",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 28.8312,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 46.87
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.35,
+     "6m": 1.76,
+     "1y": 3.36,
+     "2y": 3.54,
+     "3y": 4.31,
+     "si": 7.16
+    },
+    "benchmark": {
+     "1m": -0.06,
+     "6m": 1.58,
+     "1y": 3.4,
+     "2y": 3.46,
+     "3y": 4.55,
+     "si": 6.89
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 46.87,
+   "launch_date": "2008-03-20",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 26.6996,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "G uaranteed Pension Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 2.47
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 4,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.6,
+     "6m": -0.23,
+     "1y": 1.43,
+     "2y": 2.88,
+     "3y": 5.67,
+     "si": 6.84
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2.47,
+   "launch_date": "2011-02-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 21.1501,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "To m aximise the investment return subject to a guaranteed^ return",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 93.09,
+     "aum_cr": 6392.02
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 6.91,
+     "aum_cr": 474.82
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.42,
+     "6m": 0.31,
+     "1y": 2.15,
+     "2y": 3.24,
+     "3y": 4.77,
+     "si": 6.38
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-04-11",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Other",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 96.71,
+     "aum_cr": 4849.51
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.19
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 3.29,
+     "aum_cr": 165.24
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 19,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vaibhav Goyal",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -2.89,
+     "6m": -3.01,
+     "1y": 6.84,
+     "2y": 30.72,
+     "3y": 12.06,
+     "si": 12.97,
+     "4y": 11.4,
+     "5y": 11.19
+    },
+    "benchmark": {
+     "1m": -3.03,
+     "6m": -2.35,
+     "1y": 6.43,
+     "2y": 31.57,
+     "3y": 11.63,
+     "si": 12.5,
+     "4y": 11.48,
+     "5y": 11.51
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 5014.94,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 27.8423,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 93.01,
+     "aum_cr": 15880.72
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 6.99,
+     "aum_cr": 1193.55
+    }
+   ],
+   "managers": [
+    {
+     "name": "Saurabh Passi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.1,
+     "6m": -2.0,
+     "1y": 0.27,
+     "2y": 2.63,
+     "3y": 4.98,
+     "si": 7.53,
+     "4y": 6.31,
+     "5y": 5.29
+    },
+    "benchmark": {
+     "1m": -1.35,
+     "6m": -2.04,
+     "1y": 0.64,
+     "2y": 3.39,
+     "3y": 6.52,
+     "si": 8.3,
+     "4y": 7.54,
+     "5y": 6.5
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 17074.27,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 18.4009,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide relatively safe and less",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 921.11
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.31,
+     "6m": 1.64,
+     "1y": 3.16,
+     "2y": 3.3,
+     "3y": 4.04,
+     "si": 6.11
+    },
+    "benchmark": {
+     "1m": -0.06,
+     "6m": 1.58,
+     "1y": 3.4,
+     "2y": 3.46,
+     "3y": 4.55,
+     "si": 6.56
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 921.11,
+   "launch_date": "2014-01-10",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 16.4492,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to park the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinued Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.55,
+     "aum_cr": 1543.83
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.45,
+     "aum_cr": 326.3
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 13,
+     "debt_funds": 10,
+     "balanced_funds": 10,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.33,
+     "6m": 0.39,
+     "1y": 2.22,
+     "2y": 3.29,
+     "3y": 5.13,
+     "si": 6.91
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2014-08-22",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Other",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 32
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 90.24,
+     "aum_cr": 510.28
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 9.76,
+     "aum_cr": 55.19
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan",
+     "equity_funds": 18,
+     "debt_funds": 10,
+     "balanced_funds": 18,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Devesh D",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -4.06,
+     "6m": -6.25,
+     "1y": 6.94,
+     "2y": 27.15,
+     "3y": 14.29,
+     "si": 11.08
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 33
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "M idcap Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 92.35,
+     "aum_cr": 5930.35
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 7.65,
+     "aum_cr": 490.92
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 5,
+     "debt_funds": 4,
+     "balanced_funds": 6,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -4.71,
+     "6m": -5.26,
+     "1y": 11.28,
+     "2y": 37.43,
+     "3y": 18.35,
+     "si": 16.23
+    },
+    "benchmark": {
+     "1m": -5.33,
+     "6m": -4.59,
+     "1y": 9.75,
+     "2y": 45.99,
+     "3y": 16.35,
+     "si": 13.29
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 24.4588,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 34
+   }
+  },
+  {
+   "sfin": "ULIF032290618BONDOPTFND111",
+   "fund_name": "Bond Optimiser Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 18.4,
+     "aum_cr": 261.85
+    },
+    {
+     "asset": "Debt",
+     "min": 75.0,
+     "max": 100.0,
+     "actual": 76.74,
+     "aum_cr": 1092.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 4.86,
+     "aum_cr": 69.13
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": 3,
+     "debt_funds": 5,
+     "balanced_funds": 4,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.46,
+     "6m": -2.21,
+     "1y": 4.23,
+     "2y": 10.16,
+     "3y": 10.26,
+     "si": 16.54
+    },
+    "benchmark": {
+     "1m": -2.21,
+     "6m": -1.94,
+     "1y": 2.0,
+     "2y": 8.75,
+     "3y": 7.96,
+     "si": 8.85
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1422.98,
+   "launch_date": "2019-01-31",
+   "benchmark": "NIFTY 50 20% CompBEX 80%",
+   "risk_profile": "Low To Medium",
+   "nav": 16.6577,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn returns higher than pure fixed",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 35
+   }
+  },
+  {
+   "sfin": "ULIF033290618CORBONDFND111",
+   "fund_name": "Corporate Bond Fund",
+   "as_of": "2022-05-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 70.0,
+     "max": 100.0,
+     "actual": 94.81,
+     "aum_cr": 555.86
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 30.0,
+     "actual": 5.19,
+     "aum_cr": 30.45
+    }
+   ],
+   "managers": [
+    {
+     "name": "Tarang Hora",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -1.23,
+     "6m": -0.88,
+     "1y": 1.41,
+     "2y": 4.42,
+     "3y": 6.51,
+     "si": 8.07
+    },
+    "benchmark": {
+     "1m": -1.28,
+     "6m": -1.57,
+     "1y": 0.79,
+     "2y": 4.42,
+     "3y": 7.21,
+     "si": 7.95
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 586.31,
+   "launch_date": "2019-02-01",
+   "benchmark": "Crisil Medium term Gilt Index 20% Crisil Medium term AAA index 80%",
+   "risk_profile": "Low To Medium",
+   "nav": 12.9513,
+   "nav_date": "2022-05-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to earn steady income for policy",
+   "provider": "sbi",
+   "month": "2022-05",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+    "page": 36
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/536982/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMay%2B2022.pdf/d56fcb6c-f2af-e0dc-ae23-daa5233ecc72?version=1.1&t=1765087343183&download=true",
+  "sha256": "60d303f448835d6ca2a4aad84f04d001011cd0ba169d42ec16f5a92c25bca2d5",
+  "file": "2022-05\\raw\\ulip_newsletter.pdf"
+ }
+}

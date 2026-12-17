@@ -1,0 +1,7222 @@
+{
+ "provider": "sbi",
+ "month": "2025-03",
+ "as_of": "2025-03-31",
+ "products": [
+  {
+   "uin": "111L090V02",
+   "product": "SBI Life – Smart Power Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L072V04",
+   "product": "SBI Life – Smart Elite",
+   "name_readable": true,
+   "funds": [
+    "Equity Elite II",
+    "Bond",
+    "Money Market",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF019100210EQTELI2FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L144V01",
+   "product": "SBI Life – Smart Scholar Plus",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Bluechip"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF034250824BLUECHPFND111"
+   ]
+  },
+  {
+   "uin": "111L094V03",
+   "product": "SBI Life – Retire Smart",
+   "name_readable": true,
+   "funds": [
+    "Equity Pension II",
+    "Bond Pension II",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF005010206MONYMKTFND111",
+    "ULIF027300513PEEQIT2FND111",
+    "ULIF028300513PENBON2FND111"
+   ]
+  },
+  {
+   "uin": "111L142V01",
+   "product": "SBI Life – Smart Fortune Builder",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond",
+    "Bluechip"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111",
+    "ULIF034250824BLUECHPFND111"
+   ]
+  },
+  {
+   "uin": "111L077V03",
+   "product": "SBI Life – Smart Wealth Assure",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L100V03",
+   "product": "SBI Life – eWealth Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L143V01",
+   "product": "SBI Life – Smart Privilege Plus",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond",
+    "Bluechip"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111",
+    "ULIF034250824BLUECHPFND111"
+   ]
+  },
+  {
+   "uin": "111L125V02",
+   "product": "SBI Life – Smart InsureWealth Plus",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L124V02",
+   "product": "SBI Life – Saral InsureWealth Plus",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L135V02",
+   "product": "SBI Life – Retire Smart Plus",
+   "name_readable": true,
+   "funds": [
+    "Equity Pension",
+    "Equity Optimiser",
+    "Growth Pension",
+    "Bond Pension",
+    "Money Market",
+    "Top 300 Pension",
+    "Balanced Pension"
+   ],
+   "sfins": [
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF006150107PEEQITYFND111",
+    "ULIF007160107PENBONDFND111",
+    "ULIF008150207PEGRWTHFND111",
+    "ULIF009210207PEBALANFND111",
+    "ULIF018180110PETP300FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  }
+ ],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.56,
+     "aum_cr": 74373.15
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.44,
+     "aum_cr": 328.83
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Gopikrishna Shenoy",
+     "equity_funds": 1,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Dharmesh Gandhi",
+     "equity_funds": 1,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 6.5,
+     "6m": -10.43,
+     "1y": 6.78,
+     "2y": 18.76,
+     "3y": 11.5,
+     "si": 15.75,
+     "4y": 13.23,
+     "5y": 22.04
+    },
+    "benchmark": {
+     "1m": 6.3,
+     "6m": -8.88,
+     "1y": 5.34,
+     "2y": 16.4,
+     "3y": 10.43,
+     "si": 13.0,
+     "4y": 12.49,
+     "5y": 22.29
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "ICICI Bank Ltd",
+     "weight": 9.24
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.15
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 6.47
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 5.39
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 4.29
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Trent Ltd.",
+     "weight": 4.25
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 3.59
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "ITC Ltd.",
+     "weight": 3.29
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.99
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.84
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 48.06
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 99.56
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.0
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 3.1
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 3.29
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.72
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.73
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 4.93
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 5.06
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.92
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.47
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 10.62
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 29.18
+    },
+    {
+     "sector": "Others",
+     "weight": 22.98
+    }
+   ],
+   "money_market_pct": 0.44,
+   "grand_total_pct": 100.0,
+   "aum_cr": 74701.99,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 192.8049,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L144V01",
+    "111L142V01",
+    "111L077V03",
+    "111L100V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.53,
+     "aum_cr": 18873.9
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.47,
+     "aum_cr": 882.92
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.96,
+     "6m": 3.34,
+     "1y": 8.32,
+     "2y": 8.22,
+     "3y": 6.5,
+     "si": 8.12,
+     "4y": 5.88,
+     "5y": 6.12
+    },
+    "benchmark": {
+     "1m": 1.62,
+     "6m": 3.88,
+     "1y": 8.79,
+     "2y": 8.53,
+     "3y": 6.93,
+     "si": 7.23,
+     "4y": 6.31,
+     "5y": 6.58
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.34% PNB B & D 14-02-2035 III",
+     "weight": 1.8
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "8.03% Tata Steel B & D 27-02-2028",
+     "weight": 1.54
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 1.48
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.85% LIC Housing Fin B & D 18-08-2032 424 Opt I",
+     "weight": 1.46
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.86% HDFC Bank B & D 02-12-2032 Basel III Tier 2",
+     "weight": 1.38
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.61% LIC Housing Fin B & D 29-08-2034",
+     "weight": 1.31
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.70% BAJAJ FINANCE LIMITED B & D 04-10-2034",
+     "weight": 1.28
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "7.40% NABARD B & D 29-04-2030 25 D-R1",
+     "weight": 1.28
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "7.20% L&T B & D 22-01-2035",
+     "weight": 1.12
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.46% REC Limited B & D 30-06-2028 223 B",
+     "weight": 1.02
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 42.0
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 55.65
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 9.48
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 7.03
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 5.51
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 5.25
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 4.11
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.09% GOICg 05-08-2054",
+     "weight": 3.44
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.54% GOI CG 23-05-2036",
+     "weight": 2.16
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.14% MAHARASHTRA SDL 05-02-2039 SGS",
+     "weight": 1.03
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "8.69% Damodar Valley Corporation B & D 25-03-2028 15",
+     "weight": 0.31
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "6.67% GOI CG 15-12-2035",
+     "weight": 0.29
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 1.27
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 39.88
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Rental And Leasing Activities",
+     "weight": 0.47
+    },
+    {
+     "sector": "Mfg Of Other Non-Metallic Mineral Products",
+     "weight": 0.51
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 0.65
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 0.97
+    },
+    {
+     "sector": "Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 1.48
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 1.63
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.63
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.95
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 7.92
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 36.74
+    },
+    {
+     "sector": "Others",
+     "weight": 45.06
+    }
+   ],
+   "money_market_pct": 4.47,
+   "grand_total_pct": 100.0,
+   "aum_cr": 19756.82,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 48.572,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.06,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Debt",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L144V01",
+    "111L142V01",
+    "111L077V03",
+    "111L100V03",
+    "111L143V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 71.9,
+     "aum_cr": 2070.06
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 27.41,
+     "aum_cr": 789.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.69,
+     "aum_cr": 19.95
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Gopal Nawandhar",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.09,
+     "6m": -7.0,
+     "1y": 8.14,
+     "2y": 15.5,
+     "3y": 10.13,
+     "si": 12.0,
+     "4y": 11.22,
+     "5y": 17.73
+    },
+    "benchmark": {
+     "1m": 4.89,
+     "6m": -5.15,
+     "1y": 6.57,
+     "2y": 14.14,
+     "3y": 9.55,
+     "si": 10.76,
+     "4y": 10.81,
+     "5y": 17.66
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 7.57
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 6.82
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 4.55
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 4.21
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.03
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "ITC Ltd.",
+     "weight": 2.21
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.16
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.11
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "NTPCLimited",
+     "weight": 1.81
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 1.79
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 35.66
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 71.9
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.95% LIC Housing Fin B & D 21-02-2033 430",
+     "weight": 0.9
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.77% HDFC Bank B & D 28-06-2027 AA-008",
+     "weight": 0.87
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.95% LIC Housing Fin B & D 29-01-2028 359",
+     "weight": 0.6
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.05% NTPCLimited B & D 05-05-2026 Sr 60",
+     "weight": 0.53
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.30% IRFC B & D 25-03-2029 134",
+     "weight": 0.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.97% HDFC Bank B & D 17-02-2033 Ab-002",
+     "weight": 0.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "8.70% Bharti Telecom Limited B & D 05-12-2025 XIII",
+     "weight": 0.35
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.40% IRFC B & D 08-01-2029 130",
+     "weight": 0.25
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.24
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.54% REC Limited B & D 30-12-2026 142",
+     "weight": 0.17
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 0.15
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 4.78
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 15.36
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 1.32
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "6.83% Karnataka SDL 08-12-2031",
+     "weight": 0.86
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.23% Goi Cg 15-04-2039",
+     "weight": 0.76
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 0.68
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.80% Tamil Nadu SDL 27-07-2032",
+     "weight": 0.55
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 0.51
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.50% GOI CG 10-08-2034",
+     "weight": 0.48
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 0.37
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "6.92% GOI CG 18-11-2039",
+     "weight": 0.35
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 1.37
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 22.62
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.21
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.25
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.71
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 2.98
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.31
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.65
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.31
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 4.83
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 8.79
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 24.57
+    },
+    {
+     "sector": "Others",
+     "weight": 40.4
+    }
+   ],
+   "money_market_pct": 0.69,
+   "grand_total_pct": 100.0,
+   "aum_cr": 2879.02,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 89.7598,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.96,
+   "objective": "Long-term capital appreciation through investment primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L144V01",
+    "111L142V01",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 50.52,
+     "aum_cr": 11421.02
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 47.54,
+     "aum_cr": 10746.16
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 1.94,
+     "aum_cr": 439.43
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.11,
+     "6m": -3.44,
+     "1y": 6.91,
+     "2y": 12.56,
+     "3y": 8.73,
+     "si": 10.58,
+     "4y": 9.36,
+     "5y": 13.81
+    },
+    "benchmark": {
+     "1m": 3.95,
+     "6m": -2.62,
+     "1y": 7.3,
+     "2y": 12.59,
+     "3y": 8.88,
+     "si": 10.05,
+     "4y": 9.6,
+     "5y": 14.53
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 4.97
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 4.49
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 3.16
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 2.99
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 2.53
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.0
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ITC Ltd.",
+     "weight": 1.71
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 1.53
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 1.27
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Axis Bank Ltd.",
+     "weight": 1.26
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 24.6
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 50.52
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "1 7.65% National Bank For Financing Infrastructure & Development B & D 22-12-20318.1 7.87% Bajaj Finance Limited B & D 08-02-2034 288 Trn-10 Opt I",
+     "weight": 1.1
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.40% NABARD B & D 29-04-2030 25 D-R1",
+     "weight": 0.98
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.65% TATA STEEL B & D 21-02-2030",
+     "weight": 0.96
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.70% Bharti Telecom Limited B & D 05-12-2025 XIII",
+     "weight": 0.93
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.9
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.26% NTPC LIMITED B & D 20-03-2040 82-2040",
+     "weight": 0.9
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.03% Tata Steel B & D 27-02-2028",
+     "weight": 0.72
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "8.78% MUTHOOT FINANCE LIMITED B & D 04-10-2029 38-A OPT I",
+     "weight": 0.67
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.66% LIC HOUSING FIN B & D 11-12-2029 451",
+     "weight": 0.67
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 21.71
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 30.69
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 3.58
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 2.33
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.54% GOI CG 23-05-2036",
+     "weight": 2.03
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 1.85
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 1.36
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 1.26
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 1.15
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.37% GOI CG 23-01-2054 SGRB",
+     "weight": 0.54
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 0.52
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.40% GOICg 09-09-2035",
+     "weight": 0.35
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 1.88
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 16.85
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.34
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 2.53
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 2.54
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 2.81
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 3.7
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.87
+    },
+    {
+     "sector": "N6A%BFID2023-2 Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.95
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 4.97
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 5.55
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 33.56
+    },
+    {
+     "sector": "Others",
+     "weight": 34.18
+    }
+   ],
+   "money_market_pct": 1.94,
+   "grand_total_pct": 100.0,
+   "aum_cr": 22606.61,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 69.84,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.18,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintaina suitable balance between return and safety.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L144V01",
+    "111L142V01",
+    "111L077V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.47,
+     "aum_cr": 2060.99
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.93,
+     "aum_cr": 121.76
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 11.6,
+     "aum_cr": 286.52
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.82,
+     "6m": -6.97,
+     "1y": 7.85,
+     "2y": 16.7,
+     "3y": 11.11,
+     "si": 9.99,
+     "4y": 12.61,
+     "5y": 20.15
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 8.15,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.02
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 7.33
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 6.06
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 4.05
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.Partly Paid 1.25",
+     "weight": 2.87
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.6
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.59
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.02
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "ITC Ltd.",
+     "weight": 2.0
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 1.93
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 43.01
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 83.47
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "Sundaram Liquid Fund",
+     "weight": 2.55
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "Kotak Liquid-Plan A - Growth - Direct",
+     "weight": 2.18
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 4.73
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "8.20% GOI CG 24-09-2025",
+     "weight": 0.2
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.2
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 2.42
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 2.46
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.74
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.19
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.69
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.38
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.0
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.43
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 7.71
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 27.2
+    },
+    {
+     "sector": "Others",
+     "weight": 34.78
+    }
+   ],
+   "money_market_pct": 11.6,
+   "grand_total_pct": 100.0,
+   "aum_cr": 2469.27,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 51.4948,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide equity exposure targeting higher returns through long term capital gains.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L144V01",
+    "111L142V01",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02",
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.99,
+     "aum_cr": 118.47
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": -0.99,
+     "aum_cr": -1.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.94,
+     "6m": -9.61,
+     "1y": 5.12,
+     "2y": 17.17,
+     "3y": 11.5,
+     "si": 10.51,
+     "4y": 13.31,
+     "5y": 22.88
+    },
+    "benchmark": {
+     "1m": 6.3,
+     "6m": -8.88,
+     "1y": 5.34,
+     "2y": 16.4,
+     "3y": 10.43,
+     "si": 10.32,
+     "4y": 12.49,
+     "5y": 22.29
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.23
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "Reliance Industries Ltd.",
+     "weight": 9.13
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "ICICI Bank Ltd",
+     "weight": 8.67
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 6.51
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 4.92
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 4.33
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 4.24
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "ITC Ltd.",
+     "weight": 4.03
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.91
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.87
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 44.15
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 100.99
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.46
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.57
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 4.03
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 4.3
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 4.33
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 4.92
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.58
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 9.13
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 14.58
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 29.49
+    },
+    {
+     "sector": "Others",
+     "weight": 16.61
+    }
+   ],
+   "money_market_pct": -0.99,
+   "grand_total_pct": 100.0,
+   "aum_cr": 117.31,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 45.884,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies and some large cap companies listed on the Nifty Index leading to higher tracking error.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.47,
+     "aum_cr": 1494.11
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.53,
+     "aum_cr": 317.6
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Gopal Nawandhar",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.48,
+     "6m": -7.56,
+     "1y": 6.97,
+     "2y": 15.3,
+     "3y": 10.26,
+     "si": 11.67,
+     "4y": 11.99,
+     "5y": 19.8
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 9.88,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 8.58
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 8.51
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 6.29
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 4.72
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.34
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "ITC Ltd.",
+     "weight": 2.92
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.67
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.6
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.41
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.3
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 38.14
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 82.47
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Electrical Equipment",
+     "weight": 2.84
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 2.89
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.92
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.37
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.39
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.82
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.93
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.29
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 9.95
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 27.2
+    },
+    {
+     "sector": "Others",
+     "weight": 32.39
+    }
+   ],
+   "money_market_pct": 17.53,
+   "grand_total_pct": 100.0,
+   "aum_cr": 1811.71,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 53.775,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on the National Stock Exchange.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L144V01",
+    "111L142V01",
+    "111L143V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0,
+     "max": 100,
+     "actual": 76.4,
+     "aum_cr": 182.66
+    },
+    {
+     "asset": "Debt & Money Market",
+     "min": 0,
+     "max": 100,
+     "actual": 23.6,
+     "aum_cr": 56.42
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.78,
+     "6m": -2.99,
+     "1y": 8.53,
+     "2y": 16.41,
+     "3y": 11.25,
+     "si": 9.47,
+     "4y": 11.21,
+     "5y": 16.22
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 6.06
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "Reliance Industries Ltd.",
+     "weight": 5.0
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "ICICI Bank Ltd",
+     "weight": 3.58
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Trent Ltd.",
+     "weight": 3.17
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Atul Limited",
+     "weight": 3.03
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Bharti Airtel Ltd.Partly Paid 1.25",
+     "weight": 3.02
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Nippon India ETF Nifty IT",
+     "weight": 2.78
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Jupiter Life Line Hospitals Ltd.",
+     "weight": 2.71
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Infosys Limited",
+     "weight": 2.49
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.19
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 42.34
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 76.4
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.0
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 6.5
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 6.5
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Human Health Activities",
+     "weight": 2.71
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.1
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 3.4
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.46
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 3.81
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.23
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 4.33
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 5.0
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 6.01
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 17.86
+    },
+    {
+     "sector": "Others",
+     "weight": 46.08
+    }
+   ],
+   "money_market_pct": 17.1,
+   "grand_total_pct": 100.0,
+   "aum_cr": 239.09,
+   "launch_date": "2010-09-08",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 37.3578,
+   "nav_date": "2025-03-31",
+   "modified_duration": 1.58,
+   "objective": "To provide long term capital appreciation through dynamic asset allocation with reference to forward Price Earning (P/E) multiple. The allocation to equity and equity related instruments is determined largely by reference to forward Price Earning (P/E) multiple on the NSE, S&PCNX Nifty Index and remaining fund is invested in debt instruments, money market & cash.",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    },
+    {
+     "band": "15 ≥ and < 18",
+     "equity_min": 60,
+     "equity_max": 90
+    },
+    {
+     "band": "18 ≥ and < 21",
+     "equity_min": 40,
+     "equity_max": 80
+    },
+    {
+     "band": "≥ 21",
+     "equity_min": 0,
+     "equity_max": 50
+    }
+   ],
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.68,
+     "aum_cr": 10.98
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.32,
+     "aum_cr": 2.3
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.97,
+     "6m": -7.28,
+     "1y": 6.48,
+     "2y": 16.29,
+     "3y": 11.43,
+     "si": 13.09,
+     "4y": 14.9,
+     "5y": 23.13
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 8.21,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "Nippon India ETF Bank Bees",
+     "weight": 7.78
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "HDFC Bank Ltd.",
+     "weight": 6.54
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 6.15
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "ICICI Bank Ltd",
+     "weight": 5.79
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Infosys Limited",
+     "weight": 4.97
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 4.57
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Kotak Banking ETF",
+     "weight": 4.03
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 3.31
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "ITC Ltd.",
+     "weight": 2.98
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.58
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 33.99
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 82.68
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.0
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 2.71
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.98
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.31
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 3.52
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 4.09
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.44
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 4.57
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.15
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 9.39
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 19.0
+    },
+    {
+     "sector": "Others",
+     "weight": 39.86
+    }
+   ],
+   "money_market_pct": 17.32,
+   "grand_total_pct": 100.0,
+   "aum_cr": 13.28,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 82.1078,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "For long-term capital appreciation through higher exposure in equity and equity related instruments.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite II Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.19,
+     "aum_cr": 9667.85
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 14.96,
+     "aum_cr": 1781.17
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.85,
+     "aum_cr": 458.47
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.23,
+     "6m": -7.68,
+     "1y": 5.37,
+     "2y": 14.65,
+     "3y": 9.93,
+     "si": 11.01,
+     "4y": 11.4,
+     "5y": 18.54
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 10.53,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 7.87
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 7.28
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 5.07
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 4.72
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.93
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 3.18
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ITC Ltd.",
+     "weight": 2.58
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.44
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.04
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 2.02
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 40.07
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 81.19
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.59% REC LIMITED B & D 31-05-2027 232-A",
+     "weight": 1.48
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "8.00% Bajaj Finance Limited B & D 27-02-2026 286 Tranch 12 Opt 1",
+     "weight": 1.47
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.66% L&T B & D 09-11-2025",
+     "weight": 1.26
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.065% Sundaram Fin B & D 22-05-2026 Y 1",
+     "weight": 0.84
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.48% NTPCLimited B & D 21-03-2026",
+     "weight": 0.84
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "8.90% Bharti Telecom Limited B & D 04-12-2025 XVI",
+     "weight": 0.8
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.30% Cholamandalam Investment & Finance Company Limited B & D 29-03-20270",
+     "weight": null
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.51
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "8.10% Bajaj Finance Limited B & D 08-01-2027 288-II",
+     "weight": 0.42
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.90% LIC Housing Fin B & D 23-06-2027 421",
+     "weight": 0.42
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 4.25
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 12.83
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 1.27
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "6.90% GOI Oil BD 04-02-2026",
+     "weight": 0.63
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 0.21
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 0.02
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 2.13
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.48
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.58
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.32
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.65
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.93
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 4.94
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.01
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 5.54
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 9.1
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 31.34
+    },
+    {
+     "sector": "Others",
+     "weight": 28.11
+    }
+   ],
+   "money_market_pct": 3.85,
+   "grand_total_pct": 100.0,
+   "aum_cr": 11907.49,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 48.6725,
+   "nav_date": "2025-03-31",
+   "modified_duration": 1.25,
+   "objective": "To provide high equity exposure targeting higher returns in the long run.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V04"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 96.36,
+     "aum_cr": 7629.49
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.25,
+     "aum_cr": 19.63
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 3.39,
+     "aum_cr": 268.41
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Divesh Kumar",
+     "equity_funds": 2,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.66,
+     "6m": -9.87,
+     "1y": 7.49,
+     "2y": 17.55,
+     "3y": 10.82,
+     "si": 11.21,
+     "4y": 13.14,
+     "5y": 22.55
+    },
+    "benchmark": {
+     "1m": 6.3,
+     "6m": -8.88,
+     "1y": 5.34,
+     "2y": 16.4,
+     "3y": 10.43,
+     "si": 9.66,
+     "4y": 12.49,
+     "5y": 22.29
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.29
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 7.99
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 5.91
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 5.28
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.67
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "ITC Ltd.",
+     "weight": 3.19
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.85
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.66
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Bajaj Finance Limited",
+     "weight": 2.56
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 2.49
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 50.47
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 96.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 0.25,
+     "flag": "sbi_group_mf_or_debt"
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.25
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.8
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.85
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.13
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 3.19
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.03
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 5.23
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.88
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.15
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 11.12
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 27.65
+    },
+    {
+     "sector": "Others",
+     "weight": 27.96
+    }
+   ],
+   "money_market_pct": 3.39,
+   "grand_total_pct": 100.0,
+   "aum_cr": 7917.54,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 69.2861,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [
+    {
+     "kind": "sbi_group_mf_or_debt",
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 0.25,
+     "note": "SBI Group mutual fund or debt: informational"
+    }
+   ],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 96.59,
+     "aum_cr": 488.84
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.41,
+     "aum_cr": 17.27
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.1,
+     "6m": 3.53,
+     "1y": 8.58,
+     "2y": 8.36,
+     "3y": 6.51,
+     "si": 8.39,
+     "4y": 5.84,
+     "5y": 6.17
+    },
+    "benchmark": {
+     "1m": 1.62,
+     "6m": 3.88,
+     "1y": 8.79,
+     "2y": 8.53,
+     "3y": 6.93,
+     "si": 7.56,
+     "4y": 6.31,
+     "5y": 6.58
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "8.05% Tata Capital Housing Finance Limited B & D 18-06-2029 A",
+     "weight": 5.01
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "8.70% Bharti Telecom Limited B & D 05-12-2025 XIII",
+     "weight": 3.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.97% HDFC Bank B & D 17-02-2033 Ab-002",
+     "weight": 3.06
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.75% HDFC Bank B & D 13-06-2033 Us-006",
+     "weight": 2.01
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.05% PFC B & D 09-08-2030 205-A",
+     "weight": 1.96
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.20% NABARD B & D 21-10-2031 LTIF A 1",
+     "weight": 1.0
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "8.65% India Infradebt Limited B & D 21-03-2026 Series Ii",
+     "weight": 1.0
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.25% Sbi Cards And Payment Services Limited B & D 08-08-2034",
+     "weight": 0.2,
+     "flag": "sbi_group_mf_or_debt"
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "8.78% MUTHOOT FINANCE LIMITED B & D 04-10-2029 38-A OPT I",
+     "weight": 0.2
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.2
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 0.06
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 18.05
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 35.99
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 15.64
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 7.81
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 6.65
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 4.35
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "6.92% GOI CG 18-11-2039",
+     "weight": 3.03
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.45% Maharashtra SDL 20-03-2037",
+     "weight": 2.05
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 2.04
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.23% Goi Cg 15-04-2039",
+     "weight": 0.41
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.46% GOI CG 06-11-2073",
+     "weight": 0.21
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 0.34
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 78.53
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 0.2
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 5.01
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 12.84
+    },
+    {
+     "sector": "Others",
+     "weight": 81.95
+    }
+   ],
+   "money_market_pct": 3.41,
+   "grand_total_pct": 100.0,
+   "aum_cr": 506.11,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 43.3633,
+   "nav_date": "2025-03-31",
+   "modified_duration": 7.59,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Debt",
+   "products": [
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [
+    {
+     "kind": "sbi_group_mf_or_debt",
+     "name": "8.25% Sbi Cards And Payment Services Limited B & D 08-08-2034",
+     "weight": 0.2,
+     "note": "SBI Group mutual fund or debt: informational"
+    }
+   ],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 68.36,
+     "aum_cr": 341.62
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 27.79,
+     "aum_cr": 138.86
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.85,
+     "aum_cr": 19.25
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Gopal Nawandhar",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.86,
+     "6m": -5.87,
+     "1y": 9.81,
+     "2y": 16.16,
+     "3y": 10.4,
+     "si": 11.25,
+     "4y": 11.55,
+     "5y": 18.24
+    },
+    "benchmark": {
+     "1m": 4.89,
+     "6m": -5.15,
+     "1y": 6.57,
+     "2y": 14.14,
+     "3y": 9.55,
+     "si": 8.41,
+     "4y": 10.81,
+     "5y": 17.66
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 6.18
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 5.9
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 3.77
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 3.4
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 2.13
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.1
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 1.92
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 1.9
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "ITC Ltd.",
+     "weight": 1.89
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Bharti Hexacom Limited",
+     "weight": 1.85
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 37.31
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 68.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "8.40% IRFC B & D 08-01-2029 130",
+     "weight": 0.63
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.95% LIC Housing Fin B & D 29-01-2028 359",
+     "weight": 0.61
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.97% HDFC Bank B & D 17-02-2033 Ab-002",
+     "weight": 0.41
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.70% REC Limited B & D 28-09-2028 GOI-IV",
+     "weight": 0.34
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.3
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.49% IRFC B & D 30-05-2027 120",
+     "weight": 0.2
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 2.49
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 12.6
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 3.25
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 2.19
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.23% Goi Cg 15-04-2039",
+     "weight": 1.47
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 1.46
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 1.05
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.26% GOI CG 06-02-2033",
+     "weight": 0.94
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 0.84
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.46% GOI CG 06-11-2073",
+     "weight": 0.64
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "8.49% Tamil Nadu SDL 10-02-2026",
+     "weight": 0.37
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 25.3
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 1.89
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.95
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.84
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.96
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.11
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.98
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 4.04
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.04
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 7.75
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 23.26
+    },
+    {
+     "sector": "Others",
+     "weight": 44.17
+    }
+   ],
+   "money_market_pct": 3.85,
+   "grand_total_pct": 100.0,
+   "aum_cr": 499.73,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 69.0994,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.4,
+   "objective": "To provide long-term capital appreciation through investments primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 49.3,
+     "aum_cr": 316.83
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 47.32,
+     "aum_cr": 304.08
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.38,
+     "aum_cr": 21.74
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.44,
+     "6m": -3.22,
+     "1y": 8.44,
+     "2y": 13.43,
+     "3y": 9.48,
+     "si": 11.31,
+     "4y": 9.91,
+     "5y": 14.48
+    },
+    "benchmark": {
+     "1m": 3.95,
+     "6m": -2.62,
+     "1y": 7.3,
+     "2y": 12.59,
+     "3y": 8.88,
+     "si": 9.05,
+     "4y": 9.6,
+     "5y": 14.53
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 4.77
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 3.64
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 3.35
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 1.96
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.Partly Paid 1.25",
+     "weight": 1.6
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Axis Bank Ltd.",
+     "weight": 1.33
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ITC Ltd.",
+     "weight": 1.26
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 1.21
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 1.18
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Nippon India ETF Nifty IT",
+     "weight": 1.18
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 27.81
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 49.3
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.80% HDFC Bank B & D 03-05-2033 US-002",
+     "weight": 0.8
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.95% LIC Housing Fin B & D 29-01-2028 359",
+     "weight": 0.79
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.20% NABARD B & D 21-10-2031 LTIF A 1",
+     "weight": 0.78
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.97% HDFC Bank B & D 17-02-2033 Ab-002",
+     "weight": 0.48
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.70% Bharti Telecom Limited B & D 05-12-2025 XIII",
+     "weight": 0.39
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.34% IRFC B & D 19-02-2028 Tranche 1 Series II",
+     "weight": 0.33
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 0.24
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "7.76% FED BANK B & D 12-11-2034 I",
+     "weight": 0.16
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 3.96
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 18.95
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.26% GOI CG 06-02-2033",
+     "weight": 6.47
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 3.53
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 3.26
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 3.23
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 2.1
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 2.05
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.23% Goi Cg 15-04-2039",
+     "weight": 1.31
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 1.15
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.45% Maharashtra SDL 20-03-2037",
+     "weight": 0.81
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 43.35
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 1.55
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.57
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 1.76
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 1.81
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 1.87
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 1.87
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 3.21
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 3.61
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 4.04
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 18.41
+    },
+    {
+     "sector": "Others",
+     "weight": 60.28
+    }
+   ],
+   "money_market_pct": 3.38,
+   "grand_total_pct": 100.0,
+   "aum_cr": 642.66,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 69.7262,
+   "nav_date": "2025-03-31",
+   "modified_duration": 7.28,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintaina suitable balance between return and safety.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.07,
+     "aum_cr": 601.87
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.93,
+     "aum_cr": 131.46
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 6.21,
+     "6m": -6.88,
+     "1y": 8.41,
+     "2y": 17.14,
+     "3y": 11.75,
+     "si": 10.47,
+     "4y": 12.73,
+     "5y": 20.55
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 8.15,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 7.92
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 5.82
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 5.42
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 3.45
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.Partly Paid 1.25",
+     "weight": 2.47
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.43
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.12
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.02
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Nippon India ETF Nifty IT",
+     "weight": 1.85
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "ITC Ltd.",
+     "weight": 1.74
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 46.83
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 82.07
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 2.56
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.59
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.9
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 2.91
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.06
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.59
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.34
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 5.78
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 6.95
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 24.75
+    },
+    {
+     "sector": "Others",
+     "weight": 39.57
+    }
+   ],
+   "money_market_pct": 17.93,
+   "grand_total_pct": 100.0,
+   "aum_cr": 733.33,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 55.4743,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide equity exposure targeting higher returns through long term capital gains.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.51,
+     "aum_cr": 32.82
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.49,
+     "aum_cr": 0.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.96,
+     "6m": -9.62,
+     "1y": 5.03,
+     "2y": 17.12,
+     "3y": 11.5,
+     "si": 10.83,
+     "4y": 13.4,
+     "5y": 22.8
+    },
+    "benchmark": {
+     "1m": 6.3,
+     "6m": -8.88,
+     "1y": 5.34,
+     "2y": 16.4,
+     "3y": 10.43,
+     "si": 10.33,
+     "4y": 12.49,
+     "5y": 22.29
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.08
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "Reliance Industries Ltd.",
+     "weight": 9.0
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "ICICI Bank Ltd",
+     "weight": 8.54
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 6.41
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 4.85
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 4.27
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 4.18
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "ITC Ltd.",
+     "weight": 3.97
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.87
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.83
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 43.51
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 99.51
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.41
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.52
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 3.97
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 4.24
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 4.27
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 4.85
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 5.5
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 9.0
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 14.36
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 29.04
+    },
+    {
+     "sector": "Others",
+     "weight": 17.83
+    }
+   ],
+   "money_market_pct": 0.49,
+   "grand_total_pct": 100.0,
+   "aum_cr": 32.99,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 47.7975,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies and some large cap companies listed on the Nifty Index leading to higher tracking error.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 71.59,
+     "aum_cr": 417.1
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 28.41,
+     "aum_cr": 165.56
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Divesh Kumar",
+     "equity_funds": 2,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.55,
+     "6m": -6.67,
+     "1y": 6.58,
+     "2y": 14.11,
+     "3y": 9.55,
+     "si": 11.37,
+     "4y": 11.61,
+     "5y": 19.46
+    },
+    "benchmark": {
+     "1m": 5.15,
+     "6m": -6.46,
+     "1y": 5.89,
+     "2y": 14.65,
+     "3y": 9.84,
+     "si": 9.89,
+     "4y": 11.33,
+     "5y": 19.0
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.07
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 6.66
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 4.47
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 4.19
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.73
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 2.71
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.55
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "ITC Ltd.",
+     "weight": 2.31
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Kotak Mahindra Bank Ltd.",
+     "weight": 2.15
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 2.15
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 31.58
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 71.59
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.26
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.31
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 2.4
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.71
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.33
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.73
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.19
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 4.64
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 8.5
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 23.71
+    },
+    {
+     "sector": "Others",
+     "weight": 42.2
+    }
+   ],
+   "money_market_pct": 28.41,
+   "grand_total_pct": 100.0,
+   "aum_cr": 582.66,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%",
+   "risk_profile": "High",
+   "nav": 51.4385,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on the National Stock Exchange.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 16.27,
+     "aum_cr": 67.58
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 83.73,
+     "aum_cr": 347.87
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.63,
+     "6m": 3.4,
+     "1y": 7.08,
+     "2y": 6.98,
+     "3y": 6.4,
+     "si": 6.67,
+     "4y": 5.62,
+     "5y": 5.27
+    },
+    "benchmark": {
+     "1m": 0.58,
+     "6m": 3.4,
+     "1y": 7.26,
+     "2y": 7.28,
+     "3y": 6.56,
+     "si": 6.87,
+     "4y": 5.87,
+     "5y": 5.51
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 3.64
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "8.065% Sundaram Fin B & D 22-05-2026 Y 1",
+     "weight": 3.51
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "8.12% Bajaj Finance Limited B & D 10-09-2027",
+     "weight": 2.06
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.857% Shriram Finance Ltd. B & D 02-09-2027",
+     "weight": 1.71
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.90% MUTHOOT FINANCE LIMITED B & D 07-10-2027 37-A OPT I",
+     "weight": 1.7
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 12.61
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 2.93
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 0.73
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 3.66
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 3.88
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 26.91
+    },
+    {
+     "sector": "Others",
+     "weight": 69.21
+    }
+   ],
+   "money_market_pct": 83.73,
+   "grand_total_pct": 100.0,
+   "aum_cr": 415.45,
+   "launch_date": "2006-02-01",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 34.514,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.9,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Money Market",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L144V01",
+    "111L094V03",
+    "111L142V01",
+    "111L077V03",
+    "111L100V03",
+    "111L143V01",
+    "111L125V02",
+    "111L135V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 12.78,
+     "aum_cr": 14.63
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 87.22,
+     "aum_cr": 99.88
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.6,
+     "6m": 3.36,
+     "1y": 7.07,
+     "2y": 6.95,
+     "3y": 6.37,
+     "si": 7.05,
+     "4y": 5.58,
+     "5y": 5.25
+    },
+    "benchmark": {
+     "1m": 0.58,
+     "6m": 3.4,
+     "1y": 7.26,
+     "2y": 7.28,
+     "3y": 6.56,
+     "si": 6.89,
+     "4y": 5.87,
+     "5y": 5.51
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 3.52
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "8.857% Shriram Finance Ltd. B & D 02-09-2027",
+     "weight": 1.77
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "8.12% Bajaj Finance Limited B & D 10-09-2027",
+     "weight": 1.32
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.065% Sundaram Fin B & D 22-05-2026 Y 1",
+     "weight": 1.32
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.90% MUTHOOT FINANCE LIMITED B & D 07-10-2027 37-A OPT I",
+     "weight": 0.44
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 8.36
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 2.66
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 1.76
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 4.41
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 3.52
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 23.51
+    },
+    {
+     "sector": "Others",
+     "weight": 72.97
+    }
+   ],
+   "money_market_pct": 87.22,
+   "grand_total_pct": 100.0,
+   "aum_cr": 114.52,
+   "launch_date": "2008-03-20",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 31.9314,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.86,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "GPF070211 Guaranteed Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & Money Market",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 2.6
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.57,
+     "6m": 4.83,
+     "1y": 8.28,
+     "2y": 7.05,
+     "3y": 5.66,
+     "si": 6.75,
+     "4y": 5.12,
+     "5y": 5.27
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "6.75% GOI CG 23-12-2029",
+     "weight": 68.21
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.23% TAMIL NADU SDL 12-03-2055 SGS",
+     "weight": 23.72
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 91.93
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 8.07,
+   "grand_total_pct": 100.0,
+   "aum_cr": 2.6,
+   "launch_date": "2011-02-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 25.1901,
+   "nav_date": "2025-03-31",
+   "modified_duration": 5.5,
+   "objective": "To maximise the investment return subject to a guaranteed^ return over a pre specified fixed period (till the last vesting date of all policies invested in the fund). It aims to guarantee a reverse repo related return by investing mostly in fixed income securities (debt instruments, money market instruments and cash) with maturities close to the maturity date of the fund.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 99.15,
+     "aum_cr": 8100.86
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.85,
+     "aum_cr": 69.2
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.82,
+     "6m": 3.54,
+     "1y": 7.94,
+     "2y": 7.29,
+     "3y": 6.06,
+     "si": 6.44,
+     "4y": 5.53,
+     "5y": 5.39
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 10.59
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.10% GOI CG 18-04-2029",
+     "weight": 8.13
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.06% GOI CG 10-04-2028",
+     "weight": 8.09
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.04% GOI Cg 03-06-2029",
+     "weight": 6.99
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.37% GOI CG 23-10-2028",
+     "weight": 6.93
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.26% GOI CG 14-01-2029",
+     "weight": 6.47
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.59% GOI CG 11-01-2026",
+     "weight": 5.38
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.38% GOI CG 20-06-2027",
+     "weight": 4.3
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.17% GOI CG 17-04-2030",
+     "weight": 2.96
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "364 D TB 12-02-2026",
+     "weight": 2.32
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 36.99
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 99.15
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 0.85,
+   "grand_total_pct": 100.0,
+   "aum_cr": 8170.05,
+   "launch_date": "2011-04-11",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 23.9217,
+   "nav_date": "2025-03-31",
+   "modified_duration": 2.53,
+   "objective": "The objective of the fund is to achieve relatively less volatile investment return mainly through debt instruments and accumulation of income through investment in fixed interest securities and liquid investments.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 98.55,
+     "aum_cr": 11284.86
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 1.45,
+     "aum_cr": 166.51
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 6.25,
+     "6m": -9.27,
+     "1y": 6.37,
+     "2y": 16.61,
+     "3y": 10.37,
+     "si": 13.07,
+     "4y": 12.6,
+     "5y": 21.78
+    },
+    "benchmark": {
+     "1m": 6.3,
+     "6m": -8.88,
+     "1y": 5.34,
+     "2y": 16.4,
+     "3y": 10.43,
+     "si": 12.65,
+     "4y": 12.49,
+     "5y": 22.29
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.42
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 8.29
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 6.22
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 5.81
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 4.82
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 3.95
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ICICI Prudential Private Banks Etf Split",
+     "weight": 3.5
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "ITC Ltd.",
+     "weight": 3.11
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 3.06
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 2.55
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 52.14
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 98.55
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 0.0
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 3.11
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.33
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 3.45
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.95
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.68
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 4.82
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 6.13
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 6.73
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 11.84
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 27.12
+    },
+    {
+     "sector": "Others",
+     "weight": 24.84
+    }
+   ],
+   "money_market_pct": 1.45,
+   "grand_total_pct": 100.0,
+   "aum_cr": 11451.37,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 39.7281,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L094V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 89.27,
+     "aum_cr": 26476.98
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.73,
+     "aum_cr": 3183.85
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Saurab Passi",
+     "equity_funds": 0,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.94,
+     "6m": 3.18,
+     "1y": 8.14,
+     "2y": 8.13,
+     "3y": 6.42,
+     "si": 7.55,
+     "4y": 5.74,
+     "5y": 5.97
+    },
+    "benchmark": {
+     "1m": 1.62,
+     "6m": 3.88,
+     "1y": 8.79,
+     "2y": 8.53,
+     "3y": 6.93,
+     "si": 8.28,
+     "4y": 6.31,
+     "5y": 6.58
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.79% HDFC Bank B & D 24-11-2032 AA-013",
+     "weight": 3.7
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.98% REC LIMITED B & D 30-04-2099 222",
+     "weight": 1.93
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.26% NTPC LIMITED B & D 20-03-2040 82-2040",
+     "weight": 1.76
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.43% NBFID B & D 04-07-2034",
+     "weight": 1.67
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.15% IRFC B & D 14-11-2039 183",
+     "weight": 1.6
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "6.00% HDFC BANK B & D 29-05-2026 Z-001",
+     "weight": 1.49
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.74% LIC HOUSING FIN B & D 22-10-2027 448",
+     "weight": 1.36
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.70% Bharti Telecom Limited B & D 05-12-2025 XIII",
+     "weight": 1.35
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "7.69% REC Limited B & D 31-01-2033 218 B",
+     "weight": 1.27
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 1.18,
+     "flag": "sbi_group_mf_or_debt"
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 37.38
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 54.69
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 5.82
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.46% GOI CG 06-11-2073",
+     "weight": 4.69
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.02% GOI CG 18-06-2031",
+     "weight": 4.58
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "6.54% GOI CG 17-01-2032",
+     "weight": 4.33
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.37% GOI CG 23-01-2054 SGRB",
+     "weight": 3.61
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 3.56
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.09% GOICg 05-08-2054",
+     "weight": 3.29
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "6.80% GOI CG 15-12-2060",
+     "weight": 1.54
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "6.98% GOI CG 16-12-2054 SGRB",
+     "weight": 1.12
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 0.85
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 1.18
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 34.57
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Civil Engineering",
+     "weight": 0.02
+    },
+    {
+     "sector": "Real Estate Activities",
+     "weight": 0.17
+    },
+    {
+     "sector": "Construction Of Buildings",
+     "weight": 0.25
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 0.92
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 2.46
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 4.37
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 50.35
+    },
+    {
+     "sector": "Others",
+     "weight": 41.46
+    }
+   ],
+   "money_market_pct": 10.73,
+   "grand_total_pct": 100.0,
+   "aum_cr": 29660.83,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 22.6419,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.08,
+   "objective": "The objective of this fund is to provide relatively safe and less volatile investment option mainly through debt instruments andaccumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Debt",
+   "products": [
+    "111L094V03"
+   ],
+   "status": "Open to new business",
+   "flags": [
+    {
+     "kind": "sbi_group_mf_or_debt",
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 1.18,
+     "note": "SBI Group mutual fund or debt: informational"
+    }
+   ],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 13.59,
+     "aum_cr": 210.19
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 86.41,
+     "aum_cr": 1336.83
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.58,
+     "6m": 3.26,
+     "1y": 6.78,
+     "2y": 6.7,
+     "3y": 6.11,
+     "si": 6.15,
+     "4y": 5.34,
+     "5y": 5.01
+    },
+    "benchmark": {
+     "1m": 0.58,
+     "6m": 3.4,
+     "1y": 7.26,
+     "2y": 7.28,
+     "3y": 6.56,
+     "si": 6.64,
+     "4y": 5.87,
+     "5y": 5.51
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "8.065% Sundaram Fin B & D 22-05-2026 Y 1",
+     "weight": 2.21
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 2.02
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "8.90% MUTHOOT FINANCE LIMITED B & D 07-10-2027 37-A OPT I",
+     "weight": 1.14
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "8.857% Shriram Finance Ltd. B & D 02-09-2027",
+     "weight": 1.05
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "8.12% Bajaj Finance Limited B & D 10-09-2027",
+     "weight": 0.98
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 7.39
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 3.9
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 2.3
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 6.2
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "AUM Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 3.56
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 26.51
+    },
+    {
+     "sector": "Others",
+     "weight": 69.92
+    }
+   ],
+   "money_market_pct": 86.41,
+   "grand_total_pct": 100.0,
+   "aum_cr": 1547.02,
+   "launch_date": "2014-01-10",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 19.542,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.82,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinue Pension Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.85,
+     "aum_cr": 5853.7
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.15,
+     "aum_cr": 253.71
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.79,
+     "6m": 3.53,
+     "1y": 7.9,
+     "2y": 7.27,
+     "3y": 6.1,
+     "si": 6.85,
+     "4y": 5.53,
+     "5y": 5.47
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "0.00% GOI FRB_Gsec 04-10-2028",
+     "weight": 10.95
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.10% GOI CG 18-04-2029",
+     "weight": 5.86
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.06% GOI CG 10-04-2028",
+     "weight": 5.83
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.04% GOI Cg 03-06-2029",
+     "weight": 5.27
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.26% GOI CG 14-01-2029",
+     "weight": 4.71
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.37% GOI CG 23-10-2028",
+     "weight": 4.63
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "0.00% GOI FRB_Gsec 22-09-2033",
+     "weight": 4.3
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "6.79% GOI CG 15-05-2027",
+     "weight": 3.44
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "364 D TB 08-01-2026",
+     "weight": 3.27
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.59% GOI CG 11-01-2026",
+     "weight": 3.13
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 44.46
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 95.85
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 4.15,
+   "grand_total_pct": 100.0,
+   "aum_cr": 6107.41,
+   "launch_date": "2014-08-22",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 20.1976,
+   "nav_date": "2025-03-31",
+   "modified_duration": 2.56,
+   "objective": "The objective of the fund is to achieve relatively less volatile investment return mainly through debt instruments and accumulation of income through investment in fixed interest securities and liquid investments.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.64,
+     "aum_cr": 1072.53
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.36,
+     "aum_cr": 25.87
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 12,
+     "debt_funds": 10,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh R Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 8.32,
+     "6m": -16.47,
+     "1y": -0.11,
+     "2y": 16.33,
+     "3y": 9.6,
+     "si": 11.49,
+     "4y": 11.96,
+     "5y": 20.49
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "Reliance Industries Ltd.",
+     "weight": 7.38
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "Jupiter Life Line Hospitals Ltd.",
+     "weight": 4.97
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Atul Limited",
+     "weight": 4.63
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Bharti Airtel Ltd.Partly Paid 1.25",
+     "weight": 3.99
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Trent Ltd.",
+     "weight": 3.96
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Suven Pharmaceuticals Limited",
+     "weight": 3.7
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "Infosys Limited",
+     "weight": 3.59
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Innova Captab Limited",
+     "weight": 3.53
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Keystone Realtors Limited",
+     "weight": 3.22
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "ONESOURCE SPECIALTY PHARMA LTD.",
+     "weight": 2.95
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 55.71
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 97.64
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Electrical Equipment",
+     "weight": 3.55
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 4.01
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 4.99
+    },
+    {
+     "sector": "Human Health Activities",
+     "weight": 5.26
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 5.72
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 6.86
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 7.79
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 8.12
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 9.41
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 12.12
+    },
+    {
+     "sector": "Others",
+     "weight": 32.19
+    }
+   ],
+   "money_market_pct": 2.36,
+   "grand_total_pct": 100.0,
+   "aum_cr": 1098.4,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 26.0007,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term. The Fund invests in Equities of sectors other than banks, financial institutions and non-banking financial companies, breweries, distilleries, alcohol based chemicals, cigarettes, tobacco, entertainment (Films, TV etc), hotels, gambling, lotteries, contests, leather, animal produce, sugar and hatcheries.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L144V01",
+    "111L142V01",
+    "111L077V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "Midcap Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 94.62,
+     "aum_cr": 33510.03
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.34,
+     "aum_cr": 829.21
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 3.04,
+     "aum_cr": 1077.35
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vishal Modi",
+     "equity_funds": 1,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 8.59,
+     "6m": -12.6,
+     "1y": 10.6,
+     "2y": 29.87,
+     "3y": 18.79,
+     "si": 18.28,
+     "4y": 20.58,
+     "5y": 30.24
+    },
+    "benchmark": {
+     "1m": 7.84,
+     "6m": -14.1,
+     "1y": 7.48,
+     "2y": 31.16,
+     "3y": 20.28,
+     "si": 16.54,
+     "4y": 21.52,
+     "5y": 34.58
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "Federal Bank Ltd.",
+     "weight": 2.25
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "Persistent Systems Limited",
+     "weight": 2.12
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Coforge Ltd.",
+     "weight": 2.1
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Fortis Healthcare Ltd",
+     "weight": 2.01
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Max Healthcare Institute Limited",
+     "weight": 1.95
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Dixon Technologies (India) Ltd",
+     "weight": 1.85
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "BSE Limited",
+     "weight": 1.82
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Lupin Ltd.",
+     "weight": 1.72
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Trent Ltd.",
+     "weight": 1.67
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Cholamandalam Investment & Finance Company Limited",
+     "weight": 1.6
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 75.54
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 94.62
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 0.6,
+     "flag": "sbi_group_mf_or_debt"
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "Bandhan Liquid Fund - Direct Plan - Growth",
+     "weight": 0.6
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "Invesco India Liquid Fund - Growth - Distributor",
+     "weight": 0.51
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "LIC MF Liquid Fund - Direct - Growth",
+     "weight": 0.33
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "Uti Liquid Cash Plan - Institutional - Growth",
+     "weight": 0.3
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 2.34
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Computer, Electronic & Optical Products",
+     "weight": 3.45
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.89
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 4.05
+    },
+    {
+     "sector": "Human Health Activities",
+     "weight": 4.24
+    },
+    {
+     "sector": "Mfg Of Electrical Equipment",
+     "weight": 4.51
+    },
+    {
+     "sector": "Mfg Of Machinery & Equipment N.E.C.",
+     "weight": 4.75
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 5.26
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 6.53
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 7.27
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 19.36
+    },
+    {
+     "sector": "Others",
+     "weight": 36.7
+    }
+   ],
+   "money_market_pct": 3.04,
+   "grand_total_pct": 100.0,
+   "aum_cr": 35416.6,
+   "launch_date": "2016-06-21",
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 43.6884,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.0,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term by investing predominantly in Midcap Companies.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V04",
+    "111L142V01",
+    "111L077V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [
+    {
+     "kind": "sbi_group_mf_or_debt",
+     "name": "SBI Liquid Fund - Direct Plan - Growth",
+     "weight": 0.6,
+     "note": "SBI Group mutual fund or debt: informational"
+    }
+   ],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF032290618BONDOPTFND111",
+   "fund_name": "Bond Optimiser Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 18.05,
+     "aum_cr": 566.27
+    },
+    {
+     "asset": "Debt",
+     "min": 75.0,
+     "max": 100.0,
+     "actual": 78.88,
+     "aum_cr": 2474.34
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 3.06,
+     "aum_cr": 96.04
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Divesh Kumar",
+     "equity_funds": 2,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.67,
+     "6m": 0.07,
+     "1y": 8.09,
+     "2y": 11.17,
+     "3y": 8.05,
+     "si": 13.26,
+     "4y": 8.35,
+     "5y": 10.38
+    },
+    "benchmark": {
+     "1m": 2.55,
+     "6m": 1.26,
+     "1y": 8.25,
+     "2y": 10.18,
+     "3y": 7.76,
+     "si": 9.06,
+     "4y": 7.67,
+     "5y": 9.78
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 2.26
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 1.96
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Reliance Industries Ltd.",
+     "weight": 1.24
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Infosys Limited",
+     "weight": 1.05
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 0.74
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 0.64
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ITC Ltd.",
+     "weight": 0.55
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Mahindra & Mahindra Ltd.",
+     "weight": 0.51
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Trent Ltd.",
+     "weight": 0.48
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "NTPCLimited",
+     "weight": 0.41
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 8.22
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 18.05
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.65% TATA STEEL B & D 21-02-2030",
+     "weight": 2.73
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.40% NABARD B & D 29-04-2030 25 D-R1",
+     "weight": 2.47
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.66% LIC HOUSING FIN B & D 11-12-2029 451",
+     "weight": 2.41
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.26% NTPC LIMITED B & D 20-03-2040 82-2040",
+     "weight": 2.1
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.44% PFC B & D 15-01-2030 247 A",
+     "weight": 1.69
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "7.68% BOB B & D 01-12-2033 XX-II",
+     "weight": 1.65
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.92% Tata Capital Housing Finance Limited B & D 07-07-2034",
+     "weight": 1.63
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.78% MUTHOOT FINANCE LIMITED B & D 04-10-2029 38-A OPT I",
+     "weight": 1.45
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "7.93% Tata Power Renewable Energy Limited B & D 26-06-2034 Ii",
+     "weight": 1.3
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.75% HDFC Bank B & D 13-06-2033 Us-006",
+     "weight": 1.14
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 25.21
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 43.78
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 6.19
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 5.76
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 5.74
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 3.81
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 3.75
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.50% GOI CG 10-08-2034",
+     "weight": 2.2
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.25% GOI CG 12-06-2063",
+     "weight": 1.82
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "6.62% GOI CG 28-11-2051",
+     "weight": 1.39
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "6.64% GOI CG 16-06-2035",
+     "weight": 0.8
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.54% GOI CG 23-05-2036",
+     "weight": 0.68
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 2.96
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 35.1
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 0.99
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 1.04
+    },
+    {
+     "sector": "Mfg Of Other Non-Metallic Mineral Products",
+     "weight": 1.11
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 1.53
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 2.01
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 2.08
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.87
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 4.47
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 8.96
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 29.96
+    },
+    {
+     "sector": "Others",
+     "weight": 43.96
+    }
+   ],
+   "money_market_pct": 3.06,
+   "grand_total_pct": 100.0,
+   "aum_cr": 3136.65,
+   "launch_date": "2019-01-31",
+   "benchmark": "Nifty50 (20%) CompBEX(80%)",
+   "risk_profile": "Low to Medium",
+   "nav": 21.5636,
+   "nav_date": "2025-03-31",
+   "modified_duration": 6.31,
+   "objective": "The objective of this fund is to earn returns higher than pure fixed income fund by investing in a mix of Government securities,Corporate Bonds, Money market instrument & upto 25% in Equity instruments.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L144V01",
+    "111L142V01",
+    "111L077V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 32
+   }
+  },
+  {
+   "sfin": "ULIF033290618CORBONDFND111",
+   "fund_name": "Corporate Bond Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 70.0,
+     "max": 100.0,
+     "actual": 96.01,
+     "aum_cr": 1012.05
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 30.0,
+     "actual": 3.99,
+     "aum_cr": 42.03
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.45,
+     "6m": 3.51,
+     "1y": 7.83,
+     "2y": 7.44,
+     "3y": 5.77,
+     "si": 7.49,
+     "4y": 5.56,
+     "5y": 6.16
+    },
+    "benchmark": {
+     "1m": 1.3,
+     "6m": 4.05,
+     "1y": 8.74,
+     "2y": 8.19,
+     "3y": 6.24,
+     "si": 7.75,
+     "4y": 6.05,
+     "5y": 6.59
+    }
+   },
+   "holdings": [
+    {
+     "section": "corporate_debt",
+     "rank": 1,
+     "name": "7.68% BOB B & D 01-12-2033 XX-II",
+     "weight": 4.92
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 2,
+     "name": "7.97% MANKIND PHARMA LTD. B & D 16-11-2027",
+     "weight": 3.06
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 3,
+     "name": "7.40% NABARD B & D 29-04-2030 25 D-R1",
+     "weight": 2.68
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 4,
+     "name": "7.44% PFC B & D 15-01-2030 247 A",
+     "weight": 2.63
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 5,
+     "name": "7.725% L&T B & D 28-04-2028",
+     "weight": 2.42
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 6,
+     "name": "8.85% Muthoot Finance Limited B & D 20-12-2028 30-A Opt I",
+     "weight": 2.41
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 7,
+     "name": "7.75% LIC HOUSING FIN B & D 23-08-2029 444",
+     "weight": 2.4
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 8,
+     "name": "8.0208% ADITYA BIRLA FINANCE LIMITED B & D 18-02-2030 L3",
+     "weight": 2.39
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 9,
+     "name": "7.80% The Ramco Cements Limited 12-09-2028",
+     "weight": 2.39
+    },
+    {
+     "section": "corporate_debt",
+     "rank": 10,
+     "name": "7.70% PGCB & D 12-10-2033 LXXIV-74",
+     "weight": 2.19
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Others",
+     "weight": 52.89
+    },
+    {
+     "section": "corporate_debt",
+     "rank": null,
+     "name": "Total",
+     "weight": 80.37
+    },
+    {
+     "section": "gsec",
+     "rank": 1,
+     "name": "6.79% GOI CG 07-10-2034",
+     "weight": 4.96
+    },
+    {
+     "section": "gsec",
+     "rank": 2,
+     "name": "7.10% GOI CG 08-04-2034",
+     "weight": 4.24
+    },
+    {
+     "section": "gsec",
+     "rank": 3,
+     "name": "7.18% GOI CG 14-08-2033",
+     "weight": 4.1
+    },
+    {
+     "section": "gsec",
+     "rank": 4,
+     "name": "7.60% FCI B & D 09-01-2030 Vii A",
+     "weight": 0.48
+    },
+    {
+     "section": "gsec",
+     "rank": 5,
+     "name": "7.23% TAMIL NADU SDL 12-03-2055 SGS",
+     "weight": 0.48
+    },
+    {
+     "section": "gsec",
+     "rank": 6,
+     "name": "7.18% GOI CG 24-07-2037",
+     "weight": 0.39
+    },
+    {
+     "section": "gsec",
+     "rank": 7,
+     "name": "7.30% GOI CG 19-06-2053",
+     "weight": 0.31
+    },
+    {
+     "section": "gsec",
+     "rank": 8,
+     "name": "7.62% GOI CG 15-09-2039",
+     "weight": 0.26
+    },
+    {
+     "section": "gsec",
+     "rank": 9,
+     "name": "7.34% GOI CG 22-04-2064",
+     "weight": 0.22
+    },
+    {
+     "section": "gsec",
+     "rank": 10,
+     "name": "7.23% Goi Cg 15-04-2039",
+     "weight": 0.2
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 0.0
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 15.65
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Real Estate Activities",
+     "weight": 0.47
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.42
+    },
+    {
+     "sector": "Trade Except Of Motor Vehicles And Motorcycles",
+     "weight": 3.06
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 3.45
+    },
+    {
+     "sector": "Mfg Of Other Non-Metallic Mineral Products",
+     "weight": 3.83
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 4.31
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 10.87
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 11.78
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 40.19
+    },
+    {
+     "sector": "Others",
+     "weight": 19.63
+    }
+   ],
+   "money_market_pct": 3.99,
+   "grand_total_pct": 100.0,
+   "aum_cr": 1054.08,
+   "launch_date": "2019-02-01",
+   "benchmark": "Crisil Medium term AAA index 80%",
+   "risk_profile": "Low to Medium",
+   "nav": 15.6109,
+   "nav_date": "2025-03-31",
+   "modified_duration": 4.05,
+   "objective": "The objective of this fund is to earn steady income for policy holders by investing in debt instruments & optimise returns for the portfolio by predominantly investing in corporate bonds of medium term maturities. This strategy reduces the volatility caused by sharp movements in interest rates.",
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Debt",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L142V01",
+    "111L077V03",
+    "111L143V01",
+    "111L125V02",
+    "111L124V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 33
+   }
+  },
+  {
+   "sfin": "ULIF034250824BLUECHPFND111",
+   "fund_name": "Bluechip Fund",
+   "as_of": "2025-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 92.34,
+     "aum_cr": 1340.56
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 7.66,
+     "aum_cr": 111.26
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 1,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.96,
+     "6m": -10.21,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": -9.51,
+     "4y": null,
+     "5y": null
+    },
+    "benchmark": {
+     "1m": 7.02,
+     "6m": -10.53,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": -11.89,
+     "4y": null,
+     "5y": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "equity",
+     "rank": 1,
+     "name": "HDFC Bank Ltd.",
+     "weight": 9.24
+    },
+    {
+     "section": "equity",
+     "rank": 2,
+     "name": "ICICI Bank Ltd",
+     "weight": 7.48
+    },
+    {
+     "section": "equity",
+     "rank": 3,
+     "name": "Infosys Limited",
+     "weight": 4.6
+    },
+    {
+     "section": "equity",
+     "rank": 4,
+     "name": "Reliance Industries Ltd.",
+     "weight": 4.39
+    },
+    {
+     "section": "equity",
+     "rank": 5,
+     "name": "Bharti Airtel Ltd.",
+     "weight": 3.94
+    },
+    {
+     "section": "equity",
+     "rank": 6,
+     "name": "Larsen & Toubro Ltd.",
+     "weight": 3.23
+    },
+    {
+     "section": "equity",
+     "rank": 7,
+     "name": "ITC Ltd.",
+     "weight": 2.35
+    },
+    {
+     "section": "equity",
+     "rank": 8,
+     "name": "Axis Bank Ltd.",
+     "weight": 2.27
+    },
+    {
+     "section": "equity",
+     "rank": 9,
+     "name": "Tata Consultancy Services Ltd.",
+     "weight": 2.19
+    },
+    {
+     "section": "equity",
+     "rank": 10,
+     "name": "Bajaj Finance Limited",
+     "weight": 2.11
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Others",
+     "weight": 50.53
+    },
+    {
+     "section": "equity",
+     "rank": null,
+     "name": "Total",
+     "weight": 92.34
+    }
+   ],
+   "sectors": [
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.35
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.21
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.23
+    },
+    {
+     "sector": "Mfg Of Other Transport Equipment",
+     "weight": 3.27
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 3.94
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.56
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 4.98
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.99
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 9.64
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 28.53
+    },
+    {
+     "sector": "Others",
+     "weight": 31.29
+    }
+   ],
+   "money_market_pct": 7.66,
+   "grand_total_pct": 100.0,
+   "aum_cr": 1451.82,
+   "launch_date": "2024-08-25",
+   "benchmark": "Nifty 100",
+   "risk_profile": "High",
+   "nav": 9.4295,
+   "nav_date": "2025-03-31",
+   "modified_duration": 0.01,
+   "objective": null,
+   "provider": "sbi",
+   "month": "2025-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L144V01",
+    "111L142V01",
+    "111L143V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+    "page": 34
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/533740/SBI%2BLIFE%2BULIP%2BNEWS%2BLETTER%2BMARCH%2B2025.pdf/115e4116-a5d9-2ba3-26f8-a02c43d5c306?version=1.2&t=1765084377022&download=true",
+  "sha256": "b38b312dba3eea960be189e338a745a3a04595bf110beae240b817b9ef00b064",
+  "file": "2025-03\\raw\\ulip_newsletter.pdf"
+ }
+}

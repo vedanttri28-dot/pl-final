@@ -1,0 +1,21 @@
+2014-03 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2014-03 RGF150611: launch_date not found in the PDF, stored as null
+2014-03 Equity Pension Fund II: no fund manager listed
+2014-03 Equity Pension Fund II: nav not found in the PDF, stored as null
+2014-03 Equity Pension Fund II: aum_cr not found in the PDF, stored as null
+2014-03 Equity Pension Fund II: launch_date not found in the PDF, stored as null
+2014-03 Equity Pension Fund II: benchmark not found in the PDF, stored as null
+2014-03 Equity Pension Fund II: risk_profile not found in the PDF, stored as null
+2014-03 Bond Pension Fund II: no fund manager listed
+2014-03 Bond Pension Fund II: nav not found in the PDF, stored as null
+2014-03 Bond Pension Fund II: aum_cr not found in the PDF, stored as null
+2014-03 Bond Pension Fund II: launch_date not found in the PDF, stored as null
+2014-03 Bond Pension Fund II: benchmark not found in the PDF, stored as null
+2014-03 Bond Pension Fund II: risk_profile not found in the PDF, stored as null
+2014-03 Money Market Pension Fund II: no fund manager listed
+2014-03 Money Market Pension Fund II: nav not found in the PDF, stored as null
+2014-03 Money Market Pension Fund II: aum_cr not found in the PDF, stored as null
+2014-03 Money Market Pension Fund II: launch_date not found in the PDF, stored as null
+2014-03 Money Market Pension Fund II: benchmark not found in the PDF, stored as null
+2014-03 Money Market Pension Fund II: risk_profile not found in the PDF, stored as null
+2014-03: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

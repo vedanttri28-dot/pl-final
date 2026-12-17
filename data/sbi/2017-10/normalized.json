@@ -1,0 +1,2720 @@
+{
+ "provider": "sbi",
+ "month": "2017-10",
+ "as_of": "2017-10-31",
+ "products": [
+  {
+   "uin": "111L090V01",
+   "product": "SBI Life – Smart Power Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L072V02",
+   "product": "SBI Life – Smart Elite",
+   "name_readable": true,
+   "funds": [
+    "Equity Elite II",
+    "Bond",
+    "Money Market",
+    "Balanced"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF019100210EQTELI2FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L073V02",
+   "product": "SBI Life – Smart Scholar",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L094V01",
+   "product": "SBI Life – Retire Smart",
+   "name_readable": true,
+   "funds": [
+    "Equity Pension II",
+    "Bond Pension II",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF005010206MONYMKTFND111",
+    "ULIF027300513PEEQIT2FND111",
+    "ULIF028300513PENBON2FND111"
+   ]
+  },
+  {
+   "uin": "111L095V01",
+   "product": "SBI Life – Smart Wealth Builder",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L070V02",
+   "product": "SBI Life – Saral Maha Anand",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Balanced"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111"
+   ]
+  },
+  {
+   "uin": "111L077V02",
+   "product": "SBI Life – Smart Wealth Assure",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111"
+   ]
+  },
+  {
+   "uin": "111L100V01",
+   "product": "SBI Life – eWealth Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L107V01",
+   "product": "SBI Life – Smart Privilege",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111"
+   ]
+  }
+ ],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.39,
+     "aum_cr": 7217.86
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.61,
+     "aum_cr": 44.38
+    }
+   ],
+   "managers": [
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.2,
+     "6m": 11.6,
+     "1y": 20.11,
+     "2y": 13.69,
+     "3y": 10.36,
+     "si": 18.32
+    },
+    "benchmark": {
+     "1m": 5.59,
+     "6m": 11.08,
+     "1y": 19.82,
+     "2y": 13.2,
+     "3y": 7.49,
+     "si": 13.75
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 7262.24,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 86.3564,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L070V02",
+    "111L077V02",
+    "111L100V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 91.22,
+     "aum_cr": 9876.88
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 8.78,
+     "aum_cr": 951.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.07,
+     "6m": 4.13,
+     "1y": 6.28,
+     "2y": 8.84,
+     "3y": 9.53,
+     "si": 9.06
+    },
+    "benchmark": {
+     "1m": 0.08,
+     "6m": 4.43,
+     "1y": 7.18,
+     "2y": 9.41,
+     "3y": 9.93,
+     "si": 7.31
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 10828.04,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 30.4081,
+   "nav_date": "2017-10-31",
+   "modified_duration": 4.42,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L095V01",
+    "111L070V02",
+    "111L077V02",
+    "111L100V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 70.69,
+     "aum_cr": 509.37
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 25.11,
+     "aum_cr": 180.95
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.2,
+     "aum_cr": 30.25
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 3.61,
+     "6m": 9.74,
+     "1y": 17.35,
+     "2y": 13.71,
+     "3y": 10.4,
+     "si": 12.79
+    },
+    "benchmark": {
+     "1m": 3.91,
+     "6m": 9.09,
+     "1y": 16.03,
+     "2y": 12.24,
+     "3y": 8.43,
+     "si": 10.82
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 720.57,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 42.1218,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "Long-term capital appreciation through investment primarily in",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 54.4,
+     "aum_cr": 1508.8
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 41.73,
+     "aum_cr": 1157.15
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.87,
+     "aum_cr": 107.45
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.91,
+     "6m": 7.86,
+     "1y": 14.51,
+     "2y": 12.14,
+     "3y": 9.84,
+     "si": 11.35
+    },
+    "benchmark": {
+     "1m": 2.8,
+     "6m": 7.76,
+     "1y": 13.5,
+     "2y": 11.51,
+     "3y": 8.96,
+     "si": 10.22
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2773.4,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 35.9915,
+   "nav_date": "2017-10-31",
+   "modified_duration": 3.85,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L095V01",
+    "111L070V02",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.37,
+     "aum_cr": 1326.89
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 12.86,
+     "aum_cr": 207.22
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.77,
+     "aum_cr": 76.88
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.43,
+     "6m": 9.77,
+     "1y": 18.82,
+     "2y": 13.07,
+     "3y": 10.0,
+     "si": 9.3
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 6.16
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1610.99,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 23.8727,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.59,
+     "aum_cr": 1509.48
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.41,
+     "aum_cr": 6.29
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.95,
+     "6m": 11.38,
+     "1y": 18.98,
+     "2y": 12.83,
+     "3y": 7.16,
+     "si": 9.24
+    },
+    "benchmark": {
+     "1m": 5.59,
+     "6m": 11.08,
+     "1y": 19.82,
+     "2y": 13.2,
+     "3y": 7.49,
+     "si": 9.01
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1515.78,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 19.9688,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.49,
+     "aum_cr": 534.56
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.51,
+     "aum_cr": 105.7
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.85,
+     "6m": 10.01,
+     "1y": 18.89,
+     "2y": 13.6,
+     "3y": 9.53,
+     "si": 11.45
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 8.99
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 640.26,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 23.3539,
+   "nav_date": "2017-10-31",
+   "modified_duration": 0.01,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V01",
+    "111L073V02",
+    "111L095V01",
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.8,
+     "6m": 8.17,
+     "1y": 14.13,
+     "2y": 10.88,
+     "3y": 7.82,
+     "si": 9.07
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 18.6075,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation through dynamic asset",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    },
+    {
+     "band": "15 ≥ and < 18",
+     "equity_min": 60,
+     "equity_max": 90
+    }
+   ],
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF020060910DLYPRO1FND111",
+   "fund_name": "Daily Protect Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 18.87,
+     "aum_cr": 450.88
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 81.13,
+     "aum_cr": 1938.64
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.15,
+     "6m": 5.33,
+     "1y": 9.07,
+     "2y": 9.35,
+     "3y": 7.24,
+     "si": 7.34
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2389.52,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 16.6085,
+   "nav_date": "2017-10-31",
+   "modified_duration": 2.16,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.9,
+     "aum_cr": 19.47
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.06,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.04,
+     "aum_cr": 4.0
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.5,
+     "6m": 11.51,
+     "1y": 20.4,
+     "2y": 15.5,
+     "3y": 11.22,
+     "si": 12.44
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 6.24
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 23.48,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 31.1504,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "For long-term capital appreciation through higher exposure in",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite Fund II",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 81.84,
+     "aum_cr": 984.73
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.93,
+     "aum_cr": 95.4
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.23,
+     "aum_cr": 123.08
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.29,
+     "6m": 10.05,
+     "1y": 18.41,
+     "2y": 14.06,
+     "3y": 10.37,
+     "si": 11.46
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 10.24
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1203.21,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 23.1253,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF014080309FLEXPR1FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 12.53,
+     "aum_cr": 402.44
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 87.47,
+     "aum_cr": 2809.66
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.8,
+     "6m": 3.82,
+     "1y": 6.82,
+     "2y": 6.14,
+     "3y": 5.63,
+     "si": 12.86
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 3212.1,
+   "launch_date": "2009-03-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 28.5001,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF014080110FLEXPR2FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 29.48,
+     "aum_cr": 729.39
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 70.52,
+     "aum_cr": 1745.12
+    }
+   ],
+   "managers": [
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.49,
+     "6m": 5.17,
+     "1y": 9.26,
+     "2y": 9.16,
+     "3y": 7.18,
+     "si": 9.86
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2474.51,
+   "launch_date": "2010-01-08",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 20.8637,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 98.76,
+     "aum_cr": 698.17
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.38,
+     "aum_cr": 2.75
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.86,
+     "aum_cr": 6.05
+    }
+   ],
+   "managers": [
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.93,
+     "6m": 12.54,
+     "1y": 21.58,
+     "2y": 14.84,
+     "3y": 10.84,
+     "si": 10.99
+    },
+    "benchmark": {
+     "1m": 5.59,
+     "6m": 11.08,
+     "1y": 19.82,
+     "2y": 13.2,
+     "3y": 7.49,
+     "si": 8.27
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 706.97,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 30.8548,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 90.74,
+     "aum_cr": 393.27
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 9.26,
+     "aum_cr": 40.13
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.11,
+     "6m": 4.39,
+     "1y": 6.7,
+     "2y": 9.1,
+     "3y": 9.87,
+     "si": 9.44
+    },
+    "benchmark": {
+     "1m": 0.08,
+     "6m": 4.43,
+     "1y": 7.18,
+     "2y": 9.41,
+     "3y": 9.93,
+     "si": 7.88
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 433.4,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 26.4841,
+   "nav_date": "2017-10-31",
+   "modified_duration": 4.98,
+   "objective": "To provide relatively safe and less volatile investment option mainly",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 71.94,
+     "aum_cr": 196.93
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 26.11,
+     "aum_cr": 71.47
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 1.95,
+     "aum_cr": 5.34
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 3.63,
+     "6m": 9.4,
+     "1y": 17.4,
+     "2y": 13.99,
+     "3y": 10.74,
+     "si": 11.32
+    },
+    "benchmark": {
+     "1m": 3.91,
+     "6m": 9.09,
+     "1y": 16.03,
+     "2y": 12.24,
+     "3y": 8.43,
+     "si": 6.88
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex(30%)",
+   "risk_profile": "Medium to High",
+   "nav": 31.5753,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide long-term capital appreciation through investments",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 52.99,
+     "aum_cr": 68.45
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 35.14,
+     "aum_cr": 45.4
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 11.87,
+     "aum_cr": 15.34
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 2.96,
+     "6m": 8.16,
+     "1y": 15.4,
+     "2y": 12.72,
+     "3y": 10.39,
+     "si": 12.04
+    },
+    "benchmark": {
+     "1m": 2.8,
+     "6m": 7.76,
+     "1y": 13.5,
+     "2y": 11.51,
+     "3y": 8.96,
+     "si": 8.54
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 129.19,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 33.7633,
+   "nav_date": "2017-10-31",
+   "modified_duration": 3.55,
+   "objective": "To provide accumulation of income through investment in both",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 84.98,
+     "aum_cr": 194.98
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 8.59,
+     "aum_cr": 19.7
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 6.43,
+     "aum_cr": 14.76
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.44,
+     "6m": 10.71,
+     "1y": 19.59,
+     "2y": 13.72,
+     "3y": 10.4,
+     "si": 9.39
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 6.16
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 229.44,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 24.0633,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.39,
+     "aum_cr": 57.21
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.61,
+     "aum_cr": 0.35
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.96,
+     "6m": 11.42,
+     "1y": 19.13,
+     "2y": 12.85,
+     "3y": 7.2,
+     "si": 9.85
+    },
+    "benchmark": {
+     "1m": 5.59,
+     "6m": 11.08,
+     "1y": 19.82,
+     "2y": 13.2,
+     "3y": 7.49,
+     "si": 9.02
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 57.56,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 20.7858,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.55,
+     "aum_cr": 262.12
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.45,
+     "aum_cr": 51.63
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 4.86,
+     "6m": 9.8,
+     "1y": 18.99,
+     "2y": 13.59,
+     "3y": 9.54,
+     "si": 10.97
+    },
+    "benchmark": {
+     "1m": 4.56,
+     "6m": 9.52,
+     "1y": 17.18,
+     "2y": 12.11,
+     "3y": 7.67,
+     "si": 9.0
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 313.75,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 22.5095,
+   "nav_date": "2017-10-31",
+   "modified_duration": 0.01,
+   "objective": "To provide long term capital appreciation by investing in stocks of",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF020040311DLYPRO2FND111",
+   "fund_name": "Daily Protect Fund II",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 24.54,
+     "aum_cr": 335.73
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 75.46,
+     "aum_cr": 1032.62
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.41,
+     "6m": 5.67,
+     "1y": 9.28,
+     "2y": 9.42,
+     "3y": 6.91,
+     "si": 9.32
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1368.35,
+   "launch_date": "2011-03-04",
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 18.1215,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF023090311RETGRT1FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.05,
+     "aum_cr": 146.07
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.95,
+     "aum_cr": 29.81
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.47,
+     "6m": 4.08,
+     "1y": 7.05,
+     "2y": 8.59,
+     "3y": 9.06,
+     "si": 8.19
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 175.88,
+   "launch_date": "2011-03-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 16.8898,
+   "nav_date": "2017-10-31",
+   "modified_duration": 2.42,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF023210611RETGRT2FND111",
+   "fund_name": "Return Guarantee Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 89.74,
+     "aum_cr": 77.36
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.26,
+     "aum_cr": 8.84
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.43,
+     "6m": 3.97,
+     "1y": 6.86,
+     "2y": 8.5,
+     "3y": 9.01,
+     "si": 8.47
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 86.2,
+   "launch_date": "2011-06-21",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 16.7846,
+   "nav_date": "2017-10-31",
+   "modified_duration": 2.79,
+   "objective": "To p rovide a guaranteed return over a pre-specified fixed period. It",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF020010911DLYPRO3FND111",
+   "fund_name": "Daily Protect Fund III",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 31.64,
+     "aum_cr": 1970.77
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 68.36,
+     "aum_cr": 4258.63
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.7,
+     "6m": 6.11,
+     "1y": 10.92,
+     "2y": 9.64,
+     "3y": 7.27,
+     "si": 12.08
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 6229.4,
+   "launch_date": null,
+   "benchmark": "NA",
+   "risk_profile": "Low to Medium",
+   "nav": 20.2141,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI (Constant Proportion",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 8.28,
+     "aum_cr": 9.72
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 91.72,
+     "aum_cr": 107.59
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": 0,
+     "debt_funds": 11,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.51,
+     "6m": 3.23,
+     "1y": 6.9,
+     "2y": 7.52,
+     "3y": 7.88,
+     "si": 7.32
+    },
+    "benchmark": {
+     "1m": 0.53,
+     "6m": 3.32,
+     "1y": 6.71,
+     "2y": 7.17,
+     "3y": 7.58,
+     "si": 7.45
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 117.31,
+   "launch_date": "2006-02-01",
+   "benchmark": "LiquiFEX",
+   "risk_profile": "Low",
+   "nav": 22.9394,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Money Market",
+   "products": [
+    "111L090V01",
+    "111L072V02",
+    "111L073V02",
+    "111L094V01",
+    "111L095V01",
+    "111L100V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 14.35,
+     "aum_cr": 3.07
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 85.65,
+     "aum_cr": 18.31
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": 0,
+     "debt_funds": 11,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.52,
+     "6m": 3.28,
+     "1y": 6.92,
+     "2y": 7.63,
+     "3y": 8.0,
+     "si": 8.15
+    },
+    "benchmark": {
+     "1m": 0.53,
+     "6m": 3.32,
+     "1y": 6.71,
+     "2y": 7.17,
+     "3y": 7.58,
+     "si": 7.6
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 21.38,
+   "launch_date": "2008-03-20",
+   "benchmark": "LiquiFEX",
+   "risk_profile": "Low",
+   "nav": 21.2514,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "Guaranteed Pension Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Debt & MMI",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 11.07
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": 0,
+     "debt_funds": 11,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.26,
+     "6m": 3.92,
+     "1y": 5.75,
+     "2y": 9.12,
+     "3y": 8.21,
+     "si": 7.58
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 11.07,
+   "launch_date": "2011-02-09",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": 16.3573,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "To m aximise the investment return subject to a guaranteed^ return",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.91,
+     "aum_cr": 1908.12
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.09,
+     "aum_cr": 365.95
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 4,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.39,
+     "6m": 2.97,
+     "1y": 5.81,
+     "2y": 7.11,
+     "3y": 7.88,
+     "si": 7.15
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-04-11",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.18,
+     "aum_cr": 570.98
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.82,
+     "aum_cr": 4.72
+    }
+   ],
+   "managers": [
+    {
+     "name": "Gopikrishna Shenoy",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 5.49,
+     "6m": 12.22,
+     "1y": 20.94,
+     "2y": 15.05,
+     "3y": 10.65,
+     "si": 16.38
+    },
+    "benchmark": {
+     "1m": 5.59,
+     "6m": 11.08,
+     "1y": 19.82,
+     "2y": 13.2,
+     "3y": 7.49,
+     "si": 14.49
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 575.7,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 17.8281,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L094V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 32
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 85.91,
+     "aum_cr": 1202.71
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 14.09,
+     "aum_cr": 197.27
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.02,
+     "6m": 4.06,
+     "1y": 6.25,
+     "2y": 8.84,
+     "3y": 9.63,
+     "si": 10.44
+    },
+    "benchmark": {
+     "1m": 0.08,
+     "6m": 4.43,
+     "1y": 7.18,
+     "2y": 9.41,
+     "3y": 9.93,
+     "si": 10.62
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1399.98,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 14.6006,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide relatively safe and less",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Debt",
+   "products": [
+    "111L094V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 33
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.74,
+     "aum_cr": 2.03
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.26,
+     "aum_cr": 72.2
+    }
+   ],
+   "managers": [
+    {
+     "name": "Raghavan MJ",
+     "equity_funds": 0,
+     "debt_funds": 11,
+     "balanced_funds": 8,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.48,
+     "6m": 3.08,
+     "1y": 6.75,
+     "2y": 7.26,
+     "3y": 7.62,
+     "si": 7.66
+    },
+    "benchmark": {
+     "1m": 0.53,
+     "6m": 3.32,
+     "1y": 6.71,
+     "2y": 7.17,
+     "3y": 7.58,
+     "si": 7.94
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 74.23,
+   "launch_date": "2014-01-10",
+   "benchmark": "LiquiFEX",
+   "risk_profile": "Low",
+   "nav": 13.2501,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to park the funds in liquid and safe",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 34
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinued Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.6,
+     "aum_cr": 110.98
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.4,
+     "aum_cr": 21.77
+    }
+   ],
+   "managers": [
+    {
+     "name": "Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 4,
+     "balanced_funds": 0,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.05,
+     "6m": 3.62,
+     "1y": 3.76,
+     "2y": 8.09,
+     "3y": 8.87,
+     "si": 9.47
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2014-08-22",
+   "benchmark": "NA",
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 35
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 90.98,
+     "aum_cr": 52.34
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 9.02,
+     "aum_cr": 5.19
+    }
+   ],
+   "managers": [
+    {
+     "name": "Miyush Gandhi",
+     "equity_funds": 4,
+     "debt_funds": 0,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 6.38,
+     "6m": 9.18,
+     "1y": 15.62,
+     "2y": null,
+     "3y": null,
+     "si": 19.57
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 36
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "Midcap Fund",
+   "as_of": "2017-10-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 91.95,
+     "aum_cr": 373.77
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 8.05,
+     "aum_cr": 32.71
+    }
+   ],
+   "managers": [
+    {
+     "name": "Vineet Lakhotia",
+     "equity_funds": 9,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 6.37,
+     "6m": 10.65,
+     "1y": 23.63,
+     "2y": null,
+     "3y": null,
+     "si": 31.15
+    },
+    "benchmark": {
+     "1m": 8.12,
+     "6m": 8.25,
+     "1y": 23.04,
+     "2y": null,
+     "3y": null,
+     "si": 31.56
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 14.4768,
+   "nav_date": "2017-10-31",
+   "modified_duration": null,
+   "objective": "The objective of this fund is to provide high equity exposure",
+   "provider": "sbi",
+   "month": "2017-10",
+   "classification": "Pure Equity",
+   "products": [
+    "111L107V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+    "page": 37
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/542805/SBI%2BLife%2BULIP%2BNews%2BLetter%2BOctober%2B2017.pdf/76cf510b-a20a-7c8a-efa0-d6d7a49d97e1?version=1.1&t=1765092667586&download=true",
+  "sha256": "6d1a909fee60b179b04ec2fcf6d46212727249f9bc81037fb31623a0d54355c6",
+  "file": "2017-10\\raw\\ulip_newsletter.pdf"
+ }
+}

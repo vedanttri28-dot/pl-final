@@ -1,0 +1,3849 @@
+{
+ "provider": "sbi",
+ "month": "2023-03",
+ "as_of": "2023-03-31",
+ "products": [
+  {
+   "uin": "111L135V01",
+   "product": "Retire Smart Plus :",
+   "name_readable": true,
+   "funds": [
+    "Equity Pension",
+    "Equity Optimiser",
+    "Growth Pension",
+    "Bond Pension",
+    "Money Market",
+    "Top 300 Pension",
+    "Balanced Pension"
+   ],
+   "sfins": [
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF006150107PEEQITYFND111",
+    "ULIF007160107PENBONDFND111",
+    "ULIF008150207PEGRWTHFND111",
+    "ULIF009210207PEBALANFND111",
+    "ULIF018180110PETP300FND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L090V02",
+   "product": "Smart Power Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L072V04",
+   "product": "Smart Elite",
+   "name_readable": true,
+   "funds": [
+    "Equity Elite II",
+    "Bond",
+    "Money Market",
+    "Balanced",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF019100210EQTELI2FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L073V03",
+   "product": "Smart Scholar",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Bond Optimiser"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111"
+   ]
+  },
+  {
+   "uin": "111L094V02",
+   "product": "Retire Smart",
+   "name_readable": true,
+   "funds": [
+    "Equity Pension II",
+    "Bond Pension II",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF005010206MONYMKTFND111",
+    "ULIF027300513PEEQIT2FND111",
+    "ULIF028300513PENBON2FND111"
+   ]
+  },
+  {
+   "uin": "111L095V03",
+   "product": "Smart Wealth Builder",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L100V03",
+   "product": "eWealth Insurance",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF005010206MONYMKTFND111"
+   ]
+  },
+  {
+   "uin": "111L125V02",
+   "product": "UIN 111L125V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L124V02",
+   "product": "UIN 111L124V02",
+   "name_readable": false,
+   "funds": [
+    "Equity",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L077V03",
+   "product": "Smart Wealth Assure",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Balanced",
+    "Pure Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  },
+  {
+   "uin": "111L107V03",
+   "product": "Smart Privilege",
+   "name_readable": true,
+   "funds": [
+    "Equity",
+    "Bond",
+    "Money Market",
+    "Growth",
+    "Balanced",
+    "Equity Optimiser",
+    "Top 300",
+    "Pure Fund",
+    "Midcap Fund",
+    "Bond Optimiser",
+    "Corporate Bond"
+   ],
+   "sfins": [
+    "ULIF001100105EQUITY-FND111",
+    "ULIF002100105BONDULPFND111",
+    "ULIF003241105GROWTH-FND111",
+    "ULIF004051205BALANCDFND111",
+    "ULIF010210108EQTYOPTFND111",
+    "ULIF016070110TOP300-FND111",
+    "ULIF005010206MONYMKTFND111",
+    "ULIF030290915PUREULPFND111",
+    "ULIF031290915MIDCAPFUND111",
+    "ULIF032290618BONDOPTFND111",
+    "ULIF033290618CORBONDFND111"
+   ]
+  }
+ ],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.88,
+     "aum_cr": 43596.24
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.12,
+     "aum_cr": 52.05
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.0,
+     "aum_cr": 890.86
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Gopikrishna Shenoy",
+     "equity_funds": 1,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.14,
+     "6m": 0.53,
+     "1y": -1.72,
+     "4y": 10.01,
+     "5y": 10.18
+    },
+    "benchmark": {
+     "1m": 0.32,
+     "6m": 1.55,
+     "1y": -0.6,
+     "4y": 10.55,
+     "5y": 11.41
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.60% Telecommunications 7.06%",
+     "weight": 2.46
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 6.89
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 4.2
+    },
+    {
+     "sector": "3.44%",
+     "weight": 2.89
+    },
+    {
+     "sector": "Civil Engineering 3.38%",
+     "weight": 4.2
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.89
+    },
+    {
+     "sector": "2.78% Mfg Of Motor Vehicles, Trailers & Semi-Trailers 2.53%",
+     "weight": 7.6
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 49.24
+    },
+    {
+     "sector": "97.88% Mfg Of Chemicals & Chemical Products",
+     "weight": 12.63
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities % of AUM",
+     "weight": 28.57
+    },
+    {
+     "sector": "Financial & insurance Activities 0.11%",
+     "weight": 24.45
+    },
+    {
+     "sector": "Others",
+     "weight": 0.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 44539.15,
+   "launch_date": "2005-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 136.6997,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.0,
+   "objective": "To provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V03",
+    "111L100V03",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 95.05,
+     "aum_cr": 23480.79
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 4.95,
+     "aum_cr": 1223.44
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Nirmal Gandhi",
+     "equity_funds": 0,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Telecommunications Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.07,
+     "6m": 3.33,
+     "1y": 3.14,
+     "4y": 6.18,
+     "5y": 6.34
+    },
+    "benchmark": {
+     "1m": 1.03,
+     "6m": 3.82,
+     "1y": 3.8,
+     "4y": 7.1,
+     "5y": 7.02
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "1.62%",
+     "weight": 0.02
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 1.42
+    },
+    {
+     "sector": "Mfg Of Other Non-Metallic Mineral Products",
+     "weight": 1.27
+    },
+    {
+     "sector": "1.22% Mfg Of Chemicals & Chemical Products 1.19%",
+     "weight": 0.22
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 1.12
+    },
+    {
+     "sector": "28-03-2025 92 1.06% Real Estate Activities",
+     "weight": 0.75
+    },
+    {
+     "sector": "Telecommunications 0.87%",
+     "weight": 1.77
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 33.88
+    },
+    {
+     "sector": "46.40% Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 11.65
+    },
+    {
+     "sector": "Housing Finance % of AUM",
+     "weight": 29.33
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 7.8
+    },
+    {
+     "sector": "Others",
+     "weight": 7.74
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 24704.23,
+   "launch_date": "2005-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 41.4716,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.51,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Debt",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L073V03",
+    "111L095V03",
+    "111L100V03",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 68.74,
+     "aum_cr": 1512.9
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 28.73,
+     "aum_cr": 632.33
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.53,
+     "aum_cr": 55.63
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.35,
+     "6m": 1.24,
+     "1y": 0.14,
+     "4y": 10.2,
+     "5y": 10.25
+    },
+    "benchmark": {
+     "1m": 0.55,
+     "6m": 2.3,
+     "1y": 0.92,
+     "4y": 9.99,
+     "5y": 10.5
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 6.19
+    },
+    {
+     "sector": "4.90%",
+     "weight": 2.38
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 3.14
+    },
+    {
+     "sector": "3.07% Civil Engineering 2.56%",
+     "weight": 2.63
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 2.56
+    },
+    {
+     "sector": "2.33% Mfg Of Tobacco Products 2.21%",
+     "weight": 3.46
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 28.36
+    },
+    {
+     "sector": "68.74%",
+     "weight": 4.58
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 7.09
+    },
+    {
+     "sector": "% of AUM Mfg Of Coke & Refined Petroleum Products 2.32%",
+     "weight": 9.43
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 1.13
+    },
+    {
+     "sector": "1.04% Financial & insurance Activities 0.69%",
+     "weight": 36.67
+    },
+    {
+     "sector": "Others",
+     "weight": 0.47
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2200.85,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 67.2901,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.94,
+   "objective": "Long-term capital appreciation through investment primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 49.24,
+     "aum_cr": 10944.24
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 47.54,
+     "aum_cr": 10566.23
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 3.22,
+     "aum_cr": 715.54
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 4,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.56,
+     "6m": 2.18,
+     "1y": 1.46
+    },
+    "benchmark": {
+     "1m": 0.69,
+     "6m": 2.76,
+     "1y": 1.84
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "3.85%",
+     "weight": 2.43
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 3.56
+    },
+    {
+     "sector": "2.47%",
+     "weight": 2.47
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.02
+    },
+    {
+     "sector": "1.96%",
+     "weight": 2.78
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 1.95
+    },
+    {
+     "sector": "1.55%",
+     "weight": 2.89
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 1.47
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 49.24
+    },
+    {
+     "sector": "% of AUM Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 0.95
+    },
+    {
+     "sector": "0.72% Housing Finance",
+     "weight": 0.72
+    },
+    {
+     "sector": "0.65% Mfg Of Coke & Refined Petroleum Products",
+     "weight": 0.57
+    },
+    {
+     "sector": "0.56% Computer Program, Consult & Related Activities",
+     "weight": 0.53
+    },
+    {
+     "sector": "0.48% Financial & insurance Activities 0.46%",
+     "weight": 37.13
+    },
+    {
+     "sector": "0.45% Others",
+     "weight": 17.8
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 3.61
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 22226.0,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 55.1238,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.37,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintain a suitable balance between return and safety.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L073V03",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.68,
+     "aum_cr": 1526.58
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 6.42,
+     "aum_cr": 118.53
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.9,
+     "aum_cr": 201.24
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.22,
+     "6m": 1.25,
+     "1y": 0.72
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.42% Telecommunications 7.27%",
+     "weight": 2.4
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 5.45
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 4.38
+    },
+    {
+     "sector": "3.68% Civil Engineering 2.94%",
+     "weight": 3.68
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.81
+    },
+    {
+     "sector": "2.56% Mfg Of Motor Vehicles, Trailers & Semi-… 2.55%",
+     "weight": 5.18
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 35.39
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 8.38
+    },
+    {
+     "sector": "Computer Program, Consult & Related…",
+     "weight": 11.11
+    },
+    {
+     "sector": "Financial & insurance Activities % of AUM",
+     "weight": 29.11
+    },
+    {
+     "sector": "0.54% Others",
+     "weight": 0.28
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 37.8115,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.19,
+   "objective": "To provide equity exposure targeting higher returns through long term capital gains.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L135V01",
+    "111L090V02",
+    "111L073V03",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.38,
+     "aum_cr": 112.35
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": -0.38,
+     "aum_cr": -0.42
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.33,
+     "6m": 1.25,
+     "1y": 0.96,
+     "4y": 11.69,
+     "5y": 11.45
+    },
+    "benchmark": {
+     "1m": 0.32,
+     "6m": 1.55,
+     "1y": -0.6,
+     "4y": 10.55,
+     "5y": 11.41
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "8.03% Telecommunications 7.03%",
+     "weight": 3.33
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 6.93
+    },
+    {
+     "sector": "5.41% Mfg Of Pharm,Chemical & Botanical Products 5.36%",
+     "weight": 4.19
+    },
+    {
+     "sector": "Civil Engineering 4.41%",
+     "weight": 4.75
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 4.19
+    },
+    {
+     "sector": "3.66% Mfg Of Tobacco Products 3.00%",
+     "weight": 7.24
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 42.67
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 10.23
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 14.64
+    },
+    {
+     "sector": "-0.38%",
+     "weight": 29.62
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 13.65
+    },
+    {
+     "sector": "Others greater than a year are in terms of Compound AnnualGrowth Rate (CAGR) is expressed as a percentage rounded to the nearest 0.1%. performance.",
+     "weight": 100.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 111.93,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 33.4194,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies and some large cap companies listed on the Nifty Index leading to higher tracking error.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 80.25,
+     "aum_cr": 1031.58
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 19.75,
+     "aum_cr": 253.88
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.14,
+     "6m": 1.34,
+     "1y": 0.83
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.83%",
+     "weight": 1.93
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 7.11
+    },
+    {
+     "sector": "5.62% Mfg Of Basic Metals 3.53%",
+     "weight": 2.54
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.4
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.99
+    },
+    {
+     "sector": "2.96% Mfg Of Tobacco Products 2.71%",
+     "weight": 4.19
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 2.59
+    },
+    {
+     "sector": "32.43% Mfg Of Chemicals & Chemical Products",
+     "weight": 80.25
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 9.41
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 11.12
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 28.75
+    },
+    {
+     "sector": "Others greater than a year are in terms of Compound AnnualGrowth Rate (CAGR) is expressed as a percentage rounded to the nearest 0.1%. performance.",
+     "weight": 100.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%",
+   "risk_profile": "High",
+   "nav": 40.4529,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.07,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on the National Stock Exchange",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L090V02",
+    "111L073V03",
+    "111L095V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Mr. Rohan Padke",
+     "equity_funds": 0,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.94,
+     "6m": 1.83,
+     "1y": 1.62
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "6.72% Human Health Activities",
+     "weight": 1.45
+    },
+    {
+     "sector": "5.87%",
+     "weight": 1.72
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 5.06
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.69
+    },
+    {
+     "sector": "3.11% Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.69
+    },
+    {
+     "sector": "2.80% Mfg Of Tobacco Products 2.35%",
+     "weight": 4.88
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 2.06
+    },
+    {
+     "sector": "1.87% Mfg Of Chemicals & Chemical Products 33.11% Mfg Of Coke & Refined Petroleum Products",
+     "weight": 5.93
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 11.6
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 24.83
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 35.8
+    },
+    {
+     "sector": "Others",
+     "weight": 0.08
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": "High",
+   "nav": 27.5697,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.2,
+   "objective": "To provide long term capital appreciation through dynamic asset allocation with reference to forward Price Earning (P/E) multiple. The allocation to equity and equity related instruments is determined largely by reference to forward Price Earning (P/E) multiple on the NSE, S&P CNX Nifty Index and remaining fund is invested in debt instruments, money market & cash.",
+   "pe_bands": [
+    {
+     "band": "<12",
+     "equity_min": 90,
+     "equity_max": 100
+    },
+    {
+     "band": "12 ≥ and < 15",
+     "equity_min": 80,
+     "equity_max": 100
+    }
+   ],
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 87.06,
+     "aum_cr": 9.73
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.07,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 12.88,
+     "aum_cr": 1.44
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Telecommunications",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.17,
+     "6m": 1.78,
+     "1y": 2.31
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.72%",
+     "weight": 2.13
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 6.4
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 5.49
+    },
+    {
+     "sector": "4.66% Mfg Of Pharm,Chemical & Botanical Products 4.49%",
+     "weight": 3.79
+    },
+    {
+     "sector": "Civil Engineering 4.08%",
+     "weight": 4.49
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 3.99
+    },
+    {
+     "sector": "3.79% Mfg Of Chemicals & Chemical Products 3.44%",
+     "weight": 5.98
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 34.65
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 8.81
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 11.57
+    },
+    {
+     "sector": "Financial & insurance Activities % of AUM",
+     "weight": 32.46
+    },
+    {
+     "sector": "0.06% Others",
+     "weight": 0.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 60.7177,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "For long-term capital appreciation through higher exposure in equity and equity related instruments.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite II Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 80.61,
+     "aum_cr": 8299.2
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 8.85,
+     "aum_cr": 910.74
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 10.54,
+     "aum_cr": 1085.16
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 4,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.25,
+     "6m": 1.17,
+     "1y": 1.06,
+     "4y": 10.07,
+     "5y": 10.1
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82,
+     "4y": 9.79,
+     "5y": 10.54
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "6.60%",
+     "weight": 2.8
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 6.15
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 5.74
+    },
+    {
+     "sector": "4.23% Electric , Gas, Steam & Air Conditioning Supply 3.22%",
+     "weight": 4.23
+    },
+    {
+     "sector": "Mfg Of Tobacco Products 3.14%",
+     "weight": 4.26
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.13
+    },
+    {
+     "sector": "2.47% Mfg Of Motor Vehicles, Trailers & Semi-Trailers 2.36%",
+     "weight": 5.51
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 36.16
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 80.61
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 28.92
+    },
+    {
+     "sector": "Financial & insurance Activities % of AUM",
+     "weight": 22.73
+    },
+    {
+     "sector": "2.42% Others",
+     "weight": 1.53
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 10295.11,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 37.0257,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.55,
+   "objective": "To provide high equity exposure targeting higher returns in the long run.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V04"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 95.16,
+     "aum_cr": 1293.63
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.01
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 4.84,
+     "aum_cr": 65.75
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Telecommunications Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.1,
+     "6m": -0.54,
+     "1y": -1.52
+    },
+    "benchmark": {
+     "1m": 0.32,
+     "6m": 1.55,
+     "1y": -0.6
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Telecommunications",
+     "weight": 7.2
+    },
+    {
+     "sector": "6.76% Mfg Of Pharm,Chemical & Botanical Products 4.26%",
+     "weight": 2.86
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.87
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.44
+    },
+    {
+     "sector": "3.09% Mfg Of Tobacco Products 2.86%",
+     "weight": 4.9
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 2.65
+    },
+    {
+     "sector": "44.15% Mfg Of Chemicals & Chemical Products 95.16%",
+     "weight": 9.28
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 13.2
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities % of AUM",
+     "weight": 28.24
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 0.0
+    },
+    {
+     "sector": "Others",
+     "weight": 0.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1359.4,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 50.1436,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L135V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 97.16,
+     "aum_cr": 356.7
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.84,
+     "aum_cr": 10.41
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 1.05,
+     "6m": 3.2,
+     "1y": 2.89,
+     "4y": 6.41,
+     "5y": 6.71
+    },
+    "benchmark": {
+     "1m": 1.03,
+     "6m": 3.82,
+     "1y": 3.8,
+     "4y": 7.1,
+     "5y": 7.02
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "30-04-2025 A",
+     "weight": 6.61
+    },
+    {
+     "sector": "5.16%",
+     "weight": 9.26
+    },
+    {
+     "sector": "4.09% Housing Finance",
+     "weight": 2.7
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 43.13
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 63.48
+    },
+    {
+     "sector": "6.83% Others",
+     "weight": 2.82
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 367.11,
+   "launch_date": "2007-01-16",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 36.9289,
+   "nav_date": "2023-03-31",
+   "modified_duration": 5.21,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Debt",
+   "products": [
+    "111L135V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 68.65,
+     "aum_cr": 155.97
+    },
+    {
+     "asset": "Debt",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 29.1,
+     "aum_cr": 66.11
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 2.25,
+     "aum_cr": 5.1
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.45,
+     "6m": 1.06,
+     "1y": -0.26,
+     "4y": 10.44,
+     "5y": 10.45
+    },
+    "benchmark": {
+     "1m": 0.55,
+     "6m": 2.3,
+     "1y": 0.92,
+     "4y": 9.99,
+     "5y": 10.5
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "6.45%",
+     "weight": 1.92
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 4.85
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 3.13
+    },
+    {
+     "sector": "2.73%",
+     "weight": 2.2
+    },
+    {
+     "sector": "Housing Finance",
+     "weight": 2.54
+    },
+    {
+     "sector": "2.53% Civil Engineering 2.45%",
+     "weight": 3.13
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.06
+    },
+    {
+     "sector": "28.21% Mfg Of Motor Vehicles, Trailers & Semi-Trailers 68.65%",
+     "weight": 4.23
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products % of AUM",
+     "weight": 7.15
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 1.38
+    },
+    {
+     "sector": "1.32%",
+     "weight": 9.2
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 1.32
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 0.89
+    },
+    {
+     "sector": "Others % of AUM",
+     "weight": 0.74
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 227.18,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty 50 (70%) CompBex (30%)",
+   "risk_profile": "Medium to High",
+   "nav": 51.2107,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.87,
+   "objective": "To provide long-term capital appreciation through investments primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L135V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 50.46,
+     "aum_cr": 103.89
+    },
+    {
+     "asset": "Debt",
+     "min": 20.0,
+     "max": 60.0,
+     "actual": 44.53,
+     "aum_cr": 91.67
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.01,
+     "aum_cr": 10.32
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Devesh Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.75,
+     "6m": 2.31,
+     "1y": 1.97,
+     "4y": 9.8,
+     "5y": 10.07
+    },
+    "benchmark": {
+     "1m": 0.69,
+     "6m": 2.76,
+     "1y": 1.84,
+     "4y": 9.39,
+     "5y": 9.7
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "4.69%",
+     "weight": 1.35
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 4.18
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.01
+    },
+    {
+     "sector": "2.56% Retail Trade, Except Of Motor Vehicles 2.04%",
+     "weight": 2.04
+    },
+    {
+     "sector": "Mfg Of Tobacco Products 1.79%",
+     "weight": 2.7
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 1.76
+    },
+    {
+     "sector": "1.49% Housing Finance 1.35%",
+     "weight": 5.11
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 21.94
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 5.68
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 6.43
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 23.2
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 2.42
+    },
+    {
+     "sector": "2.38% Others",
+     "weight": 1.79
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 205.87,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty 50 (50%) CompBex (50%)",
+   "risk_profile": "Medium",
+   "nav": 54.1883,
+   "nav_date": "2023-03-31",
+   "modified_duration": 5.45,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintain a suitable balance between return and safety.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L135V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 85.66,
+     "aum_cr": 199.08
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 0.87,
+     "aum_cr": 2.02
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 13.47,
+     "aum_cr": 31.31
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Devesh Dokwal",
+     "equity_funds": 5,
+     "debt_funds": 0,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.3,
+     "6m": 1.65,
+     "1y": 1.71,
+     "4y": 11.0,
+     "5y": 11.27
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82,
+     "4y": 9.79,
+     "5y": 10.54
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.64%",
+     "weight": 1.86
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 7.14
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical…",
+     "weight": 5.19
+    },
+    {
+     "sector": "4.46%",
+     "weight": 2.37
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 3.58
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.05
+    },
+    {
+     "sector": "2.93% Mfg Of Tobacco Products 2.66%",
+     "weight": 4.87
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 2.54
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-…",
+     "weight": 37.69
+    },
+    {
+     "sector": "85.66% Mfg Of Coke & Refined Petroleum Products",
+     "weight": 9.03
+    },
+    {
+     "sector": "Computer Program, Consult & Related…",
+     "weight": 11.03
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 29.19
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 0.0
+    },
+    {
+     "sector": "Others % of AUM",
+     "weight": 0.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 232.41,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%)",
+   "risk_profile": "High",
+   "nav": 40.4307,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.25,
+   "objective": "To provide equity exposure targeting higher returns through long term capital gains.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.6,
+     "aum_cr": 29.94
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.4,
+     "aum_cr": 0.12
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.35,
+     "6m": 1.25,
+     "1y": 1.04
+    },
+    "benchmark": {
+     "1m": 0.32,
+     "6m": 1.55,
+     "1y": -0.6
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.97% Telecommunications",
+     "weight": 7.04
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 6.88
+    },
+    {
+     "sector": "5.34%",
+     "weight": 3.91
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 5.32
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 4.42
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 3.61
+    },
+    {
+     "sector": "Mfg Of Tobacco Products",
+     "weight": 2.96
+    },
+    {
+     "sector": "42.24%",
+     "weight": 7.16
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 99.6
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 14.66
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 0.4
+    },
+    {
+     "sector": "Financial & insurance Activities Others",
+     "weight": 100.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 34.8428,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies and some large cap companies listed on the Nifty Index leading to higher tracking error.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 78.21,
+     "aum_cr": 195.84
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 21.79,
+     "aum_cr": 54.57
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.13,
+     "6m": 1.33,
+     "1y": 0.96,
+     "4y": 12.01,
+     "5y": 12.05
+    },
+    "benchmark": {
+     "1m": 0.39,
+     "6m": 1.96,
+     "1y": 0.82,
+     "4y": 9.79,
+     "5y": 10.54
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "7.53% Telecommunications",
+     "weight": 6.86
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 5.47
+    },
+    {
+     "sector": "3.47%",
+     "weight": 2.34
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.39
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.87
+    },
+    {
+     "sector": "2.72% Mfg Of Tobacco Products 2.72%",
+     "weight": 3.9
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 2.47
+    },
+    {
+     "sector": "31.86% Mfg Of Chemicals & Chemical Products",
+     "weight": 78.21
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 10.94
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 21.79
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 31.15
+    },
+    {
+     "sector": "Others greater than a year are in terms of Compound AnnualGrowth Rate (CAGR) is expressed as a percentage rounded to the nearest 0.1%.",
+     "weight": 100.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 250.41,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty 50 (80%) LiquiFEX (20%",
+   "risk_profile": "High",
+   "nav": 39.5051,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.08,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on the National Stock Exchange",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L135V01"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 372.24
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Rohan Padke",
+     "equity_funds": 0,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.53,
+     "6m": 2.96,
+     "1y": 5.25
+    },
+    "benchmark": {
+     "1m": 0.67,
+     "6m": 3.22,
+     "1y": 5.15
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Grand Total",
+     "weight": 9.17
+    },
+    {
+     "sector": "Financial & insurance Activities Others",
+     "weight": 81.66
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 372.24,
+   "launch_date": "2006-02-01",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 30.1562,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.23,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Money Market",
+   "products": [
+    "111L135V01",
+    "111L090V02",
+    "111L072V04",
+    "111L073V03",
+    "111L094V02",
+    "111L095V03",
+    "111L100V03",
+    "111L125V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 57.04
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Rohan Padke",
+     "equity_funds": 0,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.54,
+     "6m": 3.04,
+     "1y": 5.23
+    },
+    "benchmark": {
+     "1m": 0.67,
+     "6m": 3.22,
+     "1y": 5.15
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Grand Total",
+     "weight": 10.56
+    },
+    {
+     "sector": "Financial & insurance Activities Others",
+     "weight": 78.87
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 57.04,
+   "launch_date": "2008-03-20",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 27.9188,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.23,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "GPF070211 Guaranteed Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt & Money Market",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": 2.44
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "1m": 0.46,
+     "6m": 2.93,
+     "1y": 2.95,
+     "2y": 3.23,
+     "3y": 4.11,
+     "si": 6.7
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 84.51
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 15.49,
+   "grand_total_pct": 100.0,
+   "aum_cr": 2.44,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To maximise the investment return subject to a guaranteed^ return over a pre specified fixed period (till the last vesting date of all policies invested in the fund). It aims to guarantee a reverse repo related return by investing mostly in fixed income securities (debt instruments, money market instruments and cash) with maturities close to the maturity date of the fund.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Debt",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 94.68,
+     "aum_cr": 6581.75
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 5.32,
+     "aum_cr": 369.87
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Low",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.62,
+     "6m": 3.0,
+     "1y": 3.66,
+     "2y": 3.79,
+     "3y": 4.15,
+     "si": 6.3
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 16.51
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 94.68
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 5.32,
+   "grand_total_pct": 100.0,
+   "aum_cr": 6951.62,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile investment return mainly through debt instruments and accumulation of income through investment in fixed interest securities and liquid investments.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF027300513PEEQIT2FND111",
+   "fund_name": "Equity Pension Fund II",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.85,
+     "aum_cr": 5770.75
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": 0.13
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.15,
+     "aum_cr": 126.66
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Vaibhav Goyal",
+     "equity_funds": 6,
+     "debt_funds": 0,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Telecommunications Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.02,
+     "6m": 0.32,
+     "1y": -1.13,
+     "4y": 10.5,
+     "5y": 10.84
+    },
+    "benchmark": {
+     "1m": 0.32,
+     "6m": 1.55,
+     "1y": -0.6,
+     "4y": 10.55,
+     "5y": 11.41
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Telecommunications",
+     "weight": 6.98
+    },
+    {
+     "sector": "6.63% Mfg Of Basic Metals 4.53%",
+     "weight": 2.98
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 3.98
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.56
+    },
+    {
+     "sector": "3.33% Mfg Of Tobacco Products 3.00%",
+     "weight": 4.88
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-…",
+     "weight": 2.56
+    },
+    {
+     "sector": "46.69% Mfg Of Chemicals & Chemical Products 97.85%",
+     "weight": 9.38
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 12.87
+    },
+    {
+     "sector": "Computer Program, Consult & Related… % of AUM",
+     "weight": 27.59
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 0.0
+    },
+    {
+     "sector": "Others",
+     "weight": 0.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 5897.54,
+   "launch_date": "2014-01-10",
+   "benchmark": "Nifty 50",
+   "risk_profile": "High",
+   "nav": 29.2154,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L094V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF028300513PENBON2FND111",
+   "fund_name": "Bond Pension Fund II",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 92.0,
+     "aum_cr": 21356.34
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 8.0,
+     "aum_cr": 1856.3
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Saurab Passi",
+     "equity_funds": 0,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Telecommunications",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.99,
+     "6m": 3.39,
+     "1y": 3.06,
+     "4y": 5.58,
+     "5y": 5.79
+    },
+    "benchmark": {
+     "1m": 1.03,
+     "6m": 3.82,
+     "1y": 3.8,
+     "4y": 7.1,
+     "5y": 7.02
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Civil Engineering",
+     "weight": 2.03
+    },
+    {
+     "sector": "2.00%",
+     "weight": 0.21
+    },
+    {
+     "sector": "Real Estate Activities",
+     "weight": 1.95
+    },
+    {
+     "sector": "1.84%",
+     "weight": 0.22
+    },
+    {
+     "sector": "Telecommunications",
+     "weight": 1.72
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.3
+    },
+    {
+     "sector": "1.25% Mfg Of Basic Metals",
+     "weight": 25.33
+    },
+    {
+     "sector": "46.16% Housing Finance",
+     "weight": 34.32
+    },
+    {
+     "sector": "% of AUM Financial & insurance Activities",
+     "weight": 21.96
+    },
+    {
+     "sector": "5.14% Others",
+     "weight": 2.34
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 23212.64,
+   "launch_date": "2014-01-10",
+   "benchmark": "Crisil CompBex",
+   "risk_profile": "Low to Medium",
+   "nav": 19.3639,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.95,
+   "objective": "The objective of this fund is to provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Debt",
+   "products": [
+    "111L094V02"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF029300513PEMNYM2FND111",
+   "fund_name": "Money Market Pension Fund II",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 3.86,
+     "aum_cr": 47.0
+    },
+    {
+     "asset": "Money Market",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 96.14,
+     "aum_cr": 1170.76
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Rohan Padke",
+     "equity_funds": 0,
+     "debt_funds": 3,
+     "balanced_funds": 1,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Others",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.51,
+     "6m": 2.83,
+     "1y": 4.96
+    },
+    "benchmark": {
+     "1m": 0.67,
+     "6m": 3.22,
+     "1y": 5.15
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "96.14%",
+     "weight": 13.58
+    },
+    {
+     "sector": "Grand Total",
+     "weight": 13.58
+    },
+    {
+     "sector": "Financial & insurance Activities Others",
+     "weight": 72.83
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 1217.76,
+   "launch_date": "2014-01-10",
+   "benchmark": "CRISIL T-Bill Index #",
+   "risk_profile": "Low",
+   "nav": 17.1656,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.22,
+   "objective": "The objective of this fund is to park the funds in liquid and safe instruments so as to avoid market risk on a temporary basis",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 27
+   }
+  },
+  {
+   "sfin": "ULIF025300513PEDISCOFND111",
+   "fund_name": "Discontinue Pension Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Govt. Securities",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 83.92,
+     "aum_cr": 2275.27
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 16.08,
+     "aum_cr": 436.09
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Raghavan MJ",
+     "equity_funds": 13,
+     "debt_funds": 7,
+     "balanced_funds": 8,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed Low",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.67,
+     "6m": 2.96,
+     "1y": 3.81,
+     "2y": 3.82,
+     "3y": 4.29,
+     "si": 6.75
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Others",
+     "weight": 19.06
+    },
+    {
+     "section": "gsec",
+     "rank": null,
+     "name": "Total",
+     "weight": 83.92
+    }
+   ],
+   "sectors": [],
+   "money_market_pct": 16.08,
+   "grand_total_pct": 100.0,
+   "aum_cr": 2711.37,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile investment return mainly through debt instruments and accumulation of income through investment in fixed interest securities and liquid investments.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Other",
+   "products": [],
+   "status": "Closed to new business (existing policies only)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF030290915PUREULPFND111",
+   "fund_name": "Pure Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "1m": 0.11,
+     "6m": -2.64,
+     "1y": -2.72
+    },
+    "benchmark": {
+     "1m": null,
+     "6m": null,
+     "1y": null
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "6.19%",
+     "weight": 2.77
+    },
+    {
+     "sector": "Mfg Of Electrical Equipment",
+     "weight": 4.36
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 3.97
+    },
+    {
+     "sector": "3.84%",
+     "weight": 4.45
+    },
+    {
+     "sector": "Mfg Of Other Non-Metallic Mineral Products",
+     "weight": 3.14
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.54
+    },
+    {
+     "sector": "2.54% Retail Trade, Except Of Motor Vehicles 2.51%",
+     "weight": 5.3
+    },
+    {
+     "sector": "Mfg Of Pharm,Chemical & Botanical Products",
+     "weight": 2.49
+    },
+    {
+     "sector": "55.72% Mfg Of Coke & Refined Petroleum Products",
+     "weight": 96.16
+    },
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 12.98
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 3.84
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 26.58
+    },
+    {
+     "sector": "Others Returns greater than a year are in terms of Compound AnnualGrowth Rate (CAGR) is expressed as a percentage rounded to the nearest 0.1%. future performance.",
+     "weight": 100.0
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2016-06-21",
+   "benchmark": "NA",
+   "risk_profile": "High",
+   "nav": 19.2141,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.01,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term. The Fund invests in Equities of sectors other than banks, financial institutions and non-banking financial companies, breweries, distilleries, alcohol based chemicals, cigarettes, tobacco, entertainment (Films, TV etc), hotels, gambling, lotteries, contests, leather, animal produce, sugar and hatcheries.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Unclassified",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L073V03",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF031290915MIDCAPFUND111",
+   "fund_name": "Midcap Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 90.86,
+     "aum_cr": 8054.68
+    },
+    {
+     "asset": "Debt",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 3.48,
+     "aum_cr": 308.8
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Vineet Lakhotia",
+     "equity_funds": 3,
+     "debt_funds": 0,
+     "balanced_funds": 2,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": -0.18,
+     "6m": -1.95,
+     "1y": -0.61
+    },
+    "benchmark": {
+     "1m": -0.27,
+     "6m": -2.06,
+     "1y": 1.15
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "2.81%",
+     "weight": 3.15
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 2.52
+    },
+    {
+     "sector": "2.25% Mfg Of Computer, Electronic & Optical Products 2.16%",
+     "weight": 3.9
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 2.05
+    },
+    {
+     "sector": "Retail Trade, Except Of Motor Vehicles",
+     "weight": 1.95
+    },
+    {
+     "sector": "1.90% Mfg Of Motor Vehicles, Trailers & Semi-Trailers 1.74%",
+     "weight": 4.82
+    },
+    {
+     "sector": "Computer Program, Consult & Related Activities",
+     "weight": 1.73
+    },
+    {
+     "sector": "1.73% Mfg Of Machinery & Equipment N.E.C. 70.02%",
+     "weight": 6.08
+    },
+    {
+     "sector": "Mfg Of Electrical Equipment",
+     "weight": 90.86
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 7.04
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 20.57
+    },
+    {
+     "sector": "Financial & insurance Activities DISTRIBUTOR",
+     "weight": 1.77
+    },
+    {
+     "sector": "1.15% Others",
+     "weight": 0.56
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": "NIFTY Free Float Midcap 100",
+   "risk_profile": "High",
+   "nav": 25.9046,
+   "nav_date": "2023-03-31",
+   "modified_duration": 0.0,
+   "objective": "The objective of this fund is to provide high equity exposure targeting higher returns in the long term by investing predominantly in Midcap Companies.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Pure Equity",
+   "products": [
+    "111L072V04",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF032290618BONDOPTFND111",
+   "fund_name": "Bond Optimiser Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 18.38,
+     "aum_cr": 384.43
+    },
+    {
+     "asset": "Debt",
+     "min": 75.0,
+     "max": 100.0,
+     "actual": 77.89,
+     "aum_cr": 1629.3
+    },
+    {
+     "asset": "Money Market",
+     "min": 0.0,
+     "max": 25.0,
+     "actual": 3.73,
+     "aum_cr": 78.04
+    }
+   ],
+   "managers": [
+    {
+     "name": "Mr. Gopikrishna Shenoy",
+     "equity_funds": 1,
+     "debt_funds": 1,
+     "balanced_funds": 0,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 4,
+     "attribution": "co-managed; split not disclosed"
+    },
+    {
+     "name": "No of Funds Managed",
+     "equity_funds": null,
+     "debt_funds": null,
+     "balanced_funds": null,
+     "attribution": "co-managed; split not disclosed"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.86,
+     "6m": 2.64,
+     "1y": 2.08
+    },
+    "benchmark": {
+     "1m": 0.9,
+     "6m": 3.41,
+     "1y": 3.08
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "Mfg Of Motor Vehicles, Trailers & Semi-Trailers",
+     "weight": 1.32
+    },
+    {
+     "sector": "0.79%",
+     "weight": 1.24
+    },
+    {
+     "sector": "Mfg Of Chemicals & Chemical Products",
+     "weight": 0.74
+    },
+    {
+     "sector": "0.64%",
+     "weight": 1.37
+    },
+    {
+     "sector": "Mfg Of Food Products",
+     "weight": 0.63
+    },
+    {
+     "sector": "0.56%",
+     "weight": 1.42
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 0.52
+    },
+    {
+     "sector": "7.31%",
+     "weight": 2.2
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 18.38
+    },
+    {
+     "sector": "% of AUM Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.21
+    },
+    {
+     "sector": "20-02-2033 1.20% Civil Engineering",
+     "weight": 1.2
+    },
+    {
+     "sector": "1.19% Computer Program, Consult & Related Activities 30-04-2025 A",
+     "weight": 1.16
+    },
+    {
+     "sector": "1.09% Housing Finance",
+     "weight": 0.96
+    },
+    {
+     "sector": "0.91% Financial & insurance Activities 0.91%",
+     "weight": 57.76
+    },
+    {
+     "sector": "0.75% Others",
+     "weight": 16.95
+    },
+    {
+     "sector": "% of AUM",
+     "weight": 7.1
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": 2091.77,
+   "launch_date": "2019-01-31",
+   "benchmark": "NIFTY 50 20% CompBEX 80%",
+   "risk_profile": "Low To Medium",
+   "nav": 17.4488,
+   "nav_date": "2023-03-31",
+   "modified_duration": 4.19,
+   "objective": "The objective of this fund is to earn returns higher than pure fixed income fund by investing in a mix of Government securities, Corporate Bonds, Money market instrument & upto 25% in Equity instruments.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Hybrid",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L073V03",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 31
+   }
+  },
+  {
+   "sfin": "ULIF033290618CORBONDFND111",
+   "fund_name": "Corporate Bond Fund",
+   "as_of": "2023-03-31",
+   "asset_mix": [],
+   "managers": [
+    {
+     "name": "Mr. Tarang Hora",
+     "equity_funds": 2,
+     "debt_funds": 3,
+     "balanced_funds": 4,
+     "attribution": "sole manager"
+    }
+   ],
+   "returns": {
+    "fund": {
+     "1m": 0.94,
+     "6m": 2.91,
+     "1y": 2.51
+    },
+    "benchmark": {
+     "1m": 0.88,
+     "6m": 3.22,
+     "1y": 2.46
+    }
+   },
+   "holdings": [],
+   "sectors": [
+    {
+     "sector": "3.18%",
+     "weight": 0.63
+    },
+    {
+     "sector": "Real Estate Activities 30-04-2025 A",
+     "weight": 3.1
+    },
+    {
+     "sector": "2.60% Mfg Of Other Non-Metallic Mineral Products 2.57%",
+     "weight": 1.91
+    },
+    {
+     "sector": "Mfg Of Coke & Refined Petroleum Products",
+     "weight": 2.56
+    },
+    {
+     "sector": "2.50% Mfg Of Food Products 2.33%",
+     "weight": 6.39
+    },
+    {
+     "sector": "Mfg Of Basic Metals",
+     "weight": 1.92
+    },
+    {
+     "sector": "Electric , Gas, Steam & Air Conditioning Supply",
+     "weight": 1.92
+    },
+    {
+     "sector": "Civil Engineering",
+     "weight": 73.47
+    },
+    {
+     "sector": "Housing Finance % of AUM",
+     "weight": 35.41
+    },
+    {
+     "sector": "Financial & insurance Activities",
+     "weight": 9.04
+    },
+    {
+     "sector": "4.96% Others",
+     "weight": 4.46
+    }
+   ],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2019-02-01",
+   "benchmark": "",
+   "risk_profile": "Low to Medium",
+   "nav": 13.5242,
+   "nav_date": "2023-03-31",
+   "modified_duration": 2.99,
+   "objective": "The objective of this fund is to earn steady income for policy holders by investing in debt instruments & optimise returns for the portfolio by predominantly investing in corporate bonds of medium term maturities. This strategy reduces the volatility caused by sharp movements in interest rates.",
+   "provider": "sbi",
+   "month": "2023-03",
+   "classification": "Unclassified",
+   "products": [
+    "111L090V02",
+    "111L072V04",
+    "111L095V03",
+    "111L125V02",
+    "111L124V02",
+    "111L077V03",
+    "111L107V03"
+   ],
+   "status": "Open to new business",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+    "page": 32
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/536804/SBI%2BLife%2BULIP%2BNews%2BLetter%2BMarch%2B2023.pdf/32be3553-2c5b-1ecf-6498-4fafbcbf047d?version=1.1&t=1765086523783&download=true",
+  "sha256": "584d61dc4d4332e80f8c3d615a25697a41dc39acc2e23b7c753f9d55341dfd9d",
+  "file": "2023-03\\raw\\ulip_newsletter.pdf"
+ }
+}

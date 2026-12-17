@@ -20,11 +20,15 @@ from __future__ import annotations
 
 import os
 import re
+import time
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as pgo
 import streamlit as st
+
+import provider_ctx as PC
+PC.install()   # before data.py: every cache below is keyed on the fund house too
 
 import data as D
 import datastore as DS
@@ -40,9 +44,51 @@ from ui import components as C
 from ui import theme as T
 from ui.theme import BLUE, GOLD, GREEN, INK, MUTED, NAVY, RED
 
-st.set_page_config(page_title="PL Capital · ICICI Pru Terminal", page_icon="◆",
+st.set_page_config(page_title="PL Capital Dashboard", page_icon="◆",
                    layout="wide", initial_sidebar_state="expanded")
 T.inject()
+# On a new screen (another fund house, another tab) Streamlit keeps the previous screen's elements, faded,
+# until the new ones replace them. Hide them instead, for this run only, so two screens never overlap.
+if st.session_state.pop("_fresh", False) or st.session_state.get("_app_provider") != st.session_state.get("provider"):
+    st.markdown('<style>[data-testid="stElementContainer"][data-stale="true"]{display:none !important}</style>',
+                unsafe_allow_html=True)
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Provider gate: ?provider=icici | sbi. Nothing below this block runs for SBI Life or the landing
+#  page, so the ICICI data, caches and session keys are never touched by the other provider.
+# ─────────────────────────────────────────────────────────────────────────────
+import sbi_view as PV  # noqa: E402
+
+def _warm_core():
+    c = D.load_core()
+    D.load_valuations()
+    D.trades(c)
+    D.market_universe(c)
+    D.all_sectors(c)
+
+
+PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
+
+_qp = st.query_params.get("provider")
+if _qp in ("icici", "sbi"):
+    st.session_state["provider"] = _qp
+elif _qp == "home":
+    st.session_state.pop("provider", None)
+PROVIDER = st.session_state.get("provider")
+if PROVIDER is None and st.query_params.get("page"):   # an old ICICI deep link without provider=
+    PROVIDER = st.session_state["provider"] = "icici"
+if PROVIDER not in ("icici", "sbi"):
+    import landing
+    landing.render()
+    st.stop()
+if st.session_state.get("_app_provider") != PROVIDER:   # switching house: start clean, keep nothing of the other one
+    for _k in [k for k in st.session_state if k != "provider"]:
+        del st.session_state[_k]
+    st.session_state["_app_provider"] = PROVIDER
+if PROVIDER == "sbi" and st.query_params.get("page") == "archive":   # SBI's newsletter history, 2010 onwards
+    PV.render()
+    st.stop()
+HOUSE, HS = PC.info()["name"], PC.label()   # "ICICI Pru Life" / "ICICI", "SBI Life" / "SBI"
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Data
@@ -51,6 +97,11 @@ core = D.load_core()
 val = D.load_valuations()
 TR = D.trades(core)
 DATES = core["dates"]
+# calendar months between the first and last month-end with no holdings on file (e.g. ICICI: Jan and Sep 2026)
+_on_file = {pd.Timestamp(d).strftime("%Y-%m") for d in DATES}
+MISSING_MONTHS = [m for m in pd.period_range(pd.Timestamp(DATES[0]), pd.Timestamp(DATES[-1]), freq="M").strftime("%Y-%m")
+                  if m not in _on_file] if DATES else []
+MISSING_TXT = " and ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in MISSING_MONTHS)
 BB = D.all_bb(core)                    # fund rows first, then index rows (BSE 500 etc.)
 VAL_BY_BB = val.drop_duplicates("BB code").set_index("BB code") if not val.empty else pd.DataFrame()
 SECTOR_MED = D.sector_median_pe(val)
@@ -242,7 +293,7 @@ def model_block(co, house_fw=None, who=None, who_fw=None):
     cells = [("PL model", f(m["pl_wt"])), ("NIFTY 50", f(m["nifty_wt"]) if m["nifty_wt"] is not None else "not in index"),
              ("Gap", f"{(gap) * 100:+,.0f} bps" if gap is not None else "—"), ("Stance", m["stance"])]
     if house_fw is not None:
-        cells.append(("ICICI avg", f(house_fw)))
+        cells.append((f"{HS} avg", f(house_fw)))
     if who and who_fw is not None:
         cells.append((who, f(who_fw)))
     pages = model_pages(m["sector"])
@@ -266,7 +317,7 @@ def model_line(co, house_fw=None, who=None, who_fw=None):
     f = lambda x: f"{x:.1f}%" if C.nz(x) else "—"
     parts = [("PL model", f(r["pl_wt"])), ("NIFTY 50", f(r["nifty_wt"]) if C.nz(r["nifty_wt"]) else "not in index")]
     if house_fw is not None:
-        parts.append(("ICICI avg", f(house_fw)))
+        parts.append((f"{HS} avg", f(house_fw)))
     if who and who_fw is not None:
         parts.append((who, f(who_fw)))
     html('<div class="model-line">' + "".join(f'<span class="m"><b>{C.esc(k)}</b>{v}</span>' for k, v in parts)
@@ -343,6 +394,8 @@ def _resolve_stock(v):
 
 def go(page, entity=None, id=None):
     """Every navigation in the app ends here (as a widget callback)."""
+    if page != ss.get("page"):
+        ss["_fresh"] = True            # a new screen: hide the old one's leftovers while this one draws
     if page == "Explorer":
         lvl = {"manager": "fm", "fund": "fund", "sector": "sector", "stock": "stock"}.get(entity)
         if lvl and id:                 # a jump to a specific item starts a fresh selection
@@ -391,11 +444,12 @@ def pitch(fm, co):
 def _norm(q):
     """A bare URL is the Command Centre: treating them as equal means a first
     visit does not push an extra history entry for Back to stumble on."""
-    return q or {"page": "command"}
+    q = {k: v for k, v in q.items() if k != "provider"}
+    return {"provider": "icici", **(q or {"page": "command"})}
 
 
 def url_wanted():
-    q = {"page": SLUG.get(ss.page, "command")}
+    q = {"provider": "icici", "page": SLUG.get(ss.page, "command")}
     if ss.page == "Manager X-Ray":
         if ss.xray_entity == "manager" and ss.fm:
             q.update(entity="manager", id=ss.fm)
@@ -603,8 +657,13 @@ def pl_public_block(co=None, sector=None):
          'refreshed every 6 hours · open the PDF for the full report</div></div>')
 
 
+_LABELS = {}   # app.py re-runs top to bottom, so this is filled once per run
+
+
 def any_label(x):
-    return _search_index()[1].get(x, x)
+    if not _LABELS:
+        _LABELS.update(_search_index()[1])
+    return _LABELS.get(x, x)
 
 
 def _on_gsearch(wkey):
@@ -620,7 +679,8 @@ def _on_gsearch(wkey):
 
 def search_box(wkey, label="Search any stock or sector", help_=None):
     """One searchable box over all sectors and all ~2,600 listed companies; picking one opens it."""
-    st.selectbox(label, _search_index()[0], index=None, key=wkey, format_func=any_label,
+    opts, labels = _search_index()      # once per run: a cached call per option unpickled the index 2,700 times
+    st.selectbox(label, opts, index=None, key=wkey, format_func=lambda x: labels.get(x, x),
                  on_change=_on_gsearch, args=(wkey,), placeholder="🔍  Search",
                  label_visibility="collapsed", help=help_)
 
@@ -641,27 +701,27 @@ def universe_table(sector, key, highlight=None):
     c1, c2 = st.columns([3, 2])
     q = c1.text_input("Search this sector", key=f"ut_q_{key}", placeholder="Search name, symbol, industry or words…",
                       label_visibility="collapsed")
-    show = c2.segmented_control("Filter", ["All", "Held by ICICI", "PL covers", "Neither"], default="All",
+    show = c2.segmented_control("Filter", ["All", f"Held by {HS}", "PL covers", "Neither"], default="All",
                                 key=f"ut_f_{key}", label_visibility="collapsed")
     held = [int(nf.get(h, 0)) if h else 0 for h in u["house_co"]]
     pl = [(_rating_of(h) or "") if h else "" for h in u["house_co"]]
     t = pd.DataFrame({"Company": u["company"].values, "NSE": u["symbol"].values, "Industry": u["industry"].values,
-                      "ICICI funds": held, "PL rating": [p or "—" for p in pl],
+                      f"{HS} funds": held, "PL rating": [p or "—" for p in pl],
                       "In indices": u["indices"].values, "About (Yahoo Finance)": u["about"].values,
                       "_key": [h or f"NSE:{sy}" for h, sy in zip(u["house_co"], u["symbol"])]})
     if q:
         m = t.drop(columns="_key").apply(lambda c: c.astype(str).str.contains(q, case=False, regex=False)).any(axis=1)
         t = t[m]
-    if show == "Held by ICICI":
-        t = t[t["ICICI funds"] > 0]
+    if show == f"Held by {HS}":
+        t = t[t[f"{HS} funds"] > 0]
     elif show == "PL covers":
         t = t[t["PL rating"] != "—"]
     elif show == "Neither":
-        t = t[(t["ICICI funds"] == 0) & (t["PL rating"] == "—")]
-    t = t.sort_values(["ICICI funds", "Company"], ascending=[False, True])
+        t = t[(t[f"{HS} funds"] == 0) & (t["PL rating"] == "—")]
+    t = t.sort_values([f"{HS} funds", "Company"], ascending=[False, True])
     st.dataframe(t.drop(columns="_key"), hide_index=True, width="stretch", height=min(460, 38 + 35 * max(len(t), 1)),
                  column_config={"About (Yahoo Finance)": st.column_config.TextColumn(width="large"),
-                                "ICICI funds": st.column_config.NumberColumn(format="%d")})
+                                f"{HS} funds": st.column_config.NumberColumn(format="%d")})
     ok_ = f"ut_open_{key}"
     ss[ok_] = None
 
@@ -682,7 +742,7 @@ def listed_stock_view(key):
     crumbs("Command Centre", "Deep-Dive", r.sector, r.company)
     html(C.page_header(r.company, "", f"{C.esc(r.sector)} · {C.esc(r.industry or 'industry not given')} · "
                                       f"NSE {C.esc(r.symbol)} · ISIN {C.esc(r.isin)} · listed {C.esc(r.listed)}"))
-    html('<div class="note" style="margin:2px 0 12px"><b>Not in any ICICI Pru fund, not in the indices in the ICICI '
+    html(f'<div class="note" style="margin:2px 0 12px"><b>Not in any {HOUSE} fund, not in the indices in the {HS} '
          'workbook and not on PL\'s coverage sheet.</b> Shown so every listed company can be looked up.</div>')
     if r.about:
         html(f'<div class="about-box"><p>{C.esc(r.about)}</p><span>Yahoo Finance company profile'
@@ -705,9 +765,16 @@ def listed_stock_view(key):
 #  Sidebar: the timeline up front, everything else tucked away
 # ─────────────────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown('<p class="rail-h">ICICI Pru Radar</p>'
+    st.markdown(f'<p class="rail-h">{PC.info()["radar"]}</p>'
                 '<p class="rail-sub">Who to call · what to pitch</p>', unsafe_allow_html=True)
-    ss["live"] = True                     # always live: quotes and news refresh themselves
+    PV.accent_css(PROVIDER)
+    PV.switch_button(st)
+    if PROVIDER == "sbi":
+        st.button("SBI newsletter archive · 2010 →", key="sb_archive", width="stretch",
+                  on_click=lambda: st.query_params.__setitem__("page", "archive"),
+                  help="Every ULIP fund (debt and hybrid too) from SBI Life's monthly newsletters since 2010: "
+                       "asset mix vs mandate, returns vs benchmark, managers, products")
+    ss["live"] = True                    # always live: quotes and news refresh themselves
     st.markdown('<p class="rail-live"><span class="live-dot"></span>Live · every 60s</p>',
                 unsafe_allow_html=True)
     search_box("gsearch_sb", help_="Every sector and every NSE-listed company (about 2,600), "
@@ -838,7 +905,7 @@ with st.sidebar:
             'PL coverage. Nothing is estimated or generated.</p>', unsafe_allow_html=True)
     with st.expander("Symbols and labels"):
         keys = [("▲ / ▼", "bought / sold (green / red), or a PL Buy / Sell side"),
-                ("◆ in a pill", "a company ICICI holds, named in a headline"),
+                ("◆ in a pill", f"a company {HS} holds, named in a headline"),
                 ("Ringed diamond", "on the skill matrix: a manager, the average of their funds"),
                 ("Dot size", "on the skill matrix: fund AUM"),
                 ("Stars", "skill matrix group: above-median active share and beating their benchmark"),
@@ -851,9 +918,9 @@ with st.sidebar:
                 ("bps", "basis points: 2.00% vs 1.50% is +50 bps; 100 bps = 1 percentage point"),
                 ("FY26A / FY27E", "A = actual reported results, E = PL estimate"),
                 ("TRIM", "PL still rates it Buy / Hold, but the price is past PL's target"),
-                ("RESTRICTED", "ICICI promoter group (IRDAI): ETF exposure only, never an ask"),
+                ("RESTRICTED", f"{HS} promoter group (IRDAI): ETF exposure only, never an ask"),
                 ("LAST CLOSE", "market shut: the price is the last close, not live"),
-                ("PL sheet / Holdings / Our calc", "where a number came from: PL as published, ICICI's disclosures, "
+                ("PL sheet / Holdings / Our calc", f"where a number came from: PL as published, {HS} disclosures, "
                                                    "or worked out here from those"),
                 ("Macro: <theme>", "a macro headline in the last 48h touches this stock's sector; details under the "
                                    "PL call on its page"),
@@ -874,6 +941,23 @@ with st.container(key="pl_head", horizontal=True):
             st.button(TAB[p], key=f"nav_{i}", type="primary" if p == ss.page else "secondary",
                       on_click=go, args=(p,))
     st.markdown(T.BRAND, unsafe_allow_html=True)
+
+# Known holes in the provider's own source documents, said where the numbers are read rather than in a log.
+GAPS = D.data_gaps()
+if len(GAPS):
+    _g = GAPS[GAPS["Month"].between(pd.Timestamp(ss.win[0]).strftime("%Y-%m"), pd.Timestamp(ss.win[1]).strftime("%Y-%m"))]
+    if len(_g):
+        _cut = _g[_g["Missing_pct"].notna()]
+        _msg = (f"**Data gaps in {HOUSE}'s published documents ({len(_g)} in this timeline).** "
+                + (f"{len(_cut)} fund-months come from portfolio PDFs that {HS} cut off before the end of the stock list, "
+                   f"so up to {_cut['Missing_pct'].max():.1f}% of a fund's equity is not disclosed there; weights shown are what "
+                   f"was published. " if len(_cut) else "")
+                + (f"{len(_g) - len(_cut)} fund-months have no portfolio at all." if len(_g) > len(_cut) else ""))
+        with st.expander("⚠ " + _msg.split("**")[1], expanded=False):
+            st.markdown(_msg)
+            st.dataframe(_g.assign(Month=pd.to_datetime(_g["Month"] + "-01").dt.strftime("%b %Y"))
+                         .rename(columns={"Missing_pct": "Equity not listed (% of AUM)"}),
+                         hide_index=True, width="stretch")
 
 
 def _fmt_px(label, q):
@@ -1364,7 +1448,7 @@ def _touches(it, book):
             continue
         fw, bw = g["fund_wt"].sum(), g["bench_wt"].sum()
         top = ", ".join(short(c) for c in g.sort_values("fund_wt", ascending=False)["Company"].head(3))
-        out.append(f'<span class="mt-sec"><b>{C.esc(sec)}</b> ICICI {fw:.1f}% vs benchmarks {bw:.1f}% '
+        out.append(f'<span class="mt-sec"><b>{C.esc(sec)}</b> {HS} {fw:.1f}% vs benchmarks {bw:.1f}% '
                    f'(<span class="{C.sign_cls(fw - bw)}">{(fw - bw) * 100:+,.0f} bps</span>) · {C.esc(top)}</span>')
     cos = [c for c in it["companies"] if c in set(book["Company"])][:3]
     if cos:
@@ -1378,7 +1462,7 @@ def _macro_card(it, book):
             f'<span class="mt-th">{C.esc(" · ".join(it["macro"][:2]))}</span><span class="mt-ago">{_ago(it)} ago · '
             f'{C.esc(W.publisher(it))}</span></div><a class="mt-h" href="{C.esc(it["link"])}" target="_blank" '
             f'rel="noopener noreferrer">{C.esc(W.clean_title(it))}</a>'
-            f'<div class="mt-touch">{_touches(it, book) or "<span class=mu>No ICICI sector tied to this theme.</span>"}</div></div>')
+            f'<div class="mt-touch">{_touches(it, book) or f"<span class=mu>No {HS} sector tied to this theme.</span>"}</div></div>')
 
 
 @st.fragment(run_every="120s")
@@ -1411,7 +1495,7 @@ def macro_section():
     html('<div class="mt-grid">' + "".join(_macro_card(it, book) for it in al[:9]) + '</div>')
     html('<p class="note">Every macro headline from the last 18 hours, major ones flagged. <b>Major</b> = the headline '
          'has a strong-move word (hike, cut, surge, crash, war, sanctions, record…). Sectors are tied to each theme by a '
-         'fixed keyword rule (webdata.THEMES), with ICICI\'s average weight there across all its funds, PL-covered or '
+         f'fixed keyword rule (webdata.THEMES), with {HS}\'s average weight there across all its funds, PL-covered or '
          'not. The dashboard does not say whether the news is good or bad for a name: that is the call.</p>')
 
 
@@ -1570,7 +1654,7 @@ def market_pulse():
     lead = " · ".join(bits) + (" &nbsp;|&nbsp; Overnight: " + ", ".join(o) if o else "") + \
         (" &nbsp;|&nbsp; " + ", ".join(m) if m else "")
     html(f'<div class="lead">{lead or "Live quotes unavailable · retrying every minute"}</div>')
-    c = st.columns([3, 3, 3, 5], gap="large")
+    c = st.columns([3.3, 3.3, 3.3, 4.1], gap="medium")
     with c[0]:
         html(_board("India", W.TAPE["India"], qs))
     with c[1]:
@@ -1584,10 +1668,10 @@ def market_pulse():
         if sec:
             fig = pgo.Figure(pgo.Bar(y=[l for l, _ in sec], x=[p for _, p in sec], orientation="h",
                                      marker_color=[GREEN if p >= 0 else RED for _, p in sec], marker_line_width=0,
-                                     text=[f"{p:+.2f}%" for _, p in sec], textposition="outside",
+                                     text=[f"{p:+.2f}%" for _, p in sec], textposition="outside", cliponaxis=False,
                                      textfont=dict(family=T.MONO, size=11, color=INK),
                                      hovertemplate="%{y} %{x:+.2f}%<extra></extra>"))
-            lim = max(abs(p) for _, p in sec) * 1.35 or 1
+            lim = max(abs(p) for _, p in sec) * 1.7 or 1   # room for the outside labels on the longest bar
             fig.update_xaxes(range=[-lim, lim], showticklabels=False)
             T.zero_line(T.polish(fig, height=300, legend=False), "x")
             fig.update_layout(margin=dict(l=8, r=8, t=4, b=4), bargap=.35)
@@ -1618,7 +1702,12 @@ def live_book():
     top = _house_top(end)
     top["sym"] = top["Company"].map(lambda c: W.symbol_for(BB.get(c)))
     top = top[top["sym"].notna()]
-    qs = W.quotes(tuple(top["sym"]))
+    syms = tuple(top["sym"])
+    qs, t0 = W.quotes(syms), time.time()
+    while not any((qs or {}).values()) and not W.ready(W.quotes, syms) and time.time() - t0 < 6:
+        time.sleep(0.5)                  # first fetch of the book's prices still running: wait a moment for it
+        qs = W.quotes(syms)
+    qs = qs or {}
     rows = []
     for r in top.itertuples(index=False):
         q = qs.get(r.sym)
@@ -1633,14 +1722,17 @@ def live_book():
                          pl_cmp=v["cmp"] if v is not None and C.nz(v["cmp"]) else None))
         ss.setdefault("live_px", {})[r.Company] = (q["price"], rows[-1]["pl_cmp"])
     if not rows:
-        html('<div class="quote"><span class="q-k">BOOK</span><span class="badge b-na">OFFLINE</span>'
-             '<span class="q-meta">live prices unavailable · retrying every minute</span></div>')
+        loading = not W.ready(W.quotes, syms)
+        html('<div class="quote"><span class="q-k">BOOK</span><span class="badge b-na">'
+             + ("LOADING" if loading else "OFFLINE") + '</span><span class="q-meta">'
+             + ("fetching live prices · they appear within a minute" if loading else
+                "live prices unavailable · retrying every minute") + '</span></div>')
         return
     df = pd.DataFrame(rows)
 
     def tbl(d, title):
         body = "".join(f'<tr><td><div class="cs-co">{C.esc(short(r.Company))}</div><div class="cs-sub">'
-                       f'{r.house:.2f}% of the avg ICICI fund</div></td><td class="num">₹{r.px:,.1f}</td>'
+                       f'{r.house:.2f}% of the avg {HS} fund</div></td><td class="num">₹{r.px:,.1f}</td>'
                        f'<td class="num {C.sign_cls(r.pct)}">{r.pct:+.2f}%</td><td>{_short_rating(r.rating)}</td>'
                        f'<td class="num {C.sign_cls(r.up)}">{f"{r.up:+.1f}%" if C.nz(r.up) else "—"}</td></tr>'
                        for r in d.itertuples(index=False))
@@ -1666,7 +1758,7 @@ def live_book():
     html('<div class="col-k">Alerts</div><ul class="alerts">'
          + (body or '<li class="cool"><b>No alerts</b><span>No holding is through its PL target or at a 52-week '
             'extreme.</span></li>') + '</ul>')
-    html(f'<p class="note">The {len(df)} largest holdings across ICICI\'s funds · live prices from Yahoo Finance '
+    html(f'<p class="note">The {len(df)} largest holdings across {HS}\'s funds · live prices from Yahoo Finance '
          '(may lag 15 min) · target from the PL sheet or a newer saved PL report</p>')
 
 
@@ -1778,7 +1870,7 @@ def last_year_results():
         df["company"] = [_resolve_stock(sy) or _resolve_stock(c) for sy, c in zip(df["symbol"], df["company"])]
         df = df[df["company"].notna()].drop_duplicates(["company", "date"]).sort_values("date")
         if df.empty:
-            html('<p class="note">None of the names ICICI holds reported in that window.</p>')
+            html(f'<p class="note">None of the names {HS} holds reported in that window.</p>')
             return
         house = tuple(D.active_funds(core, end))
         bk = _book(house, end, BENCH)
@@ -1855,7 +1947,7 @@ def result_season():
                     f'{C.esc(D.bench_of(core, fd, BENCH))}{more}{pl}.')
         else:
             tag, cls = "PREP", "cool"
-            body = f"No ICICI fund is more than 50 bps away from its benchmark{pl}."
+            body = f"No {HS} fund is more than 50 bps away from its benchmark{pl}."
         c1, c2 = st.columns([5, 1.4], gap="small", vertical_alignment="center")
         with c1:
             html(f'<div class="rs-row {cls}"><span class="rs-tag">{tag}</span><div><div class="rs-h">'
@@ -1884,7 +1976,7 @@ def model_vs_icici():
     small caps, cash and debt) is its own 'Other ICICI holdings' bar."""
     if MODEL.empty:
         return
-    html(C.section("PL model vs ICICI", f"PL India Strategy model portfolio ({MODEL_ASOF}) · built against NIFTY 50 · "
+    html(C.section(f"PL model vs {HS}", f"PL India Strategy model portfolio ({MODEL_ASOF}) · built against NIFTY 50 · "
                                         "the funds are judged against their own benchmarks"))
     c1, c2, _ = st.columns([3, 3, 2], gap="medium")
     basis = c1.segmented_control("Funds", ["All funds (equal-weight)", "Large-cap mandate funds"],
@@ -1916,12 +2008,12 @@ def model_vs_icici():
     plot = secs.copy()
     if not norm:
         plot = pd.concat([pd.DataFrame({"nifty_wt": [0.0], "pl_wt": [0.0], "icici": [other], "stance": ["—"]},
-                                       index=["Other ICICI holdings"]), plot])
+                                       index=[f"Other {HS} holdings"]), plot])
     left, right = st.columns([3, 2], gap="large")
     with left:
         fig = pgo.Figure()
         for col, nm, colr in [("nifty_wt", "NIFTY 50", "rgba(90,98,112,.45)"), ("pl_wt", "PL model", GOLD),
-                              ("icici", "ICICI" + (" (re-based to PL's names)" if norm else ""), NAVY)]:
+                              ("icici", f"{HS}" + (" (re-based to PL's names)" if norm else ""), NAVY)]:
             fig.add_bar(y=plot.index, x=plot[col], orientation="h", name=nm, marker_color=colr, marker_line_width=0,
                         customdata=plot["stance"],
                         hovertemplate="<b>%{y}</b><br>" + nm + " %{x:.1f}%<br>PL stance: %{customdata}<extra></extra>")
@@ -1930,12 +2022,12 @@ def model_vs_icici():
         T.polish(fig, height=max(380, 44 * len(plot)))
         fig.update_layout(legend=dict(orientation="h", y=1.06, x=0, xanchor="left"))
         if not norm:
-            fig.add_annotation(x=other, y="Other ICICI holdings", text=f"  {other:.1f}% outside PL's 43 names",
+            fig.add_annotation(x=other, y=f"Other {HS} holdings", text=f"  {other:.1f}% outside PL's 43 names",
                                showarrow=False, xanchor="left", font=dict(family=T.MONO, size=11, color=MUTED))
         chart(fig)
         tot_i = float(st_["icici"].sum()) + other
         html(f'<p class="recon"><b>Totals</b> · PL model {secs["pl_wt"].sum():.1f}% · NIFTY 50 {secs["nifty_wt"].sum():.1f}% · '
-             f'ICICI {tot_i:.1f}% (' + (f'{in_pl:.1f}% in PL\'s names + {other:.1f}% other stocks, cash &amp; debt'
+             f'{HS} {tot_i:.1f}% (' + (f'{in_pl:.1f}% in PL\'s names + {other:.1f}% other stocks, cash &amp; debt'
                                        if not norm else f're-based from the {in_pl:.1f}% held in PL\'s names') +
              f') · {len(house)} funds, equal-weight, {C.mon(end)}</p>')
     with right:
@@ -1951,17 +2043,17 @@ def model_vs_icici():
                            f'{r.icici:.1f}%</td><td class="num {C.sign_cls(r.gap)}">{(r.gap) * 100:+,.0f} bps</td></tr>'
                            for r in df.itertuples(index=False))
             html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>{title}</th><th class="num">PL</th>'
-                 f'<th class="num">ICICI</th><th class="num">ICICI − PL</th></tr></thead><tbody>'
+                 f'<th class="num">{HS}</th><th class="num">{HS} − PL</th></tr></thead><tbody>'
                  f'{rows or f"<tr><td colspan=4 class=note>{empty}</td></tr>"}</tbody></table></div>')
-        lst(pitch, "PL holds more · pitch these", "ICICI holds at least PL's weight in every name.")
-        lst(more, "ICICI holds more than PL", "No name where ICICI holds more than PL.")
+        lst(pitch, "PL holds more · pitch these", f"{HS} holds at least PL's weight in every name.")
+        lst(more, f"{HS} holds more than PL", f"No name where {HS} holds more than PL.")
         if 0 < len(more) < 5:
-            html(f'<p class="note">Only {len(more)} name{"s" if len(more) > 1 else ""} where ICICI holds more than PL '
+            html(f'<p class="note">Only {len(more)} name{"s" if len(more) > 1 else ""} where {HS} holds more than PL '
                  '(by more than 5 bps).</p>')
         if len(restricted):
             html('<div class="restrict">' + " · ".join(
-                f'<b>{C.esc(short(r.company))}</b> (PL {r.pl_wt:.1f}%, ICICI {r.icici:.1f}%)' for r in restricted.itertuples())
-                + ': <span>Restricted — ICICI promoter group. IRDAI limits ICICI Pru Life\'s direct holding; ETF '
+                f'<b>{C.esc(short(r.company))}</b> (PL {r.pl_wt:.1f}%, {HS} {r.icici:.1f}%)' for r in restricted.itertuples())
+                + f': <span>Restricted — {HS} promoter group. IRDAI limits {HOUSE}\'s direct holding; ETF '
                 'look-through only, cannot be pitched direct.</span></div>')
         nav_pills("mv_open", [(short(c), "Deep-Dive", "stock", c) for c in list(pitch["company"]) + list(more["company"])],
                   label="Open a name")
@@ -1974,12 +2066,12 @@ def model_vs_icici():
     pl_side = secs["stance"].astype(str)
     disagree = secs[pl_side.isin(["Overweight", "Underweight"]) & (icici_side != "Neutral") & (pl_side != icici_side)]
     if len(disagree):
-        html('<p class="note"><b>Where ICICI leans the other way from PL:</b> ' + " · ".join(
-            f'{C.esc(k)}: PL {str(r.stance).lower()} ({r.pl_wt:.1f}% vs NIFTY {r.nifty_wt:.1f}%); ICICI holds '
+        html(f'<p class="note"><b>Where {HS} leans the other way from PL:</b> ' + " · ".join(
+            f'{C.esc(k)}: PL {str(r.stance).lower()} ({r.pl_wt:.1f}% vs NIFTY {r.nifty_wt:.1f}%); {HS} holds '
             f'{ic[k]:.1f}% in PL\'s names vs NIFTY\'s {r.nifty_names:.1f}% in them'
             for k, r in disagree.iterrows()) + ' · PL stance as printed in the PDF</p>')
     else:
-        html('<p class="note">On direction, ICICI leans the same way as PL\'s printed stance in every model sector.</p>')
+        html(f'<p class="note">On direction, {HS} leans the same way as PL\'s printed stance in every model sector.</p>')
 
 
 def masthead():
@@ -2075,14 +2167,14 @@ def page_command():
     market_pulse()
     html(C.section("The wire", "overnight and right-now headlines from the feeds on the Data tab, tagged to the book"))
     the_wire()
-    html(C.section("Macro alerts", "rates, crude, war, tariffs, rupee, inflation · tied to the sectors ICICI owns"))
+    html(C.section("Macro alerts", f"rates, crude, war, tariffs, rupee, inflation · tied to the sectors {HS} owns"))
     macro_section()
     html(C.section("IPOs", "open now and coming up on NSE"))
     ipo_section()
     html(C.section("Who to call", f"ranked by urgency: how much they traded, new or exited names, and gaps vs PL "
                                   f"research · {FLOW_LABEL}"))
     call_of_the_day()
-    html(C.section("Live in the book", "today's moves in what ICICI owns most · PL target and 52-week alerts"))
+    html(C.section("Live in the book", f"today's moves in what {HS} owns most · PL target and 52-week alerts"))
     live_book()
 
     result_season()
@@ -2623,7 +2715,7 @@ def _call_sheet(funds, end, bench):
 
 
 SRC_TAG = {"pl": ("PL sheet", "PL coverage sheet: rating, target, CMP, P/E, ROE as PL published them"),
-           "book": ("Holdings", "ICICI's disclosed holdings vs the fund's own benchmark"),
+           "book": ("Holdings", f"{HS} disclosed holdings vs the fund's own benchmark"),
            "calc": ("Our calc", "Worked out here from the PL sheet, e.g. the median P/E of the PL sub-sector"),
            "rpt": ("PL report", "A saved PL equity report, newer than the coverage sheet")}
 
@@ -3670,7 +3762,7 @@ def factsheet_block(fund):
     if r.empty:
         return
     r = r.iloc[-1]
-    html(C.section("ICICI factsheet", f"{C.esc(fund)} · {C.esc(r['Month'])} · as ICICI publishes it (Summary sheet "
+    html(C.section(f"{HS} factsheet", f"{C.esc(fund)} · {C.esc(r['Month'])} · as {HS} publishes it (Summary sheet "
                                       f"and the fund's own sheet) · SFIN {C.esc(r['SFIN'])}"))
     de = r["Equity_pct"] - r["Equity_pct_prev"]
     html(C.kpi_row([
@@ -3678,7 +3770,7 @@ def factsheet_block(fund):
         C.kpi("In equity", f"{r['Equity_pct']:.1f}%", f'{r["Prev_month"]}: {r["Equity_pct_prev"]:.1f}% · '
               f'<span class="{C.sign_cls(de)}">{de * 100:+,.0f} bps</span>', cls=C.sign_cls(de)),
         C.kpi("In debt & cash", f"{r['Debt_pct']:.1f}%", f'{r["Prev_month"]}: {r["Debt_pct_prev"]:.1f}%'),
-        C.kpi("Benchmark (ICICI's name)", C.esc(r["Benchmark_name"]), f"mapped here to {C.esc(D.bench_of(core, fund, BENCH))}",
+        C.kpi(f"Benchmark ({HS} name)", C.esc(r["Benchmark_name"]), f"mapped here to {C.esc(D.bench_of(core, fund, BENCH))}",
               small=True)]))
     g = ts[ts["Fund"] == fund]
     if len(g):
@@ -3688,11 +3780,11 @@ def factsheet_block(fund):
                                  hovertemplate="%{y}: %{x:.2f}%<extra></extra>"))
         fig.update_xaxes(showticklabels=False, range=[0, g["Pct"].max() * 1.25])
         fig.update_yaxes(tickfont=dict(size=11))
-        T.polish(fig, height=max(320, 30 * len(g)), title="Top 10 sectors as ICICI classifies them (NIC industry classes)",
+        T.polish(fig, height=max(320, 30 * len(g)), title=f"Top 10 sectors as {HS} classifies them (NIC industry classes)",
                  legend=False)
         chart(fig, key=f"fs_sec_{fund}", table=g.iloc[::-1][["Sector_NIC", "Pct"]].rename(
-            columns={"Sector_NIC": "Sector (NIC, ICICI's label)", "Pct": "% of assets"}))
-        html('<p class="note">These are ICICI\'s industry classes, which group differently from the sector labels used '
+            columns={"Sector_NIC": f"Sector (NIC, {HS} label)", "Pct": "% of assets"}))
+        html(f'<p class="note">These are {HS}\'s industry classes, which group differently from the sector labels used '
              'everywhere else on this dashboard (e.g. "Infrastructure" spans power, telecom and construction), so the '
              'two will not match line for line.</p>')
 
@@ -3702,7 +3794,7 @@ def history_section(fm, fund):
     whether the fund beat its benchmark. Never an average across funds."""
     funds = _funds_of(fm)
     html(C.section("Over time", "month by month, each fund on its own · bps = basis points vs the fund's own "
-                                "benchmark · Jan 2026 and Sep 2026 are not in the ICICI files"))
+                                f"benchmark" + (f" · {MISSING_TXT} not in the {HS} files" if MISSING_TXT else "")))
     hk = "hist_fund"
     if ss.get(hk) not in funds + ["Every fund"]:
         ss[hk] = fund
@@ -3839,8 +3931,9 @@ def history_section(fm, fund):
             won = int((fmn["excess_bps"] > 0).sum())
             html(f'<p class="note measure"><b>{C.esc(pick)} beat {C.esc(bench)} in {won} of {len(fmn)} months</b>, '
                  f'₹100 became ₹{fv.iloc[-1]:.1f} vs ₹{bv.iloc[-1]:.1f}. Returns are estimated from the disclosed holdings '
-                 'at the start of each month, so trading inside a month and fees are not in them. Aug → Oct and '
-                 'Dec → Feb span two months because Sep 2026 and Jan 2026 are not on file.</p>')
+                 'at the start of each month, so trading inside a month and fees are not in them.'
+                 + (f' A period that skips {MISSING_TXT} spans two months, because those months are not on file.' if MISSING_TXT else '')
+                 + '</p>')
 
 
 def _history_every(fm, funds):
@@ -3985,8 +4078,7 @@ def page_manager():
         nav_pills("xr_tilts", [(f"{r.Sector} {(r.active_pp) * 100:+,.0f} bps", "Deep-Dive", "sector", r.Sector)
                                for r in big.itertuples(index=False)])
     with right:
-        mix = D.cap_mix(core, fund, asof)
-        mix = mix[mix > 0.05]
+        mix = D.cap_mix(core, fund, asof)  # always Large, Mid, Small, Unlisted in that order; empty buckets are 0
         d = cs["down_pp"] if cs else 0
         badge = "↓ ROTATING DOWN THE CAP CURVE" if d > 1 else "↑ ROTATING UP THE CAP CURVE" if d < -1 else "STABLE CAP MIX"
         fig = pgo.Figure(pgo.Pie(labels=mix.index, values=mix.values, hole=.72, sort=False, textinfo="none",
@@ -4075,14 +4167,14 @@ def stock_view():
     c1, _ = st.columns([2, 4])
     with c1:
         bind("stock")
-        st.selectbox(f"Search any of {len(held)} companies · every NSE-listed name, every ICICI holding, PL coverage",
+        st.selectbox(f"Search any of {len(held)} companies · every NSE-listed name, every {HS} holding, PL coverage",
                      held, key="w_stock", on_change=unbind, args=("stock",), format_func=any_label)
     co = ss.stock
     if co.startswith("NSE:"):
         listed_stock_view(co)
         return
     if co not in owned:
-        html(f'<div class="note" style="margin:2px 0 10px"><b>No ICICI Pru fund holds {C.esc(short(co))} today.</b> '
+        html(f'<div class="note" style="margin:2px 0 10px"><b>No {HOUSE} fund holds {C.esc(short(co))} today.</b> '
              + ("PL covers it. " if val_for(co) is not None else "PL does not cover it. ")
              + ("It is in the BSE 500. " if co in set(bse["Company"]) else "")
              + 'Index weights, prices and news below still apply.</div>')
@@ -4101,7 +4193,7 @@ def stock_view():
     fw, bw, _ = position_of(co, house)
     ev, rpt = effective_val(co)
     html(talking_points_html(five_things(co, ev, dict(
-        who=f"ICICI Pru funds (avg of {len(house)})", plural=True, fw=fw, bw=bw,
+        who=f"{HOUSE} funds (avg of {len(house)})", plural=True, fw=fw, bw=bw,
         bench=("their own benchmarks" if BENCH == D.MANDATE else BENCH)), rpt)))
     live_quote(co)
     if v is not None and isinstance(v.get("note"), str) and v["note"].strip():
@@ -4310,11 +4402,11 @@ def sector_view():
     with c1:
         bind("sector")
         st.selectbox("Sector · type to search", ALL_SECTORS, key="w_sector", on_change=unbind, args=("sector",),
-                     format_func=lambda x: x + ("" if x in SECTORS else "  ·  no ICICI holdings"))
+                     format_func=lambda x: x + ("" if x in SECTORS else f"  ·  no {HS} holdings"))
     sec = ss.sector
     if sec not in SECTORS:
         crumbs("Command Centre", "Deep-Dive", sec)
-        html(C.page_header(sec, "", "no ICICI Pru fund or workbook index holds this sector · listed companies only"))
+        html(C.page_header(sec, "", f"no {HOUSE} fund or workbook index holds this sector · listed companies only"))
         universe_table(sec, f"sv_{sec}")
         return
     crumbs("Command Centre", "Deep-Dive", sec)
@@ -4328,7 +4420,7 @@ def sector_view():
     n_uw = int((own["active"] < -0.1).sum()) if len(own) else 0
     gap = None
     if len(lines) > 1 and idx and idx in lines:
-        gap = lines["ICICI Pru holdings"].iloc[-1] - lines[idx].iloc[-1]
+        gap = lines[f"{HOUSE} holdings"].iloc[-1] - lines[idx].iloc[-1]
     html(C.kpi_row([
         C.kpi("Avg weight", C.pct(own["fund_wt"].mean()) if len(own) else "n/a", "across funds"),
         C.kpi("Over / under index", f"{n_ow} / {n_uw}", "funds overweight / underweight"),
@@ -4347,7 +4439,7 @@ def sector_view():
         fig = pgo.Figure()
         for name, ln in [(D.DEFAULT_BENCH, dict(color=BLUE, width=2, dash="dot")),
                          (idx, dict(color="rgba(15,27,45,.75)", width=2)),
-                         ("ICICI Pru holdings", dict(color=GOLD, width=3.5))]:
+                         (f"{HOUSE} holdings", dict(color=GOLD, width=3.5))]:
             if name and name in lines:
                 fig.add_scatter(x=lines["Date"], y=lines[name], name=name, mode="lines",
                                 line=dict(shape="spline", **ln), hovertemplate="%{y:.1f}<extra>" + name + "</extra>")
@@ -4609,23 +4701,23 @@ def bse500_universe():
     avg_w = cur.groupby("Company")["fund_wt"].sum() / max(len(house), 1) if "fund_wt" in cur else \
         cur.groupby("Company")["Weight"].sum() / max(len(house), 1)
     u["Funds holding"] = u["Company"].map(n_f).fillna(0).astype(int)
-    u["ICICI avg wt %"] = u["Company"].map(avg_w).fillna(0.0).round(2)
+    u[f"{HS} avg wt %"] = u["Company"].map(avg_w).fillna(0.0).round(2)
     v = [val_for(c) for c in u["Company"]]
     u["PL rating"] = [str(x["rating"]).upper() if x is not None and C.nz(x.get("rating")) else "not covered" for x in v]
     u["Upside %"] = [round(float(x["upside"]), 1) if x is not None and C.nz(x.get("upside")) else np.nan for x in v]
     u["Cap"] = u["Company"].map(core["caps"]).fillna("—")
     u["Status"] = np.select([(u["Funds holding"] > 0) & (u["PL rating"] != "not covered"), u["Funds holding"] > 0,
                              u["PL rating"] != "not covered"],
-                            ["ICICI holds · PL covers", "ICICI holds · no PL call", "PL covers · ICICI does not hold"],
+                            [f"{HS} holds · PL covers", f"{HS} holds · no PL call", f"PL covers · {HS} does not hold"],
                             "Neither")
     cnt = u["Status"].value_counts()
     html(C.section("The whole BSE 500", f"all {len(u)} constituents as of {pd.Timestamp(u['Date'].iloc[0]):%d %b %Y} "
-                                        "(latest BSE 500 weights in the ICICI workbook), held or not, covered or not"))
+                                        f"(latest BSE 500 weights in the {HS} workbook), held or not, covered or not"))
     html(C.kpi_row([C.kpi(k, f"{int(cnt.get(k, 0))}", f"{u.loc[u['Status'] == k, 'Weight'].sum():.1f}% of the index")
-                    for k in ["ICICI holds · PL covers", "ICICI holds · no PL call", "PL covers · ICICI does not hold",
+                    for k in [f"{HS} holds · PL covers", f"{HS} holds · no PL call", f"PL covers · {HS} does not hold",
                               "Neither"]]))
-    col = {"ICICI holds · PL covers": T.GOLD_FILL, "ICICI holds · no PL call": NAVY,
-           "PL covers · ICICI does not hold": "#0E9384", "Neither": "#C9C1B4"}
+    col = {f"{HS} holds · PL covers": T.GOLD_FILL, f"{HS} holds · no PL call": NAVY,
+           f"PL covers · {HS} does not hold": "#0E9384", "Neither": "#C9C1B4"}
     secs = u.groupby("Sector")["Weight"].sum()
     fig = pgo.Figure(pgo.Treemap(
         labels=list(secs.index) + [short(c) for c in u["Company"]],
@@ -4640,7 +4732,7 @@ def bse500_universe():
     T.polish(fig, height=620, title="Every BSE 500 name, sized by index weight · bronze = held & covered, navy = held only, "
                                     "teal = PL only, grey = neither", legend=False)
     fig.update_layout(margin=dict(l=4, r=4, t=48, b=4))
-    pick = st.segmented_control("Show", ["All 500", "Neither", "PL covers · ICICI does not hold", "ICICI holds · no PL call"],
+    pick = st.segmented_control("Show", ["All 500", "Neither", f"PL covers · {HS} does not hold", f"{HS} holds · no PL call"],
                                 default="All 500", key="bse_show")
     t = u if pick in (None, "All 500") else u[u["Status"] == pick]
     t = t.sort_values("Weight", ascending=False).assign(Company=lambda d: d["Company"].map(short)) \
@@ -4676,7 +4768,7 @@ def page_valuation():
     sort = c[2].selectbox("Sort by", [f"{D.vlabel('pe_trailing')} (low → high)", "Cheapest vs sub-sector",
                                       "Upside (high → low)", "Funds holding"])
     q = c[3].text_input("Search", placeholder="company or ticker")
-    only = c[4].toggle("Held", value=False, help="Only names an ICICI Pru fund holds")
+    only = c[4].toggle("Held", value=False, help=f"Only names an {HOUSE} fund holds")
     if secs:
         v = v[v["pl_sector"].isin(secs)]
     if rts:
@@ -4717,7 +4809,7 @@ def page_valuation():
         ("vs sub-sector", "vs_med", f"{D.vlabel('pe_trailing')} vs the median of the same PL sub-sector · our calc from the PL sheet, not a PL figure"),
         (D.vlabel("pe_current"), "pe_current", tip("pe_current")),
         (D.vlabel("pb"), "pb", tip("pb")), (D.vlabel("ev_ebitda_fwd"), "ev_ebitda_fwd", tip("ev_ebitda_fwd")),
-        (D.vlabel("roe_forward"), "roe_forward", tip("roe_forward")), ("Funds holding", "funds", "ICICI Pru funds holding it now"),
+        (D.vlabel("roe_forward"), "roe_forward", tip("roe_forward")), ("Funds holding", "funds", f"{HOUSE} funds holding it now"),
     ], fmt={
         "Company": lambda x, r: f'{C.esc(x)}<small>{C.esc(r["pl_sector"])} · {C.esc(r["why"])}</small>',
         "rating": lambda x, r: C.rating_badge(x).replace("PL ", ""),
@@ -4783,7 +4875,7 @@ def data_sources():
     else:
         bad = cal[cal["problem"] != ""]
         n_nse = int((cal["src"] == "NSE").sum())
-        html(C.kpi_row([C.kpi("From NSE", f"{n_nse}", "results meetings for names ICICI holds"),
+        html(C.kpi_row([C.kpi("From NSE", f"{n_nse}", f"results meetings for names {HS} holds"),
                         C.kpi("Rows", f"{len(cal)}"), C.kpi("Matched", f"{len(cal) - len(bad)}"),
                         C.kpi("Not matched", f"{len(bad)}", "listed below" if len(bad) else "none",
                               cls="dn" if len(bad) else "")]))
@@ -4931,7 +5023,7 @@ METHOD = [
     ("Holdings and benchmarks", [
         ("Fund weight", "The fund's disclosed % of assets in the stock, as published. ETFs are looked through: an ETF's "
          "weight is spread over the index it tracks (ETF weight × index weight), shown as 'via ETF'.",
-         "ICICI monthly disclosures (icici_data.csv); index weights from the same file"),
+         f"{HS} monthly disclosures (icici_data.csv); index weights from the same file"),
         ("Benchmark weight", "The stock's weight in the fund's mandated benchmark on the same month-end. If that month "
          "has no index snapshot, the latest earlier snapshot is used (listed under Number checks).",
          "Index rows of icici_data.csv; mandate from the Summary sheet"),
@@ -4962,7 +5054,7 @@ METHOD = [
          "among all managers, so the score is relative: 100 = most of everything this month.", "Our calc"),
         ("PL pitch size", "Sum over the manager's top 5 PL ideas of |PL upside %| × |average active weight|, the "
          "weight capped at 300 bps. PITCH = PL Buy/Accumulate and underweight by more than 5 bps; WARN = PL "
-         "Reduce/Sell and overweight by more than 5 bps. ICICI promoter-group names excluded.", "PL coverage + our calc"),
+         f"Reduce/Sell and overweight by more than 5 bps. {HS} promoter-group names excluded.", "PL coverage + our calc"),
         ("Top 5 to buy", "PL Buy/Accumulate, positive upside, under the benchmark by more than 5 bps; ranked by "
          "min(how far under, 300 bps) × upside %.", "PL coverage + holdings"),
         ("Top 5 to sell", "PL Reduce/Sell names held above 0.005%; ranked by weight held × max(downside %, 1). If fewer "
@@ -4988,7 +5080,7 @@ METHOD = [
         ("Prices and tape", "Yahoo Finance quotes, refreshed every ~60s in the background; can lag the exchange a few "
          "minutes. LAST CLOSE when the market is shut.", "Yahoo Finance"),
         ("Result season", "NSE board-meeting calendar, meetings whose purpose mentions financial results, for names "
-         "ICICI holds; plus earnings_calendar.csv if uploaded. A fund is named when its position is more than ±50 bps "
+         f"{HS} holds; plus earnings_calendar.csv if uploaded. A fund is named when its position is more than ±50 bps "
          "from its benchmark.", "NSE + holdings"),
         ("Corporate actions", "Announced: NSE corporate-actions list (ex-date, record date). Past: dividends and "
          "splits / bonus from exchange records via Yahoo, 3 years. Headlines naming the company.", "NSE, Yahoo, news"),
@@ -5033,12 +5125,12 @@ def page_data():
                                                 "headline": st.column_config.TextColumn(width="large")})
     fs, tsx = D.factsheet(), D.top_sectors()
     if len(fs):
-        html(C.section("ICICI workbook", f"everything from the monthly workbook besides holdings · {C.esc(fs['Month'].iloc[0])}"))
+        html(C.section(f"{HS} workbook", f"everything from the monthly workbook besides holdings · {C.esc(fs['Month'].iloc[0])}"))
         t1, t2 = st.tabs(["Summary sheet (every fund)", "Top 10 sectors (every fund)"])
         with t1:
             st.dataframe(fs.rename(columns={"AUM_mn": "Assets ₹ mn", "Equity_pct": "Equity %", "Debt_pct": "Debt %",
                                             "Equity_pct_prev": "Equity % prev", "Debt_pct_prev": "Debt % prev",
-                                            "Benchmark_name": "Benchmark (ICICI)"}),
+                                            "Benchmark_name": f"Benchmark ({HS})"}),
                          hide_index=True, width="stretch", height=min(700, 38 + 35 * len(fs)))
         with t2:
             st.dataframe(tsx.pivot_table(index="Sector_NIC", columns="Fund", values="Pct").round(2).reset_index(),
@@ -5306,7 +5398,7 @@ def page_callsheet():
     peer_valuation(co, v)
     ask, sentence = S.the_ask(first, short(co), v, fw, bw, bench_words)
     if co in PROMOTER:
-        ask, sentence = "RESTRICTED", (f"{short(co)} is an ICICI promoter-group company: IRDAI limits ICICI Pru Life's "
+        ask, sentence = "RESTRICTED", (f"{short(co)} is an {HS} promoter-group company: IRDAI limits {HOUSE} "
                                        f"direct holding, so {first} owns it only through ETF look-through. "
                                        "Not a direct pitch.")
     word = ASK_WORD.get(ask, "NO ASK")

@@ -1,0 +1,19 @@
+2012-02 Index Fund: 1 return figures for 2 periods; not stored
+2012-02 Top 300 Fund: 1 return figures for 2 periods; not stored
+2012-02 P/E Managed Fund: 1 return figures for 2 periods; not stored
+2012-02 Equity Elite Fund II: 1 return figures for 2 periods; not stored
+2012-02 Equity Elite Fund: 1 return figures for 2 periods; not stored
+2012-02 FlexiProtect Fund: 1 return figures for 2 periods; not stored
+2012-02 FlexiProtect Fund (Series II): 1 return figures for 2 periods; not stored
+2012-02 Equity Optimiser Pension Fund: 1 return figures for 2 periods; not stored
+2012-02 Index Pension Fund: 1 return figures for 2 periods; not stored
+2012-02 Top 300 Pension Fund: 1 return figures for 2 periods; not stored
+2012-02 Daily Protect Fund II: 1 return figures for 2 periods; not stored
+2012-02 Daily Protect Fund III: 1 return figures for 2 periods; not stored
+2012-02 Money Market Pension Fund: 1 return figures for 2 periods; not stored
+2012-02 Equity Optimiser Fund: asset-mix actuals add to 100.72, not 100
+2012-02 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2012-02 Return Guarantee Fund (RGF): Debt at 96.28% is outside its mandate 0.0-10.0%
+2012-02 Return Guarantee Fund (RGF): Money Market Instruments at 3.72% is outside its mandate 90.0-100.0%
+2012-02 Daily Protect Fund III: fund return fytd is NA in the PDF, stored as null
+2012-02: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

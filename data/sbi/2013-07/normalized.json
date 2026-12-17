@@ -1,0 +1,1672 @@
+{
+ "provider": "sbi",
+ "month": "2013-07",
+ "as_of": null,
+ "products": [],
+ "funds": [
+  {
+   "sfin": "ULIF001100105EQUITY-FND111",
+   "fund_name": "Equity Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 97.53,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 2.47,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 4.05,
+     "1y": 15.84,
+     "2y": 5.65,
+     "3y": 5.04,
+     "4y": 8.99,
+     "5y": 8.93,
+     "si": 18.64
+    },
+    "benchmark": {
+     "fytd": 1.05,
+     "1y": 9.81,
+     "2y": 2.34,
+     "3y": 2.27,
+     "4y": 5.49,
+     "5y": 5.79,
+     "si": 13.23
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2005-01-10",
+   "benchmark": "NIFTY",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "& FUND PERFORMANCE* As on 31st July 2013 Equity Fund SFIN-ULIF001100105EQUITY-FND111 INVESTMENT STYLE To provide high equity exposure targeting higher returns in the long term. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 4
+   }
+  },
+  {
+   "sfin": "ULIF002100105BONDULPFND111",
+   "fund_name": "Bond Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 85.25,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 14.75,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": -0.02,
+     "1y": 7.52,
+     "2y": 8.45,
+     "3y": 7.76,
+     "4y": 7.54,
+     "5y": 9.62,
+     "si": 8.6
+    },
+    "benchmark": {
+     "fytd": -0.75,
+     "1y": 5.26,
+     "2y": 7.0,
+     "3y": 6.45,
+     "4y": 5.98,
+     "5y": 7.08,
+     "si": 5.89
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2005-01-10",
+   "benchmark": "CRISIL CompBex",
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 5
+   }
+  },
+  {
+   "sfin": "ULIF003241105GROWTH-FND111",
+   "fund_name": "Growth Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 67.52,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 32.48,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.47,
+     "1y": 9.85,
+     "2y": 4.25,
+     "3y": 3.32,
+     "4y": 5.48,
+     "5y": 4.82,
+     "si": 11.26
+    },
+    "benchmark": {
+     "fytd": 0.6,
+     "1y": 8.62,
+     "2y": 4.04,
+     "3y": 3.83,
+     "4y": 5.98,
+     "5y": 3.78,
+     "si": 9.29
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2005-11-24",
+   "benchmark": "Nifty (70)",
+   "risk_profile": "Medium",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "Long-term capital appreciation through investment primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 6
+   }
+  },
+  {
+   "sfin": "ULIF004051205BALANCDFND111",
+   "fund_name": "Balanced Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 44.55,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 55.45,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 0.9,
+     "1y": 8.56,
+     "2y": 5.66,
+     "3y": 4.83,
+     "4y": 6.18,
+     "5y": 7.65,
+     "si": 10.35
+    },
+    "benchmark": {
+     "fytd": 0.26,
+     "1y": 7.74,
+     "2y": 5.03,
+     "3y": 4.72,
+     "4y": 6.14,
+     "5y": 5.95,
+     "si": 8.81
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2005-12-05",
+   "benchmark": "Nifty (50)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintain a suitable balance between return and safety. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 7
+   }
+  },
+  {
+   "sfin": "ULIF010210108EQTYOPTFND111",
+   "fund_name": "Equity Optimiser Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 82.06,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 17.94,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 2.62,
+     "1y": 10.91,
+     "2y": 3.53,
+     "3y": 2.2,
+     "4y": 5.79,
+     "5y": 7.39,
+     "si": 4.58
+    },
+    "benchmark": {
+     "fytd": 1.38,
+     "1y": 9.54,
+     "2y": 3.73,
+     "3y": 3.62,
+     "4y": 6.01,
+     "5y": 4.58,
+     "si": 0.72
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty (80) LiquiFEX (20)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns through long term capital gains. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 8
+   }
+  },
+  {
+   "sfin": "ULIF015070110INDEXULFND111",
+   "fund_name": "Index Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.62,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments & Cash",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.38,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 2.23,
+     "1y": 10.8,
+     "2y": 2.89,
+     "3y": 2.84,
+     "si": 3.42
+    },
+    "benchmark": {
+     "fytd": 1.05,
+     "1y": 9.81,
+     "2y": 2.34,
+     "3y": 2.27,
+     "si": 2.47
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies and some large cap companies listed on the Nifty Index leading to higher tracking error. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 9
+   }
+  },
+  {
+   "sfin": "ULIF016070110TOP300-FND111",
+   "fund_name": "Top 300 Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 73.64,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments & Cash",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 26.36,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.98,
+     "1y": 10.37,
+     "2y": 4.75,
+     "3y": 4.14,
+     "si": 7.52
+    },
+    "benchmark": {
+     "fytd": 1.38,
+     "1y": 9.54,
+     "2y": 3.73,
+     "3y": 3.62,
+     "si": 3.67
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-07",
+   "benchmark": "Nifty (80) LiquiFEX (20)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on the National Stock Exchange. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 10
+   }
+  },
+  {
+   "sfin": "ULIF021080910P/EMNGDFND111",
+   "fund_name": "P/E Managed Fund",
+   "as_of": null,
+   "asset_mix": [],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.56,
+     "1y": 11.13,
+     "2y": 3.67,
+     "si": 1.68
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-09-08",
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation through dynamic asset allocation with reference to forward Price Earning (P/E) multiple. The allocation to equity and equity related instruments is determined largely by reference to forward Price Earning (P/E) multiple on the NSE, S&P CNX Nifty Index and remaining fund is invested in debt instruments, money market & cash. The fund has the following asset class allocation strategy: Asset Allocation Forward P/E Bands Equity & Equity Related Debt, Money Market Risk Instruments Instruments & Cash <12 90 to 100 0 to 10 12 ≥ and < 15 80 to 100 0 to 20 High 15 ≥ and < 18 60 to 90 10 to 40 18 ≥ and < 21 40 to 80 20 to 60 ≥ 21 0 to 50 50 to 100",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 11
+   }
+  },
+  {
+   "sfin": "ULIF020060910DLYPRO1FND111",
+   "fund_name": "Daily Protect Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 64.99,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 35.01,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 0.22,
+     "1y": 7.53,
+     "2y": 2.03,
+     "si": -0.38
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-09-06",
+   "benchmark": null,
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI methodology. The asset allocation is dynamically rebalanced to give a guarantee^ of 105 of the highest NAV in the built-up phase. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 12
+   }
+  },
+  {
+   "sfin": "ULIF012250208EQTYELTFND111",
+   "fund_name": "Equity Elite Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 79.1,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 20.9,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "1y": 3.18,
+     "2y": 13.07,
+     "3y": 5.24,
+     "4y": 4.24,
+     "5y": 7.26,
+     "si": 9.83
+    },
+    "benchmark": {
+     "1y": 1.38,
+     "2y": 9.54,
+     "3y": 3.73,
+     "4y": 3.62,
+     "5y": 6.01,
+     "6y": 4.58,
+     "si": 0.76
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2008-02-25",
+   "benchmark": "Nifty (80)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "For long-term capital appreciation through higher exposure in equity and equity related instruments. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 13
+   }
+  },
+  {
+   "sfin": "ULIF019100210EQTELI2FND111",
+   "fund_name": "Equity Elite Fund II",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 77.63,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 22.37,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 3.08,
+     "1y": 12.67,
+     "2y": 5.67,
+     "3y": 4.83,
+     "si": 5.91
+    },
+    "benchmark": {
+     "fytd": 1.38,
+     "1y": 9.54,
+     "2y": 3.73,
+     "3y": 3.62,
+     "si": 6.18
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-02-10",
+   "benchmark": "Nifty (80) LiquiFex",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long run. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 14
+   }
+  },
+  {
+   "sfin": "ULIF014080309FLEXPR1FND111",
+   "fund_name": "FlexiProtect Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 67.45,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 32.55,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 0.59,
+     "1y": 7.8,
+     "2y": 3.42,
+     "3y": 2.64,
+     "4y": 6.07,
+     "si": 14.31
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "4y": null,
+     "5y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on systematic asset allocation model. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 15
+   }
+  },
+  {
+   "sfin": "ULIF014080110FLEXPR2FND111",
+   "fund_name": "FlexiProtect Fund (Series II)",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 75.1,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 24.9,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.01,
+     "1y": 8.84,
+     "2y": 2.37,
+     "3y": 2.68,
+     "si": 5.6
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "4y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-08",
+   "benchmark": null,
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide capital protection and optimum returns based on systematic asset allocation model. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 16
+   }
+  },
+  {
+   "sfin": "ULIF006150107PEEQITYFND111",
+   "fund_name": "Equity Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 99.61,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.39,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 4.51,
+     "1y": 15.6,
+     "2y": 5.92,
+     "3y": 4.26,
+     "4y": 6.65,
+     "5y": 7.29,
+     "si": 6.69
+    },
+    "benchmark": {
+     "fytd": 1.05,
+     "1y": 9.81,
+     "2y": 2.34,
+     "3y": 2.27,
+     "4y": 5.49,
+     "5y": 4.64,
+     "si": 4.23
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-01-15",
+   "benchmark": "Nifty",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide high equity exposure targeting higher returns in the long term. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 17
+   }
+  },
+  {
+   "sfin": "ULIF007160107PENBONDFND111",
+   "fund_name": "Bond Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 84.22,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 15.78,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 0.43,
+     "1y": 8.08,
+     "2y": 8.83,
+     "3y": 7.97,
+     "4y": 7.88,
+     "5y": 9.01,
+     "si": 8.87
+    },
+    "benchmark": {
+     "fytd": -0.75,
+     "1y": 5.26,
+     "2y": 7.0,
+     "3y": 6.45,
+     "4y": 5.98,
+     "5y": 7.08,
+     "si": 6.38
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-01-16",
+   "benchmark": "CRISIL CompBex",
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide relatively safe and less volatile investment option mainly through debt instruments and accumulation of income through investment in fixed income securities. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 18
+   }
+  },
+  {
+   "sfin": "ULIF008150207PEGRWTHFND111",
+   "fund_name": "Growth Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 40.0,
+     "max": 90.0,
+     "actual": 68.95,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 10.0,
+     "max": 60.0,
+     "actual": 31.05,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.75,
+     "1y": 10.08,
+     "2y": 4.04,
+     "3y": 3.27,
+     "4y": 6.38,
+     "5y": 6.95,
+     "si": 8.48
+    },
+    "benchmark": {
+     "fytd": 0.6,
+     "1y": 8.62,
+     "2y": 4.04,
+     "3y": 3.83,
+     "4y": 5.98,
+     "5y": 2.65,
+     "si": 2.64
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-15",
+   "benchmark": "Nifty (70)",
+   "risk_profile": "Medium",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide long-term capital appreciation through investments primarily in equity and equity related instruments with a small part invested in debt and money market for diversification and risk reduction. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 19
+   }
+  },
+  {
+   "sfin": "ULIF009210207PEBALANFND111",
+   "fund_name": "Balanced Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 44.54,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 40.0,
+     "max": 60.0,
+     "actual": 55.46,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 0.73,
+     "1y": 8.18,
+     "2y": 5.5,
+     "3y": 4.83,
+     "4y": 6.26,
+     "5y": 8.38,
+     "si": 11.0
+    },
+    "benchmark": {
+     "fytd": 0.26,
+     "1y": 7.74,
+     "2y": 5.03,
+     "3y": 4.72,
+     "4y": 6.14,
+     "5y": 5.95,
+     "si": 5.82
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2007-02-21",
+   "benchmark": "Nifty (50)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide accumulation of income through investment in both equities and fixed income securities with an attempt to maintain a suitable balance between return and safety. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 20
+   }
+  },
+  {
+   "sfin": "ULIF011210108PEEQOPTFND111",
+   "fund_name": "Equity Optimiser Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 77.74,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 22.26,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.89,
+     "1y": 9.99,
+     "2y": 3.05,
+     "3y": 2.25,
+     "4y": 5.75,
+     "5y": 7.36,
+     "si": 4.56
+    },
+    "benchmark": {
+     "fytd": 1.38,
+     "1y": 9.54,
+     "2y": 3.73,
+     "3y": 3.62,
+     "4y": 6.01,
+     "5y": 4.58,
+     "si": 0.72
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2008-01-21",
+   "benchmark": "Nifty (80) LiquiFEX (20)",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide equity exposure targeting higher returns (through long term capital gains). The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 21
+   }
+  },
+  {
+   "sfin": "ULIF017180110PEINDEXFND111",
+   "fund_name": "Index Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 90.0,
+     "max": 100.0,
+     "actual": 99.39,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments & Cash",
+     "min": 0.0,
+     "max": 10.0,
+     "actual": 0.61,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 2.22,
+     "1y": 10.79,
+     "2y": 2.98,
+     "3y": 2.89,
+     "si": 4.6
+    },
+    "benchmark": {
+     "fytd": 1.05,
+     "1y": 9.81,
+     "2y": 2.34,
+     "3y": 2.27,
+     "si": 2.43
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-18",
+   "benchmark": "Nifty",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide returns closely corresponding to returns of NSE, S&P CNX Nifty Index, though investment regulations may restrict investment in group companies listed on index leading to higher tracking error. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 22
+   }
+  },
+  {
+   "sfin": "ULIF018180110PETP300FND111",
+   "fund_name": "Top 300 Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 73.92,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments & Cash",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 26.08,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.83,
+     "1y": 10.12,
+     "2y": 4.61,
+     "3y": 3.44,
+     "si": 6.37
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2010-01-18",
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide long term capital appreciation by investing in stocks of top 300 companies in terms of market capitalization on National Stock Exchange. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Pure Equity",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 23
+   }
+  },
+  {
+   "sfin": "ULIF020040311DLYPRO2FND111",
+   "fund_name": "Daily Protect Fund II",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Equity & Equity Related Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 77.39,
+     "aum_cr": null
+    },
+    {
+     "asset": "Debt & Money Market Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 22.61,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 1.55,
+     "1y": 10.83,
+     "2y": 2.88,
+     "si": 2.58
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-03-04",
+   "benchmark": null,
+   "risk_profile": "Low to",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide NAV protection using the CPPI methodology. The asset allocation is dynamically rebalanced to give a guarantee^ of 105 of the highest NAV in the built-up phase. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Hybrid",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 24
+   }
+  },
+  {
+   "sfin": "ULIF023090311RETGRT1FND111",
+   "fund_name": "Return Guarantee Fund (RGF)",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 87.95,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 12.05,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": -1.01,
+     "1y": 5.97,
+     "2y": 7.37,
+     "si": 6.24
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-03-09",
+   "benchmark": null,
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide a guaranteed return over a pre-specified fixed period. It aims to guarantee fixed return by investing mostly in fixed income securities (debt instruments, money market instruments and cash) with maturities close to the termination date of the fund. # The ‘Return Guarantee’ (Minimum NAV Guarantee) is applicable only in respect of the Return Guarantee Fund (RGF) and is applicable to the NAV at the end of the 10th year from the start of the subscription period of the Fund and /or sub- fund(s). The guarantee will apply to all contributions made during the subscription period. To provide the ‘Return Guarantee’ a guarantee charge of 0.35% p.a. of the Fund Value levied on RGF would be recovered through cancellation of units. FUND PERFORMANCE-RGF070311* SFIN- ULIF023090311RETGRT1FND111",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 25
+   }
+  },
+  {
+   "sfin": "ULIF023210611RETGRT2FND111",
+   "fund_name": "RGF150611",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 60.0,
+     "max": 100.0,
+     "actual": 92.92,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 0.0,
+     "max": 40.0,
+     "actual": 7.08,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": -0.67,
+     "1y": 6.07,
+     "2y": 7.45,
+     "si": 6.89
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": null,
+   "benchmark": null,
+   "risk_profile": "Low",
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide a guaranteed return over a pre-specified fixed period. It aims to guarantee fixed return by investing mostly in fixed income securities (debt instruments, money market instruments and cash) with maturities close to the termination date of the fund.",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Debt",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 26
+   }
+  },
+  {
+   "sfin": "ULIF005010206MONYMKTFND111",
+   "fund_name": "Money Market Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 2.36,
+     "1y": 7.67,
+     "2y": 8.22,
+     "3y": 7.53,
+     "4y": 6.86,
+     "5y": 7.22,
+     "si": 6.84
+    },
+    "benchmark": {
+     "fytd": 2.28,
+     "1y": 7.66,
+     "2y": 8.2,
+     "3y": 7.92,
+     "4y": 6.81,
+     "5y": 7.02,
+     "si": 6.99
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2006-02-01",
+   "benchmark": "LiquiFEX",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 28
+   }
+  },
+  {
+   "sfin": "ULIF013200308PEMNYMTFND111",
+   "fund_name": "Money Market Pension Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Debt Instruments",
+     "min": 0.0,
+     "max": 20.0,
+     "actual": 0.0,
+     "aum_cr": null
+    },
+    {
+     "asset": "Money Market Instruments",
+     "min": 80.0,
+     "max": 100.0,
+     "actual": 100.0,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 3.03,
+     "1y": 10.33,
+     "2y": 9.51,
+     "3y": 8.79,
+     "4y": 7.6,
+     "5y": 7.78,
+     "si": 7.69
+    },
+    "benchmark": {
+     "fytd": 2.28,
+     "1y": 7.66,
+     "2y": 8.2,
+     "3y": 7.92,
+     "4y": 6.81,
+     "5y": 7.02,
+     "si": 7.08
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2008-03-20",
+   "benchmark": "LiquiFEX",
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To provide an option to deploy the funds in liquid and safe instruments so as to avoid market risk on a temporary basis. The fund has the following asset class allocation strategy:",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Money Market",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 29
+   }
+  },
+  {
+   "sfin": "ULIF022090211PEGURNTFND111",
+   "fund_name": "Guaranteed Pension Fund (GPF070211)",
+   "as_of": null,
+   "asset_mix": [],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": 2.09,
+     "1y": 6.77,
+     "2y": 7.1,
+     "si": 6.8
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-02-09",
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "To maximise the investment return subject to a guaranteed^ return over a pre specified fixed period (till the last vesting date of all policies invested in the fund). It aims to guarantee a reverse repo related return by investing mostly in fixed income securities (debt instruments, money market instruments and cash) with maturities close to the maturity date of the fund.",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Unclassified",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 30
+   }
+  },
+  {
+   "sfin": "ULIF024110411DISCOPOFND111",
+   "fund_name": "Discontinued Policy Fund",
+   "as_of": null,
+   "asset_mix": [
+    {
+     "asset": "Money Market Instruments",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 22.48,
+     "aum_cr": null
+    },
+    {
+     "asset": "Government Securities",
+     "min": 0.0,
+     "max": 100.0,
+     "actual": 77.52,
+     "aum_cr": null
+    }
+   ],
+   "managers": [],
+   "returns": {
+    "fund": {
+     "fytd": -1.92,
+     "1y": 3.22,
+     "2y": 5.62,
+     "si": 5.8
+    },
+    "benchmark": {
+     "fytd": null,
+     "1y": null,
+     "2y": null,
+     "3y": null,
+     "si": null
+    }
+   },
+   "holdings": [],
+   "sectors": [],
+   "money_market_pct": null,
+   "grand_total_pct": null,
+   "aum_cr": null,
+   "launch_date": "2011-04-11",
+   "benchmark": null,
+   "risk_profile": null,
+   "nav": null,
+   "nav_date": null,
+   "modified_duration": null,
+   "objective": "The objective of the fund is to achieve relatively less volatile investment return mainly through debt instruments and accumulation of income through investment in fixed interest securities and liquid investments.",
+   "layout": "legacy",
+   "provider": "sbi",
+   "month": "2013-07",
+   "classification": "Other",
+   "products": [],
+   "status": "Unknown (no product table in this issue)",
+   "flags": [],
+   "source": {
+    "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+    "page": 31
+   }
+  }
+ ],
+ "classification_rules": "Pure Equity: mandate equity minimum >= 60%.  Hybrid: equity allowed up to >= 20% but minimum < 60%.  Money Market: money-market-only mandate or 'Money Market' in the fund name.  Debt: any other fund with a debt mandate.  Other: discontinued-policy funds (a statutory holding fund).  Unclassified: no asset-mix table.",
+ "source": {
+  "url": "https://www.sbilife.co.in/documents/20118/546414/SBI_Life_ULIP_News_Letter_July13.pdf/94a5d121-fdf7-4634-b827-82fa6e5b67e4?version=1.1&t=1765101694747&download=true",
+  "sha256": "894edc28377449f2703b8a6ea1c255e136083521b022c7e45ba0f9af0f11a1ee",
+  "file": "2013-07\\raw\\ulip_newsletter.pdf"
+ }
+}

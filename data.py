@@ -29,6 +29,29 @@ import streamlit as st
 
 import engine as E
 import refdata as R
+import provider_ctx as PC
+
+
+def PC_mandate(indices):
+    """{fund: benchmark index}: ICICI's official mandates, or SBI's printed benchmark mapped to an index."""
+    if PC.current() == "icici":
+        return R.mandate_map(indices)
+    import json
+    try:
+        bm = json.load(open(PC.info()["benchmarks"], encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    avail = {str(b).strip().lower(): b for b in indices}
+    return {f: avail[v["index"].lower()] for f, v in bm.items() if v["index"].lower() in avail}
+
+
+def data_gaps():
+    """The provider's known data problems (missing months, truncated source documents), or empty."""
+    p = PC.info().get("gaps")
+    try:
+        return pd.read_csv(p) if p and os.path.exists(p) else pd.DataFrame()
+    except (OSError, ValueError):
+        return pd.DataFrame()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VALUATION_FILE = os.path.join(HERE, "valuation_data.csv")
@@ -85,7 +108,7 @@ def load_core():
     funds["Cap"] = funds["Company"].map(caps).fillna("Unlisted / Other")
     indices = sorted(lt[lt["is_index"]]["Fund"].unique())
 
-    mandate = R.mandate_map(indices)
+    mandate = PC_mandate(indices)
     fund_names = sorted(funds["Fund"].unique())
     fund_bench = {f: mandate.get(f, DEFAULT_BENCH) for f in fund_names}
     fund_fm = (funds.sort_values("Date").drop_duplicates("Fund", keep="last")
@@ -533,11 +556,26 @@ def active_shares(_core, end, override, key="v2"):
     return out
 
 
+def cap_curve(weights):
+    """Cap weights in % in the fixed order Large -> Mid -> Small -> Unlisted / Other.
+
+    Regression: the cap curve used to follow whatever order the input came in (groupby
+    sorts alphabetically: Large, Mid, Small, Unlisted happened to work, but an empty
+    total returned the raw, unordered series) and dropped buckets a fund did not hold,
+    so a fund with no Small caps drew a two-point curve in the wrong order. Now every
+    bucket is always present, missing ones are 0, unknown labels count as Unlisted / Other,
+    and the order never depends on the input. Shared by ICICI and SBI Life.
+    """
+    s = pd.Series(weights, dtype=float) if not isinstance(weights, pd.Series) else weights.astype(float)
+    s = s.rename(lambda k: k if k in CAP_ORDER else "Unlisted / Other").groupby(level=0).sum()
+    s = s.reindex(CAP_ORDER).fillna(0.0)
+    tot = s.sum()
+    return s / tot * 100 if tot else s
+
+
 def cap_mix(core, fund, date):
     g = core["funds"][(core["funds"]["Fund"] == fund) & (core["funds"]["Date"] == date)]
-    s = g.groupby("Cap")["Weight"].sum()
-    tot = s.sum()
-    return (s / tot * 100).reindex(CAP_ORDER).fillna(0.0) if tot else s
+    return cap_curve(g.groupby("Cap")["Weight"].sum())
 
 
 def cap_shift(core, fund, start, end):
@@ -600,14 +638,14 @@ def sector_pick_vs_index(core, fund, start, end, override=MANDATE):
 def factsheet(key="v1"):
     """ICICI's own monthly Summary sheet, one row per fund (assets/fund_factsheet.csv):
     AUM in ₹ mn, equity % and debt % this month and last, benchmark as ICICI names it."""
-    p = os.path.join(os.path.dirname(__file__), "assets", "fund_factsheet.csv")
+    p = PC.info()["factsheet"]
     return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame()
 
 
 @st.cache_data(show_spinner=False)
 def top_sectors(key="v1"):
     """Each fund's factsheet 'Top 10 Sectors' (NIC industry classes, as ICICI publishes them)."""
-    p = os.path.join(os.path.dirname(__file__), "assets", "fund_top_sectors.csv")
+    p = PC.info()["top_sectors"]
     return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame()
 
 
@@ -618,13 +656,13 @@ def fund_aum(fund):
         hit = fs[fs["Fund"] == fund]
         if len(hit):
             return float(hit["AUM_mn"].iloc[-1]) / 10
-    v = R.NAV_AUM.get(fund, {}).get("aum")
+    v = R.NAV_AUM.get(fund, {}).get("aum") if PC.current() == "icici" else None
     return float(v) if v else None
 
 
 def promoter_names(core):
     return {c for c in core["funds"]["Company"].unique()
-            if any(t in str(c).upper() for t in E.PROMOTER_TOKENS)}
+            if any(t in str(c).upper() for t in PC.info()["promoter"])}
 
 
 def etf_holders(core, company, end):
@@ -702,7 +740,7 @@ def sector_lines(core, sector, start, end):
                 den += w
         book.append(num / den if den > 0 else np.nan)
     out = {"Date": [per[0][0]] + [p[1] for p in per],
-           "ICICI Pru holdings": _compound(None, book)}
+           f"{PC.info()['name']} holdings": _compound(None, book)}
     idx = SECTOR_BENCH.get(sector)
     if idx and idx != DEFAULT_BENCH:
         sr = chain_bench_returns(core, idx)

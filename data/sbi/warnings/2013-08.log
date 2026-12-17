@@ -1,0 +1,6 @@
+2013-08 Index Pension Fund: 1 return figures for 2 periods; not stored
+2013-08 Top 300 Pension Fund: 1 return figures for 2 periods; not stored
+2013-08 Money Market Pension Fund: 1 return figures for 2 periods; not stored
+2013-08 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2013-08 RGF150611: launch_date not found in the PDF, stored as null
+2013-08: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

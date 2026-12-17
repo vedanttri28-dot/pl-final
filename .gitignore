@@ -3,3 +3,6 @@ __pycache__/
 .streamlit/secrets.toml
 *.pdf
 screenshots/
+.playwright-mcp/
+data/*/refresh.log
+data/*/timeseries.sqlite

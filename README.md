@@ -1,7 +1,12 @@
-# PL Capital · ICICI Pru Fund-Manager Radar
+# PL Capital Dashboard
 
-Institutional sales dashboard on ICICI Pru Life fund holdings: who to call,
-why, what to pitch, and how each manager is doing against his own benchmark.
+Institutional sales dashboard on life-insurer ULIP funds. Opening the app shows a landing page with
+two fund houses, each with its own data, filters, caches and URL:
+
+- **ICICI Prudential Life** (`?provider=icici`): the original radar on full holdings. Who to call,
+  why, what to pitch, and how each manager is doing against their own benchmark. Unchanged.
+- **SBI Life** (`?provider=sbi`): every ULIP fund from SBI Life's public monthly newsletters,
+  as a latest snapshot or a month-by-month history. See "SBI Life" below.
 
 ## Run it locally
 
@@ -377,3 +382,76 @@ The **portfolio search** under the X-Ray pickers (and in the Explorer once a man
   - *+ every listed company*: also every NSE-listed company in each sector, held by nobody and in no benchmark, as small grey tiles. Click one to open its page.
 
   The map's finder searches everything on the map. Tiles coloured by over/underweight are now captioned that way (the caption used to say bought/sold).
+
+## SBI Life (multi-provider extension, Dec 2026)
+
+Source: SBI Life's monthly ULIP newsletters, linked from the download centre on sbilife.co.in.
+Nothing is estimated. A figure a newsletter does not print is stored as null and logged.
+
+### Refresh
+
+    py scripts/refresh.py --provider sbi              # monthly: newest newsletter only
+    py scripts/refresh.py --provider sbi --backfill   # every month in the archive (skips months already parsed)
+    py scripts/refresh.py --provider sbi --reparse    # re-read PDFs on disk after a parser change, no network
+    py scripts/refresh.py --provider icici            # ICICI fund universe -> data/icici/fund_universe.json
+
+Running any of these twice gives the same data. A month is parsed again only when its PDF hash changes.
+Newsletter URLs are not hard-coded. The crawler starts at the newsletter link on SBI Life's home page,
+reads the financial-year selector on that page and lists every year. When a month has a "revised"
+upload, that copy wins. Offline, it falls back to the last saved list.
+
+### Where things live
+
+    providers/sbi_life.py          discovery, PDF parsing (three layouts), checks, SQLite writer
+    providers/icici_pru.py         ICICI fund universe (site refuses automated access; logged, not bypassed)
+    sbi_view.py                    landing page + SBI Life view (session keys sbi_*, cache keyed on the DB file)
+    scripts/refresh.py             the refresh / backfill command
+    data/sbi/sources.json          every PDF found: URL, year, kind, confidence
+    data/sbi/<YYYY-MM>/raw/        the newsletter PDF (git-ignored: *.pdf)
+    data/sbi/<YYYY-MM>/normalized.json   one record per fund + the product -> fund matrix
+    data/sbi/warnings/<YYYY-MM>.log      every null, NA, mismatch and flag for that month
+    data/sbi/timeseries.sqlite     all months: fund_month, asset_mix, returns, holdings, sectors, managers, products
+                                   (git-ignored; built from the normalized JSON on first run or by any refresh)
+    tests/test_providers.py        golden Nov 2026 Equity Fund fixture + parser, flags, storage, cap-curve tests
+    tests/test_app_providers.py    landing / SBI / ICICI render checks
+
+### What each newsletter era publishes
+
+| Issues | Per fund |
+| --- | --- |
+| 2010 to 2016 | mandate min/max, actual asset mix (2010-11: mandate only), returns (FY to date, 1-5Y, since launch), benchmark, launch date. No holdings, managers, NAV or per-fund AUM. Before Aug 2013 no SFIN is printed: those funds are joined to their later SFIN by exact name (`sfin_source = matched by name`). |
+| 2017 to 2018 | adds fund managers, AUM, NAV, launch date, risk profile, modified duration |
+| 2019 on | adds top 10 holdings per asset class + Others, top 10 sectors + Others, product matrix |
+
+### Definitions shown in the app
+
+- **Top 10 disclosed; Others aggregated.** Only the ten largest holdings per asset class are named.
+  There is no full portfolio, so the app never shows an over/underweight against an index.
+- **Month-on-month change:** this month's disclosed weight minus last month's, in pp. A name entering or
+  leaving the top 10 is marked as such, with no number.
+- **Mandate position:** actual allocation against the fund's own min-max band. A value outside the band is flagged.
+- **Top-10 concentration:** the ten named equity weights (SBI Group equity excluded) as a share of equity.
+- **Excess return:** fund minus benchmark, as printed (1Y and under absolute, longer periods CAGR).
+- **Classification:** decided by mandate, not by name. Pure Equity: equity minimum 60% or more. Hybrid: equity
+  allowed up to 20% or more, minimum under 60%. Money Market, Debt, Other (discontinued-policy funds),
+  Unclassified (no mandate table). Default view: Pure Equity + Hybrid.
+- **Status:** open when the fund is ticked under at least one product in the issue's product table.
+  Closed (existing policies only) when it is not.
+- **Managers:** every named manager is shown side by side. The newsletter never says how co-managers split
+  a fund, so the app shows "co-managed; split not disclosed".
+- **SBI Group flags:** SBI Group equity (State Bank of India, SBI Cards and so on) held by an SBI Group insurer
+  is shown with a related-party flag, excluded from every calculation, and logged. SBI Group mutual funds or
+  debt are flagged for information only.
+
+### Cap curve fix (both providers)
+
+`data.cap_curve` now always returns Large -> Mid -> Small -> Unlisted in that order, with 0 for a missing
+bucket. It used to keep the input order and drop empty buckets. The X-Ray donut uses it. Unit test:
+`CapCurve` in `tests/test_providers.py` (shuffled input, missing buckets, fewer than three buckets).
+
+### Library note
+
+The brief listed React libraries (react-query, zustand, Recharts, better-sqlite3, pdfjs, fuse.js). This app
+is Python and Streamlit, so the same jobs use what is already in the stack: `st.cache_data` per provider
+and database version, `st.session_state` keys scoped per provider, stdlib `sqlite3` with indexes,
+`pdfplumber`, Plotly, and Streamlit's type-ahead selectboxes for search.

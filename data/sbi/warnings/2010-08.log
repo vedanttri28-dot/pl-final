@@ -1,0 +1,8 @@
+2010-08 Money Market Fund: benchmark return 2y is NA in the PDF, stored as null
+2010-08 Money Market Fund: benchmark return 3y is NA in the PDF, stored as null
+2010-08 Money Market Fund: benchmark return 4y is NA in the PDF, stored as null
+2010-08 Money Market Fund: benchmark return si is NA in the PDF, stored as null
+2010-08 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2010-08 Money Market Pension Fund: benchmark return 2y is NA in the PDF, stored as null
+2010-08 Money Market Pension Fund: benchmark return si is NA in the PDF, stored as null
+2010-08: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

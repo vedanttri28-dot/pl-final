@@ -1,0 +1,10 @@
+2013-11 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2013-11 RGF150611: launch_date not found in the PDF, stored as null
+2013-11 Money Market Pension Fund: Debt Instruments at 25.18% is outside its mandate 0.0-20.0%
+2013-11 Money Market Pension Fund: Money Market Instruments at 74.82% is outside its mandate 80.0-100.0%
+2013-11 Guaranteed Pension Fund (GPF070211): fund return fytd is NA in the PDF, stored as null
+2013-11 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2013-11 Guaranteed Pension Fund (GPF070211): fund return 2y is NA in the PDF, stored as null
+2013-11 Guaranteed Pension Fund (GPF070211): fund return 3y is NA in the PDF, stored as null
+2013-11 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2013-11: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

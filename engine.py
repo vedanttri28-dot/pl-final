@@ -178,14 +178,32 @@ def clean_bb_codes(df):
     return df
 
 
+FUND_SPELLINGS = {"Dynamic P E Fund": "Dynamic P/E Fund", "Pension Multi Cap": "Pension Multi Cap Growth Fund"}
+
+DEMERGED = {"itc hotels limited": ("ITC Hotels Ltd.", "ITCHOTEL IN"),
+            "siemens energy india limited": ("Siemens Energy India Ltd.", "ENRIN IN")}
+
+
 def load_holdings(path=None):
     """Read and clean the holdings export. Returns a tidy long DataFrame."""
     if path is None:
-        path = DATA_PATH
+        import provider_ctx as PC  # the session's fund house; ICICI outside a session
+        path = DATA_PATH if PC.current() == "icici" else PC.info()["data"]
     df = pd.read_csv(path, encoding="utf-8-sig")
+    df = df[df["Date"] != "Date"]  # header rows repeated inside the file by earlier appends
+    for c in ("Fund", "FM"):
+        df[c] = df[c].astype("string").str.strip()
 
     df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df = df.dropna(subset=["Date", "Company"])
+
+    # The source files the demerged companies under their parent: 'ITC Hotels Limited' as ITC Ltd. / ITC IN
+    # and 'Siemens Energy India Limited' as Siemens Ltd. / SIEM IN, so each fund carries two rows for the
+    # parent and one of them is dropped as a duplicate. The source's own name column says which is which.
+    if "Company_icici format" in df.columns:
+        for src, (name, bb) in DEMERGED.items():
+            hit = df["Company_icici format"].astype(str).str.strip().str.lower() == src
+            df.loc[hit, "Company"], df.loc[hit, "BB code"] = name, bb
 
     # Months are appended to the bottom of this file as they arrive, so the
     # rows are not in date order. Every calculation downstream reads one
@@ -208,10 +226,13 @@ def load_holdings(path=None):
     # The most recent label wins, because it is the taxonomy the desk will
     # recognise and the finer of the two. Applying it backwards makes the
     # sector series continuous, which is the whole point of a time series.
-    _last = (df.dropna(subset=["Sector"])
-               .sort_values("Date")
-               .drop_duplicates("Company", keep="last")
-               .set_index("Company")["Sector"])
+    # Within that latest month the most common label wins: one mislabelled row (NHPC filed once under
+    # Consumer Durables in Nov 2026, next to eleven rows under Power) must not relabel the company.
+    _lab = df.dropna(subset=["Sector"])
+    _lab = _lab[_lab["Date"] == _lab.groupby("Company")["Date"].transform("max")]
+    _last = (_lab.groupby(["Company", "Sector"]).size().rename("n").reset_index()
+                 .sort_values(["Company", "n"], ascending=[True, False])
+                 .drop_duplicates("Company").set_index("Company")["Sector"])
     _before = df["Sector"].copy()
     df["Sector"] = df["Company"].map(_last).fillna(df["Sector"])
     df.attrs["sector_relabelled"] = int((_before != df["Sector"]).sum())
@@ -228,10 +249,7 @@ def load_holdings(path=None):
     df = df.dropna(subset=["Weight"])
 
     # Same fund, two spellings in the export
-    df["Fund"] = df["Fund"].replace({
-        "Dynamic P E Fund": "Dynamic P/E Fund",
-        "Pension Multi Cap": "Pension Multi Cap Growth Fund",
-    })
+    df["Fund"] = df["Fund"].replace(FUND_SPELLINGS)
 
     df = _unstack_double_books(df)
     df = df.drop_duplicates(["Fund", "Date", "Company"])
@@ -3892,7 +3910,7 @@ BFSI_SECTORS = {"Bank", "Finance", "Insurance", "Ratings"}
 PROMOTER_TOKENS = ("ICICI",)
 
 
-def regulatory_profile(df, promoter_tokens=PROMOTER_TOKENS,
+def regulatory_profile(df, promoter_tokens=None,
                        bfsi=None, date=None):
     """How close each book runs to the limits it is bound by.
 
@@ -3914,6 +3932,9 @@ def regulatory_profile(df, promoter_tokens=PROMOTER_TOKENS,
         cur["via_etf"] = 0.0
     cur["direct"] = (cur["Weight"] - cur["via_etf"]).clip(lower=0.0)
 
+    if promoter_tokens is None:
+        import provider_ctx as PC
+        promoter_tokens = PC.info()["promoter"]
     toks = tuple(t.upper() for t in promoter_tokens)
     up = cur["Company"].astype(str).str.upper()
     cur["is_promoter"] = up.str.contains("|".join(toks), regex=True)
@@ -3941,7 +3962,7 @@ def regulatory_profile(df, promoter_tokens=PROMOTER_TOKENS,
                                               drop=True)
 
 
-def constrained_names(df, bench_name, promoter_tokens=PROMOTER_TOKENS,
+def constrained_names(df, bench_name, promoter_tokens=None,
                       date=None):
     """Benchmark names the books reach only through a wrapper, or not at all.
 
@@ -3971,6 +3992,9 @@ def constrained_names(df, bench_name, promoter_tokens=PROMOTER_TOKENS,
                                      books=("Fund", "nunique"))
     ever = set(funds["Company"].unique())
     n_books = max(int(cur["Fund"].nunique()), 1)
+    if promoter_tokens is None:
+        import provider_ctx as PC
+        promoter_tokens = PC.info()["promoter"]
     toks = tuple(t.upper() for t in promoter_tokens)
 
     rows = []

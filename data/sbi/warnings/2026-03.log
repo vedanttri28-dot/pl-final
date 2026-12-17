@@ -1,0 +1,15 @@
+2026-03-31 Bond Fund: weight '4%' for '7.15% National Bank For Financing Infrastructure & Development B & D 28-03-2013.450' is unreadable in the PDF (overlapping text), stored as null
+2026-03-31 Bond Pension Fund: weight '6.7539%' for '7.83% Cholamandalam Investment & Finance Company Limited B & D 28-06-20282' is unreadable in the PDF (overlapping text), stored as null
+2026-03 Bond Fund: corporate_debt lines add to 59.01% but the PDF total says 60.41%
+2026-03 Balanced Fund: corporate_debt lines add to 30.73% but the PDF total says 31.42%
+2026-03 Index Fund: Equity at 101.8% is outside its mandate 90.0-100.0%
+2026-03 Index Fund: Money Market at -1.8% is outside its mandate 0.0-10.0%
+2026-03 Bond Pension Fund: corporate_debt lines add to 40.10% but the PDF total says 42.84%
+2026-03 Bluechip Fund: fund return 2y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: fund return 3y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: fund return 4y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: fund return 5y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: benchmark return 2y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: benchmark return 3y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: benchmark return 4y is NA in the PDF, stored as null
+2026-03 Bluechip Fund: benchmark return 5y is NA in the PDF, stored as null

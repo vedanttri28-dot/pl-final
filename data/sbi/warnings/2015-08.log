@@ -1,0 +1,24 @@
+2015-08 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 1y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 2y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 3y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 4y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 5y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return 6y is NA in the PDF, stored as null
+2015-08 FlexiProtect Fund (Series II): fund return si is NA in the PDF, stored as null
+2015-08 Equity Pension Fund: asset-mix actuals add to 100.76, not 100
+2015-08 Equity Pension Fund: Equity & Equity Related Instruments at 100.04% is outside its mandate 80.0-100.0%
+2015-08 Return Guarantee Fund (RGF) - RGF150611: launch_date not found in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return 1y is NA in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return 2y is NA in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return 3y is NA in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return 4y is NA in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return 5y is NA in the PDF, stored as null
+2015-08 Return Guarantee Fund (RGF) - RGF150611: fund return si is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return 2y is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return 3y is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return 4y is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return 5y is NA in the PDF, stored as null
+2015-08 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2015-08: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

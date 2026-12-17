@@ -218,7 +218,7 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .board ul, .themes, .wire, .alerts, .also {{ list-style: none; margin: 0; padding: 0; }}
 .board li {{ display:grid; grid-template-columns: minmax(0,1fr) auto 64px; gap: 8px; align-items: baseline;
   padding: 8px 0; border-bottom: 1px solid var(--hair-soft); font-size: .87rem; }}
-.board li span {{ color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.board li span {{ color: var(--muted); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }}  /* wrap, never cut a name */
 .board li b {{ font-family: var(--mono); font-weight: 400; color: var(--ink); text-align: right; }}
 .board li em {{ font-family: var(--mono); font-style: normal; text-align: right; }}
 

@@ -1,0 +1,26 @@
+2016-12 Equity Optimiser Fund: asset-mix actuals add to 76.82, not 100
+2016-12 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: launch_date not found in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 1y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 2y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 3y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 4y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 5y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return 6y is NA in the PDF, stored as null
+2016-12 Return Guarantee Fund (RGF) - RGF150611: fund return si is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 2y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 3y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 4y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 5y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return 6y is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2016-12 Guaranteed Pension Fund (GPF070211): asset-mix actuals add to 0.00, not 100
+2016-12: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month
+2016-12: product 111L090V01 lists funds with no fund page: ['Equity']
+2016-12: product 111L073V02 lists funds with no fund page: ['Equity']
+2016-12: product 111L095V01 lists funds with no fund page: ['Equity']
+2016-12: product 111L070V02 lists funds with no fund page: ['Equity']
+2016-12: product 111L077V02 lists funds with no fund page: ['Equity']
+2016-12: product 111L100V01 lists funds with no fund page: ['Equity']
+2016-12: product 111L107V01 lists funds with no fund page: ['Equity', 'Pure Fund', 'Midcap Fund']

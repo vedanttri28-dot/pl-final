@@ -1,0 +1,8 @@
+2013-12 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2013-12 RGF150611: launch_date not found in the PDF, stored as null
+2013-12 Guaranteed Pension Fund (GPF070211): fund return fytd is NA in the PDF, stored as null
+2013-12 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2013-12 Guaranteed Pension Fund (GPF070211): fund return 2y is NA in the PDF, stored as null
+2013-12 Guaranteed Pension Fund (GPF070211): fund return 3y is NA in the PDF, stored as null
+2013-12 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2013-12: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

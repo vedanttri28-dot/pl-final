@@ -595,7 +595,8 @@ TAPE = {
 
 @live(55, wait=3, default={})
 def quotes(symbols):
-    """{symbol: quote or None} for many symbols, fetched in parallel. Never raises."""
+    """{symbol: quote or None} for many symbols, fetched in parallel. Raises only when every symbol failed,
+    which the live() wrapper turns into "keep the last good value"; callers of quotes() never see it."""
     from concurrent.futures import ThreadPoolExecutor
     syms = [s for s in dict.fromkeys(symbols) if s]
     if not syms:
@@ -603,11 +604,16 @@ def quotes(symbols):
     try:
         with ThreadPoolExecutor(max_workers=min(16, len(syms))) as ex:
             got = list(ex.map(stock_quote.__wrapped__, syms))
-        for sym, q in zip(syms, got):
-            seed(stock_quote, (sym,), q)
-        return dict(zip(syms, got))
     except Exception:
-        return {s: None for s in syms}
+        got = [None] * len(syms)
+    if not any(got):
+        # nothing came back (throttled or offline): raise so the live store keeps the last good prices
+        # and the next call fetches again, instead of caching "all offline" for a minute
+        raise RuntimeError("no quotes")
+    for sym, q in zip(syms, got):
+        if q is not None:
+            seed(stock_quote, (sym,), q)
+    return dict(zip(syms, got))
 
 
 @live(240, wait=4, default=([], []))

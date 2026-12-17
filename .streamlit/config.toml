@@ -21,7 +21,6 @@ borderColor               = "#e2dccf"
 
 [server]
 headless = true
-enableAgentApi = true
 
 [browser]
 gatherUsageStats = false

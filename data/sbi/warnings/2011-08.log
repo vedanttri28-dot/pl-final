@@ -1,0 +1,6 @@
+2011-08 Daily Protect Fund II: 1 return figures for 2 periods; not stored
+2011-08 Daily Protect Fund: asset-mix actuals add to 177.76, not 100
+2011-08 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2011-08 RGF150611: fund return fytd is NA in the PDF, stored as null
+2011-08 RGF150611: fund return fytd is NA in the PDF, stored as null
+2011-08: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month

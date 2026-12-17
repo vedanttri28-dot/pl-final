@@ -1,0 +1,31 @@
+2016-06 Equity Optimiser Fund: asset-mix actuals add to 81.17, not 100
+2016-06 FlexiProtect Fund: launch_date not found in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 1y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 2y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 3y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 4y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 5y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return 6y is NA in the PDF, stored as null
+2016-06 FlexiProtect Fund (Series II): fund return si is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: launch_date not found in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return 1y is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return 2y is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return 3y is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return 4y is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return 5y is NA in the PDF, stored as null
+2016-06 Return Guarantee Fund (RGF) - RGF150611: fund return si is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 1y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 2y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 3y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 4y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 5y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return 6y is NA in the PDF, stored as null
+2016-06 Guaranteed Pension Fund (GPF070211): fund return si is NA in the PDF, stored as null
+2016-06: older newsletter layout. Per fund it publishes the mandate, actual asset mix, returns and benchmark only: no holdings, sectors, managers, NAV or per-fund AUM, so those are null for this month
+2016-06: product 111L090V01 lists funds with no fund page: ['Equity']
+2016-06: product 111L073V02 lists funds with no fund page: ['Equity']
+2016-06: product 111L095V01 lists funds with no fund page: ['Equity']
+2016-06: product 111L107V01 lists funds with no fund page: ['Equity', 'Pure Fund', 'Midcap Fund']
+2016-06: product 111L070V02 lists funds with no fund page: ['Equity']
+2016-06: product 111L077V02 lists funds with no fund page: ['Equity']
+2016-06: product 111L100V01 lists funds with no fund page: ['Equity']
