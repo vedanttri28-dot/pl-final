@@ -37,6 +37,15 @@ def index_rows():
             if not (mo and x.get("doc") and x.get("sfin")):
                 continue
             sfin = x["sfin"].replace("\u2010", "-").replace("\u2011", "-").strip()
+            # only SBI Life's own documents for real fund codes: the listing has carried junk/probe entries
+            # (e.g. an 'example.org' link with a template string as the fund name); those are dropped here
+            doc = str(x["doc"]).strip()
+            if not re.match(r"^https?://", doc):
+                doc = "/" + doc.lstrip("/")                  # SBI writes some links without the leading slash
+            if not re.match(r"^UL[IG]F[0-9A-Z+/-]+$", sfin.replace(" ", "")) or \
+                    not (doc.startswith("/") or re.match(r"^https://([a-z0-9-]+\.)*sbilife\.co\.in/", doc)):
+                continue
+            x = dict(x, doc=doc)
             month = f"{int(x['year']):04d}-{mo:02d}"
             funds = seen.setdefault((month, sfin), [])
             name = re.sub(r"\s+", " ", str(x.get("fund") or "")).strip().lower()
@@ -59,7 +68,7 @@ def fetch(item):
         return "skip"
     for attempt in range(3):
         try:
-            b = S.http_get(S.BASE + x["doc"])
+            b = S.http_get(x["doc"] if x["doc"].startswith("https://") else S.BASE + x["doc"])
             if not b.startswith(b"%PDF"):
                 return f"not a PDF: {month} {sfin}"
             os.makedirs(os.path.dirname(path), exist_ok=True)

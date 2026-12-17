@@ -654,7 +654,8 @@ def fund_aum(fund):
     fs = factsheet()
     if len(fs):
         hit = fs[fs["Fund"] == fund]
-        if len(hit):
+        if len(hit):   # latest month, whatever the file order (SBI keeps every month)
+            hit = hit.iloc[[pd.to_datetime(hit["Month"], format="%b %Y").values.argmax()]]
             return float(hit["AUM_mn"].iloc[-1]) / 10
     v = R.NAV_AUM.get(fund, {}).get("aum") if PC.current() == "icici" else None
     return float(v) if v else None

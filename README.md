@@ -5,8 +5,34 @@ two fund houses, each with its own data, filters, caches and URL:
 
 - **ICICI Prudential Life** (`?provider=icici`): the original radar on full holdings. Who to call,
   why, what to pitch, and how each manager is doing against their own benchmark. Unchanged.
-- **SBI Life** (`?provider=sbi`): every ULIP fund from SBI Life's public monthly newsletters,
-  as a latest snapshot or a month-by-month history. See "SBI Life" below.
+- **SBI Life** (`?provider=sbi`): the same app, page for page, on SBI Life's equity funds, built
+  stock by stock from SBI Life's monthly per-fund portfolio PDFs. The older newsletter archive (every
+  SBI Life fund back to 2010) sits behind `?provider=sbi&page=archive`. See "SBI Life" below.
+
+## Two houses, one app
+
+`provider_ctx.py` decides which house a run belongs to (URL `provider=` first, then the session).
+Every `st.cache_data` result is keyed on the house, so ICICI and SBI never share a cached table, and
+every URL the app writes carries the current house: a click never moves you to the other one.
+Per-house inputs are listed in `provider_ctx.PROVIDERS` (holdings file, factsheet, top sectors,
+benchmarks, promoter group, data-gap log).
+
+Where each house's numbers come from:
+
+| | ICICI Pru Life | SBI Life |
+|---|---|---|
+| Holdings | `icici_data.csv`, from the monthly workbooks you supply | `sbi_data.csv`, built from SBI Life's per-fund portfolio PDFs (sbilife.co.in) |
+| AUM, equity/debt, benchmark | `assets/fund_factsheet.csv` (workbook Summary sheet) | `data/sbi/fund_factsheet.csv` (same PDFs + newsletter) |
+| Top sectors | `assets/fund_top_sectors.csv` (workbook fund sheets) | `data/sbi/fund_top_sectors.csv` (SBI's own sector groups) |
+| Index members used for benchmarks | the index rows in your workbooks | copied from the same index rows in `icici_data.csv` |
+| Company names, sectors, BB codes | your workbooks | matched to the names in your workbooks; unmatched names keep SBI's sector group |
+| Ratings, targets | `pl_coverage.csv` (PL) | same |
+| Live prices, headlines | Yahoo Finance, public RSS | same |
+
+Rebuild SBI after new PDFs: `py scripts/sbi_portfolios.py --start YYYY-MM --end YYYY-MM` then
+`py -m providers.sbi_holdings`. Problems in SBI's own documents (PDFs that stop part-way, months
+missing from SBI's archive) go to `data/sbi/data_gaps.csv` and are shown in the app: a banner on
+every page and, on X-Ray, a note listing each affected month for the fund in view.
 
 ## Run it locally
 

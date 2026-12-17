@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import os
 import re
+import json
 import time
 
 import numpy as np
@@ -52,6 +53,41 @@ T.inject()
 if st.session_state.pop("_fresh", False) or st.session_state.get("_app_provider") != st.session_state.get("provider"):
     st.markdown('<style>[data-testid="stElementContainer"][data-stale="true"]{display:none !important}</style>',
                 unsafe_allow_html=True)
+
+# Keep the reader's place: a click redraws the page, and while it redraws a section above can shrink for a moment,
+# which on a slow server throws the page up. If the page moves without the reader scrolling and the address is
+# unchanged (same tab, same item), put it back. A real jump to another tab or item changes the address: left alone.
+_KEEP_PLACE_JS = r"""
+(function () {
+  const w = window; if (w.__plKeepPlace) return; w.__plKeepPlace = true;
+  const d = w.document, CTRL = 'button,[role=radio],[role=tab],[role=option],label,input';
+  let userAt = 0, clickAt = 0, held = false, good = null, goodUrl = w.location.search;
+  ['wheel', 'touchmove', 'keydown'].forEach(ev => d.addEventListener(ev, () => { userAt = Date.now(); }, true));
+  d.addEventListener('pointerdown', e => {
+    if (e.target.closest && e.target.closest(CTRL)) clickAt = Date.now(); else { held = true; userAt = Date.now(); }
+  }, true);
+  d.addEventListener('pointerup', () => { if (held) userAt = Date.now(); held = false; }, true);
+  d.addEventListener('click', e => { if (e.target.closest && e.target.closest(CTRL)) clickAt = Date.now(); }, true);
+  setInterval(() => {
+    const m = d.querySelector('[data-testid="stMain"]'); if (!m) return;
+    const now = Date.now(), y = m.scrollTop, url = w.location.search;
+    const redraw = now - clickAt < 6000 || !!d.querySelector('[data-stale="true"]');
+    const user = held || now - userAt < 1200;
+    if (url !== goodUrl) { goodUrl = url; good = y; return; }        // another tab or item: its own place
+    if (user || !redraw || good === null) { good = y; return; }       // the reader moved, or nothing is redrawing
+    if (good - y > 150 && m.scrollHeight - m.clientHeight >= good - 2) m.scrollTop = good;   // thrown up: put back
+  }, 100);
+})();
+"""
+with st.container(key="pl_keep_place"):
+    # the frame only plants the script in the page itself: a listener living in the frame would die with it
+    st.iframe("""<script>
+const d = window.parent.document;
+if (!window.parent.__plKeepPlace && !d.getElementById('pl-keep-place')) {
+  const s = d.createElement('script'); s.id = 'pl-keep-place'; s.textContent = """ + json.dumps(_KEEP_PLACE_JS) + """;
+  d.head.appendChild(s);
+}
+</script>""", height=1)
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Provider gate: ?provider=icici | sbi. Nothing below this block runs for SBI Life or the landing
@@ -102,16 +138,40 @@ _on_file = {pd.Timestamp(d).strftime("%Y-%m") for d in DATES}
 MISSING_MONTHS = [m for m in pd.period_range(pd.Timestamp(DATES[0]), pd.Timestamp(DATES[-1]), freq="M").strftime("%Y-%m")
                   if m not in _on_file] if DATES else []
 MISSING_TXT = " and ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in MISSING_MONTHS)
-BB = D.all_bb(core)                    # fund rows first, then index rows (BSE 500 etc.)
+@st.cache_resource(show_spinner=False, max_entries=4)
+def _all_bb(provider, n, last, _core):
+    return D.all_bb(_core)
+
+
+BB = _all_bb(PROVIDER, len(core["funds"]), str(DATES[-1]) if DATES else "", core)   # fund rows first, then index rows
 VAL_BY_BB = val.drop_duplicates("BB code").set_index("BB code") if not val.empty else pd.DataFrame()
 SECTOR_MED = D.sector_median_pe(val)
 MANAGERS = sorted(set(core["fund_fm"].values()))
 FUNDS = sorted(core["fund_fm"])
+
+
+def fm_label(m):
+    """A manager as listed anywhere: name · how many funds · their combined assets."""
+    fs = [f for f, x in core["fund_fm"].items() if x == m]
+    aum = sum(D.fund_aum(f) or 0 for f in fs)
+    return f"{m}   ·   {len(fs)} fund{'s' if len(fs) != 1 else ''}" + (f" · {C.cr(aum)}" if aum else "")
+
+
+def fund_label(f, with_fm=False):
+    """A fund as listed anywhere: name · assets (· manager)."""
+    a = D.fund_aum(f)
+    return f"{f}   ·   {C.cr(a) if a else 'AUM n/a'}" + (f" · {core['fund_fm'].get(f, '')}" if with_fm else "")
 SECTORS = D.sectors(core)
 UNIV = D.market_universe(core)                 # every NSE-listed company (assets/universe.csv)
 ALL_SECTORS = D.all_sectors(core)
-UNIV_ROW = {f"NSE:{r.symbol}": r for r in UNIV.itertuples(index=False)} if len(UNIV) else {}
-UNIV_BY_HOUSE = {r.house_co: r for r in UNIV.itertuples(index=False) if r.house_co} if len(UNIV) else {}
+@st.cache_resource(show_spinner=False, max_entries=4)
+def _univ_maps(provider, n, last, _univ):
+    """Lookups over ~2,700 listed companies: built once per house and data version, not on every click."""
+    return ({f"NSE:{r.symbol}": r for r in _univ.itertuples(index=False)},
+            {r.house_co: r for r in _univ.itertuples(index=False) if r.house_co})
+
+
+UNIV_ROW, UNIV_BY_HOUSE = _univ_maps(PROVIDER, len(UNIV), str(DATES[-1]) if DATES else "", UNIV) if len(UNIV) else ({}, {})
 short = S.short
 MGR_COLORS = dict(zip(MANAGERS, [GOLD, BLUE, "#0E9384", "#D9822B", "#7C4DDB", "#D6457E"]))
 
@@ -324,8 +384,23 @@ def model_line(co, house_fw=None, who=None, who_fw=None):
          + f'<span class="m"><b>Source</b>PL India Strategy, {C.esc(MODEL_ASOF)} · {C.esc(r["sector"])}</span></div>')
 
 
+@st.cache_resource(show_spinner=False, max_entries=4)
+def _label_store(provider, last):
+    return {}
+
+
+_SL = _label_store(PROVIDER, str(DATES[-1]) if DATES else "")
+
+
 def stock_label(co):
-    """Search label: primary name first, then the codes people type."""
+    """Search label: primary name first, then the codes people type (kept across reruns: they never change)."""
+    hit = _SL.get(co)
+    if hit is None:
+        hit = _SL[co] = _stock_label(co)
+    return hit
+
+
+def _stock_label(co):
     bb = BB.get(co) or ""
     sym = (W.symbol_for(bb) or "").replace(".NS", "")
     tags = [bb.replace(" IN", "")] if bb else []
@@ -657,7 +732,7 @@ def pl_public_block(co=None, sector=None):
          'refreshed every 6 hours · open the PDF for the full report</div></div>')
 
 
-_LABELS = {}   # app.py re-runs top to bottom, so this is filled once per run
+_LABELS = _label_store(PROVIDER + ":any", str(DATES[-1]) if DATES else "")   # kept across reruns
 
 
 def any_label(x):
@@ -2157,7 +2232,7 @@ def call_of_the_day():
                            f'<span class="mu">{C.esc(x.sentence[:110])}{"…" if len(x.sentence) > 110 else ""}</span></li>'
                            for i, x in enumerate(CALLS.iloc[1:4].itertuples(index=False), 2))
             html(f'<div class="col-k">Also call <span class="mu">· urgency score out of 100</span></div><ol class="also">{rest}</ol>')
-            nav_pills("cc_rest", [(f"{x.FM.split()[0]} →", "Explorer", "manager", x.FM)
+            nav_pills("cc_rest", [(f"{fm_label(x.FM)} →", "Explorer", "manager", x.FM)
                                   for x in CALLS.iloc[1:].itertuples(index=False)])
 
 
@@ -2293,7 +2368,7 @@ def market_map(funds, key, who):
 
         html('<p class="pill-k">Open the map for</p>')
         st.pills("Fund", opts_f, key=f"w_{pkey}", on_change=_on_fund, label_visibility="collapsed",
-                 format_func=lambda x: f"All {len(funds)} funds" if x == "All" else x)
+                 format_func=lambda x: f"All {len(funds)} funds" if x == "All" else fund_label(x))
         scope = funds if ss[pkey] == "All" else [ss[pkey]]
         who = who if ss[pkey] == "All" else ss[pkey]
     else:
@@ -3493,10 +3568,17 @@ def _ot_key(bench, pick):
          '<span><b>bps</b> 100 bps = 1%</span></div>')
 
 
+LINES_MAX = 25
+
+
 def _lines(series, title, key, ytitle="bps", height=380):
     """series: {name: pd.Series indexed by Timestamp}. Connected lines, zero line. Any number of lines:
     past twelve the legend moves to a scrolling column on the right and hover shows one line at a time."""
     fig = pgo.Figure()
+    total = sum(1 for s_ in series.values() if not s_.dropna().empty)
+    if total > LINES_MAX:   # callers pass the biggest first: past this, a chart is a hairball and slow to draw
+        series = dict([(n, s_) for n, s_ in series.items() if not s_.dropna().empty][:LINES_MAX])
+        title = f"{title} · the {LINES_MAX} biggest of {total} shown (search above for any other)"
     many = len(series) > 12
     for i, (n, s_) in enumerate(series.items()):
         s_ = s_.dropna()
@@ -3754,6 +3836,25 @@ def _mon_cols(dates):
     return [pd.Timestamp(d).strftime("%b %y") for d in dates]
 
 
+def gap_note(funds, month=None):
+    """Known problems in the house's own documents for these funds, each next to its month, so a figure
+    from a cut-off or missing document is never read as complete. Nothing shows when there are none."""
+    g = GAPS[GAPS["Fund"].isin(funds)] if len(GAPS) else GAPS
+    if month is not None and len(g):
+        g = g[g["Month"] == pd.Timestamp(month).strftime("%Y-%m")]
+    if not len(g):
+        return
+    def one(r):
+        mon = pd.Timestamp(r.Month + "-01").strftime("%b %Y")
+        what = (f"{r.Missing_pct:.1f}% of the stock list not published" if pd.notna(r.Missing_pct)
+                else str(r.Issue).split(":")[0])
+        return f"<li><b>{mon}</b> · {C.esc(r.Fund)} · {C.esc(what)}</li>"
+    rows = "".join(one(r) for r in g.sort_values(["Month", "Fund"]).itertuples(index=False))
+    html(f'<details class="gapnote"><summary>⚠ {len(g)} known problem{"s" if len(g) > 1 else ""} in {HS}\'s own documents '
+         f'for {"this fund" if len(funds) == 1 else "these funds"}: figures for these months are incomplete</summary>'
+         f'<ul>{rows}</ul></details>')
+
+
 def factsheet_block(fund):
     """ICICI's own factsheet numbers for the fund: AUM, equity / debt this month and last,
     the benchmark as ICICI names it, and its Top 10 sectors (NIC classes)."""
@@ -3761,7 +3862,7 @@ def factsheet_block(fund):
     r = fs[fs["Fund"] == fund]
     if r.empty:
         return
-    r = r.iloc[-1]
+    r = r.iloc[pd.to_datetime(r["Month"], format="%b %Y").values.argmax()]   # latest month, whatever the file order
     html(C.section(f"{HS} factsheet", f"{C.esc(fund)} · {C.esc(r['Month'])} · as {HS} publishes it (Summary sheet "
                                       f"and the fund's own sheet) · SFIN {C.esc(r['SFIN'])}"))
     de = r["Equity_pct"] - r["Equity_pct_prev"]
@@ -3774,16 +3875,28 @@ def factsheet_block(fund):
               small=True)]))
     g = ts[ts["Fund"] == fund]
     if len(g):
-        g = g.iloc[::-1]
-        fig = pgo.Figure(pgo.Bar(y=g["Sector_NIC"], x=g["Pct"], orientation="h", marker_color=T.GOLD_FILL, opacity=.85,
-                                 text=[f"{v:.1f}%" for v in g["Pct"]], textposition="outside", cliponaxis=False,
+        # one month only (SBI's file keeps every month): the factsheet's month, else the latest on file
+        mon = pd.to_datetime(g["Month"], format="%b %Y")
+        want = pd.to_datetime(r["Month"], format="%b %Y")
+        cur = want if (mon == want).any() else mon.max()
+        prev = mon[mon < cur].max() if (mon < cur).any() else None
+        last = g[mon == prev].set_index("Sector_NIC")["Pct"] if prev is not None else pd.Series(dtype=float)
+        g = g[mon == cur].copy()
+        g["o"] = g["Sector_NIC"].str.lower().eq("others")
+        g = g.sort_values(["o", "Pct"], ascending=[False, True])          # bars draw bottom-up: largest on top, Others last
+        lab = [f"{v:.1f}%" + (f"  ({(v - last[n]) * 100:+,.0f} bps)" if n in last.index else "  (new)" if len(last) else "")
+               for n, v in zip(g["Sector_NIC"], g["Pct"])]
+        fig = pgo.Figure(pgo.Bar(y=g["Sector_NIC"], x=g["Pct"], orientation="h", opacity=.85,
+                                 marker_color=["rgba(123,114,102,.45)" if o else T.GOLD_FILL for o in g["o"]],
+                                 text=lab, textposition="outside", cliponaxis=False,
                                  hovertemplate="%{y}: %{x:.2f}%<extra></extra>"))
-        fig.update_xaxes(showticklabels=False, range=[0, g["Pct"].max() * 1.25])
-        fig.update_yaxes(tickfont=dict(size=11))
-        T.polish(fig, height=max(320, 30 * len(g)), title=f"Top 10 sectors as {HS} classifies them (NIC industry classes)",
-                 legend=False)
+        fig.update_xaxes(showticklabels=False, range=[0, g["Pct"].max() * 1.45])
+        fig.update_yaxes(tickfont=dict(size=11), automargin=True)
+        T.polish(fig, height=34 * len(g) + 70,
+                 title=f"Top sectors as {HS} classifies them · {cur:%b %Y}"
+                       + (f" · change vs {prev:%b %Y}" if prev is not None else ""), legend=False)
         chart(fig, key=f"fs_sec_{fund}", table=g.iloc[::-1][["Sector_NIC", "Pct"]].rename(
-            columns={"Sector_NIC": f"Sector (NIC, {HS} label)", "Pct": "% of assets"}))
+            columns={"Sector_NIC": f"Sector ({HS} label)", "Pct": "% of assets"}))
         html(f'<p class="note">These are {HS}\'s industry classes, which group differently from the sector labels used '
              'everywhere else on this dashboard (e.g. "Infrastructure" spans power, telecom and construction), so the '
              'two will not match line for line.</p>')
@@ -3799,7 +3912,7 @@ def history_section(fm, fund):
     if ss.get(hk) not in funds + ["Every fund"]:
         ss[hk] = fund
     st.pills("Fund", funds + ["Every fund"], key=hk, label_visibility="collapsed",
-             format_func=lambda f: f"Every fund side by side ({len(funds)})" if f == "Every fund" else f)
+             format_func=lambda f: f"Every fund side by side ({len(funds)})" if f == "Every fund" else fund_label(f))
     pick = ss.get(hk) or fund
     if pick == "Every fund":
         _history_every(fm, funds)
@@ -3988,13 +4101,13 @@ def page_manager():
     c1, c2, _ = st.columns([2, 3, 3], gap="medium")
     with c1:
         bind("fm")
-        st.selectbox("Fund manager", MANAGERS, key="w_fm", on_change=unbind,
+        st.selectbox("Fund manager", MANAGERS, key="w_fm", on_change=unbind, format_func=fm_label,
                      args=("fm", lambda: ss.update(fund=_default_fund(ss.fm), xray_entity="manager")))
     with c2:
         bind("fund")
         st.selectbox("Fund", _funds_of(ss.fm), key="w_fund", on_change=unbind,
                      args=("fund", lambda: ss.update(xray_entity="fund")),
-                     format_func=lambda f: f"{f}   ·   {C.cr(D.fund_aum(f)) if D.fund_aum(f) else 'AUM n/a'}")
+                     format_func=fund_label)
     fm, fund = ss.fm, ss.fund
     bench = D.bench_of(core, fund, BENCH)
     asof = D.fund_date_at(core, fund, end)
@@ -4023,6 +4136,7 @@ def page_manager():
                            f'<span class="{C.sign_cls(fe - be)}">{C.pp(fe - be, 1)}</span>', cls=C.sign_cls(fe - be)))
     cards.append(C.kpi("AUM", C.cr(D.fund_aum(fund)), f"{len(_funds_of(fm))} funds under {C.esc(fm.split()[0])}"))
     html(C.kpi_row(cards))
+    gap_note(_funds_of(fm) if ss.get("xray_entity") == "manager" else [fund])
 
     # What to pitch: the call sheet, for this fund or all his funds
     html(C.section("PL calls on the book", "what they hold vs their index, PL's call on every name, and what to ask · by sector"))
@@ -4551,7 +4665,7 @@ def page_compare():
     if ss[kb] not in opts or ss[kb] == ss[ka]:
         ss[kb] = next(o for o in opts if o != ss[ka])
 
-    fmt = stock_label if mode == "Stocks" else (lambda x: x)
+    fmt = {"Stocks": stock_label, "Managers": fm_label, "Funds": lambda f: fund_label(f, True)}.get(mode, lambda x: x)
     sides = []
     cols = st.columns(2, gap="large")
     for col, k, tag in zip(cols, [ka, kb], ["A", "B"]):
@@ -5124,6 +5238,10 @@ def page_data():
                      height=420, column_config={"url": st.column_config.LinkColumn("PDF", display_text="open"),
                                                 "headline": st.column_config.TextColumn(width="large")})
     fs, tsx = D.factsheet(), D.top_sectors()
+    if len(fs):   # SBI keeps every month in these files: show the latest one, never a blend of months
+        _m = pd.to_datetime(fs["Month"], format="%b %Y"); fs = fs[_m == _m.max()]
+    if len(tsx):
+        _m = pd.to_datetime(tsx["Month"], format="%b %Y"); tsx = tsx[_m == _m.max()]
     if len(fs):
         html(C.section(f"{HS} workbook", f"everything from the monthly workbook besides holdings · {C.esc(fs['Month'].iloc[0])}"))
         t1, t2 = st.tabs(["Summary sheet (every fund)", "Top 10 sectors (every fund)"])
@@ -5240,7 +5358,7 @@ def page_data():
                 st.rerun()
 
     html(C.section("Exports", "the layers behind every chart"))
-    fund = st.selectbox("Fund", FUNDS, key="raw_fund")
+    fund = st.selectbox("Fund", FUNDS, key="raw_fund", format_func=lambda f: fund_label(f, True))
     raw(f"{fund} holdings after ETF look-through", D.positions(core, fund, end, BENCH), f"{fund}_lookthrough.csv")
     raw("real buys and sells in this window", TV.sort_values("d1", ascending=False), "trades.csv")
     etf = core["etf_raw"]
@@ -5324,7 +5442,7 @@ def page_callsheet():
         html('<p class="pill-k">The manager</p>')
         bind("cs_fm")
         st.selectbox("Fund manager", MANAGERS, key="w_cs_fm", on_change=unbind, args=("cs_fm",),
-                     label_visibility="collapsed")
+                     label_visibility="collapsed", format_func=fm_label)
         fm = ss.cs_fm
         first = fm.split()[0]
         funds = [f for f in _funds_of(fm) if D.fund_date_at(core, f, end) is not None]

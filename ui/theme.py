@@ -215,6 +215,12 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 /* Market pulse */
 .lead {{ font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; color: var(--ink); margin: 0 0 20px 0; }}
 .lead b {{ font-family: var(--mono); font-weight: 400; font-size: 1.05rem; }}
+.st-key-pl_keep_place {{ position: absolute; width: 0; height: 0; overflow: hidden; }}  /* script-only frame */
+.gapnote {{ margin: 6px 0 14px; padding: 8px 12px; border-left: 3px solid #C98A1B; background: rgba(201,138,27,.07);
+  border-radius: 4px; font-size: 13px; }}
+.gapnote summary {{ cursor: pointer; color: var(--ink); }}
+.gapnote ul {{ margin: 6px 0 0 18px; padding: 0; columns: 2; column-gap: 28px; }}
+.gapnote li {{ margin: 2px 0; color: var(--muted); break-inside: avoid; }}
 .board ul, .themes, .wire, .alerts, .also {{ list-style: none; margin: 0; padding: 0; }}
 .board li {{ display:grid; grid-template-columns: minmax(0,1fr) auto 64px; gap: 8px; align-items: baseline;
   padding: 8px 0; border-bottom: 1px solid var(--hair-soft); font-size: .87rem; }}

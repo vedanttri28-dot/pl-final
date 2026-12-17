@@ -57,6 +57,8 @@ def accent_css(provider):
     :root {{ --pv-1:{a[0]}; --pv-2:{a[1]}; --pv-3:{a[2] if len(a) > 2 else '#FFFFFF'}; }}
     .pv-bar {{ height:4px; border-radius:2px; margin:-6px 0 14px;
                background:linear-gradient(90deg,var(--pv-1) 0 70%,var(--pv-2) 70% 100%); }}
+    .pv-why {{ margin:0 0 16px; padding:12px 16px; border-radius:10px; background:rgba(255,255,255,.75);
+               border:1px solid rgba(31,27,22,.08); border-left:4px solid var(--pv-1); font-size:14px; line-height:1.5; }}
     .pv-chip {{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600;
                 color:#fff; background:var(--pv-1); letter-spacing:.3px; }}
     .pv-card {{ border:1px solid rgba(31,27,22,.10); border-top:4px solid var(--c1); border-radius:14px;
@@ -197,6 +199,11 @@ def render():
                        f"{len(months)} monthly newsletters on file, {month_label(months[0])} to {month_label(latest)} · "
                        "source: sbilife.co.in ULIP newsletters"))
     html('<div class="pv-bar"></div>')
+    html('<div class="pv-why"><b>What this page is for.</b> The dashboard tracks SBI Life\'s equity funds stock by stock '
+         'from SBI\'s monthly portfolio PDFs. This archive is the other SBI source: the monthly ULIP newsletter, which '
+         'covers <i>every</i> SBI Life fund (equity, hybrid, debt) back to 2010 with its returns against benchmark, '
+         'asset mix, top 10 holdings and named managers. Use it to answer "how has this fund done, who runs it, '
+         'and which products can invest in it" before a call. Filters below; charts first, full tables after.</div>')
     C.SEC_N[0] = 0
 
     # ---- controls (all keys sbi_*)
@@ -237,6 +244,7 @@ def render():
     rt = ret_table(d, month)
 
     summary(d, fm, rt, month)
+    picture(d, fm_all, fm, rt, month)
     universe(d, fm, rt, month)
     if fm.empty:
         return
@@ -281,6 +289,45 @@ def summary(d, fm, rt, month):
     ]
     html(C.kpi_row(cards))
     html(f'<p class="defn">{C.esc(DEFS["excess"])} {C.esc(DEFS["band"])}</p>')
+
+
+def picture(d, fm_all, fm, rt, month):
+    """The filtered funds at a glance: who beat their benchmark over 1 year, and how assets moved over time."""
+    if fm.empty:
+        return
+    html(C.section("At a glance", f"{month_label(month)} · the filtered funds · percentage points (pp) vs each fund's own benchmark"))
+    c1, c2 = st.columns([1, 1], gap="large")
+    with c1:
+        rows = [(r.fund_name, _r(rt, r.sfin, "1y", "fund"), _r(rt, r.sfin, "1y", "benchmark")) for r in fm.itertuples()]
+        rows = sorted([(n, f - b, f, b) for n, f, b in rows if f is not None and b is not None], key=lambda x: x[1])
+        if rows:
+            fig = pgo.Figure(pgo.Bar(y=[r[0] for r in rows], x=[r[1] for r in rows], orientation="h",
+                                     marker_color=[T.GREEN if r[1] >= 0 else T.RED for r in rows], marker_line_width=0,
+                                     text=[f"{r[1]:+.1f} pp" for r in rows], textposition="outside", cliponaxis=False,
+                                     customdata=[[r[2], r[3]] for r in rows],
+                                     hovertemplate="%{y}<br>fund %{customdata[0]:.2f}% vs benchmark %{customdata[1]:.2f}%"
+                                                   "<extra></extra>"))
+            lim = max(abs(r[1]) for r in rows) * 1.4 or 1
+            fig.update_xaxes(range=[-lim, lim], showticklabels=False)
+            fig.update_yaxes(automargin=True, tickfont=dict(size=11))
+            T.zero_line(T.polish(fig, height=28 * len(rows) + 90, legend=False,
+                                 title=f"1-year return minus benchmark · {sum(r[1] > 0 for r in rows)} of {len(rows)} ahead"), "x")
+            st.plotly_chart(fig, width="stretch", config=T.PLOT_CONFIG, key="sbi_pic_excess")
+        else:
+            st.caption("No 1-year figures for these funds this month.")
+    with c2:
+        top = fm.sort_values("aum_cr", ascending=False)["sfin"].head(8).tolist()
+        h = fm_all[fm_all["sfin"].isin(top)].copy()
+        h["when"] = pd.to_datetime(h["month"] + "-01")
+        fig = pgo.Figure()
+        for sfin in top:
+            g = h[h["sfin"] == sfin].sort_values("when")
+            if len(g):
+                fig.add_trace(pgo.Scatter(x=g["when"], y=g["aum_cr"], mode="lines", name=g["fund_name"].iloc[-1],
+                                          hovertemplate="%{x|%b %Y}: ₹%{y:,.0f} cr<extra>%{fullData.name}</extra>"))
+        fig.update_yaxes(title="₹ crore")
+        T.polish(fig, height=420, title=f"Assets over time · the {len(top)} largest funds in view")
+        st.plotly_chart(fig, width="stretch", config=T.PLOT_CONFIG, key="sbi_pic_aum")
 
 
 def universe(d, fm, rt, month):
