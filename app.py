@@ -3480,16 +3480,17 @@ def measure(kind):
     html(f'<p class="note measure">{MEASURE[kind]}</p>')
 
 
-def _bets(fund, d_from=None, d_to=None):
+@st.cache_data(show_spinner=False, max_entries=64)
+def _bets_calc(fund, d_from, d_to, bench, data_month):
     """Over the window: per stock and per sector, average gap (bps), relative return (%), added (bps)."""
-    att = D.fund_attribution(core, fund, BENCH)
+    att = D.fund_attribution(core, fund, bench)
     if att.empty:
         return pd.DataFrame(), pd.DataFrame()
     if d_from is not None:
         att = att[(att["d0"] >= pd.Timestamp(d_from)) & (att["d1"] <= pd.Timestamp(d_to))]
     if att.empty:
         return pd.DataFrame(), pd.DataFrame()
-    h = D.fund_history(core, fund, BENCH)[["Date", "Company", "bench_wt", "fund_wt"]]
+    h = D.fund_history(core, fund, bench)[["Date", "Company", "bench_wt", "fund_wt"]]
     a = att.merge(h, left_on=["d0", "Company"], right_on=["Date", "Company"], how="left")
     a["rel"] = (1 + a["ret"] / 100) / (1 + a["bench_ret"] / 100)
     stk = a.groupby("Company").agg(Sector=("Sector", "first"), gap=("gap_bps", "mean"), rel=("rel", "prod"),
@@ -3509,6 +3510,12 @@ def _bets(fund, d_from=None, d_to=None):
     sec["rel"] = (sec["rel"] - 1) * 100
     return stk.reset_index(), sec.reset_index()
 
+
+
+def _bets(fund, d_from=None, d_to=None):
+    """Cached per fund, period, benchmark and data month: the same click no longer recomputes it."""
+    return _bets_calc(fund, None if d_from is None else pd.Timestamp(d_from), None if d_to is None else pd.Timestamp(d_to),
+                      BENCH, str(DATES[-1]) if DATES else "")
 
 def _verdict(gap, added):
     """One rule everywhere: a bet paid off if it added to the fund's return vs its benchmark."""
@@ -3660,12 +3667,13 @@ def bets_scatter(df, label_col, title, key, n_labels=12, paths=None, picked=()):
 
 def _paths(att, names, by):
     """Month-by-month (gap at the month's start, running profit / loss) for each searched name."""
-    out = {}
-    for n in names:
-        g = att[att[by] == n].groupby("d1").agg(gap=("gap_bps", "sum"), c=("contrib_bps", "sum")).sort_index()
-        if len(g):
-            out[n] = g.assign(cum=g["c"].cumsum())
-    return out
+    names = list(dict.fromkeys(names))
+    if not names or att.empty:
+        return {}
+    sub = att[att[by].isin(names)]          # one grouped pass, not one scan of the table per name
+    agg = sub.groupby([by, "d1"]).agg(gap=("gap_bps", "sum"), c=("contrib_bps", "sum")).sort_index()
+    have = set(agg.index.get_level_values(0))
+    return {n: (lambda g: g.assign(cum=g["c"].cumsum()))(agg.xs(n, level=0)) for n in names if n in have}
 
 
 def bets_section(fund, bench, d_from=None, d_to=None, label="", psec=(), pstk=()):
@@ -3698,7 +3706,7 @@ def bets_section(fund, bench, d_from=None, d_to=None, label="", psec=(), pstk=()
         _lines(ser, "Running profit / loss of what you searched, month by month", key=f"bets_run_{fund}")
     else:
         top = stk.reindex(stk["added"].abs().sort_values(ascending=False).index)["Company"]
-        ser = {short(n): p_["cum"] for n, p_ in _paths(att, top, "Company").items()}
+        ser = {short(n): p_["cum"] for n, p_ in _paths(att, list(top), "Company").items()}
         _lines(ser, f"Running profit / loss of every stock bet ({len(ser)}) · biggest first · "
                     "use Find on this chart to pick some out", key=f"bets_run_{fund}")
     measure("rel")
