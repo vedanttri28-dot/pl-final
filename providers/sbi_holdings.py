@@ -177,11 +177,12 @@ def build(log=print):
     df["Sector"] = df["Sector"].fillna("Others")
     # Two SBI lines for one company in one fund-month (an ETF listed under Equity and again under Money Market,
     # a stock on two lines) are one position: add them up, because the engine keeps one row per company.
-    keys = ["Fund", "FM", "Company", "Sector", "BB code", "Date"]
+    # SBI sometimes files the same ETF under two sector groups: the line with the larger weight names the sector.
+    keys = ["Fund", "FM", "Company", "BB code", "Date"]
     df["BB code"] = df["BB code"].fillna("")
-    df = (df.groupby(keys, sort=False, dropna=False)
+    df = (df.sort_values("Weight", ascending=False).groupby(keys, sort=False, dropna=False)
             .agg(**{"Company_icici format": ("Company_icici format", lambda x: " + ".join(dict.fromkeys(x))),
-                    "Weight": ("Weight", "sum")}).reset_index())
+                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum")}).reset_index())
     df["Weight"] = df["Weight"].map(lambda v: f"{round(v, 4):g}%")
     fund_rows = df[COLS]
 
