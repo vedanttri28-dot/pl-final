@@ -445,11 +445,11 @@ def _norm(q):
     """A bare URL is the Command Centre: treating them as equal means a first
     visit does not push an extra history entry for Back to stumble on."""
     q = {k: v for k, v in q.items() if k != "provider"}
-    return {"provider": "icici", **(q or {"page": "command"})}
+    return {"provider": PROVIDER, **(q or {"page": "command"})}
 
 
 def url_wanted():
-    q = {"provider": "icici", "page": SLUG.get(ss.page, "command")}
+    q = {"provider": PROVIDER, "page": SLUG.get(ss.page, "command")}
     if ss.page == "Manager X-Ray":
         if ss.xray_entity == "manager" and ss.fm:
             q.update(entity="manager", id=ss.fm)

@@ -310,3 +310,12 @@ class SameAppBothHouses(unittest.TestCase):
         tot = w.groupby([funds["Fund"], funds["Date"]]).sum()
         self.assertLess(tot.max(), 102.5)  # SBI prints e.g. Index Fund Mar 2026 at equity 101.8%, cash -1.8%
         self.assertFalse(funds["Sector"].isna().any())
+
+
+class UrlKeepsProvider(unittest.TestCase):
+    def test_url_builders_use_current_provider(self):
+        """Every click rewrites the URL; a hard-coded house there sent SBI users back to ICICI."""
+        import re
+        src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py"),
+                   encoding="utf-8").read()
+        self.assertEqual(re.findall(r'"provider":\s*"(?:icici|sbi)"', src), [])
