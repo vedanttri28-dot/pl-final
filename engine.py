@@ -2574,51 +2574,113 @@ INGEST_COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector",
                "BB code", "Date", "Weight"]
 
 
+# Column titles seen (or likely) in the monthly files, by the column they mean. Matching ignores case,
+# spaces and punctuation; anything not listed is matched by closeness (difflib) and the note says so.
+HEADER_SYNONYMS = {
+    "Fund": ["fund", "fund name", "fundname", "scheme", "scheme name", "portfolio", "portfolio name", "fund_name"],
+    "FM": ["fm", "fund manager", "fund managers", "manager", "managed by", "fm name"],
+    "Company_icici format": ["company_icici format", "company icici format", "company (icici format)",
+                             "icici format", "company as per icici", "security name", "instrument", "instrument name"],
+    "Company": ["company", "company name", "name of company", "name of the company", "issuer", "issuer name",
+                "stock", "stock name", "scrip", "scrip name", "security", "equity"],
+    "Sector": ["sector", "industry", "sector name", "industry name", "sector classification"],
+    "BB code": ["bb code", "bbcode", "bloomberg", "bloomberg code", "bloomberg ticker", "bbg", "bbg code", "ticker"],
+    "Date": ["date", "as on", "as on date", "as of", "as of date", "month", "portfolio date", "holding date",
+             "report date", "month end"],
+    "Weight": ["weight", "weight %", "weightage", "% weight", "%", "% to aum", "% of aum", "% to nav", "% of nav",
+               "% to net assets", "% of net assets", "allocation", "allocation %", "holding %", "% holding", "pct"],
+}
+
+
+def _hkey(x):
+    return re.sub(r"[^a-z0-9%]", "", str(x).strip().lower())
+
+
+def align_headers(columns):
+    """{source column: our column} for the columns we can place, plus notes on every non-exact match.
+    Exact titles first, then known synonyms, then the closest title (difflib, ratio >= 0.75). Each of our
+    columns is taken once, so 'Company' and 'Company_icici format' never collapse into one."""
+    import difflib
+    syn = {_hkey(v): want for want, vs in HEADER_SYNONYMS.items() for v in vs + [want]}
+    out, notes, taken = {}, [], set()
+    cols = [c for c in columns if str(c).strip() and not str(c).startswith("Unnamed")]
+    for c in cols:                                   # exact title
+        if str(c).strip() in INGEST_COLS and str(c).strip() not in taken:
+            out[c] = str(c).strip(); taken.add(out[c])
+    for c in cols:                                   # synonym
+        if c in out:
+            continue
+        w = syn.get(_hkey(c))
+        if w is None and _hkey(c).startswith("weight"):
+            w = "Weight"
+        if w and w not in taken:
+            out[c] = w; taken.add(w)
+            if str(c).strip().lower() != w.lower():
+                notes.append(f"'{str(c).strip()}' read as {w}")
+    for c in cols:                                   # closest title
+        if c in out:
+            continue
+        m = difflib.get_close_matches(_hkey(c), [k for k, w in syn.items() if w not in taken], n=1, cutoff=0.75)
+        if m:
+            out[c] = syn[m[0]]; taken.add(out[c])
+            notes.append(f"'{str(c).strip()}' looks like {out[c]} (closest match), check it")
+    return out, notes
+
+
+def _find_header(xl_or_df, sheet=None, max_rows=15):
+    """The row the column titles are on: some files put a title or a blank line above the table."""
+    raw = xl_or_df.parse(sheet, header=None, nrows=max_rows) if sheet is not None else xl_or_df
+    for i in range(min(max_rows, len(raw))):
+        m, _ = align_headers([str(v) for v in raw.iloc[i].tolist() if pd.notna(v)])
+        if {"Fund", "Company", "Weight"} <= set(m.values()) or {"Company", "Sector", "Weight"} <= set(m.values()):
+            return i
+    return None
+
+
 def read_monthly_file(data, filename=""):
     """Pull the flat holdings sheet out of a monthly workbook or CSV.
 
-    The source workbooks do not agree with themselves about what the sheet
-    is called: it has been Sheet1, Data and data across three consecutive
-    months. So the sheet is found by looking for the header row rather than
-    by name, which survives whatever they call it next.
+    The source workbooks do not agree with themselves about what the sheet is called (Sheet1, Data, data
+    across three consecutive months) nor, now and then, about the column titles. So the sheet and the
+    header row are found by their content, and titles are matched by align_headers(): exact, then known
+    synonyms ('Fund Name', '% to AUM', 'Bloomberg Code'...), then the closest title. Every title that was
+    not an exact match is listed in the note.
 
     `data` is bytes or a file-like object. Returns (DataFrame, note).
     """
     name = str(filename).lower()
+    buf = lambda: io.BytesIO(data) if isinstance(data, bytes) else data
     if name.endswith((".csv", ".txt")):
-        df = pd.read_csv(io.BytesIO(data) if isinstance(data, bytes) else data,
-                         encoding="utf-8-sig")
+        import csv
+        raw = data if isinstance(data, bytes) else data.read()
+        data = raw
+        lines = list(csv.reader(io.StringIO(raw.decode("utf-8-sig", "replace"))))[:15]
+        probe = pd.DataFrame([ln + [None] * (max(map(len, lines), default=0) - len(ln)) for ln in lines])
+        h = _find_header(probe) or 0
+        df = pd.read_csv(buf(), skiprows=h, encoding="utf-8-sig")
         hit = "csv"
     else:
-        xl = pd.ExcelFile(io.BytesIO(data) if isinstance(data, bytes) else data)
+        xl = pd.ExcelFile(buf())
         df, hit = None, None
         for sh in xl.sheet_names:
-            probe = xl.parse(sh, nrows=0)
-            cols = {str(c).strip().lower() for c in probe.columns}
-            if {"fund", "company", "sector", "date"} <= cols:
-                df, hit = xl.parse(sh), sh
+            h = _find_header(xl, sh)
+            if h is not None:
+                df, hit = xl.parse(sh, skiprows=h), sh
                 break
         if df is None:
-            return None, ("No sheet in this workbook has the expected "
-                          "columns (Fund, Company, Sector, Date, Weight). "
-                          f"Sheets found: {', '.join(xl.sheet_names[:8])}.")
-    ren = {}
-    for c in df.columns:
-        k = str(c).strip().lower()
-        for want in INGEST_COLS:
-            if k == want.lower():
-                ren[c] = want
-        if k.startswith("weight"):
-            ren[c] = "Weight"
+            return None, ("No sheet in this workbook has holdings columns (fund, company, sector, date, weight, "
+                          f"under any usual title). Sheets found: {', '.join(xl.sheet_names[:8])}.")
+    ren, hnotes = align_headers(df.columns)
     df = df.rename(columns=ren)
-    missing = [c for c in ["Fund", "Company", "Sector", "Date", "Weight"]
-               if c not in df.columns]
+    missing = [c for c in ["Fund", "Company", "Sector", "Date", "Weight"] if c not in df.columns]
     if missing:
-        return None, f"Missing required columns: {', '.join(missing)}."
+        return None, (f"Missing required columns: {', '.join(missing)}. Columns in the file: "
+                      f"{', '.join(str(c) for c in list(ren) + [c for c in df.columns if c not in ren.values()])[:300]}.")
     for c in INGEST_COLS:
         if c not in df.columns:
             df[c] = None
-    return df[INGEST_COLS], f"Read from '{hit}'."
+    note = f"Read from '{hit}'." + (" Column titles matched: " + "; ".join(hnotes) + "." if hnotes else "")
+    return df[INGEST_COLS], note
 
 
 def ingest_month(new, existing=None):
@@ -2633,7 +2695,8 @@ def ingest_month(new, existing=None):
       2. Ticker convention. Reliance has been both RIL IN and RELIANCE IN.
          Existing tickers win so the file stays internally consistent.
       3. Blank and junk rows, and non-breaking spaces in names.
-      4. Dates already present, which would otherwise double-count a month.
+      4. A month already on file: the same document again is skipped; different numbers for that month
+         replace the old ones (listed in df.attrs["replace"] as (fund, 'YYYY-MM') for the caller to drop).
 
     Returns (clean DataFrame, list of human-readable notes).
     """
@@ -2651,6 +2714,11 @@ def ingest_month(new, existing=None):
     df = df[~df["Company"].str.lower().isin(["nan", "", "none", "total"])]
     if before - len(df):
         notes.append(f"Dropped {before - len(df)} blank or unusable rows.")
+
+    n0 = len(df)
+    df = df.drop_duplicates(["Fund", "Date", "Company", "Weight"], keep="last")
+    if n0 - len(df):
+        notes.append(f"Dropped {n0 - len(df)} rows repeated inside the file itself (same fund, date, company, weight).")
 
     tot = df.groupby(["Fund", "Date"])["Weight"].transform("sum")
     frac = tot <= 2.0
@@ -2683,16 +2751,34 @@ def ingest_month(new, existing=None):
         if n:
             notes.append(f"Aligned {n} Bloomberg tickers to the convention "
                          f"already used in the file.")
-        have = set(pd.to_datetime(existing["Date"], dayfirst=True,
-                                  errors="coerce").dropna().unique())
-        dup = [d for d in df["Date"].unique() if d in have]
-        if dup:
-            df = df[~df["Date"].isin(dup)]
-            notes.append(
-                "Skipped " + ", ".join(pd.Timestamp(d).strftime("%d %b %Y")
-                                       for d in sorted(dup)[:6]) +
-                " — already in the file. Appending again would double-count "
-                "the month.")
+        # Same month again. Months are compared by calendar month, per fund, so 30-11 and 29-11 are one month.
+        #   identical rows  -> the same document uploaded twice: skipped
+        #   different rows  -> a newer version of that month: it replaces the old rows (df.attrs["replace"])
+        ex = existing.assign(_m=pd.to_datetime(existing["Date"], format="mixed", dayfirst=True,
+                                                errors="coerce").dt.to_period("M"),
+                             _w=pd.to_numeric(existing["Weight"].astype(str).str.rstrip("%"), errors="coerce"))
+        df["_m"] = df["Date"].dt.to_period("M")
+        same, newer = [], []
+        for (fund, m), g in df.groupby(["Fund", "_m"]):
+            old = ex[(ex["Fund"] == fund) & (ex["_m"] == m)]
+            if old.empty:
+                continue
+            a = old.groupby("Company")["_w"].sum().round(2)
+            b = g.groupby("Company")["Weight"].sum().round(2)
+            (same if a.index.equals(b.sort_index().index) and (a.sort_index() - b.sort_index()).abs().max() < 0.015
+             else newer).append((fund, m))
+        if same:
+            drop = df.set_index(["Fund", "_m"]).index.isin(same)
+            df = df[~drop]
+            ms = sorted({m.strftime("%b %Y") for _, m in same})
+            notes.append(f"Skipped {len(same)} book(s) for {', '.join(ms)}: exactly what is already on file "
+                         "(the same document uploaded twice). Kept once.")
+        if newer:
+            ms = sorted({m.strftime("%b %Y") for _, m in newer})
+            notes.append(f"{len(newer)} book(s) for {', '.join(ms)} are already on file with different numbers: "
+                         "the newer upload replaces them on Save (the old rows stay in the backup).")
+        df = df.drop(columns="_m")
+        df.attrs["replace"] = [(f, str(m)) for f, m in newer]
 
     if df.empty:
         notes.append("Nothing left to add after those checks.")

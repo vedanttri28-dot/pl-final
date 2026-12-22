@@ -481,3 +481,39 @@ The brief listed React libraries (react-query, zustand, Recharts, better-sqlite3
 is Python and Streamlit, so the same jobs use what is already in the stack: `st.cache_data` per provider
 and database version, `st.session_state` keys scoped per provider, stdlib `sqlite3` with indexes,
 `pdfplumber`, Plotly, and Streamlit's type-ahead selectboxes for search.
+
+## The desk on the home screen (22 Dec 2026)
+
+Everything added by hand each week now sits on the home screen, under the two house cards (`landing.py`, logic in `desk.py`).
+
+- **PL calls this week.** Add a Buy / Accumulate / Hold / Reduce / Sell with target, date and a line on why. Saved to
+  `assets/calls_log.csv` and also to `assets/research_notes.csv`, so every page of both houses uses it. The same call
+  twice is kept once. A changed call for the same company on the same day replaces the old one.
+- **Pitch today?** Every PL call, on the home screen and on every stock page and Call Sheet, carries a live verdict,
+  re-checked every minute with its reasons: ✓ pitch today, ◆ with care, ✕ hold off today. Fixed rules
+  (`desk.pitch_check`), not PL's view. For a Buy/Accumulate call it says hold off on a major macro headline in the last 24h
+  on the stock or its sector, the stock down 3%+, NIFTY down 1.5%+ or VIX up 8%+. It says with care on any other macro
+  headline on the sector, the stock down 1.5–3%, its sector index down 1.5%+, NIFTY down 0.8%+, or the price already past PL's target.
+  For Reduce/Sell it reads the other way.
+- **Equity reports.** Upload a PDF and you get 5 points to pitch. Each point opens to show what to say, web and Google
+  News links, and the latest related headlines right there. With `ANTHROPIC_API_KEY` in `.streamlit/secrets.toml` the
+  points come from Claude (`ANTHROPIC_MODEL` overrides the model). Without it, the five sentences with the most figures
+  and pitch words are picked, word for word. The same file uploaded twice is kept once (matched by content). Stored in
+  `assets/equity_reports.json` and `reports/desk/`.
+- **What was updated.** For each house: its months on file and when each was added. Below that, an activity feed of every
+  month, call and report added (`assets/update_log.csv`). A month that is due but missing gets flagged.
+
+**Holdings months**
+- **ICICI**: upload on the ICICI Data page (or via "Add an ICICI month →" on the home screen). iciciprulife.com
+  refuses automated downloads (HTTP 403), so ICICI months, quarter-ends included, are uploaded.
+- **SBI**: never uploaded. "Fetch SBI Life months now" (home screen or SBI Data page) runs the existing pipeline in the
+  background: newsletter, then the per-fund portfolio PDFs not on disk, then a rebuild of `sbi_data.csv`.
+- **Column titles that differ** ("Fund Name", "% to AUM", "Bloomberg Code", a title row above the table, typos) are matched
+  by `engine.align_headers`, and every non-exact match is listed before you save.
+- **The same month twice**: an identical upload is skipped (kept once). An upload with different numbers for a month
+  already on file replaces that month's rows for those funds; the old rows stay in `backups/`.
+- **Each house saves only to its own file.** `datastore` writes `icici_data.csv` or `sbi_data.csv` for the house you are
+  in. Before this change the Data page always wrote `icici_data.csv`.
+
+**Clock.** Every time shown on screen ticks in the browser each second, so it never sits at the time of the last redraw.
+The live panels refresh themselves as before, so you never need to reload (and lose a half-filled form).

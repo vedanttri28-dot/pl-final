@@ -643,6 +643,15 @@ table.lux tbody tr td {{ transition: background-color .14s var(--ease); }}
 }}
 .mw {{ margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--gold); background: rgba(176,128,52,.06);
   border-radius: 0 8px 8px 0; font-size: .84rem; }}
+.pt {{ margin: 10px 0 4px; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: .84rem; border-left: 3px solid; }}
+.pt ul {{ margin: 6px 0 2px; padding-left: 18px; }} .pt li {{ margin: 3px 0; }}
+.pt-go {{ border-color: #067647; background: rgba(6,118,71,.06); }} .pt-go b {{ color: #067647; }}
+.pt-caution {{ border-color: #B07D0A; background: rgba(176,125,10,.08); }} .pt-caution b {{ color: #8A6100; }}
+.pt-wait {{ border-color: #B42318; background: rgba(180,35,24,.07); }} .pt-wait b {{ color: #B42318; }}
+.pt-none {{ border-color: var(--hair); color: var(--dim); }}
+.pt-chip {{ display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .04em; padding: 1px 7px;
+  border-radius: 999px; margin-left: 6px; border: 1px solid; }}
+.pt-chip.pt-caution {{ color: #8A6100; }} .pt-chip.pt-wait {{ color: #B42318; }}
 .mw.mw-none {{ border-left-color: var(--hair); background: transparent; color: var(--dim); }}
 .mw ul {{ margin: 6px 0 2px; padding-left: 18px; }} .mw li {{ margin: 3px 0; }}
 .mw a {{ color: var(--ink) !important; }}

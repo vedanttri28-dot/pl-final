@@ -39,6 +39,7 @@ import webdata as W
 import aliases as A
 import modelport as MP
 import research as RS
+import desk as DK
 import audit as AU
 from engine import COVERAGE_PATH as E_COV
 from ui import components as C
@@ -77,6 +78,15 @@ _KEEP_PLACE_JS = r"""
     if (user || !redraw || good === null) { good = y; return; }       // the reader moved, or nothing is redrawing
     if (good - y > 150 && m.scrollHeight - m.clientHeight >= good - 2) m.scrollTop = good;   // thrown up: put back
   }, 100);
+  // Live clock: every .pl-clock shows IST time from the browser, ticking each second, so a time on screen is never
+  // frozen at the last server redraw (a sleeping laptop or a busy server would otherwise leave 09:56 up at 10:06).
+  const fmt = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false});
+  const fmtD = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Kolkata', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'});
+  setInterval(() => {
+    const t = fmt.format(new Date()), dd = fmtD.format(new Date());
+    d.querySelectorAll('.pl-clock').forEach(e => { if (e.textContent !== t) e.textContent = t; });
+    d.querySelectorAll('.pl-date').forEach(e => { if (e.textContent !== dd) e.textContent = dd; });
+  }, 1000);
 })();
 """
 with st.container(key="pl_keep_place"):
@@ -1066,7 +1076,7 @@ def market_tape():
              '<span class="tp-live off">OFFLINE</span>')
     track = "".join(cells)
     st.markdown(f'<div class="tape">{badge}<div class="marquee"><div class="track">{track}{track}</div></div>'
-                f'<span class="tp-t">{now:%H:%M} IST</span></div>', unsafe_allow_html=True)
+                f'<span class="tp-t"><span class="pl-clock">{now:%H:%M}</span> IST</span></div>', unsafe_allow_html=True)
 
 
 W.prewarm(W.load_feeds())          # every live fetch starts now, in the background
@@ -1484,6 +1494,43 @@ def macro_hits(co, hours=48):
         return []
     sec = core["sector_all"].get(co)
     return [it for it in W.macro_alerts(items, hours=hours) if co in it["companies"] or (sec and sec in it["sectors"])]
+
+
+PITCH_LOOK = {"go": ("pt-go", "✓ PITCH TODAY"), "caution": ("pt-caution", "◆ PITCH WITH CARE"),
+              "wait": ("pt-wait", "✕ HOLD OFF TODAY"), "none": ("pt-none", "NO CALL TO TIME")}
+
+
+def pitch_verdict(co):
+    """(level, reasons) for pitching PL's call on `co` today: desk.pitch_check over live prices and macro news."""
+    v, _ = effective_val(co)
+    if v is None or not str(v.get("rating") or "").strip():
+        return "none", ["no PL call on this stock"]
+    try:
+        items, _ = news_now()
+    except Exception:
+        items = []
+    tp = v.get("tp") if C.nz(v.get("tp")) else None
+    return DK.live_pitch(v["rating"], W.symbol_for(BB.get(co)), core["sector_all"].get(co), tp, co, items)
+
+
+@st.fragment(run_every="60s")
+def pitch_today(co):
+    """Shown under every PL call. Re-checked every minute while the page is open, with the reason."""
+    lvl, why = pitch_verdict(co)
+    cls, word = PITCH_LOOK[lvl]
+    now = pd.Timestamp.now(tz="Asia/Kolkata")
+    html(f'<div class="pt {cls}"><b>Pitch today? {word}</b><ul>' + "".join(f"<li>{C.esc(w)}</li>" for w in why[:5])
+         + f'</ul><div class="note">Checked {now:%H:%M} IST, again every minute · fixed rules on today\'s tape and '
+           'macro headlines in the last 24h (not PL\'s view): hold off on a major macro headline on the sector, '
+           'the stock down 3%+, NIFTY down 1.5%+ or VIX up 8%+.</div></div>')
+
+
+def pitch_chip(co):
+    lvl, why = pitch_verdict(co)
+    if lvl in ("go", "none"):
+        return ""
+    cls, word = PITCH_LOOK[lvl]
+    return f'<span class="pt-chip {cls}" title="{C.esc("; ".join(why))}">{word}</span>'
 
 
 def macro_watch(co, compact=False):
@@ -2161,7 +2208,7 @@ def masthead():
          f'<div class="mast-sub">Holdings as of {C.mon(end)} · PL sheet of {SHEET_DATE:%d %b %Y} · PL model of '
          f'{C.esc(MODEL_ASOF)} · {len(D.active_funds(core, end))} funds · {len(MANAGERS)} managers · vs {BENCH_LABEL}</div></div>'
          f'<div class="mast-r"><span class="mh-st {st_cls}"><span class="live-dot"></span>{C.esc(st_txt)}</span>'
-         f'<span class="mh-time">{now:%H:%M} IST</span>{health}</div></div>')
+         f'<span class="mh-time"><span class="pl-clock">{now:%H:%M}</span> IST</span>{health}</div></div>')
 
 
 URGENCY_PARTS = [("gross_pp", S.W_FLOW, "Traded", "how much they bought + sold, bps of the fund"),
@@ -2698,6 +2745,7 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
          f'{C.rating_badge(v["rating"] if v is not None else None)} '
          + (f'<span class="ask {ASK_STYLE.get(a, ASK_STYLE[""])[0]}">{ASK_STYLE.get(a, ASK_STYLE[""])[1]}</span>' if a else "")
          + f' <span class="mu">{C.esc(pos.get(co, ""))}</span></div></div></div></div>')
+    pitch_today(co)
     html(macro_watch(co))
     live_quote(co)
     why, kind = D.why_line(v, SECTOR_MED.get(v["pl_sector"]) if v is not None else None)
@@ -2851,7 +2899,7 @@ def top_moves(funds, who, n=5):
                     f'<p class="note">{empty}</p></div>')
         rows = "".join(
             f'<li><span class="mv-n">{i}</span><div><div class="mv-co">{C.esc(short(r.Company))} '
-            f'<span class="ask {ASK_STYLE.get(r.ask, ("b-ask-red", ""))[0]}">{r.ask}</span>{macro_watch(r.Company, True)}</div>'
+            f'<span class="ask {ASK_STYLE.get(r.ask, ("b-ask-red", ""))[0]}">{r.ask}</span>{pitch_chip(r.Company)}{macro_watch(r.Company, True)}</div>'
             f'<div class="mv-why">{_reasons(r, bench)}</div></div></li>'
             for i, r in enumerate(df.itertuples(index=False), 1))
         return f'<div class="mv"><div class="mv-h">{title}</div><div class="mv-s">{sub}</div><ol>{rows}</ol></div>'
@@ -4310,6 +4358,7 @@ def stock_view():
     html('<div class="co-head">' + W.logo_html(co, BB.get(co), size=56) + '<div>'
          + C.page_header(short(co), "", f'{C.esc(sector)} · {cap} cap · {C.esc(BB.get(co, "no BB code"))} &nbsp; '
                          f'{C.rating_badge(v["rating"] if v is not None else None)}{price}') + '</div></div>')
+    pitch_today(co)
     html(macro_watch(co))
     house = D.active_funds(core, end)
     fw, bw, _ = position_of(co, house)
@@ -5221,13 +5270,88 @@ def method_section():
                  + '</table>')
 
 
+def sbi_fetch_panel():
+    """SBI Life months are fetched, never uploaded: SBI publishes every fund's portfolio as a PDF."""
+    html(C.section("Fetch SBI Life months", "downloads SBI Life's own per-fund portfolio PDFs not yet on disk, "
+                                            "reads them and rebuilds sbi_data.csv · ICICI is never touched"))
+    job = DK.sbi_job()
+    rs = " It is result season (quarterly results month): SBI files the quarter-end portfolio now." if DK.result_season() else ""
+    c = st.columns([2, 5], vertical_alignment="center")
+    if c[0].button("Fetch latest from sbilife.co.in", type="primary", disabled=job["running"], width="stretch"):
+        DK.sbi_fetch()
+        st.rerun()
+    c[1].markdown(f'<p class="note">Already-downloaded months are skipped; a month SBI re-publishes replaces the old '
+                  f'one when you fetch again.{rs}</p>', unsafe_allow_html=True)
+    sbi_fetch_status()
+
+
+@st.fragment(run_every="3s")
+def sbi_fetch_status():
+    job = DK.sbi_job()
+    if not job["log"]:
+        return
+    if job["running"]:
+        st.info("Fetching… you can keep using the dashboard; this box updates by itself.")
+    elif job["done"] == "ok":
+        st.success("Done. The new months are in.")
+        if st.button("Show the new data", key="sbi_reload"):
+            st.cache_data.clear()
+            st.rerun(scope="app")
+    elif job["done"] == "failed":
+        st.error("The fetch stopped. Details below; nothing already on file was changed.")
+    st.code("\n".join(job["log"]), language=None)
+
+
+def add_month_panel(raw_df):
+    html(C.section("Add a month", "drop the monthly CSV or Excel · column titles that differ are matched for you · "
+                                  "nothing is saved until you press Save"))
+    up = st.file_uploader("Monthly file", type=["csv", "xlsx", "xls"], label_visibility="collapsed")
+    if up is None:
+        return
+    new, note = E.read_monthly_file(up.getvalue(), up.name)
+    if new is None:
+        st.error(note)
+        return
+    clean, notes = E.ingest_month(new, existing=raw_df)
+    for n in [note] + notes:
+        html(f'<p class="note">· {C.esc(n)}</p>')
+    if clean.empty:
+        return
+    replace = set(clean.attrs.get("replace", []))
+    rows = E.to_csv_rows(clean)
+    rows = rows.where(rows.notna(), "").astype(str).replace({"None": "", "nan": ""})
+    dts = pd.to_datetime(raw_df["Date"], format="mixed", dayfirst=True, errors="coerce")
+    old_m = dts.dt.to_period("M").astype(str)
+    gone = pd.Series([(f, m) in replace for f, m in zip(raw_df["Fund"], old_m)], index=raw_df.index)
+    prev = raw_df[dts == dts.max()]
+    pw = pd.to_numeric(prev["Weight"].str.rstrip("%"), errors="coerce")
+    pm = dict(zip(zip(prev["Fund"], prev["Company"]), pw))
+    jumps = [(r.Fund, r.Company, pm[(r.Fund, r.Company)], r.Weight) for r in clean.itertuples(index=False)
+             if (r.Fund, r.Company) in pm and abs(r.Weight - pm[(r.Fund, r.Company)]) > 5]
+    html(C.kpi_row([C.kpi("Rows to add", f"{len(rows):,}"), C.kpi("Books", f"{clean['Fund'].nunique()}"),
+                    C.kpi("Old rows replaced", f"{int(gone.sum()):,}", "same month, newer upload" if gone.any() else "none"),
+                    C.kpi("Big jumps (> 500 bps)", f"{len(jumps)}", "check before saving" if jumps else "none",
+                          cls="dn" if jumps else "")]))
+    if jumps:
+        st.dataframe(pd.DataFrame(jumps, columns=["Fund", "Company", "Was %", "Now %"]), hide_index=True, width="stretch")
+    raw("rows to add", rows.head(200))
+    if st.button("Save", type="primary"):
+        months = sorted({pd.Timestamp(d).strftime("%b %Y") for d in clean["Date"]}, key=lambda m: pd.Timestamp("01 " + m))
+        ss["_save_msgs"] = DS.save(pd.concat([raw_df[~gone], rows], ignore_index=True),
+                                   f"data: {PROVIDER} add {len(rows)} rows from {up.name}"
+                                   + (f", replacing {int(gone.sum())}" if gone.any() else ""))
+        ss["_save_msgs"] += DK.log_update(PROVIDER, "month", ", ".join(months),
+                                          f"uploaded {up.name}" + (" (replaced an earlier upload)" if gone.any() else ""))
+        st.rerun()
+
+
 def page_data():
     crumbs("Command Centre", "Data")
     html(C.page_header("Data", "Manager", "add a month, fix a bad row, manage the news feed"))
     raw_df = DS.read_raw()
     gh = DS.github_config()
     html(C.kpi_row([
-        C.kpi("Rows stored", f"{len(raw_df):,}", "icici_data.csv"),
+        C.kpi("Rows stored", f"{len(raw_df):,}", os.path.basename(DS.data_file())),
         C.kpi("Latest month", C.mon(DATES[-1]), f"{len(DATES)} months in use"),
         C.kpi("Saves go to", "GitHub" if gh else "This machine",
               (f"{C.esc(gh['repo'])} + local backup" if gh else "local file + backup in backups/"), small=True),
@@ -5262,37 +5386,15 @@ def page_data():
             st.dataframe(tsx.pivot_table(index="Sector_NIC", columns="Fund", values="Pct").round(2).reset_index(),
                          hide_index=True, width="stretch", height=520)
 
-    # Append
-    html(C.section("Add a month", "drop the monthly CSV or Excel · nothing is saved until you press Save"))
-    up = st.file_uploader("Monthly file", type=["csv", "xlsx", "xls"], label_visibility="collapsed")
-    if up is not None:
-        new, note = E.read_monthly_file(up.getvalue(), up.name)
-        if new is None:
-            st.error(note)
-        else:
-            clean, notes = E.ingest_month(new, existing=raw_df)
-            for n in [note] + notes:
-                html(f'<p class="note">· {C.esc(n)}</p>')
-            if not clean.empty:
-                rows = E.to_csv_rows(clean)
-                rows = rows.where(rows.notna(), "").astype(str).replace({"None": "", "nan": ""})
-                dts = pd.to_datetime(raw_df["Date"], format="mixed", dayfirst=True, errors="coerce")
-                prev = raw_df[dts == dts.max()]
-                pw = pd.to_numeric(prev["Weight"].str.rstrip("%"), errors="coerce")
-                pm = dict(zip(zip(prev["Fund"], prev["Company"]), pw))
-                jumps = [(r.Fund, r.Company, pm[(r.Fund, r.Company)], r.Weight) for r in clean.itertuples(index=False)
-                         if (r.Fund, r.Company) in pm and abs(r.Weight - pm[(r.Fund, r.Company)]) > 5]
-                html(C.kpi_row([C.kpi("Rows to add", f"{len(rows):,}"), C.kpi("Books", f"{clean['Fund'].nunique()}"),
-                                C.kpi("Big jumps (> 500 bps)", f"{len(jumps)}", "check before saving" if jumps else "none",
-                                      cls="dn" if jumps else "")]))
-                if jumps:
-                    st.dataframe(pd.DataFrame(jumps, columns=["Fund", "Company", "Was %", "Now %"]),
-                                 hide_index=True, width="stretch")
-                raw("rows to add", rows.head(200))
-                if st.button("Save", type="primary"):
-                    ss["_save_msgs"] = DS.save(pd.concat([raw_df, rows], ignore_index=True),
-                                               f"data: append {len(rows)} rows from {up.name}")
-                    st.rerun()
+    # Months on file, and when each was last added (assets/update_log.csv)
+    html(C.section(f"{HS} months on file", "every month of holdings this house has, newest first, and when it was "
+                                            "last added · the other house is never shown or touched here"))
+    st.dataframe(DK.months_status(PROVIDER, DS.data_file()), hide_index=True, width="stretch", height=260)
+
+    if PROVIDER == "sbi":
+        sbi_fetch_panel()
+    else:
+        add_month_panel(raw_df)
 
     # News feeds
     data_sources()

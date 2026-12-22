@@ -29,7 +29,11 @@ class Gate(unittest.TestCase):
         at = run()
         self.assertFalse(at.exception, at.exception)
         self.assertIn("Which fund house today?", text(at))
-        self.assertEqual({b.key for b in at.button}, {"lp_go_icici", "lp_go_sbi"})
+        keys = {b.key for b in at.button}
+        self.assertLessEqual({"lp_go_icici", "lp_go_sbi"}, keys)
+        self.assertLessEqual({"dk_icici_add", "dk_sbi_fetch"}, keys)       # the desk on the home screen
+        self.assertIn("PL calls this week", text(at))
+        self.assertIn("Equity reports", text(at))
 
     def test_sbi_same_app_as_icici(self):
         at = run({"provider": "sbi"})

@@ -6,3 +6,12 @@ screenshots/
 .playwright-mcp/
 data/*/refresh.log
 data/*/timeseries.sqlite
+# local only: tool folders, backups, raw workbooks, scratch
+.agents/
+.claude/
+backups/
+downloads/
+skills-lock.json
+parse_coverage.txt
+*.xlsx
+*.xls

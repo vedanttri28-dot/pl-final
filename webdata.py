@@ -978,3 +978,12 @@ def past_results(start, end):
         if (e["symbol"], e["date"].date()) not in seen:
             out.append(e)
     return out
+
+
+@live(3 * 3600, wait=5, default=[])
+def topic_news(query, days=120, n=6):
+    """The newest Google News headlines for a free-text query (an equity report's pitch point). [] when offline."""
+    now = datetime.now(IST).replace(tzinfo=None)
+    items = _gnews_month(query, now - timedelta(days=days), now + timedelta(days=1))
+    items.sort(key=lambda it: it["ts"], reverse=True)
+    return items[:n]

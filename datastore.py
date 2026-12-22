@@ -32,7 +32,6 @@ import pandas as pd
 import streamlit as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(HERE, "icici_data.csv")
 BACKUP_DIR = os.path.join(HERE, "backups")
 DEFAULT_REPO = "vedanttri28-dot/pl-final"
 
@@ -44,25 +43,33 @@ def _secret(name, default=None):
         return default
 
 
+def data_file():
+    """The holdings file of the house this session is in: icici_data.csv or sbi_data.csv. Never the other one."""
+    import provider_ctx as PC
+    return PC.info()["data"]
+
+
 def github_config():
     tok = _secret("GITHUB_TOKEN")
     if not tok:
         return None
     return dict(token=tok, repo=_secret("GITHUB_REPO", DEFAULT_REPO),
                 branch=_secret("GITHUB_BRANCH", "main"),
-                path=_secret("GITHUB_PATH", "icici_data.csv"))
+                path=os.path.basename(data_file()) if os.path.basename(data_file()) != "icici_data.csv"
+                else _secret("GITHUB_PATH", "icici_data.csv"))
 
 
 def read_raw():
     """The holdings file exactly as stored: every cell a string, blanks kept."""
-    return pd.read_csv(DATA_FILE, dtype=str, keep_default_na=False,
+    return pd.read_csv(data_file(), dtype=str, keep_default_na=False,
                        encoding="utf-8-sig")
 
 
 def _backup():
     os.makedirs(BACKUP_DIR, exist_ok=True)
-    dst = os.path.join(BACKUP_DIR, f"icici_data_{datetime.now():%Y%m%d_%H%M%S}.csv")
-    shutil.copy2(DATA_FILE, dst)
+    stem = os.path.splitext(os.path.basename(data_file()))[0]
+    dst = os.path.join(BACKUP_DIR, f"{stem}_{datetime.now():%Y%m%d_%H%M%S}.csv")
+    shutil.copy2(data_file(), dst)
     return dst
 
 
@@ -119,7 +126,7 @@ def save(df: pd.DataFrame, message: str):
     """
     out = []
     bk = _backup()
-    df.to_csv(DATA_FILE, index=False, encoding="utf-8-sig")
+    df.to_csv(data_file(), index=False, encoding="utf-8-sig")
     out.append(("ok", f"Local file updated · backup at backups/{os.path.basename(bk)}"))
     cfg = github_config()
     if cfg:
