@@ -1,10 +1,4 @@
 {
- "Aggressive Hybrid Fund": {
-  "index": "NIFTY 500",
-  "printed": "Riskometer:",
-  "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Balanced Advantage Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
@@ -71,6 +65,12 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
+ "Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer:",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
  "Infrastructure Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
@@ -83,13 +83,13 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Large & Mid Cap Fund": {
+ "Large Cap Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Large Cap Fund": {
+ "Large & Mid Cap Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
   "classification": "Equity",
@@ -113,34 +113,22 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Multi Asset Allocation Fund": {
-  "index": "NIFTY 500",
-  "printed": "Riskometer:",
-  "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Multi Cap Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
+ "Multi Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer:",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
  "Pharma and Healthcare Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer:",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Retirement Fund - Equity Plan": {
-  "index": "NIFTY 500",
-  "printed": "Riskometer:",
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Retirement Fund - Hybrid-Equity Plan": {
-  "index": "NIFTY 500",
-  "printed": "Riskometer:",
-  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Small Cap Fund": {
@@ -165,6 +153,18 @@
   "index": "NIFTY 500",
   "printed": "Riskometer:",
   "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Equity Plan": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer:",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Hybrid-Equity Plan": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer:",
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  }
 }

@@ -14,6 +14,7 @@ Cached under data/amfi/: mf_ids.json, schemes/<mf_id>.json, ssd/<scheme_id>.xml 
 """
 from __future__ import annotations
 
+import csv
 import html
 import json
 import os
@@ -75,6 +76,7 @@ def _since(t):
     return None
 
 
+OFFICIAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "official_managers.csv")
 ROLE = r"(assistant fund manager|co[- ]?fund manager|fund manager|dedicated fund manager[^)]*|overseas[^)]*|primary)"
 
 
@@ -85,6 +87,7 @@ def _split_fm(text):
     text = re.sub(r"\s+", " ", html.unescape(str(text or ""))).strip()
     if not text or text.upper() in ("NA", "N.A.", "-"):
         return []
+    text = re.sub(r"[^,;:]*:\s*(?=FM\s*-?\s*\d)", ",", text, flags=re.I)     # 'Debt Portion: FM 4 - A': a heading, not a person
     text = re.sub(r"\bFM\s*-?\s*\d+\s*[-:)]?", ",", text, flags=re.I)       # the 'FM n' tags only separate
     text = re.sub(r"^.*?\bmanaged by\b", "", text, flags=re.I)              # 'the scheme shall be managed by Mr. A'
     text = re.sub(r"\s+(?=(?:Mr|Ms|Mrs|Dr)\.?\s)", ",", text)               # 'Viraj Kulkarni Mr. Gautam Kaul': two people
@@ -185,6 +188,15 @@ def ssd(scheme_id):
     return parse(_cached(os.path.join(ROOT, "ssd", f"{scheme_id}.xml"), SSD.format(scheme_id)), scheme_id)
 
 
+def official(scheme_id):
+    """Managers read from the AMC's own fund page or factsheet, for a scheme whose AMFI summary document is missing (a
+    new fund) or out of date (Motilal Oswal's still name people who left). Used ahead of AMFI's.
+    assets/official_managers.csv: scheme_id, fund, manager, role, since, source."""
+    with open(OFFICIAL, encoding="utf-8") as f:
+        return [dict(name=r["manager"], role=r["role"], since=r["since"], source=r["source"])
+                for r in csv.DictReader(f) if r["scheme_id"] == str(scheme_id)]
+
+
 def _key(s):
     s = re.sub(r"\([^)]*\)", " ", str(s))                    # '(Existing Number of Segregated Portfolios - 2)'
     s = re.sub(r"\b(fund|scheme|plan)\b", " ", str(s).lower().replace("&", " and "))
@@ -217,11 +229,13 @@ class Teams:
             return []
         if sid not in self._got:
             try:
-                self._got[sid] = ssd(sid)["managers"]
+                self._got[sid] = official(sid) or ssd(sid)["managers"]
             except Exception as e:
                 self.log(f"AMFI SSD {sid} ({fund}): unreadable ({e!r})")
                 self._got[sid] = []
-        return [dict(m, joint=None) for m in self._got[sid] if not m["since"] or m["since"] <= month]
+        team = [dict(m, joint=None) for m in self._got[sid] if not m["since"] or m["since"] <= month]
+        # before today's equity managers started, the debt manager alone is not who ran the stocks: say unknown instead
+        return [] if all(m["role"] in ("Debt portion", "Overseas portion") for m in team) else team
 
 
 NOT_EQUITY = re.compile(r"liquid|overnight|money market|gilt|bond|duration|credit risk|corporate debt|banking (and|&) psu|"

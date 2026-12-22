@@ -181,3 +181,47 @@ class Inbox(unittest.TestCase):
             A.INBOX = old
             shutil.rmtree(tmp, ignore_errors=True)
 
+
+    def test_ssd_section_headings_do_not_shift_names_or_dates(self):
+        from providers import amfi_ssd as S
+        xml = ("<r><Fund_Name>X Fund</Fund_Name><Fund_Manager_Name>Equity Portion: FM 1 - Mr. A One, FM 2- Mr. B Two and FM 3 - "
+               "Mr. C Three; Debt Portion: FM 4 - Mr. D Four ; Foreign/overseas investment: FM 5 - Ms. E Five (Equity Portion)"
+               "</Fund_Manager_Name><Fund_Manager_From_Date>FM 1 - 31 Jan 2024, FM 2 - 28 Feb 2024, FM 3 - 16 Jun 2025, "
+               "FM 4 - 31 Jan 2023, FM 5 - 31 Jan 2022</Fund_Manager_From_Date></r>")
+        self.assertEqual([(m["name"], m["since"]) for m in S.parse(xml)["managers"]],
+                         [("A One", "2024-01"), ("B Two", "2024-02"), ("C Three", "2025-06"), ("D Four", "2023-01"), ("E Five", "2022-01")])
+
+    def test_fund_without_an_amfi_document_uses_the_amc_page(self):
+        from providers import amfi_ssd as S
+        got = S.official(14546)
+        self.assertEqual(len(got), 5)
+        self.assertTrue(all(m["source"].startswith("https://bandhanmutual.com/") for m in got))
+        self.assertEqual(S.official(1), [])
+
+    def test_swapped_letters_and_a_glued_title_are_one_person(self):
+        import aliases
+        got = aliases.canon_fm(["Gopal Agarwal & Gopal Agrawal", "MrGopal Agrawal", "Gopal Agrawal", "Mridul Shah"])
+        self.assertEqual(list(got), ["Gopal Agrawal"] * 3 + ["Mridul Shah"])
+
+
+class Renames(unittest.TestCase):
+    def test_a_name_that_comes_back_does_not_loop(self):
+        import json, tempfile
+        from providers import amc as A
+        for names, want in ((("A Fund", "B Fund", "A Fund"), {"B Fund": "A Fund"}),
+                            (("A Fund", "B Fund", "C Fund"), {"A Fund": "C Fund", "B Fund": "C Fund"})):
+            with tempfile.TemporaryDirectory() as d:
+                src = A.Source("motilal")
+                src.ROOT = d
+                for i, n in enumerate(names, 1):
+                    os.makedirs(os.path.join(d, f"2026-0{i}"))
+                    with open(os.path.join(d, f"2026-0{i}", "normalized.json"), "w", encoding="utf-8") as f:
+                        json.dump({"schemes": {n: {"scheme": n, "holdings": [{"isin": "X", "weight": 90}]}}}, f)
+                self.assertEqual(src.renames(), want)
+
+    def test_debt_manager_alone_is_not_credited_with_the_stocks(self):
+        from providers import amfi_ssd as S
+        t = S.Teams.__new__(S.Teams)
+        t.index, t._got, t.missing, t.log = {S._key("Midcap Fund"): "7913"}, {}, set(), print
+        self.assertEqual(t.team("Midcap Fund", "2024-09"), [])                                  # only the debt manager had started
+        self.assertEqual([m["name"] for m in t.team("Midcap Fund", "2025-12")], ["Ajay Khandelwal", "Rakesh Shetty", "Swapnil Mayekar"])

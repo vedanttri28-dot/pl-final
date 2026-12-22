@@ -57,7 +57,7 @@ def register_amcs():
         if _id in PROVIDERS or not os.path.exists(_f):
             continue
         _d = os.path.join(HERE, "data", _id)
-        PROVIDERS[_id] = dict(name=_c["name"], short=_c["short"], house=_c["house"], kind="AMC", unit="scheme", data=_f,
+        PROVIDERS[_id] = dict(name=_c["name"], short=_c["short"], house=_c["house"], kind=_c.get("kind", "AMC"), unit="scheme", data=_f,
                               data_hybrid=os.path.join(HERE, f"{_id}_hybrid.csv"),
                               factsheet=os.path.join(_d, "fund_factsheet.csv"),
                               top_sectors=os.path.join(_d, "fund_top_sectors.csv"),

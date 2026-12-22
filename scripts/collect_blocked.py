@@ -179,7 +179,7 @@ def bandhan(page, months):
         has_text=re.compile(r"^Bandhan .+(Fund|FOF|Plan)")).all_inner_texts()]
     page.keyboard.press("Escape")
     schemes = sorted({n for n in names if "\n" not in n and not NOT_EQUITY.search(n)
-                      and not re.search(r"Fixed (Term|Maturity)|Silver|Gold|Overnight|Liquid", n)})
+                      and not re.search(r"Fixed (Term|Maturity)|Silver|Gold|Overnight|Liquid|Trustee", n)})
     print(f"  bandhan: {len(schemes)} equity/hybrid schemes in the picker")
     got = 0
     for y, m in months:

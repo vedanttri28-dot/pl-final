@@ -48,7 +48,7 @@ PENDING = {k: v for k, v in PENDING.items()
            if k not in {c["house"] for i, c in _AMCS.items() if os.path.exists(os.path.join(_HERE, f"{i}_data.csv"))}}
 PENDING_WHY = {"HDFC Mutual Fund": "hdfcfund.com refuses automated requests (HTTP 403)",
                "HDFC Life": "not onboarded yet",
-               **{c["house"]: f"its site blocks automatic download: put the monthly files in inbox/{i}/"
+               **{c["house"]: f"{c.get('why', 'its site blocks automatic download')}: put any holdings file in inbox/{i}/"
                   for i, c in _AMCS.items() if c.get("inbox_only")}}
 
 
@@ -142,8 +142,9 @@ def box(key, placeholder=None, scope=None):
         return
     wkey, (_, kind, house, ent, ident) = picked
     if kind in ("pfund", "pmanager"):
-        st.info(f"{_strip(picked[1][0])}. Managers are from AMFI's scheme summaries; {ident} holdings appear once its "
-                "monthly portfolio files are in.")
+        src = next((c["roster_from"] for c in _AMCS.values() if c["house"] == ident and "roster_from" in c), "AMFI's scheme summaries")
+        st.info(f"{_strip(picked[1][0])}. Managers are from {src}; {ident} holdings appear once its "
+                "portfolio files are in.")
         return
     if kind == "pending":
         st.info(f"{ident} is not on the dashboard yet: {PENDING_WHY.get(ident, 'queued for onboarding')}. "

@@ -639,10 +639,10 @@ def waiting_houses():
 
 def _waiting_table(wait):
     from providers import amc as A
-    with st.expander(f"Waiting for files: {len(wait)} houses whose sites block automatic download"):
+    with st.expander(f"Waiting for files: {len(wait)} houses with no holdings on the dashboard yet"):
         st.caption("Open the page, download the monthly portfolio workbook(s) (.xlsx or .zip), put them in the folder shown, "
                    "then run the build for that house. Any file name works; the month is read from inside the workbook.")
-        st.dataframe(pd.DataFrame([dict(House=c["name"], Download_from=c.get("page", ""),
+        st.dataframe(pd.DataFrame([dict(House=c["name"], Why=c.get("why", "its site blocks automatic download"), Download_from=c.get("page") or None,
                                         Put_files_in=os.path.join("inbox", k), Files_there=sum(len(v) for v in A.inbox(k).values()))
                                    for k, c in wait]),
                      hide_index=True, use_container_width=True,

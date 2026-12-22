@@ -139,6 +139,7 @@ def _fm_person(p):
     p = re.sub(r"^(equity|debt|fixed income|overseas|foreign|commodit(y|ies)|gold)\s*(portion|investments?)?\s*[-:–]\s*",
                "", p, flags=re.I)                                        # 'Equity - Mr. Sachin Trivedi': the role, then him
     p = re.sub(r"^(Mr|Ms|Mrs|Dr|Shri|Smt)(\.\s*|\s+)", "", p, flags=re.I)
+    p = re.sub(r"^(Mr|Ms|Mrs|Dr)(?=[A-Z][a-z])", "", p)                        # 'MrGopal Agrawal'
     return "" if not p or _FM_JUNK.search(p) else p
 
 
@@ -148,11 +149,13 @@ def _fm_key(p):
 
 
 def _near(a, b):
-    """Surnames one letter apart (dropped, added or changed), both 6+ letters: a typo, not two people."""
+    """Surnames one letter apart (dropped, added, changed or two swapped), both 6+ letters: a typo, not two people."""
     if min(len(a), len(b)) < 6 or abs(len(a) - len(b)) > 1 or a == b:
         return a == b
     if len(a) == len(b):
-        return sum(x != y for x, y in zip(a, b)) == 1
+        diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1          # 'Agarwal' / 'Agrawal'
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
     s, l = sorted((a, b), key=len)
     return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
 

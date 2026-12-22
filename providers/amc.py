@@ -425,11 +425,10 @@ class Source:
             for g in gone:
                 best = max(new, key=lambda n: _overlap(book[a][g], book[b][n]), default=None)
                 if best and _overlap(book[a][g], book[b][best]) >= 60:
+                    ren.pop(best, None)         # a name that comes back (A -> B -> A) is the current one again
+                    ren.update({k: best for k, v in ren.items() if v == g})      # chains: A -> B -> C all become C
                     ren[g] = best
                     new.discard(best)
-        for k in list(ren):                     # chains: A -> B -> C all become C
-            while ren[k] in ren:
-                ren[k] = ren[ren[k]]
         self._ren = ren
         return ren
 

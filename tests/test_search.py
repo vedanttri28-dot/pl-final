@@ -56,3 +56,12 @@ class ManagerRoster(unittest.TestCase):
         rows = [r for r in search._index(search._mtimes()) if r[1] == "pmanager" and "Dhimant Shah" in r[0]]
         self.assertTrue(rows)
         self.assertIsNone(rows[0][2])          # never opens another house in its place
+
+    def test_houses_without_published_holdings_are_findable_with_their_reason(self):
+        import search
+        idx = search._index(search._mtimes())
+        for q, house in (("Prashant Jain", "3P Investment Managers"), ("Rahul Veera", "Nippon India AIF"),
+                         ("Sandip Bansal", "ASK Investment Managers"), ("Mrinal Singh", "Bandhan AMC Alternates PMS")):
+            rows = [r for r in idx if r[1] == "pmanager" and q in r[0]]
+            self.assertEqual([(r[2], r[4]) for r in rows], [(None, house)])
+        self.assertIn("do not publish", search.PENDING_WHY["3P Investment Managers"])

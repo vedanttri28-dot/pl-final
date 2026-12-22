@@ -1,0 +1,134 @@
+{
+ "Active Momentum Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Balanced Advantage Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL HYBRID 50+ 50 MODERATE INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Business Cycle Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Digital India Fund": {
+  "index": "NIFTY IT",
+  "printed": "BSE TECK TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "ELSS Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Flexicap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Focused Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Infrastructure Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY INFRASTRUCTURE TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Innovation Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "NIFTY 100",
+  "printed": "NIFTY 100 TRI INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large and Midcap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LARGEMIDCAP 250 INDEX - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Manufacturing Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY INDIA MANUFACTURING TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Midcap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "NIFTY MIDCAP 150 INDEX - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 MULTICAP 50:25:25 INDEX TR",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Quant Fund": {
+  "index": "S&P Bse 200",
+  "printed": "NIFTY 200 INDEX TR",
+  "classification": "Equity",
+  "note": null
+ },
+ "Services Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY SERVICES SECTOR TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "NIFTY SMALLCAP 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Special Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Consumption Fund": {
+  "index": "Nifty India Consumption",
+  "printed": "NIFTY INDIA CONSUMPTION TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Financial Services Fund": {
+  "index": "Nifty Financial Services",
+  "printed": "NIFTY FINANCIAL SERVICES TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Contra Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ },
+ "Quality Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TOTAL RETURN INDEX",
+  "classification": "Equity",
+  "note": null
+ }
+}

@@ -138,7 +138,8 @@ def build(log=print, src=None):
             fund = s.get("fund") or src.short_name(scheme)
             ms, msrc = s.get("managers") or [], "factsheet"
             if not ms and teams is not None:        # AMFI's Scheme Summary Document: the AMC's own filing
-                ms, msrc = teams.team(fund, month), "AMFI scheme summary document"
+                ms = teams.team(fund, month)
+                msrc = "AMFI scheme summary document" if all("amfiindia" in (m["source"] or "") for m in ms) else "AMC fund page or factsheet"
             fm = " & ".join(m["name"] for m in ms) or f"{fund} · manager not parsed"   # never one shared 'Not disclosed'
             #                                                                         manager across funds
             for m in ms:
