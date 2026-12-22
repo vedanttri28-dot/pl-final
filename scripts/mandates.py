@@ -41,12 +41,15 @@ def _filed(house, cfg, funds, log):
         return {}
 
     def one(f):
-        sid = teams.index.get(S._key(f))
-        try:
-            return f, dict(S.ssd(sid), url=S.SSD.format(sid)) if sid else None
-        except Exception as e:
-            log(f"{house} {f}: scheme document unreadable ({e!r})")
-            return f, None
+        err = None
+        for sid in teams.index.get(S._key(f)) or []:
+            try:
+                return f, dict(S.ssd(sid), url=S.SSD.format(sid))
+            except Exception as e:
+                err = e
+        if err:
+            log(f"{house} {f}: scheme document unreadable ({err!r})")
+        return f, None
     with ThreadPoolExecutor(6) as ex:
         return {f: d for f, d in ex.map(one, funds) if d}
 

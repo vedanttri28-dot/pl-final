@@ -1,7 +1,7 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
 Apr 2025,Balanced Advantage Fund,Sushil Budhia,,NIPPON INDIA BALANCED ADVANTAGE FUND,Hybrid,90491.5,,68.28,31.72,CRISIL HYBRID 50+50 - MODERATE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Banking & Financial Services Fund,Vinay Sharma & Bhavik Dave,,NIPPON INDIA BANKING & FINANCIAL SERVICES FUND,Equity,69662.4,,98.13,1.87,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2025,Consumption Fund,Consumption Fund · manager not parsed,,NIPPON INDIA CONSUMPTION FUND,Equity,23800.3,,97.25,2.75,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Consumption Fund,Amar Kalkundrikar,,NIPPON INDIA CONSUMPTION FUND,Equity,23800.3,,97.25,2.75,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Aggressive Hybrid Fund,Sushil Budhia & Meenakshi Dawar & Jignesh Kamani,,NIPPON INDIA EQUITY HYBRID FUND,Hybrid,38138.5,,73.44,26.56,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Equity Savings Fund,Sushil Budhia & Herin Visaria,,NIPPON INDIA EQUITY SAVINGS FUND,Hybrid,7020.8,,70.32,29.68,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Focused Fund,Vinay Sharma & Rishit Parikh,,NIPPON INDIA FOCUSED EQUITY FUND,Equity,81961.7,,93.05,6.95,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
@@ -10,7 +10,7 @@ Apr 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Apr 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,402428.3,,96.89,3.11,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,82591.3,,99.71,0.29,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,70227.4,,99.52,0.48,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,958.2,,98.48,1.52,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,958.2,,98.48,1.52,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31218.0,,99.4,0.6,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,580279.0,,94.63,5.37,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
 Apr 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,83825.8,,96.37,3.63,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
@@ -22,7 +22,7 @@ Apr 2025,Innovation Fund,Vinay Sharma & Rishit Parikh,,Nippon India Innovation F
 Apr 2025,Multi Asset Allocation Fund,Sushil Budhia & Kinjal Desai,,Nippon India Multi Asset Allocation Fund,Hybrid,56239.0,,57.06,42.94,"50% OF BSE 500 TRI, 20% OF MSCI WORLD INDEX TRI, 15% OF CRISIL SHORT TERM BOND INDEX 10% OF DOMESTIC PRICES OF GOLD & 5% OF DOMESTIC PRICES OF SILVER",,,,,,full portfolio,derived: value / % to NAV,,,
 May 2025,Balanced Advantage Fund,Sushil Budhia,,NIPPON INDIA BALANCED ADVANTAGE FUND,Hybrid,91895.8,,68.24,31.76,CRISIL HYBRID 50+50 - MODERATE INDEX,,,,,,full portfolio,derived: value / % to NAV,68.28,31.72,Apr 2025
 May 2025,Banking & Financial Services Fund,Vinay Sharma & Bhavik Dave,,NIPPON INDIA BANKING & FINANCIAL SERVICES FUND,Equity,71595.7,,98.39,1.61,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,98.13,1.87,Apr 2025
-May 2025,Consumption Fund,Consumption Fund · manager not parsed,,NIPPON INDIA CONSUMPTION FUND,Equity,24180.9,,95.24,4.76,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,97.25,2.75,Apr 2025
+May 2025,Consumption Fund,Amar Kalkundrikar,,NIPPON INDIA CONSUMPTION FUND,Equity,24180.9,,95.24,4.76,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,97.25,2.75,Apr 2025
 May 2025,Aggressive Hybrid Fund,Sushil Budhia & Meenakshi Dawar & Jignesh Kamani,,NIPPON INDIA EQUITY HYBRID FUND,Hybrid,38957.3,,72.87,27.13,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,73.44,26.56,Apr 2025
 May 2025,Equity Savings Fund,Sushil Budhia & Herin Visaria,,NIPPON INDIA EQUITY SAVINGS FUND,Hybrid,7204.8,,69.13,30.87,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,70.32,29.68,Apr 2025
 May 2025,Focused Fund,Vinay Sharma & Rishit Parikh,,NIPPON INDIA FOCUSED EQUITY FUND,Equity,85571.4,,92.3,7.7,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.05,6.95,Apr 2025
@@ -31,7 +31,7 @@ May 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 May 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,434774.7,,98.74,1.26,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,96.89,3.11,Apr 2025
 May 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,83489.0,,98.6,1.4,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.71,0.29,Apr 2025
 May 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,74193.5,,99.05,0.95,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.52,0.48,Apr 2025
-May 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,971.4,,97.94,2.06,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.48,1.52,Apr 2025
+May 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,971.4,,97.94,2.06,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.48,1.52,Apr 2025
 May 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31910.3,,99.19,0.81,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.4,0.6,Apr 2025
 May 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,630504.2,,95.71,4.29,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,94.63,5.37,Apr 2025
 May 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,86563.6,,96.59,3.41,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,96.37,3.63,Apr 2025
@@ -43,13 +43,13 @@ May 2025,Innovation Fund,Vinay Sharma & Rishit Parikh,,Nippon India Innovation F
 May 2025,Multi Asset Allocation Fund,Sushil Budhia & Kinjal Desai,,Nippon India Multi Asset Allocation Fund,Hybrid,59819.4,,57.07,42.93,"50% OF BSE 500 TRI, 20% OF MSCI WORLD INDEX TRI, 15% OF CRISIL SHORT TERM BOND INDEX 10% OF DOMESTIC PRICES OF GOLD & 5% OF DOMESTIC PRICES OF SILVER",,,,,,full portfolio,derived: value / % to NAV,57.06,42.94,Apr 2025
 Jun 2025,Balanced Advantage Fund,Sushil Budhia,,NIPPON INDIA BALANCED ADVANTAGE FUND,Hybrid,93988.2,,68.65,31.35,CRISIL HYBRID 50+50 - MODERATE INDEX,,,,,,full portfolio,derived: value / % to NAV,68.24,31.76,May 2025
 Jun 2025,Banking & Financial Services Fund,Vinay Sharma & Bhavik Dave,,NIPPON INDIA BANKING & FINANCIAL SERVICES FUND,Equity,74851.8,,96.98,3.02,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,98.39,1.61,May 2025
-Jun 2025,Consumption Fund,Consumption Fund · manager not parsed,,NIPPON INDIA CONSUMPTION FUND,Equity,26406.4,,96.82,3.18,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,95.24,4.76,May 2025
+Jun 2025,Consumption Fund,Amar Kalkundrikar,,NIPPON INDIA CONSUMPTION FUND,Equity,26406.4,,96.82,3.18,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,95.24,4.76,May 2025
 Jun 2025,Equity Savings Fund,Sushil Budhia & Herin Visaria,,NIPPON INDIA EQUITY SAVINGS FUND,Hybrid,7529.7,,68.31,31.69,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,69.13,30.87,May 2025
 Jun 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP FUND,Equity,438426.9,,97.63,2.37,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,98.05,1.95,May 2025
 Jun 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,453624.3,,99.03,0.97,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.74,1.26,May 2025
 Jun 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,85732.3,,99.43,0.57,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,98.6,1.4,May 2025
 Jun 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,76163.6,,99.03,0.97,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.05,0.95,May 2025
-Jun 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1026.6,,98.43,1.57,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,97.94,2.06,May 2025
+Jun 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1026.6,,98.43,1.57,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,97.94,2.06,May 2025
 Jun 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,32765.5,,99.06,0.94,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.19,0.81,May 2025
 Jun 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,665591.4,,95.98,4.02,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.71,4.29,May 2025
 Jun 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,89569.8,,97.0,3.0,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,96.59,3.41,May 2025
@@ -64,13 +64,13 @@ Jun 2025,Multi Asset Allocation Fund,Sushil Budhia & Kinjal Desai,,Nippon India 
 Jun 2025,Vision Large & Mid Cap Fund,Aishwarya Agarwal,,Nippon India Vision Large & Mid Cap Fund,Equity,61982.2,,98.18,1.82,NIFTY LARGEMIDCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,97.99,2.01,May 2025
 Jul 2025,Balanced Advantage Fund,Sushil Budhia,,NIPPON INDIA BALANCED ADVANTAGE FUND,Hybrid,93501.2,,69.17,30.83,CRISIL HYBRID 50+50 - MODERATE INDEX,,,,,,full portfolio,derived: value / % to NAV,68.65,31.35,Jun 2025
 Jul 2025,Banking & Financial Services Fund,Vinay Sharma & Bhavik Dave,,NIPPON INDIA BANKING & FINANCIAL SERVICES FUND,Equity,72207.4,,98.56,1.44,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,96.98,3.02,Jun 2025
-Jul 2025,Consumption Fund,Consumption Fund · manager not parsed,,NIPPON INDIA CONSUMPTION FUND,Equity,26653.8,,96.16,3.84,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,96.82,3.18,Jun 2025
+Jul 2025,Consumption Fund,Amar Kalkundrikar,,NIPPON INDIA CONSUMPTION FUND,Equity,26653.8,,96.16,3.84,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,96.82,3.18,Jun 2025
 Jul 2025,Equity Savings Fund,Sushil Budhia & Herin Visaria,,NIPPON INDIA EQUITY SAVINGS FUND,Hybrid,7632.4,,66.31,33.69,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,68.31,31.69,Jun 2025
 Jul 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP FUND,Equity,441882.4,,98.87,1.13,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,97.63,2.37,Jun 2025
 Jul 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,458834.9,,98.14,1.86,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,99.03,0.97,Jun 2025
 Jul 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,87386.5,,99.45,0.55,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.43,0.57,Jun 2025
 Jul 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,73768.5,,98.72,1.28,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.03,0.97,Jun 2025
-Jul 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1014.0,,98.95,1.05,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.43,1.57,Jun 2025
+Jul 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1014.0,,98.95,1.05,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.43,1.57,Jun 2025
 Jul 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,32152.0,,99.14,0.86,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.06,0.94,Jun 2025
 Jul 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,659211.7,,95.76,4.24,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.98,4.02,Jun 2025
 Jul 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,87640.4,,96.36,3.64,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.0,3.0,Jun 2025
@@ -92,7 +92,7 @@ Aug 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Aug 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,461406.5,,97.48,2.52,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.14,1.86,Jul 2025
 Aug 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,83630.3,,99.46,0.54,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.45,0.55,Jul 2025
 Aug 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,71779.9,,99.37,0.63,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,98.72,1.28,Jul 2025
-Aug 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,998.2,,99.08,0.92,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.95,1.05,Jul 2025
+Aug 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,998.2,,99.08,0.92,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.95,1.05,Jul 2025
 Aug 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31428.6,,99.21,0.79,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.14,0.86,Jul 2025
 Aug 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,649291.8,,94.92,5.08,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.76,4.24,Jul 2025
 Aug 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,85753.5,,94.1,5.9,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,96.36,3.64,Jul 2025
@@ -114,7 +114,7 @@ Sep 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Sep 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,473211.5,,98.64,1.36,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,97.48,2.52,Aug 2025
 Sep 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,81170.8,,99.44,0.56,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.46,0.54,Aug 2025
 Sep 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,73284.5,,99.43,0.57,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.37,0.63,Aug 2025
-Sep 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1030.2,,99.1,0.9,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.08,0.92,Aug 2025
+Sep 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1030.2,,99.1,0.9,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.08,0.92,Aug 2025
 Sep 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31786.5,,99.5,0.5,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.21,0.79,Aug 2025
 Sep 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,661025.0,,95.16,4.84,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,94.92,5.08,Aug 2025
 Sep 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,87886.7,,94.76,5.24,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.1,5.9,Aug 2025
@@ -136,7 +136,7 @@ Oct 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Oct 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,493147.6,,98.89,1.11,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.64,1.36,Sep 2025
 Oct 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,83461.7,,99.67,0.33,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.44,0.56,Sep 2025
 Oct 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,75295.8,,99.38,0.62,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.43,0.57,Sep 2025
-Oct 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1071.1,,97.91,2.09,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.1,0.9,Sep 2025
+Oct 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1071.1,,97.91,2.09,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.1,0.9,Sep 2025
 Oct 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,32578.0,,99.65,0.35,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.5,0.5,Sep 2025
 Oct 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,689652.1,,95.87,4.13,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.16,4.84,Sep 2025
 Oct 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,91731.4,,95.4,4.6,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.76,5.24,Sep 2025
@@ -158,7 +158,7 @@ Nov 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Nov 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,500540.7,,98.52,1.48,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.89,1.11,Oct 2025
 Nov 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,84555.0,,99.47,0.53,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.67,0.33,Oct 2025
 Nov 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,73016.2,,99.35,0.65,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.38,0.62,Oct 2025
-Nov 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1089.9,,99.09,0.91,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,97.91,2.09,Oct 2025
+Nov 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1089.9,,99.09,0.91,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,97.91,2.09,Oct 2025
 Nov 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,32426.9,,99.37,0.63,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.65,0.35,Oct 2025
 Nov 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,685366.5,,95.85,4.15,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.87,4.13,Oct 2025
 Nov 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,92480.1,,96.19,3.81,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.4,4.6,Oct 2025
@@ -180,7 +180,7 @@ Dec 2025,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Dec 2025,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,503753.0,,98.94,1.06,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.52,1.48,Nov 2025
 Dec 2025,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,82660.0,,97.37,2.63,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,99.47,0.53,Nov 2025
 Dec 2025,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,71159.1,,99.57,0.43,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.35,0.65,Nov 2025
-Dec 2025,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1100.3,,98.86,1.14,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.09,0.91,Nov 2025
+Dec 2025,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1100.3,,98.86,1.14,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,99.09,0.91,Nov 2025
 Dec 2025,Retirement Fund - Wealth Creation Scheme,Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31928.4,,99.25,0.75,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.37,0.63,Nov 2025
 Dec 2025,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,682786.3,,96.15,3.85,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.85,4.15,Nov 2025
 Dec 2025,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,91521.0,,97.29,2.71,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,96.19,3.81,Nov 2025
@@ -202,7 +202,7 @@ Jan 2026,Large Cap Fund,Sailesh Raj Bhan & Bhavik Dave,,NIPPON INDIA LARGE CAP F
 Jan 2026,Multi Cap Fund,Sailesh Raj Bhan & Yatin Matta,,NIPPON INDIA MULTI CAP FUND,Equity,488194.3,,99.42,0.58,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,98.94,1.06,Dec 2025
 Jan 2026,Pharma Fund,Sailesh Raj Bhan,,NIPPON INDIA PHARMA FUND,Equity,78761.3,,98.96,1.04,BSE HEALTHCARE TRI,,,,,,full portfolio,derived: value / % to NAV,97.37,2.63,Dec 2025
 Jan 2026,Power & Infra Fund,Rahul Modi,,NIPPON INDIA POWER & INFRA FUND,Equity,67739.5,,99.84,0.16,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,99.57,0.43,Dec 2025
-Jan 2026,Quant Fund,Quant Fund · manager not parsed,,NIPPON INDIA QUANT FUND,Equity,1088.1,,99.12,0.88,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.86,1.14,Dec 2025
+Jan 2026,Quant Fund,Ashutosh Bhargava,,NIPPON INDIA QUANT FUND,Equity,1088.1,,99.12,0.88,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.86,1.14,Dec 2025
 Jan 2026,Retirement Fund - Wealth Creation Scheme,Ritesh Rathod & Pranay Sinha,,NIPPON INDIA RETIREMENT FUND - WEALTH CREATION SCHEME,Equity,31180.9,,99.1,0.9,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.25,0.75,Dec 2025
 Jan 2026,Small Cap Fund,Samir Rachh,,NIPPON INDIA SMALL CAP FUND,Equity,658003.5,,95.79,4.21,NIFTY SMALLCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,96.15,3.85,Dec 2025
 Jan 2026,Value Fund,Dhrumil Shah & Meenakshi Dawar,,NIPPON INDIA VALUE FUND,Equity,89597.8,,93.43,6.57,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.29,2.71,Dec 2025

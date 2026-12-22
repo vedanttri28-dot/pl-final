@@ -208,3 +208,6 @@ for _id, _amfi, _n, _s, _h, _p, _w, _al, _ac in [
     ("navi", "Navi AMC Limited", "Navi MF", "Navi MF", "Navi Mutual Fund", "https://navi.com/mutual-fund", "its site refuses scripts (HTTP 403)", ["Navi AMC"], ("#1F002A", "#1BB157")),
 ]:
     AMCS[_id] = dict(amfi=_amfi, name=_n, short=_s, house=_h, prefix="", inbox_only=True, page=_p, why=_w, aliases=_al, accent=[*_ac, "#FFFFFF"])
+for _id, _r in {"axismaxlife": "its ULIP factsheet of 30 Nov 2026", "pnbmetlife": "its ULIP fund update of Nov 2026",
+                "kotaklife": "its fund update of 30 Nov 2026", "hdfclife": "its annual fund factsheet of 31 Mar 2026"}.items():
+    AMCS[_id]["roster_from"] = _r          # equity managers per fund, as printed

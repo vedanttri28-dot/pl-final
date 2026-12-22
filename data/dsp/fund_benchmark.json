@@ -77,7 +77,7 @@
   "classification": "Hybrid",
   "note": null
  },
- "Multicap Fund": {
+ "Multi Cap Fund": {
   "index": "NIFTY 500",
   "printed": "Riskometer: Nifty 500 Multicap 50:25:25 TRI",
   "classification": "Equity",
@@ -95,10 +95,10 @@
   "classification": "Equity",
   "note": null
  },
- "Multi Cap Fund": {
+ "Regular Savings Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer: Nifty 500 Multicap 50:25:25 TRI",
-  "classification": "Equity",
+  "printed": "Riskometer: CRISIL Hybrid 85+15 - Conservative Index",
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Small Cap Fund": {

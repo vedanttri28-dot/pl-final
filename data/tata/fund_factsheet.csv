@@ -1,9 +1,9 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
 Jun 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,41302.8,,71.12,28.88,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Balanced Advantage Fund,Rahul Singh & Sailesh Jain,,TATA BALANCED ADVANTAGE FUND,Hybrid,103442.0,,56.52,43.48,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Banking & Financial Services Fund,Banking & Financial Services Fund · manager not parsed,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,29584.1,,94.81,5.19,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Banking & Financial Services Fund,Amey Sathe,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,29584.1,,94.81,5.19,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Business Cycle Fund,Murthy Nagarajan & Rahul Singh & Sailesh Jain & Hasmukh Vishariya,,TATA BUSINESS CYCLE FUND,Equity,29901.5,,97.45,2.55,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Childrens Fund,Childrens Fund · manager not parsed,,TATA CHILDRENS FUND,Equity,3757.9,,94.43,5.57,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Childrens Fund,Amey Sathe,,TATA CHILDRENS FUND,Equity,3757.9,,94.43,5.57,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Digital India Fund,Meeta Shetty & Hasmukh Vishariya,,TATA DIGITAL INDIA FUND,Equity,122150.0,,98.33,1.67,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Dividend Yield Fund,Murthy Nagarajan & Sailesh Jain & Hasmukh Vishariya,,TATA DIVIDEND YIELD FUND,Equity,9973.1,,98.29,1.71,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,ELSS - Tax Saver Fund,Sailesh Jain,,TATA ELSS FUND,Equity,47109.6,,94.8,5.2,,,,,,,full portfolio,derived: value / % to NAV,,,
@@ -23,15 +23,15 @@ Jun 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Jun 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,31957.1,,98.65,1.35,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11721.9,,92.83,7.17,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1797.9,,28.51,71.49,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22289.2,,81.37,18.63,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21776.8,,95.26,4.74,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22289.2,,81.37,18.63,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21776.8,,95.26,4.74,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,111699.5,,91.51,8.49,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jun 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,88379.3,,96.24,3.76,,,,,,,full portfolio,derived: value / % to NAV,,,
 Jul 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40924.4,,72.05,27.95,,,,,,,full portfolio,derived: value / % to NAV,71.12,28.88,Jun 2025
 Jul 2025,Balanced Advantage Fund,Rahul Singh & Sailesh Jain,,TATA BALANCED ADVANTAGE FUND,Hybrid,100326.9,,56.66,43.34,,,,,,,full portfolio,derived: value / % to NAV,56.52,43.48,Jun 2025
-Jul 2025,Banking & Financial Services Fund,Banking & Financial Services Fund · manager not parsed,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,28945.5,,94.48,5.52,,,,,,,full portfolio,derived: value / % to NAV,94.81,5.19,Jun 2025
+Jul 2025,Banking & Financial Services Fund,Amey Sathe,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,28945.5,,94.48,5.52,,,,,,,full portfolio,derived: value / % to NAV,94.81,5.19,Jun 2025
 Jul 2025,Business Cycle Fund,Murthy Nagarajan & Rahul Singh & Sailesh Jain & Hasmukh Vishariya,,TATA BUSINESS CYCLE FUND,Equity,28983.4,,99.33,0.67,,,,,,,full portfolio,derived: value / % to NAV,97.45,2.55,Jun 2025
-Jul 2025,Childrens Fund,Childrens Fund · manager not parsed,,TATA CHILDRENS FUND,Equity,3649.5,,95.92,4.08,,,,,,,full portfolio,derived: value / % to NAV,94.43,5.57,Jun 2025
+Jul 2025,Childrens Fund,Amey Sathe,,TATA CHILDRENS FUND,Equity,3649.5,,95.92,4.08,,,,,,,full portfolio,derived: value / % to NAV,94.43,5.57,Jun 2025
 Jul 2025,Digital India Fund,Meeta Shetty & Hasmukh Vishariya,,TATA DIGITAL INDIA FUND,Equity,115029.0,,96.84,3.16,,,,,,,full portfolio,derived: value / % to NAV,98.33,1.67,Jun 2025
 Jul 2025,Dividend Yield Fund,Murthy Nagarajan & Sailesh Jain & Hasmukh Vishariya,,TATA DIVIDEND YIELD FUND,Equity,9717.3,,97.44,2.56,,,,,,,full portfolio,derived: value / % to NAV,98.29,1.71,Jun 2025
 Jul 2025,ELSS - Tax Saver Fund,Sailesh Jain,,TATA ELSS FUND,Equity,45928.7,,95.46,4.54,,,,,,,full portfolio,derived: value / % to NAV,94.8,5.2,Jun 2025
@@ -51,15 +51,15 @@ Jul 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Jul 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,31226.1,,98.24,1.76,,,,,,,full portfolio,derived: value / % to NAV,98.65,1.35,Jun 2025
 Jul 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11842.3,,93.8,6.2,,,,,,,full portfolio,derived: value / % to NAV,92.83,7.17,Jun 2025
 Jul 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1775.5,,28.06,71.94,,,,,,,full portfolio,derived: value / % to NAV,28.51,71.49,Jun 2025
-Jul 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21504.0,,79.42,20.58,,,,,,,full portfolio,derived: value / % to NAV,81.37,18.63,Jun 2025
-Jul 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20868.4,,93.0,7.0,,,,,,,full portfolio,derived: value / % to NAV,95.26,4.74,Jun 2025
+Jul 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21504.0,,79.42,20.58,,,,,,,full portfolio,derived: value / % to NAV,81.37,18.63,Jun 2025
+Jul 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20868.4,,93.0,7.0,,,,,,,full portfolio,derived: value / % to NAV,95.26,4.74,Jun 2025
 Jul 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,115808.5,,90.36,9.64,,,,,,,full portfolio,derived: value / % to NAV,91.51,8.49,Jun 2025
 Jul 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,86147.2,,95.02,4.98,,,,,,,full portfolio,derived: value / % to NAV,96.24,3.76,Jun 2025
 Aug 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40122.6,,73.95,26.05,,,,,,,full portfolio,derived: value / % to NAV,72.05,27.95,Jul 2025
 Aug 2025,Balanced Advantage Fund,Rahul Singh & Sailesh Jain,,TATA BALANCED ADVANTAGE FUND,Hybrid,98188.6,,56.99,43.01,,,,,,,full portfolio,derived: value / % to NAV,56.66,43.34,Jul 2025
-Aug 2025,Banking & Financial Services Fund,Banking & Financial Services Fund · manager not parsed,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,28172.9,,95.19,4.81,,,,,,,full portfolio,derived: value / % to NAV,94.48,5.52,Jul 2025
+Aug 2025,Banking & Financial Services Fund,Amey Sathe,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,28172.9,,95.19,4.81,,,,,,,full portfolio,derived: value / % to NAV,94.48,5.52,Jul 2025
 Aug 2025,Business Cycle Fund,Murthy Nagarajan & Rahul Singh & Sailesh Jain & Hasmukh Vishariya,,TATA BUSINESS CYCLE FUND,Equity,28354.3,,98.12,1.88,,,,,,,full portfolio,derived: value / % to NAV,99.33,0.67,Jul 2025
-Aug 2025,Childrens Fund,Childrens Fund · manager not parsed,,TATA CHILDRENS FUND,Equity,3551.3,,94.03,5.97,,,,,,,full portfolio,derived: value / % to NAV,95.92,4.08,Jul 2025
+Aug 2025,Childrens Fund,Amey Sathe,,TATA CHILDRENS FUND,Equity,3551.3,,94.03,5.97,,,,,,,full portfolio,derived: value / % to NAV,95.92,4.08,Jul 2025
 Aug 2025,Digital India Fund,Meeta Shetty & Hasmukh Vishariya,,TATA DIGITAL INDIA FUND,Equity,115268.7,,95.9,4.1,,,,,,,full portfolio,derived: value / % to NAV,96.84,3.16,Jul 2025
 Aug 2025,Dividend Yield Fund,Murthy Nagarajan & Sailesh Jain & Hasmukh Vishariya,,TATA DIVIDEND YIELD FUND,Equity,9412.9,,98.2,1.8,,,,,,,full portfolio,derived: value / % to NAV,97.44,2.56,Jul 2025
 Aug 2025,ELSS - Tax Saver Fund,Sailesh Jain,,TATA ELSS FUND,Equity,44728.6,,95.38,4.62,,,,,,,full portfolio,derived: value / % to NAV,95.46,4.54,Jul 2025
@@ -79,15 +79,15 @@ Aug 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Aug 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,30565.7,,98.55,1.45,,,,,,,full portfolio,derived: value / % to NAV,98.24,1.76,Jul 2025
 Aug 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11556.3,,94.8,5.2,,,,,,,full portfolio,derived: value / % to NAV,93.8,6.2,Jul 2025
 Aug 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1750.8,,28.39,71.61,,,,,,,full portfolio,derived: value / % to NAV,28.06,71.94,Jul 2025
-Aug 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21152.4,,80.74,19.26,,,,,,,full portfolio,derived: value / % to NAV,79.42,20.58,Jul 2025
-Aug 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20464.0,,94.19,5.81,,,,,,,full portfolio,derived: value / % to NAV,93.0,7.0,Jul 2025
+Aug 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21152.4,,80.74,19.26,,,,,,,full portfolio,derived: value / % to NAV,79.42,20.58,Jul 2025
+Aug 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20464.0,,94.19,5.81,,,,,,,full portfolio,derived: value / % to NAV,93.0,7.0,Jul 2025
 Aug 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,114133.9,,87.48,12.52,,,,,,,full portfolio,derived: value / % to NAV,90.36,9.64,Jul 2025
 Aug 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,83494.2,,96.31,3.69,,,,,,,full portfolio,derived: value / % to NAV,95.02,4.98,Jul 2025
 Sep 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40226.6,,73.88,26.12,,,,,,,full portfolio,derived: value / % to NAV,73.95,26.05,Aug 2025
 Sep 2025,Balanced Advantage Fund,Rahul Singh & Sailesh Jain,,TATA BALANCED ADVANTAGE FUND,Hybrid,97538.9,,56.77,43.23,,,,,,,full portfolio,derived: value / % to NAV,56.99,43.01,Aug 2025
-Sep 2025,Banking & Financial Services Fund,Banking & Financial Services Fund · manager not parsed,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,29177.5,,96.82,3.18,,,,,,,full portfolio,derived: value / % to NAV,95.19,4.81,Aug 2025
+Sep 2025,Banking & Financial Services Fund,Amey Sathe,,TATA BANKING & FINANCIAL SERVICES FUND,Equity,29177.5,,96.82,3.18,,,,,,,full portfolio,derived: value / % to NAV,95.19,4.81,Aug 2025
 Sep 2025,Business Cycle Fund,Murthy Nagarajan & Rahul Singh & Sailesh Jain & Hasmukh Vishariya,,TATA BUSINESS CYCLE FUND,Equity,28287.9,,97.94,2.06,,,,,,,full portfolio,derived: value / % to NAV,98.12,1.88,Aug 2025
-Sep 2025,Childrens Fund,Childrens Fund · manager not parsed,,TATA CHILDRENS FUND,Equity,3548.3,,94.59,5.41,,,,,,,full portfolio,derived: value / % to NAV,94.03,5.97,Aug 2025
+Sep 2025,Childrens Fund,Amey Sathe,,TATA CHILDRENS FUND,Equity,3548.3,,94.59,5.41,,,,,,,full portfolio,derived: value / % to NAV,94.03,5.97,Aug 2025
 Sep 2025,Digital India Fund,Meeta Shetty & Hasmukh Vishariya,,TATA DIGITAL INDIA FUND,Equity,112038.0,,98.6,1.4,,,,,,,full portfolio,derived: value / % to NAV,95.9,4.1,Aug 2025
 Sep 2025,Dividend Yield Fund,Murthy Nagarajan & Sailesh Jain & Hasmukh Vishariya,,TATA DIVIDEND YIELD FUND,Equity,9623.7,,97.76,2.24,,,,,,,full portfolio,derived: value / % to NAV,98.2,1.8,Aug 2025
 Sep 2025,ELSS - Tax Saver Fund,Sailesh Jain,,TATA ELSS FUND,Equity,45505.5,,95.62,4.38,,,,,,,full portfolio,derived: value / % to NAV,95.38,4.62,Aug 2025
@@ -107,8 +107,8 @@ Sep 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Sep 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,31000.0,,95.86,4.14,,,,,,,full portfolio,derived: value / % to NAV,98.55,1.45,Aug 2025
 Sep 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11935.8,,94.94,5.06,,,,,,,full portfolio,derived: value / % to NAV,94.8,5.2,Aug 2025
 Sep 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1737.6,,28.67,71.33,,,,,,,full portfolio,derived: value / % to NAV,28.39,71.61,Aug 2025
-Sep 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21181.1,,82.64,17.36,,,,,,,full portfolio,derived: value / % to NAV,80.74,19.26,Aug 2025
-Sep 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20479.4,,95.54,4.46,,,,,,,full portfolio,derived: value / % to NAV,94.19,5.81,Aug 2025
+Sep 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21181.1,,82.64,17.36,,,,,,,full portfolio,derived: value / % to NAV,80.74,19.26,Aug 2025
+Sep 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20479.4,,95.54,4.46,,,,,,,full portfolio,derived: value / % to NAV,94.19,5.81,Aug 2025
 Sep 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,116420.6,,88.05,11.95,,,,,,,full portfolio,derived: value / % to NAV,87.48,12.52,Aug 2025
 Sep 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,85294.1,,96.68,3.32,,,,,,,full portfolio,derived: value / % to NAV,96.31,3.69,Aug 2025
 Oct 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,41555.1,,74.57,25.43,,,,,,,full portfolio,derived: value / % to NAV,73.88,26.12,Sep 2025
@@ -135,8 +135,8 @@ Oct 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Oct 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,32133.9,,96.3,3.7,,,,,,,full portfolio,derived: value / % to NAV,95.86,4.14,Sep 2025
 Oct 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,12316.7,,98.28,1.72,,,,,,,full portfolio,derived: value / % to NAV,94.94,5.06,Sep 2025
 Oct 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1752.5,,28.53,71.47,,,,,,,full portfolio,derived: value / % to NAV,28.67,71.33,Sep 2025
-Oct 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21801.8,,83.31,16.69,,,,,,,full portfolio,derived: value / % to NAV,82.64,17.36,Sep 2025
-Oct 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21180.6,,95.99,4.01,,,,,,,full portfolio,derived: value / % to NAV,95.54,4.46,Sep 2025
+Oct 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21801.8,,83.31,16.69,,,,,,,full portfolio,derived: value / % to NAV,82.64,17.36,Sep 2025
+Oct 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21180.6,,95.99,4.01,,,,,,,full portfolio,derived: value / % to NAV,95.54,4.46,Sep 2025
 Oct 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,117935.3,,86.93,13.07,,,,,,,full portfolio,derived: value / % to NAV,88.05,11.95,Sep 2025
 Oct 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,88773.3,,94.62,5.38,,,,,,,full portfolio,derived: value / % to NAV,96.68,3.32,Sep 2025
 Nov 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,41653.5,,75.33,24.67,,,,,,,full portfolio,derived: value / % to NAV,74.57,25.43,Oct 2025
@@ -163,8 +163,8 @@ Nov 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Nov 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,32267.9,,98.48,1.52,,,,,,,full portfolio,derived: value / % to NAV,96.3,3.7,Oct 2025
 Nov 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11984.9,,96.5,3.5,,,,,,,full portfolio,derived: value / % to NAV,98.28,1.72,Oct 2025
 Nov 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1743.9,,28.83,71.17,,,,,,,full portfolio,derived: value / % to NAV,28.53,71.47,Oct 2025
-Nov 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21908.9,,82.18,17.82,,,,,,,full portfolio,derived: value / % to NAV,83.31,16.69,Oct 2025
-Nov 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21282.4,,94.3,5.7,,,,,,,full portfolio,derived: value / % to NAV,95.99,4.01,Oct 2025
+Nov 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21908.9,,82.18,17.82,,,,,,,full portfolio,derived: value / % to NAV,83.31,16.69,Oct 2025
+Nov 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21282.4,,94.3,5.7,,,,,,,full portfolio,derived: value / % to NAV,95.99,4.01,Oct 2025
 Nov 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,114078.8,,90.43,9.57,,,,,,,full portfolio,derived: value / % to NAV,86.93,13.07,Oct 2025
 Nov 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,90290.7,,95.23,4.77,,,,,,,full portfolio,derived: value / % to NAV,94.62,5.38,Oct 2025
 Dec 2025,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,41793.9,,77.04,22.96,,,,,,,full portfolio,derived: value / % to NAV,75.33,24.67,Nov 2025
@@ -191,8 +191,8 @@ Dec 2025,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Dec 2025,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,32168.9,,97.66,2.34,,,,,,,full portfolio,derived: value / % to NAV,98.48,1.52,Nov 2025
 Dec 2025,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,12218.2,,98.46,1.54,,,,,,,full portfolio,derived: value / % to NAV,96.5,3.5,Nov 2025
 Dec 2025,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1731.0,,29.26,70.74,,,,,,,full portfolio,derived: value / % to NAV,28.83,71.17,Nov 2025
-Dec 2025,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21650.8,,83.66,16.34,,,,,,,full portfolio,derived: value / % to NAV,82.18,17.82,Nov 2025
-Dec 2025,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21068.9,,96.39,3.61,,,,,,,full portfolio,derived: value / % to NAV,94.3,5.7,Nov 2025
+Dec 2025,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21650.8,,83.66,16.34,,,,,,,full portfolio,derived: value / % to NAV,82.18,17.82,Nov 2025
+Dec 2025,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21068.9,,96.39,3.61,,,,,,,full portfolio,derived: value / % to NAV,94.3,5.7,Nov 2025
 Dec 2025,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,113337.1,,90.09,9.91,,,,,,,full portfolio,derived: value / % to NAV,90.43,9.57,Nov 2025
 Dec 2025,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,90659.2,,93.57,6.43,,,,,,,full portfolio,derived: value / % to NAV,95.23,4.77,Nov 2025
 Jan 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40317.7,,76.18,23.82,,,,,,,full portfolio,derived: value / % to NAV,77.04,22.96,Dec 2025
@@ -219,8 +219,8 @@ Jan 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Jan 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,31387.9,,98.07,1.93,,,,,,,full portfolio,derived: value / % to NAV,97.66,2.34,Dec 2025
 Jan 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,12095.6,,98.35,1.65,,,,,,,full portfolio,derived: value / % to NAV,98.46,1.54,Dec 2025
 Jan 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1701.4,,27.55,72.45,,,,,,,full portfolio,derived: value / % to NAV,29.26,70.74,Dec 2025
-Jan 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20944.8,,81.88,18.12,,,,,,,full portfolio,derived: value / % to NAV,83.66,16.34,Dec 2025
-Jan 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20411.3,,94.54,5.46,,,,,,,full portfolio,derived: value / % to NAV,96.39,3.61,Dec 2025
+Jan 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20944.8,,81.88,18.12,,,,,,,full portfolio,derived: value / % to NAV,83.66,16.34,Dec 2025
+Jan 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20411.3,,94.54,5.46,,,,,,,full portfolio,derived: value / % to NAV,96.39,3.61,Dec 2025
 Jan 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,107629.3,,92.52,7.48,,,,,,,full portfolio,derived: value / % to NAV,90.09,9.91,Dec 2025
 Jan 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,88255.5,,92.09,7.91,,,,,,,full portfolio,derived: value / % to NAV,93.57,6.43,Dec 2025
 Feb 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40270.7,,77.19,22.81,,,,,,,full portfolio,derived: value / % to NAV,76.18,23.82,Jan 2026
@@ -246,8 +246,8 @@ Feb 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Feb 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,31687.5,,95.0,5.0,,,,,,,full portfolio,derived: value / % to NAV,98.07,1.93,Jan 2026
 Feb 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,12633.2,,96.76,3.24,,,,,,,full portfolio,derived: value / % to NAV,98.35,1.65,Jan 2026
 Feb 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1682.6,,27.84,72.16,,,,,,,full portfolio,derived: value / % to NAV,27.55,72.45,Jan 2026
-Feb 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20689.0,,81.21,18.79,,,,,,,full portfolio,derived: value / % to NAV,81.88,18.12,Jan 2026
-Feb 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20138.4,,95.14,4.86,,,,,,,full portfolio,derived: value / % to NAV,94.54,5.46,Jan 2026
+Feb 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20689.0,,81.21,18.79,,,,,,,full portfolio,derived: value / % to NAV,81.88,18.12,Jan 2026
+Feb 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20138.4,,95.14,4.86,,,,,,,full portfolio,derived: value / % to NAV,94.54,5.46,Jan 2026
 Feb 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,107078.4,,92.52,7.48,,,,,,,full portfolio,derived: value / % to NAV,92.52,7.48,Jan 2026
 Feb 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,87703.9,,90.55,9.45,,,,,,,full portfolio,derived: value / % to NAV,92.09,7.91,Jan 2026
 Mar 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,36111.5,,75.05,24.95,,,,,,,full portfolio,derived: value / % to NAV,77.19,22.81,Feb 2026
@@ -273,8 +273,8 @@ Mar 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Mar 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,28535.1,,96.39,3.61,,,,,,,full portfolio,derived: value / % to NAV,95.0,5.0,Feb 2026
 Mar 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,11631.3,,95.75,4.25,,,,,,,full portfolio,derived: value / % to NAV,96.76,3.24,Feb 2026
 Mar 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1577.0,,26.64,73.36,,,,,,,full portfolio,derived: value / % to NAV,27.84,72.16,Feb 2026
-Mar 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,18876.7,,81.3,18.7,,,,,,,full portfolio,derived: value / % to NAV,81.21,18.79,Feb 2026
-Mar 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,18240.5,,95.72,4.28,,,,,,,full portfolio,derived: value / % to NAV,95.14,4.86,Feb 2026
+Mar 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,18876.7,,81.3,18.7,,,,,,,full portfolio,derived: value / % to NAV,81.21,18.79,Feb 2026
+Mar 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,18240.5,,95.72,4.28,,,,,,,full portfolio,derived: value / % to NAV,95.14,4.86,Feb 2026
 Mar 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,96202.3,,90.14,9.86,,,,,,,full portfolio,derived: value / % to NAV,92.52,7.48,Feb 2026
 Mar 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,79106.2,,91.48,8.52,,,,,,,full portfolio,derived: value / % to NAV,90.55,9.45,Feb 2026
 Apr 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,38628.4,,72.89,27.11,,,,,,,full portfolio,derived: value / % to NAV,75.05,24.95,Mar 2026
@@ -300,8 +300,8 @@ Apr 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Apr 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,32115.7,,95.59,4.41,,,,,,,full portfolio,derived: value / % to NAV,96.39,3.61,Mar 2026
 Apr 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13429.0,,90.96,9.04,,,,,,,full portfolio,derived: value / % to NAV,95.75,4.25,Mar 2026
 Apr 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1644.4,,29.24,70.76,,,,,,,full portfolio,derived: value / % to NAV,26.64,73.36,Mar 2026
-Apr 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21148.2,,82.21,17.79,,,,,,,full portfolio,derived: value / % to NAV,81.3,18.7,Mar 2026
-Apr 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20864.4,,95.05,4.95,,,,,,,full portfolio,derived: value / % to NAV,95.72,4.28,Mar 2026
+Apr 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21148.2,,82.21,17.79,,,,,,,full portfolio,derived: value / % to NAV,81.3,18.7,Mar 2026
+Apr 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20864.4,,95.05,4.95,,,,,,,full portfolio,derived: value / % to NAV,95.72,4.28,Mar 2026
 Apr 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,113291.4,,91.85,8.15,,,,,,,full portfolio,derived: value / % to NAV,90.14,9.86,Mar 2026
 Apr 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,85933.7,,92.55,7.45,,,,,,,full portfolio,derived: value / % to NAV,91.48,8.52,Mar 2026
 May 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan,,TATA AGGRESSIVE HYBRID FUND,Hybrid,36798.3,,73.34,26.66,,,,,,,full portfolio,derived: value / % to NAV,72.89,27.11,Apr 2026
@@ -327,8 +327,8 @@ May 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 May 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,33233.3,,93.89,6.11,,,,,,,full portfolio,derived: value / % to NAV,95.59,4.41,Apr 2026
 May 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13810.0,,90.24,9.76,,,,,,,full portfolio,derived: value / % to NAV,90.96,9.04,Apr 2026
 May 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1658.9,,28.28,71.72,,,,,,,full portfolio,derived: value / % to NAV,29.24,70.76,Apr 2026
-May 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21459.0,,81.34,18.66,,,,,,,full portfolio,derived: value / % to NAV,82.21,17.79,Apr 2026
-May 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21307.7,,93.64,6.36,,,,,,,full portfolio,derived: value / % to NAV,95.05,4.95,Apr 2026
+May 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21459.0,,81.34,18.66,,,,,,,full portfolio,derived: value / % to NAV,82.21,17.79,Apr 2026
+May 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21307.7,,93.64,6.36,,,,,,,full portfolio,derived: value / % to NAV,95.05,4.95,Apr 2026
 May 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,116384.3,,91.46,8.54,,,,,,,full portfolio,derived: value / % to NAV,91.85,8.15,Apr 2026
 May 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,83465.3,,95.49,4.51,,,,,,,full portfolio,derived: value / % to NAV,92.55,7.45,Apr 2026
 Jun 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,37916.5,,76.23,23.77,,,,,,,full portfolio,derived: value / % to NAV,73.34,26.66,May 2026
@@ -354,8 +354,8 @@ Jun 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Jun 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,34575.1,,96.43,3.57,,,,,,,full portfolio,derived: value / % to NAV,93.89,6.11,May 2026
 Jun 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13615.8,,98.2,1.8,,,,,,,full portfolio,derived: value / % to NAV,90.24,9.76,May 2026
 Jun 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1680.9,,28.95,71.05,,,,,,,full portfolio,derived: value / % to NAV,28.28,71.72,May 2026
-Jun 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21769.7,,82.26,17.74,,,,,,,full portfolio,derived: value / % to NAV,81.34,18.66,May 2026
-Jun 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21647.7,,95.18,4.82,,,,,,,full portfolio,derived: value / % to NAV,93.64,6.36,May 2026
+Jun 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21769.7,,82.26,17.74,,,,,,,full portfolio,derived: value / % to NAV,81.34,18.66,May 2026
+Jun 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21647.7,,95.18,4.82,,,,,,,full portfolio,derived: value / % to NAV,93.64,6.36,May 2026
 Jun 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,125293.2,,93.02,6.98,,,,,,,full portfolio,derived: value / % to NAV,91.46,8.54,May 2026
 Jun 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,83395.4,,96.6,3.4,,,,,,,full portfolio,derived: value / % to NAV,95.49,4.51,May 2026
 Jul 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,39320.4,,74.11,25.89,,,,,,,full portfolio,derived: value / % to NAV,76.23,23.77,Jun 2026
@@ -381,8 +381,8 @@ Jul 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Jul 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,35394.9,,95.8,4.2,,,,,,,full portfolio,derived: value / % to NAV,96.43,3.57,Jun 2026
 Jul 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,14211.3,,97.26,2.74,,,,,,,full portfolio,derived: value / % to NAV,98.2,1.8,Jun 2026
 Jul 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1686.7,,29.34,70.66,,,,,,,full portfolio,derived: value / % to NAV,28.95,71.05,Jun 2026
-Jul 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22179.0,,83.04,16.96,,,,,,,full portfolio,derived: value / % to NAV,82.26,17.74,Jun 2026
-Jul 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22174.6,,96.74,3.26,,,,,,,full portfolio,derived: value / % to NAV,95.18,4.82,Jun 2026
+Jul 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22179.0,,83.04,16.96,,,,,,,full portfolio,derived: value / % to NAV,82.26,17.74,Jun 2026
+Jul 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22174.6,,96.74,3.26,,,,,,,full portfolio,derived: value / % to NAV,95.18,4.82,Jun 2026
 Jul 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,127007.9,,93.08,6.92,,,,,,,full portfolio,derived: value / % to NAV,93.02,6.98,Jun 2026
 Jul 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,84925.5,,97.94,2.06,,,,,,,full portfolio,derived: value / % to NAV,96.6,3.4,Jun 2026
 Aug 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,40710.2,,74.19,25.81,,,,,,,full portfolio,derived: value / % to NAV,74.11,25.89,Jul 2026
@@ -408,8 +408,8 @@ Aug 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Aug 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,35763.3,,95.98,4.02,,,,,,,full portfolio,derived: value / % to NAV,95.8,4.2,Jul 2026
 Aug 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,14086.4,,98.62,1.38,,,,,,,full portfolio,derived: value / % to NAV,97.26,2.74,Jul 2026
 Aug 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1709.5,,28.63,71.37,,,,,,,full portfolio,derived: value / % to NAV,29.34,70.66,Jul 2026
-Aug 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22514.5,,80.73,19.27,,,,,,,full portfolio,derived: value / % to NAV,83.04,16.96,Jul 2026
-Aug 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22558.9,,94.65,5.35,,,,,,,full portfolio,derived: value / % to NAV,96.74,3.26,Jul 2026
+Aug 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22514.5,,80.73,19.27,,,,,,,full portfolio,derived: value / % to NAV,83.04,16.96,Jul 2026
+Aug 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22558.9,,94.65,5.35,,,,,,,full portfolio,derived: value / % to NAV,96.74,3.26,Jul 2026
 Aug 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,130932.7,,93.66,6.34,,,,,,,full portfolio,derived: value / % to NAV,93.08,6.92,Jul 2026
 Aug 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,86569.9,,94.68,5.32,,,,,,,full portfolio,derived: value / % to NAV,97.94,2.06,Jul 2026
 Sep 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,39846.5,,68.9,31.1,,,,,,,full portfolio,derived: value / % to NAV,74.19,25.81,Aug 2026
@@ -435,8 +435,8 @@ Sep 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Sep 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,34061.1,,93.93,6.07,,,,,,,full portfolio,derived: value / % to NAV,95.98,4.02,Aug 2026
 Sep 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13917.4,,95.45,4.55,,,,,,,full portfolio,derived: value / % to NAV,98.62,1.38,Aug 2026
 Sep 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1658.4,,27.15,72.85,,,,,,,full portfolio,derived: value / % to NAV,28.63,71.37,Aug 2026
-Sep 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21144.9,,79.08,20.92,,,,,,,full portfolio,derived: value / % to NAV,80.73,19.27,Aug 2026
-Sep 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21043.8,,93.51,6.49,,,,,,,full portfolio,derived: value / % to NAV,94.65,5.35,Aug 2026
+Sep 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,21144.9,,79.08,20.92,,,,,,,full portfolio,derived: value / % to NAV,80.73,19.27,Aug 2026
+Sep 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,21043.8,,93.51,6.49,,,,,,,full portfolio,derived: value / % to NAV,94.65,5.35,Aug 2026
 Sep 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,132129.6,,91.86,8.14,,,,,,,full portfolio,derived: value / % to NAV,93.66,6.34,Aug 2026
 Sep 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,82409.5,,94.57,5.43,,,,,,,full portfolio,derived: value / % to NAV,94.68,5.32,Aug 2026
 Oct 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,39942.9,,69.71,30.29,,,,,,,full portfolio,derived: value / % to NAV,68.9,31.1,Sep 2026
@@ -462,8 +462,8 @@ Oct 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Oct 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,33580.6,,91.63,8.37,,,,,,,full portfolio,derived: value / % to NAV,93.93,6.07,Sep 2026
 Oct 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13258.5,,96.48,3.52,,,,,,,full portfolio,derived: value / % to NAV,95.45,4.55,Sep 2026
 Oct 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1611.4,,27.82,72.18,,,,,,,full portfolio,derived: value / % to NAV,27.15,72.85,Sep 2026
-Oct 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20608.4,,78.39,21.61,,,,,,,full portfolio,derived: value / % to NAV,79.08,20.92,Sep 2026
-Oct 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20452.5,,92.17,7.83,,,,,,,full portfolio,derived: value / % to NAV,93.51,6.49,Sep 2026
+Oct 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,20608.4,,78.39,21.61,,,,,,,full portfolio,derived: value / % to NAV,79.08,20.92,Sep 2026
+Oct 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,20452.5,,92.17,7.83,,,,,,,full portfolio,derived: value / % to NAV,93.51,6.49,Sep 2026
 Oct 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,118341.4,,91.36,8.64,,,,,,,full portfolio,derived: value / % to NAV,91.86,8.14,Sep 2026
 Oct 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,80090.3,,95.3,4.7,,,,,,,full portfolio,derived: value / % to NAV,94.57,5.43,Sep 2026
 Nov 2026,Aggressive Hybrid Fund,Satish Chandra Mishra & Murthy Nagarajan & Amit Somani,,TATA AGGRESSIVE HYBRID FUND,Hybrid,43540.7,,68.81,31.19,,,,,,,full portfolio,derived: value / % to NAV,69.71,30.29,Oct 2026
@@ -489,7 +489,7 @@ Nov 2026,Multi Asset Allocation Fund,Rahul Singh & Murthy Nagarajan & Sailesh Ja
 Nov 2026,Multicap Fund,Meeta Shetty & Murthy Nagarajan & Hasmukh Vishariya,,TATA MULTICAP FUND,Equity,36590.7,,97.3,2.7,,,,,,,full portfolio,derived: value / % to NAV,91.63,8.37,Oct 2026
 Nov 2026,Resources & Energy Fund,Satish Chandra Mishra,,TATA RESOURCES & ENERGY FUND,Equity,13909.8,,95.74,4.26,,,,,,,full portfolio,derived: value / % to NAV,96.48,3.52,Oct 2026
 Nov 2026,Retirement Savings Fund-conservative Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-CONSERVATIVE PLAN,Hybrid,1681.1,,29.93,70.07,,,,,,,full portfolio,derived: value / % to NAV,27.82,72.18,Oct 2026
-Nov 2026,Retirement Savings Fund-moderate Plan,Retirement Savings Fund-moderate Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22310.6,,82.19,17.81,,,,,,,full portfolio,derived: value / % to NAV,78.39,21.61,Oct 2026
-Nov 2026,Retirement Savings Fund-progressive Plan,Retirement Savings Fund-progressive Plan · manager not parsed,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22531.5,,94.91,5.09,,,,,,,full portfolio,derived: value / % to NAV,92.17,7.83,Oct 2026
+Nov 2026,Retirement Savings Fund-moderate Plan,Sonam Udasi & Murthy Nagarajan & Amit Somani,,TATA RETIREMENT SAVINGS FUND-MODERATE PLAN,Equity,22310.6,,82.19,17.81,,,,,,,full portfolio,derived: value / % to NAV,78.39,21.61,Oct 2026
+Nov 2026,Retirement Savings Fund-progressive Plan,Murthy Nagarajan & Sonam Udasi,,TATA RETIREMENT SAVINGS FUND-PROGRESSIVE PLAN,Equity,22531.5,,94.91,5.09,,,,,,,full portfolio,derived: value / % to NAV,92.17,7.83,Oct 2026
 Nov 2026,Small Cap Fund,Chandraprakash Padiyar & Jeetendra Khatri,,TATA SMALL CAP FUND,Equity,126622.4,,92.49,7.51,,,,,,,full portfolio,derived: value / % to NAV,91.36,8.64,Oct 2026
 Nov 2026,Value Fund,Sonam Udasi,,TATA VALUE FUND,Equity,89181.4,,97.09,2.91,,,,,,,full portfolio,derived: value / % to NAV,95.3,4.7,Oct 2026

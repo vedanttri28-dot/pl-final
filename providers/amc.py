@@ -424,9 +424,12 @@ class Source:
         ren = {}
         for a, b in zip(months, months[1:]):
             gone, new = set(book[a]) - set(book[b]), set(book[b]) - set(book[a])
-            for g in gone:
-                best = max(new, key=lambda n: _overlap(book[a][g], book[b][n]), default=None)
-                if best and _overlap(book[a][g], book[b][best]) >= 60:
+            # most weight in common first: when two funds stop and one name starts, the one that shares most of it is the
+            # rename (ABSL's 20%-equity savings fund also overlaps the new aggressive hybrid), whatever order a set gives
+            shared = lambda g, n: sum(min(w, book[b][n][i]) for i, w in book[a][g].items() if i in book[b][n])
+            for g, best in sorted(((g, n) for g in gone for n in new), key=lambda p: (-shared(*p), p)):
+                if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60:
+                    gone.discard(g)
                     ren.pop(best, None)         # a name that comes back (A -> B -> A) is the current one again
                     ren.update({k: best for k, v in ren.items() if v == g})      # chains: A -> B -> C all become C
                     ren[g] = best

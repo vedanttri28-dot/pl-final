@@ -602,47 +602,6 @@
   "sleeve": "equity",
   "benchIndex": null
  },
- "Multicap Fund": {
-  "schemeId": "dsp:Multicap Fund",
-  "providerId": "dsp",
-  "fund": "Multicap Fund",
-  "sebiCategory": "Multi Cap Fund",
-  "mandateType": "Multi Cap",
-  "capBandRules": {
-   "Large": 25,
-   "Mid": 25,
-   "Small": 25
-  },
-  "band": null,
-  "maxRank": null,
-  "sectorThemeRules": {
-   "themes": [],
-   "sectors": null,
-   "excluded": [],
-   "min": null,
-   "testable": true
-  },
-  "minMaxEquity": [
-   75,
-   100
-  ],
-  "equitySource": "category rule",
-  "stockCountLimit": null,
-  "lockIn": null,
-  "benchmark": "Nifty 500 Multicap 50:25:25 TRI",
-  "riskProfile": "Very High",
-  "styleTags": [],
-  "psuFlag": false,
-  "allowedUniverse": "any cap",
-  "description": "The investment objective of the scheme is to seek to generate long-term capital appreciation from a portfolio of equity and equity related securities across market capitalization. There is no assurance that the investment objective of the Scheme will be achieved.",
-  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13833.xml",
-  "confidence": "high",
-  "basis": "AMFI scheme summary document",
-  "kind": "AMC",
-  "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
- },
  "Natural Resources & New Energy Fund": {
   "schemeId": "dsp:Natural Resources & New Energy Fund",
   "providerId": "dsp",
@@ -734,6 +693,43 @@
   "limited": false,
   "sleeve": "equity",
   "benchIndex": "S&P Bse 200"
+ },
+ "Regular Savings Fund": {
+  "schemeId": "dsp:Regular Savings Fund",
+  "providerId": "dsp",
+  "fund": "Regular Savings Fund",
+  "sebiCategory": "Conservative Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 85+15 - Conservative Index",
+  "riskProfile": "Moderately High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary Investment objective of the scheme is to seek to generate income, consistent with prudent risk, from a portfolio which is substantially constituted of quality debt securities. The Scheme will also seek to generate capital appreciation by investing a smaller portion of its corpus in equity and equity related securities of issuers domiciled in India. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1154.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
  },
  "Small Cap Fund": {
   "schemeId": "dsp:Small Cap Fund",

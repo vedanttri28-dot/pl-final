@@ -1,5 +1,6 @@
 """The standard AMC adapter (providers/amc.py) and the houses onboarded through it."""
 import os
+import re
 import sys
 import unittest
 
@@ -204,6 +205,44 @@ class Inbox(unittest.TestCase):
         self.assertEqual(list(got), ["Gopal Agrawal"] * 3 + ["Mridul Shah"])
 
 
+class ManagerHistory(unittest.TestCase):
+    def team(self, month, got):
+        from providers import amfi_ssd as S
+        t = S.Teams.__new__(S.Teams)
+        row = lambda n, since, until: dict(name=n, role="Fund Manager", since=since, until=until, source="u", fund="X Fund")
+        t.index, t._got, t.missing, t.log = {S._key("X Fund"): ["1"]}, {"1": got}, set(), print
+        t.past = {"1": [row("Before", "2022-01", "2026-03"), row("Open", "2026-02", None)]}
+        return [m["name"] for m in t.team("X Fund", month)]
+
+    def test_past_manager_only_in_the_months_the_source_covers(self):
+        now = [dict(name="Now", role="Fund Manager", since="2026-04", source="u")]
+        self.assertEqual(self.team("2026-03", now), ["Before"])
+        self.assertEqual(self.team("2026-04", now), ["Now"])           # never both, and the open row gives way to AMFI
+        self.assertEqual(self.team("2021-12", now), [])                # nobody on record: say so
+        self.assertEqual(self.team("2026-05", []), ["Open"])           # AMFI's file is blank
+
+    def test_every_row_is_dated_and_sourced(self):
+        from providers import amfi_ssd as S
+        for sid, rows in S.history().items():
+            for r in rows:
+                self.assertTrue(r["source"].startswith("https://"), r)
+                self.assertTrue(all(re.fullmatch(r"20\d\d-(0[1-9]|1[0-2])", x) for x in (r["since"], r["until"]) if x), r)
+                self.assertTrue(not (r["since"] and r["until"]) or r["since"] <= r["until"], r)
+
+    def test_manager_field_with_a_date_inside_the_brackets(self):
+        from providers import amfi_ssd as S
+        self.assertEqual([S._person(x)[0] for x in S._split_fm("Mr. A Person (w.e.f September 27, 2022)")], ["A Person"])
+
+    def test_names_as_houses_really_file_them(self):
+        from providers import amfi_ssd as S
+        for raw, want in {"Mr. A One (Head of Equity), Mr. B Two (Fund Manager &amp;amp; Dealer - Equity), Mr. C Three": ["A One", "B Two", "C Three"],
+                          "Ms. A One/Mr. B Two/ Mr. C Three (Dedicated Fund Manager for Overseas investments) /  Mr. D Four": ["A One", "B Two", "C Three", "D Four"],
+                          "FM1 - Mr. Mr. A One, FM 2- Mr. B Two (FI Portion)": ["A One", "B Two"],
+                          "For Equity :Mr. A One , For Debt :Mr. B Two , For Arbitrage : Mr. C Three": ["A One", "B Two", "C Three"],
+                          "Mr. A One - Arbitrage, Ms. B Two.": ["A One", "B Two"]}.items():
+            self.assertEqual([S._person(x)[0] for x in S._split_fm(raw)], want, raw)
+
+
 class Renames(unittest.TestCase):
     def test_a_name_that_comes_back_does_not_loop(self):
         import json, tempfile
@@ -219,9 +258,22 @@ class Renames(unittest.TestCase):
                         json.dump({"schemes": {n: {"scheme": n, "holdings": [{"isin": "X", "weight": 90}]}}}, f)
                 self.assertEqual(src.renames(), want)
 
+    def test_two_funds_stop_and_one_name_starts(self):
+        import json, tempfile
+        from providers import amc as A
+        big, small = [{"isin": "X", "weight": 40}, {"isin": "Y", "weight": 35}], [{"isin": "X", "weight": 20}]
+        with tempfile.TemporaryDirectory() as d:
+            src = A.Source("motilal")
+            src.ROOT = d
+            for m, s in (("2026-01", {"Savings Fund": small, "Hybrid 95 Fund": big}), ("2026-02", {"Aggressive Hybrid Fund": big})):
+                os.makedirs(os.path.join(d, m))
+                with open(os.path.join(d, m, "normalized.json"), "w", encoding="utf-8") as f:
+                    json.dump({"schemes": {n: {"scheme": n, "holdings": h} for n, h in s.items()}}, f)
+            self.assertEqual(src.renames(), {"Hybrid 95 Fund": "Aggressive Hybrid Fund"})
+
     def test_debt_manager_alone_is_not_credited_with_the_stocks(self):
         from providers import amfi_ssd as S
         t = S.Teams.__new__(S.Teams)
-        t.index, t._got, t.missing, t.log = {S._key("Midcap Fund"): "7913"}, {}, set(), print
+        t.index, t._got, t.missing, t.log, t.past = {S._key("Midcap Fund"): ["7913"]}, {}, set(), print, {}
         self.assertEqual(t.team("Midcap Fund", "2024-09"), [])                                  # only the debt manager had started
         self.assertEqual([m["name"] for m in t.team("Midcap Fund", "2025-12")], ["Ajay Khandelwal", "Rakesh Shetty", "Swapnil Mayekar"])

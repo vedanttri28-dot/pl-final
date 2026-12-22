@@ -134,8 +134,8 @@ def build(log=print, src=None):
     teams = None
     try:
         from providers import amfi_ssd
-        legal = src.cfg["amfi"] if hasattr(src, "cfg") else "Invesco Asset Management (India) Private Limited"
-        teams = amfi_ssd.Teams(legal, src.short_name, log=log)
+        legal = src.cfg.get("amfi") if hasattr(src, "cfg") else "Invesco Asset Management (India) Private Limited"
+        teams = amfi_ssd.Teams(legal, src.short_name, log=log, house=getattr(src, "id", None))
     except Exception as e:
         log(f"AMFI SSD managers unavailable: {e!r}")
     unmatched, votes, yvotes, bmap = Counter(), {}, {}, {}

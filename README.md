@@ -542,6 +542,13 @@ the site under undated names; they are not guessed into months. 2025 carries the
 ICICI Pru Life direct fetch: iciciprulife.com and icicilife.com answer every automated request, robots.txt included,
 with HTTP 403. The dashboard does not work around that; ICICI stays on monthly workbook upload.
 
+### Fund manager names
+
+Names come from AMFI's scheme summary documents. `assets/manager_history.csv` covers what those miss: past managers, a fund's
+earlier name, and schemes whose AMFI file is blank. Every row has its months and a source URL. A month nobody publishes a name for
+stays "manager not parsed"; five ICICI Pension schemes are in that state. `data/<id>/amfi_roster.csv` lists the managers of houses
+whose holdings are not in yet.
+
 ## Every other mutual fund: one standard adapter (22 Dec 2026)
 
 SEBI makes every AMC publish a monthly portfolio of every scheme in the same layout (instrument, ISIN, industry,

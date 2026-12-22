@@ -87,9 +87,14 @@ def _split_fm(text):
     """One SSD field, as AMCs file it, -> ordered list of entries. Seen: 'Bhavik Dave FM 1, Sushil Budhia FM 2',
     'FM 1 Rupesh Patel , FM 2 Ritesh Rathod', 'FM -1 A, FM -2 B (Assistant Fund Manager)', 'FM 1 - A, FM 2 - B',
     'A, B', 'A & B', 'A and B'."""
-    text = re.sub(r"\s+", " ", html.unescape(str(text or ""))).strip()
+    text = re.sub(r"\s+", " ", html.unescape(html.unescape(str(text or "")))).strip()       # Groww files '&amp;amp;'
     if not text or text.upper() in ("NA", "N.A.", "-"):
         return []
+    text = re.sub(r"\(\s*(w\.?\s?e\.?\s?f|since|from|with effect)[^)]*\)", " ", text, flags=re.I)   # BOI: 'Mr. A (w.e.f September 27, 2022)'
+    text = re.sub(r"(?<!FM's )\([^()]*\)", lambda m: re.sub(r"\s*(?:[,;&]|\band\b)\s*", " / ", m[0]), text)     # '(Fund Manager & Dealer)': one role
+    text = re.sub(r"\b((?:Mr|Ms|Mrs|Dr)\.?\s+)\1+", r"\1", text)                                   # Sundaram: 'Mr. Mr. A'
+    text = re.sub(r"\bfor\s+(?:equity|debt|arbitrage|overseas|commodit)[^,;:]{0,25}:\s*", ",", text, flags=re.I)                                # Invesco: 'For Debt :Mr. A'
+    text = re.sub(r"\s*/\s*(?=(?:Mr|Ms|Mrs|Dr)\.?\s)", ",", text)                                   # Canara: 'Ms. A/Mr. B'
     text = re.sub(r"[^,;:]*:\s*(?=FM\s*-?\s*\d)", ",", text, flags=re.I)     # 'Debt Portion: FM 4 - A': a heading, not a person
     if re.search(r"\bFund Manager\s*\d+\s*:", text, re.I):                # Unifi: 'Fund Manager 1: Mr. A ( CIO & Fund Manager)'
         text = re.sub(r"\([^)]*\)", lambda m: m[0].replace("&", "/"), text)
@@ -101,12 +106,20 @@ def _split_fm(text):
     return [p for p in parts if p and not re.fullmatch(r"(?i)foreign( securities| investments?)?|overseas.*", p)]
 
 
+# one person, spelt differently across a house's own filings: left alone, each spelling becomes its own manager
+SAME = {"S. Bharath": "S Bharath", "Bharath S": "S Bharath", "Bharath": "S Bharath", "Dipan S. Parikh": "Dipan Parikh",
+        "R. Srinivasan": "R Srinivasan", "Sanjeev sharma": "Sanjeev Sharma"}
+
+
 def _person(entry):
     """'Yatin Matta (Assistant Fund Manager)' -> ('Yatin Matta', 'Assistant Fund Manager')."""
     role = re.search(r"\(([^)]*)\)", entry)
     name = re.sub(r"\([^)]*\)", "", entry)
     name = re.sub(r"^(Mr|Ms|Mrs|Dr|Shri|Smt)(\.\s*|\s+)", "", name.strip(), flags=re.I)
-    name = re.sub(rf"\s*-?\s*{ROLE}\s*$", "", name, flags=re.I).strip(" -")
+    name = re.sub(rf"\s*-?\s*{ROLE}\s*$", "", name, flags=re.I).strip(' -"')
+    name = re.sub(r"\s+-\s*(equity|debt|arbitrage|overseas|commodit\w*)\b.*$", "", name, flags=re.I)     # SBI: 'A - Arbitrage'
+    name = re.sub(r"(?<=[a-z]{2})\.$", "", name)
+    name = SAME.get(name, name)
     return name, (role[1].strip() if role else None)
 
 
@@ -210,8 +223,24 @@ def official(scheme_id):
                 for r in csv.DictReader(f) if r["scheme_id"] == str(scheme_id)]
 
 
+HISTORY = os.path.join(os.path.dirname(OFFICIAL), "manager_history.csv")
+
+
+def history():
+    """{scheme_id: [managers with since and until]} from assets/manager_history.csv, read from dated factsheets, scheme
+    documents and change notices. AMFI only files today's team, so this is who ran the fund before. A row with no
+    'until' is a current manager AMFI's file leaves blank, and is used only while AMFI names nobody."""
+    out = {}
+    with open(HISTORY, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            out.setdefault(r["scheme_id"], []).append(dict(name=r["manager"], role=r["role"], since=r["since"] or None,
+                                                           until=r["until"] or None, source=r["source"], fund=r["fund"]))
+    return out
+
+
 def _key(s):
     s = re.sub(r"\([^)]*\)", " ", str(s))                    # '(Existing Number of Segregated Portfolios - 2)'
+    s = re.sub(r"\bAlloc\b", "Allocation", re.sub(r"\bAdvt\b", "Advantage", s, flags=re.I), flags=re.I)   # Wealth Company's sheet names
     s = re.sub(r"\b(fund|scheme|plan)\b", " ", str(s).lower().replace("&", " and "))
     return re.sub(r"[^a-z0-9]", "", s)
 
@@ -220,18 +249,24 @@ class Teams:
     """Managers for one fund house's funds, by the fund's short name, from AMFI's SSDs. Reads an SSD only for a
     fund it is asked about, once per run."""
 
-    def __init__(self, amc_legal_name, short_name, log=print):
+    def __init__(self, amc_legal_name, short_name, log=print, house=None):
         self.short, self.log, self._got, self.missing = short_name, log, {}, set()
         try:
-            mid = mf_ids().get(amc_legal_name)
-            self.index = {}
+            mid = mf_ids().get(amc_legal_name) if amc_legal_name else None
+            self.index, self.past = {}, history()
             for s in schemes(mid) if mid else []:
-                self.index.setdefault(_key(short_name(s["scheme_name"])), s["scheme_id"])
-            if not mid:
+                self.index.setdefault(_key(short_name(s["scheme_name"])), []).append(s["scheme_id"])
+            here = {x for v in self.index.values() for x in v}
+            for sid, rows in self.past.items():         # a fund's earlier name leads to the same scheme; a house AMFI
+                for r in rows if sid in here or (house and sid.startswith(house + "/")) else []:   # does not list: 'house/fund'
+                    self.index.setdefault(_key(short_name(r["fund"])), [sid])
+            for v in self.index.values():
+                v.sort(key=lambda x: int(x) if x.isdigit() else 0, reverse=True)          # AMFI keeps dead ids beside the live one: newest first
+            if not mid and amc_legal_name:
                 log(f"AMFI SSD: no mf_id for {amc_legal_name!r}")
         except Exception as e:
             log(f"AMFI SSD: scheme list unreadable ({e!r})")
-            self.index = {}
+            self.index, self.past = {}, {}
 
     def team(self, fund, month):
         """[managers on this fund in month 'YYYY-MM'] per the SSD; [] if AMFI has no SSD for it or nobody listed
@@ -240,13 +275,23 @@ class Teams:
         if not sid:
             self.missing.add(fund)
             return []
+        sids, sid = sid, sid[0]
         if sid not in self._got:
-            try:
-                self._got[sid] = official(sid) or ssd(sid)["managers"]
-            except Exception as e:
-                self.log(f"AMFI SSD {sid} ({fund}): unreadable ({e!r})")
-                self._got[sid] = []
+            self._got[sid], err = [], None
+            for x in (x for x in sids if x.isdigit()):
+                try:
+                    self._got[sid] = official(x) or ssd(x)["managers"]
+                except Exception as e:
+                    err = err or e
+                if self._got[sid]:
+                    break
+            if err and not self._got[sid]:
+                self.log(f"AMFI SSD {sids} ({fund}): unreadable ({err!r})")
         team = [dict(m, joint=None) for m in self._got[sid] if not m["since"] or m["since"] <= month]
+        for m in (r for x in sids for r in self.past.get(x, [])):
+            if ((m["since"] or "") <= month and (month <= m["until"] if m["until"] else not self._got[sid])
+                    and m["name"] not in [t["name"] for t in team]):
+                team.append({k: v for k, v in dict(m, joint=None).items() if k not in ("until", "fund")})
         # before today's equity managers started, the debt manager alone is not who ran the stocks: say unknown instead
         return [] if all(m["role"] in ("Debt portion", "Overseas portion") for m in team) else team
 
@@ -277,10 +322,12 @@ def roster(amc_legal_name, log=print):
             log(f"{x.get('scheme_name')}: scheme summary unreadable ({e})")
             return None
 
-    out, seen = [], set()
+    out, seen, past = [], set(), history()
     with ThreadPoolExecutor(8) as ex:
         for x, r in zip(sc, ex.map(one, sc)):
             name = re.sub(r"\s+", " ", html.unescape((r or {}).get("name") or x.get("scheme_name") or "")).strip()
+            if r and not r["managers"]:                  # AMFI's file is blank: the scheme document itself
+                r["managers"] = [m for m in past.get(str(x.get("scheme_id")), []) if not m["until"]]
             if not r or not r["managers"] or name.casefold() in seen or NOT_EQUITY.search(name):
                 continue
             seen.add(name.casefold())
