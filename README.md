@@ -582,14 +582,33 @@ house's factsheet is read. Nothing is guessed.
 Adding a house is one entry in `providers/amc_registry.py`; the registry, home page, search, fetch button and Data
 page pick it up once `<id>_data.csv` exists.
 
-Not onboarded, and why: HDFC MF, Edelweiss MF and the ICICI life site refuse automated requests (HTTP 403); Mahindra
-Manulife disallows it in robots.txt; SBI MF serves its files through an encrypted, token-gated API; Axis, Kotak,
-Mirae, ABSL, Motilal and others build their links in the browser. None of these is worked around.
+Twelve more houses were added on 22 Dec 2026 by reading each page's own public file list (`providers/amc_listers.py`).
+Houses that still have no holdings are in the registry with the reason (`why`). None of the refusals is worked around.
 
-Checked on 22 Dec 2026 and next in line: robots.txt allows UTI, Tata, Bajaj, LIC, Sundaram, quant, Quantum,
-Baroda BNP, Capitalmind, Zerodha, NJ, Choice and Monarch, but their pages list no workbook in the HTML. UTI and LIC
-fetch the file only after a type / year / month form is filled in, so each needs its own small reader (as Invesco
-has), not the generic page scan.
+### Adding a sheet by hand
+
+The home page lists every house with no data under "No data yet", on the same card, with **Add Excel sheet**. It takes the
+monthly portfolio workbook as downloaded, or the sample table (Fund, Month, Company, Weight %; ISIN, Industry and
+Manager optional). `providers/upload.py` checks the whole file first and refuses it with the reason if anything is
+unclear; a failed import leaves the house as it was. Files go to `inbox/<id>/` and stay on that computer. PMS and AIF
+output is in `.gitignore`, because those holdings are private.
+
+## Mandates: what each scheme may be asked about
+
+`mandates.py` holds the rules and has no Streamlit in it. `scripts/mandates.py` writes, per house, `mandates.json` (one
+profile per scheme), `ratings.csv` (one row per scheme per month) and `manager_ratings.csv` (one row per manager per
+mandate, never blended). They are reworked in the background whenever a house's holdings change.
+
+- every ask goes through `mandates.fit()`; in a view of several funds a stock is averaged only over the funds that may
+  own it. A held stock no fund may own is under "Drift / review" with the reason, never an ask
+- caps come from AMFI's list (`py scripts/cap_list.py`), which AMFI publishes every six months, not monthly
+- a cap or theme floor fails only when the disclosed book proves it; cash and futures are not in these files, so a gap
+  they could cover is a warning
+- themes are judged on the dashboard's sector tags. Defence, MNC, ESG and similar cannot be, so there only names already
+  held or in the benchmark are asked about
+- SEBI's cap floors do not bind ULIP funds; for insurers they are a yardstick, and the insurer's own group is never an ask
+
+    py scripts/mandates.py              # every house; add ids for some
 
 ### Rendering, as houses are added
 

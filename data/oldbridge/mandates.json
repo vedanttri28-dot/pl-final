@@ -1,0 +1,76 @@
+{
+ "Flexi Cap Fund": {
+  "schemeId": "oldbridge:Flexi Cap Fund",
+  "providerId": "oldbridge",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate long term capital appreciation by investing predominantly in equity and equity related instruments across market capitalization. There is no assurance or guarantee that the objectives of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14433.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Focused Fund": {
+  "schemeId": "oldbridge:Focused Fund",
+  "providerId": "oldbridge",
+  "fund": "Focused Fund",
+  "sebiCategory": "Focused Fund",
+  "mandateType": "Focused",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": 30,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate long-term capital appreciation by investing in equity and equity related instruments of up to 30 companies across market capitalization (i.e. Mid cap, Small cap, Large cap). Disclaimer: There is no assurance or guarantee that the objectives of the scheme will be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13850.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ }
+}

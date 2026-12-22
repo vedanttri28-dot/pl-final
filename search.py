@@ -13,6 +13,7 @@ import re
 import pandas as pd
 import streamlit as st
 
+import desk as DK
 import provider_ctx as PC
 
 NO_MANAGER = " · manager not parsed"   # providers/invesco_holdings.py: a fund whose managers are not read yet
@@ -27,29 +28,10 @@ from providers.amc_registry import AMCS as _AMCS  # noqa: E402
 for _id, _c in _AMCS.items():
     ALIASES.setdefault(_id, [_c["house"], *_c["aliases"]])
 # houses not on the dashboard yet: findable, so nobody mistakes SBI MF for SBI Life, but not openable
-PENDING = {
-    "SBI Mutual Fund": ["SBI MF", "SBI Funds Management", "SBI AMC"],
-    "ICICI Prudential Mutual Fund": ["ICICI Pru MF", "ICICI Prudential AMC", "IPru MF", "ICICI MF"],
-    "HDFC Mutual Fund": ["HDFC MF", "HDFC AMC"],
-    "HDFC Life": ["HDFC Life Insurance"],
-    "Nippon India Mutual Fund": ["Nippon MF", "Nippon India", "Reliance MF"],
-    "Kotak Mahindra Mutual Fund": ["Kotak MF", "Kotak AMC"],
-    "Axis Mutual Fund": ["Axis MF", "Axis AMC"],
-    "Mirae Asset Mutual Fund": ["Mirae MF", "Mirae Asset"],
-    "Aditya Birla Sun Life Mutual Fund": ["ABSL MF", "Aditya Birla MF", "Birla Sun Life MF"],
-    "UTI Mutual Fund": ["UTI MF", "UTI AMC"],
-    "Tata Mutual Fund": ["Tata MF", "Tata AMC"],
-}
 _HERE = os.path.dirname(os.path.abspath(__file__))
-for _id, _c in _AMCS.items():                       # registered but no data yet (a site that blocks download)
-    if not os.path.exists(os.path.join(_HERE, f"{_id}_data.csv")):
-        PENDING.setdefault(_c["house"], _c["aliases"])
-PENDING = {k: v for k, v in PENDING.items()
-           if k not in {c["house"] for i, c in _AMCS.items() if os.path.exists(os.path.join(_HERE, f"{i}_data.csv"))}}
-PENDING_WHY = {"HDFC Mutual Fund": "hdfcfund.com refuses automated requests (HTTP 403)",
-               "HDFC Life": "not onboarded yet",
-               **{c["house"]: f"{c.get('why', 'its site blocks automatic download')}: put any holdings file in inbox/{i}/"
-                  for i, c in _AMCS.items() if c.get("inbox_only")}}
+PENDING = {_c["house"]: _c["aliases"] for _id, _c in _AMCS.items() if not os.path.exists(os.path.join(_HERE, f"{_id}_data.csv"))}
+PENDING_WHY = {_c["house"]: f"{_c.get('why', 'its site blocks automatic download')}. You can add its Excel sheet on the home page"
+               for _c in _AMCS.values()}
 
 
 def _mtimes():
@@ -64,7 +46,7 @@ def _index(_mt):
         names = ALIASES.get(key, [info["name"]])
         out.append((f"House · {names[0]} — {', '.join(names[1:])} ({info.get('kind', '')})", "house", key, None, None))
         try:
-            d = pd.read_csv(info["data"], encoding="utf-8-sig", usecols=["Fund", "FM", "Date"], dtype=str)
+            d = DK.fund_lines(info["data"])
         except (OSError, ValueError):
             continue
         d = d[d["Fund"] != d["FM"]].dropna()
@@ -85,7 +67,10 @@ def _index(_mt):
         for name, team, funds in people.values():
             more = f" +{len(funds) - 3}" if len(funds) > 3 else ""
             out.append((f"Manager · {name} — {house} · {', '.join(funds[:3])}{more}", "manager", key, "manager", name))
+    here = {i.get("house") for i in PC.PROVIDERS.values()}
     for name, alias in PENDING.items():
+        if name in here:                   # its sheet was added while the server runs
+            continue
         out.append((f"House · {name} — {', '.join(alias)} (not on the dashboard yet)", "pending", None, None, name))
     for _id, _c in _AMCS.items():          # a house with no holdings yet: its funds and managers from AMFI's roster
         f = os.path.join(_HERE, "data", _id, "amfi_roster.csv")

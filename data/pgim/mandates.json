@@ -1,0 +1,472 @@
+{
+ "Aggressive Hybrid Equity Fund": {
+  "schemeId": "pgim:Aggressive Hybrid Equity Fund",
+  "providerId": "pgim",
+  "fund": "Aggressive Hybrid Equity Fund",
+  "sebiCategory": "Aggressive Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 35+65 - Aggresive Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to seek to generate long term capital appreciation and income from a portfolio of equity and equity related securities as well as fixed income securities. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_10134.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Balanced Advantage Fund": {
+  "schemeId": "pgim:Balanced Advantage Fund",
+  "providerId": "pgim",
+  "fund": "Balanced Advantage Fund",
+  "sebiCategory": "Balanced Advantage Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide capital appreciation and income distribution to the investors by dynamically managing the asset allocation between equity and fixed income using equity derivatives strategies, arbitrage opportunities and pure equity investments. The scheme seeks to reduce the volatility by diversifying the assets across equity and fixed income. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12185.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "pgim:ELSS Tax Saver Fund",
+  "providerId": "pgim",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "ELSS – Tax Saver Fund",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary objective of the Scheme is to generate long-term capital appreciation by predominantly investing in equity &amp; equity related instruments and to enable eligible investors to avail deduction from total income, as permitted under the Income Tax Act, 1961 as amended from time to time. However, there is no assurance that the investment objective of the scheme will be achieved. The Scheme does not guarantee/ indicate any returns. The Scheme has been prepared in accordance with the notification dated November 3, 2005 and December 13, 2005 issued by the Government of India notified unde",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9453.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "pgim:Flexi Cap Fund",
+  "providerId": "pgim",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TR Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate income &amp; capital appreciation by predominantly investing in an actively managed diversified portfolio of equity &amp; equity related instruments including derivatives. However, there is no assurance that the investment objective shall be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9139.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Healthcare Fund": {
+  "schemeId": "pgim:Healthcare Fund",
+  "providerId": "pgim",
+  "fund": "Healthcare Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Pharma & Healthcare"
+   ],
+   "sectors": [
+    "Healthcare"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Healthcare TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Pharma & Healthcare sectors",
+  "description": "The primary investment objective of the scheme is to seek to generate consistent returns by predominantly investing in equity and equity related securities of pharmaceutical and healthcare companies. However, there is no assurance that the investment objective of the scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14049.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY PHARMA"
+ },
+ "Large And Midcap Fund": {
+  "schemeId": "pgim:Large And Midcap Fund",
+  "providerId": "pgim",
+  "fund": "Large And Midcap Fund",
+  "sebiCategory": "Large and Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY LargeMidcap 250 Index TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The investment objective of the Scheme is to seek long term capital growth through investments in equity and equity related securities of predominantly large cap and mid cap stocks. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13857.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY LargeMidcap 250"
+ },
+ "Large Cap Fund": {
+  "schemeId": "pgim:Large Cap Fund",
+  "providerId": "pgim",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 100 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The Investment objective of the Scheme is to generate long term capital growth from a diversified portfolio of equity and equity related securities of predominantly large cap companies. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_10130.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 100"
+ },
+ "Midcap Fund": {
+  "schemeId": "pgim:Midcap Fund",
+  "providerId": "pgim",
+  "fund": "Midcap Fund",
+  "sebiCategory": "Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Midcap 150 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The primary objective of the Scheme is to achieve long-term capital appreciation by predominantly investing in equity &amp; equity related instruments of mid cap companies. However, there is no assurance that the investment objective will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_7599.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Multi Asset Allocation Fund": {
+  "schemeId": "pgim:Multi Asset Allocation Fund",
+  "providerId": "pgim",
+  "fund": "Multi Asset Allocation Fund",
+  "sebiCategory": "Multi Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "60% of Nifty 500 TRI+ 20% of Crisil Short Term Bond Index + 10% of Domestic prices of Gold + 10% of Domestic prices of Silver",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to seek to generate long term capital appreciation by investing in multiple asset classes including equity and equity related securities, debt and money market instruments, Gold ETFs &amp; Silver ETFs. However, there is no assurance that the investment objective of the scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14355.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 500"
+ },
+ "Multi Cap Fund": {
+  "schemeId": "pgim:Multi Cap Fund",
+  "providerId": "pgim",
+  "fund": "Multi Cap Fund",
+  "sebiCategory": "Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 Multicap 50:25:25 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to seek to generate long-term capital appreciation by investing in a portfolio of equity and equity related securities across large cap, mid cap and small cap stocks. However, there is no assurance that the investment objective of the scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13982.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Retirement Fund": {
+  "schemeId": "pgim:Retirement Fund",
+  "providerId": "pgim",
+  "fund": "Retirement Fund",
+  "sebiCategory": "Solution Oriented Scheme – Retirement Fund",
+  "mandateType": "Retirement / Children",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "5 years or to retirement / majority",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to provide capital appreciation and income to investors in line with their retirement goals by investing in a mix of securities comprising of equity, equity related instruments, REITs and InvITs, and fixed income securities. However, there is no assurance that the investment objective of the scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13897.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Small Cap Fund": {
+  "schemeId": "pgim:Small Cap Fund",
+  "providerId": "pgim",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Smallcap 250 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "To achieve long term capital appreciation by predominantly investing in equity and equity related instruments of small cap companies. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12260.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ }
+}

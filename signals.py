@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 import data as D
+import mandates as M
 
 POSITIVE = {"BUY", "ACCUMULATE"}
 NEGATIVE = {"REDUCE", "SELL"}
@@ -101,27 +102,39 @@ def pitch_ideas(core, val, funds, end, override=D.MANDATE):
     """
     if val.empty:
         return pd.DataFrame()
-    parts = [D.positions(core, f, end, override) for f in funds]
-    parts = [p[["Company", "Sector", "fund_wt", "bench_wt", "active_wt"]]
-             for p in parts if not p.empty]
+    PR = D.mandates(core)
+    funds, _ = M.split_sleeves({f: PR[f] for f in funds})
+    bb, rated = D.company_bb(core), set(val["BB code"])
+    parts = []
+    for f in funds:
+        p = D.positions(core, f, end, override)
+        if not p.empty:
+            parts.append(p[["Company", "Sector", "fund_wt", "bench_wt", "active_wt"]].assign(Fund=f))
     if not parts:
         return pd.DataFrame()
-    agg = (pd.concat(parts).groupby(["Company", "Sector"])
-             [["fund_wt", "bench_wt", "active_wt"]].sum() / len(parts)).reset_index()
-    agg["BB code"] = agg["Company"].map(D.company_bb(core))
+    P = pd.concat(parts)
+    P = P[P["Company"].map(bb).isin(rated)]
+    here = P["Fund"].unique()
+    # a name is averaged only over the funds whose mandate allows it: a midcap fund's gap never argues for a large cap
+    tags = {c: D.tag_of(core, c) for c in P["Company"].unique()}
+    P = P[[M.fit(PR[f], tags[c], True)[0] for f, c in zip(P["Fund"], P["Company"])]]
+    if P.empty:
+        return pd.DataFrame()
+    agg = P.groupby(["Company", "Sector"])[["fund_wt", "bench_wt", "active_wt"]].sum().reset_index()
+    n_fit = agg["Company"].map({c: sum(M.fit(PR[f], tags[c], False)[0] or ((P["Fund"] == f) & (P["Company"] == c)).any() for f in here)
+                                for c in agg["Company"].unique()})
+    agg[["fund_wt", "bench_wt", "active_wt"]] = agg[["fund_wt", "bench_wt", "active_wt"]].div(n_fit, axis=0)
+    agg["BB code"] = agg["Company"].map(bb)
     j = agg.merge(val[["BB code", "rating", "upside", "pe_trailing", "tp", "cmp",
                        "roe_forward", "pl_sector", "note"]],
                   on="BB code", how="inner")
-    med = D.sector_median_pe(val)
-    j["why"] = [D.why_line(r, med.get(r["pl_sector"]))[0] for _, r in j.iterrows()]
     j = j[~j["Company"].isin(D.promoter_names(core))]
-    allowed = D.mandate_caps(core, funds, override)
-    if allowed:                                  # midcap mandate: pitch midcaps only
-        j = j[j["Company"].map(core["caps"]).isin(allowed) | (j["fund_wt"] > 0) | (j["bench_wt"] > 0)]
     r = j["rating"].astype(str).str.upper()
     j["action"] = np.where(r.isin(POSITIVE) & (j["active_wt"] < -0.05), "PITCH",
                   np.where(r.isin(NEGATIVE) & (j["active_wt"] > 0.05), "WARN", ""))
     j = j[j["action"] != ""].copy()
+    med = D.sector_median_pe(val)                # the reason line only for the names kept
+    j["why"] = [D.why_line(r, med.get(r["pl_sector"]))[0] for _, r in j.iterrows()]
     j["priority"] = j["upside"].abs().fillna(0) * j["active_wt"].abs().clip(upper=3)
     return j.sort_values("priority", ascending=False)
 
@@ -225,7 +238,8 @@ def hit_rate(tv, fund=None):
 # ─────────────────────────────────────────────────────────────────────────────
 PL_POS = {"BUY", "ACCUMULATE"}
 PL_NEG = {"REDUCE", "SELL"}
-ASK_ORDER = {"BUY": 0, "ACCUMULATE": 1, "SELL": 2, "REDUCE": 3, "HOLD": 4, "AVOID": 5, "": 6}
+ASK_ORDER = {"BUY": 0, "ACCUMULATE": 1, "SELL": 2, "REDUCE": 3, "HOLD": 4, "AVOID": 5, "": 6, "DRIFT": 7, "MANDATE": 8, "RESTRICTED": 9}
+BLOCKED = {"DRIFT", "MANDATE", "RESTRICTED"}      # never a recommendation: outside every mandate in scope, or a related party
 
 
 def ask_for(rating, fw, bw):
@@ -257,9 +271,35 @@ def ask_for(rating, fw, bw):
     return "", "not in PL coverage"
 
 
+def fitting(core, co, pos, bb=None):
+    """pos: {fund: (fund weight, benchmark weight)}. -> (funds whose mandate allows this stock, why the others do not)."""
+    PR = D.mandates(core)
+    funds, _ = M.split_sleeves({f: PR[f] for f in pos})
+    t = D.tag_of(core, co, bb)
+    res = {f: M.fit(PR[f], t, sum(pos[f]) > 0) for f in funds}
+    why = [r for ok, r in res.values() if not ok]
+    return [f for f, (ok, _) in res.items() if ok], max(dict.fromkeys(why), key=why.count, default="")
+
+
+def ask_in(core, co, rating, pos, bb=None):
+    """ask_for(), but only over the funds whose mandate allows the stock.
+    -> dict(ask, pos, fw, bw, fits, why). With no such fund: DRIFT if they hold it, MANDATE if not, RESTRICTED if related."""
+    fits, why = fitting(core, co, pos, bb)
+    use = fits or list(pos)
+    n = max(1, len(use))
+    fw, bw = sum(pos[f][0] for f in use) / n, sum(pos[f][1] for f in use) / n
+    if fits:
+        ask, words = ask_for(rating, fw, bw)
+    else:
+        ask = "RESTRICTED" if why.startswith("related party") else "DRIFT" if fw > 0.005 else "MANDATE"
+        words = why
+    return dict(ask=ask, pos=words, fw=fw, bw=bw, fits=fits, why=why)
+
+
 def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
     """One row per PL-covered stock: average weight across `funds`, their
     benchmarks' weight, PL rating/target, the ask, and the factual one-liner.
+    Weights are averaged over the funds whose mandate allows the stock (`fits`); one no fund may own is never an ask.
     Also returns sector totals (his weight vs index)."""
     sector_med = sector_med or {}
     parts = []
@@ -267,7 +307,7 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
         p = D.positions(core, f, end, override)
         if p.empty:
             continue
-        parts.append(p[["Company", "fund_wt", "bench_wt", "Sector"]])
+        parts.append(p[["Company", "fund_wt", "bench_wt", "Sector"]].assign(Fund=f))
     n = len(parts)
     if n == 0:
         return pd.DataFrame(), pd.DataFrame()
@@ -278,21 +318,25 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
     secs = P.groupby("Sector")[["fund_wt", "bench_wt"]].sum() / n
     secs["gap"] = secs["fund_wt"] - secs["bench_wt"]
 
+    held = {}
+    for f, c, a, b in zip(P["Fund"], P["Company"], P["fund_wt"], P["bench_wt"]):
+        held.setdefault(c, {})[f] = (a, b)
+    here = [p["Fund"].iloc[0] for p in parts]
     house_of = {b: c for c, b in D.company_bb(core).items()}
     rows = []
     for _, v in val.iterrows():
         co = house_of.get(v["BB code"], v["Company"])
         a = agg.loc[co] if co in agg.index else None
-        fw = float(a["fund_wt"]) if a is not None else 0.0
-        bw = float(a["bench_wt"]) if a is not None else 0.0
         sector = (a["Sector"] if a is not None and pd.notna(a["Sector"]) else
                   core["sector_all"].get(co) or v["pl_sector"] or "Other")
-        ask, pos = ask_for(v["rating"], fw, bw)
+        x = ask_in(core, co, v["rating"], {f: held.get(co, {}).get(f, (0.0, 0.0)) for f in here}, v["BB code"])
+        ask, pos, fw, bw = x["ask"], x["pos"], x["fw"], x["bw"]
         why, kind = D.why_line(v, sector_med.get(v["pl_sector"]))
         rows.append(dict(Company=co, bb=v["BB code"], Sector=sector, fund_wt=fw, bench_wt=bw, gap=fw - bw,
                          n_hold=int(a["n_hold"]) if a is not None else 0,
                          in_book=a is not None, rating=str(v["rating"]).upper() if pd.notna(v["rating"]) else "",
-                         upside=v["upside"], cmp=v["cmp"], tp=v["tp"], ask=ask, pos=pos, why=why, why_kind=kind))
+                         upside=v["upside"], cmp=v["cmp"], tp=v["tp"], ask=ask, pos=pos, why=why, why_kind=kind,
+                         fits=tuple(x["fits"]), n_fit=len(x["fits"]), n_funds=n))
     cs = pd.DataFrame(rows)
     cs["order"] = cs["ask"].map(ASK_ORDER).fillna(9)
     return cs, secs

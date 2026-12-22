@@ -1,0 +1,900 @@
+{
+ "Active Momentum Fund": {
+  "schemeId": "nippon:Active Momentum Fund",
+  "providerId": "nippon",
+  "fund": "Active Momentum Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Quant / Factor",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Quant / Factor"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to achieve long-term capital appreciation for its investors. This objective will be pursued by strategically investing in a diversified portfolio of equity and equity-related instruments. The selection of these instruments will be based on a quantitative model meticulously designed to identify potential investment opportunities that exhibit the potential for significant capital appreciation over the specified investment horizon. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14118.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Aggressive Hybrid Fund": {
+  "schemeId": "nippon:Aggressive Hybrid Fund",
+  "providerId": "nippon",
+  "fund": "Aggressive Hybrid Fund",
+  "sebiCategory": "Aggressive Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of this option is to generate consistent returns and appreciation of capital by investing in mix of securities comprising of Equity, Equity related instruments &amp; fixed income instruments.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4680.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Balanced Advantage Fund": {
+  "schemeId": "nippon:Balanced Advantage Fund",
+  "providerId": "nippon",
+  "fund": "Balanced Advantage Fund",
+  "sebiCategory": "Dynamic Asset Allocation Fund/ Balanced Advantage Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 50+50 - Moderate Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to capitalize on the potential upside in equity markets while attempting to limit the downside by dynamically managing the portfolio through investment in equity &amp; equity related instruments and active use of debt, money market instruments and derivatives. There is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1285.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Banking & Financial Services Fund": {
+  "schemeId": "nippon:Banking & Financial Services Fund",
+  "providerId": "nippon",
+  "fund": "Banking & Financial Services Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Banking & Financial Services"
+   ],
+   "sectors": [
+    "Financials",
+    "Ratings"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Financial Services Index TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Banking & Financial Services sectors",
+  "description": "The primary investment objective of the Scheme is to seek to generate continuous returns by actively investing in equity and equity related securities of companies in the Banking and Financial services sector. The AMC will have the discretion to completely or partially invest in any of the type of securities stated above with a view to maximize the returns or on defensive considerations. However, there can be no assurance that the investment objective of the Scheme will be realized, as actual market movements may be at variance with anticipated trends.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_852.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty Financial Services"
+ },
+ "Consumption Fund": {
+  "schemeId": "nippon:Consumption Fund",
+  "providerId": "nippon",
+  "fund": "Consumption Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Consumption"
+   ],
+   "sectors": [
+    "Agri",
+    "Alcohol",
+    "Automobile & Ancillaries",
+    "Aviation",
+    "Consumer Durables",
+    "Diamond & Jewellery",
+    "FMCG",
+    "Healthcare",
+    "Hospitality",
+    "Internet platforms",
+    "Media & Entertainment",
+    "Paper",
+    "Power",
+    "Realty",
+    "Retailing",
+    "Telecom",
+    "Textile"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty India Consumption TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Consumption sectors",
+  "description": "The investment objective of the scheme is to seek long term capital appreciation by investing atleast 80% of its net assets in equity/equity related instruments of the companies that are likely to benefit directly or indirectly from the domestic consumption led demand. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1260.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty India Consumption"
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "nippon:ELSS Tax Saver Fund",
+  "providerId": "nippon",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "Tier 1 Benchmark: Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of the scheme is to generate long-term capital growth by predominantly investing in an active and concentrated portfolio of equity &amp; equity related instruments up to 30 companies across market capitalization. The secondary objective of the scheme is to generate consistent returns by investing in debt, money market securities, REITs and InvITs. There is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1486.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Equity Savings Fund": {
+  "schemeId": "nippon:Equity Savings Fund",
+  "providerId": "nippon",
+  "fund": "Equity Savings Fund",
+  "sebiCategory": "Hybrid",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Equity Savings Index",
+  "riskProfile": "Moderately High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of this fund is to generate income and capital appreciation by investing in arbitrage opportunities &amp; pure equity investments along with investments in debt securities &amp; money market instruments. However, there can be no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9276.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "nippon:Flexi Cap Fund",
+  "providerId": "nippon",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Equity: Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of the scheme is to seek to generate capital appreciation &amp; provide long-term growth opportunities by investing in a portfolio constituted of equity securities &amp; equity related securities and the secondary objective is to generate consistent returns by investing in debt and money market securities. The fund will have the flexibility to invest in a broad range of companies with an objective to maximize the returns, at the same time trying to minimize the risk by reasonable diversification. There is no assurance that the investment objective of the Scheme",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12276.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Focused Fund": {
+  "schemeId": "nippon:Focused Fund",
+  "providerId": "nippon",
+  "fund": "Focused Fund",
+  "sebiCategory": "Equity: Focused Fund",
+  "mandateType": "Focused",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": 30,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of the scheme is to generate long-term capital growth by predominantly investing in an active and concentrated portfolio of equity &amp; equity related instruments up to 30 companies across market capitalization. The secondary objective of the scheme is to generate consistent returns by investing in debt, money market securities, REITs and InvITs. There is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_2061.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Growth Mid Cap Fund": {
+  "schemeId": "nippon:Growth Mid Cap Fund",
+  "providerId": "nippon",
+  "fund": "Growth Mid Cap Fund",
+  "sebiCategory": "Equity: Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Tier 1 Benchmark: NIFTY Midcap 150 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The primary investment objective of the Scheme is to achieve long-term growth of capital by investment in equity and equity related securities through a research based investment approach. However, there can be no assurance that the investment objective of the Scheme will be realized, as actual market movements may be at variance with anticipated trends.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_139.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Innovation Fund": {
+  "schemeId": "nippon:Innovation Fund",
+  "providerId": "nippon",
+  "fund": "Innovation Fund",
+  "sebiCategory": "Equity: Thematic Funds",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Innovation"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": false
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Innovation: not testable from sector tags",
+  "description": "The investment objective of Nippon India Innovation Fund is to provide long term capital appreciation to investors by primarily investing in equity and equity related securities of companies seeking to benefit from innovation i.e companies that invest in innovation, research and development, new product development or new platforms to enhance their business and gain share in their respective sectors. However, there can be no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13758.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Large Cap Fund": {
+  "schemeId": "nippon:Large Cap Fund",
+  "providerId": "nippon",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Equity: Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 100 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The primary investment objective of the scheme is to seek to generate long term capital appreciation by investing predominantly into equity and equity related instruments of large cap companies. The secondary objective is to generate consistent returns by investing in debt, money market securities, REITs and InvITs. However, there can be no assurance that the investment objective of the Scheme will be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_2718.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 100"
+ },
+ "MNC Fund": {
+  "schemeId": "nippon:MNC Fund",
+  "providerId": "nippon",
+  "fund": "MNC Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "MNC"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": false
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty MNC TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + MNC: not testable from sector tags",
+  "description": "The primary investment objective of the scheme is to achieve long-term capital appreciation for its investors. This objective will be pursued by strategically investing in a diversified portfolio of equity and equity-related instruments of multinational companies (MNCs). There is no assurance that the investment objective of the Scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14248.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Multi Asset Allocation Fund": {
+  "schemeId": "nippon:Multi Asset Allocation Fund",
+  "providerId": "nippon",
+  "fund": "Multi Asset Allocation Fund",
+  "sebiCategory": "Hybrid: Multi Asset Allocation",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "50% of BSE 500 TRI, 20% of MSCI World Index TRI, 15% of CRISIL Short Term Bond Index, 10% of Domestic prices of Gold & 5% of Domestic prices of Silver",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of Nippon India Multi Asset Allocation Fund is to seek long term capital growth by investing in equity and equity related securities, debt &amp; money market instruments and Exchange Traded Commodity Derivatives and Gold ETF, Silver ETF as permitted by SEBI from time to time. However, there can be no assurance or guarantee that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12137.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Multi Cap Fund": {
+  "schemeId": "nippon:Multi Cap Fund",
+  "providerId": "nippon",
+  "fund": "Multi Cap Fund",
+  "sebiCategory": "Equity: Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of the scheme is to seek to generate capital appreciation &amp; provide long term growth opportunities by investing in a portfolio constituted of equity securities &amp; equity related securities and the secondary objective is to generate consistent returns by investing in debt and money market securities. There is no assurance that the investment objective of the Scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1349.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Pharma Fund": {
+  "schemeId": "nippon:Pharma Fund",
+  "providerId": "nippon",
+  "fund": "Pharma Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Pharma & Healthcare"
+   ],
+   "sectors": [
+    "Healthcare"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Healthcare TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Pharma & Healthcare sectors",
+  "description": "The primary investment objective of the scheme is to seek to generate consistent returns by investing in equity and equity related or fixed income securities of Pharma and other associated companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1151.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY PHARMA"
+ },
+ "Power & Infra Fund": {
+  "schemeId": "nippon:Power & Infra Fund",
+  "providerId": "nippon",
+  "fund": "Power & Infra Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Infrastructure",
+    "Energy & Resources"
+   ],
+   "sectors": [
+    "Aviation",
+    "Capital Goods",
+    "Chemicals",
+    "Construction Materials",
+    "Crude Oil",
+    "Electricals",
+    "Ferro Manganese",
+    "Gas Transmission",
+    "Inds. Gases & Fuels",
+    "Infrastructure",
+    "Iron & Steel",
+    "Logistics",
+    "Mining",
+    "Non - Ferrous Metals",
+    "Paper",
+    "Power",
+    "Realty",
+    "Ship Building",
+    "Telecom"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Infrastructure TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Infrastructure, Energy & Resources sectors",
+  "description": "The investment objective of the scheme is to seek long term capital appreciation by investing in equity/equity related instruments of the companies that are engaged in power and infrastructure space in India. There is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1139.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Quant Fund": {
+  "schemeId": "nippon:Quant Fund",
+  "providerId": "nippon",
+  "fund": "Quant Fund",
+  "sebiCategory": "Equity: Sectoral/Thematic Funds",
+  "mandateType": "Quant / Factor",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 200 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Quant / Factor"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to generate capital appreciation through investment in equity and equity related instruments. The Scheme will seek to generate capital appreciation by investing in an active portfolio of stocks selected on the basis of a Quant model. There is no assurance or guarantee that the investment objective of the scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_3382.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 200"
+ },
+ "Retirement Fund - Wealth Creation Scheme": {
+  "schemeId": "nippon:Retirement Fund - Wealth Creation Scheme",
+  "providerId": "nippon",
+  "fund": "Retirement Fund - Wealth Creation Scheme",
+  "sebiCategory": "Solution Oriented: Retirement Fund",
+  "mandateType": "Retirement / Children",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "5 years or to retirement / majority",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Moderately High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to provide capital appreciation and consistent income to the investors which will be in line with their retirement goals by investing in a mix of securities comprising of equity, equity related instruments and fixed income securities. However, there can be no assurance or guarantee that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9096.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Small Cap Fund": {
+  "schemeId": "nippon:Small Cap Fund",
+  "providerId": "nippon",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Equity: Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Smallcap 250 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "The primary investment objective of the scheme is to generate long term capital appreciation by investing predominantly in equity and equity related instruments of small cap companies and the secondary objective is to generate consistent returns by investing in debt and money market securities. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4761.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ },
+ "Value Fund": {
+  "schemeId": "nippon:Value Fund",
+  "providerId": "nippon",
+  "fund": "Value Fund",
+  "sebiCategory": "Equity: Value Fund/Contra Fund",
+  "mandateType": "Value",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Tier 1 Benchmark: Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Value"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of this scheme is to seek capital appreciation and/or to generate consistent returns by actively investing in equity/ equity related securities predominantly into value stocks. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1428.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Vision Large & Mid Cap Fund": {
+  "schemeId": "nippon:Vision Large & Mid Cap Fund",
+  "providerId": "nippon",
+  "fund": "Vision Large & Mid Cap Fund",
+  "sebiCategory": "Equity: Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Large Midcap 250 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The primary investment objective of the Scheme is to achieve long term growth of capital by investing in equity and equity related securities through a research based investment approach. The secondary objective is to generate consistent returns by investing in debt, money market securities, REITs and InvITs. However, there can be no assurance that the investment objective of the Scheme will be realized, as actual market movements may be at variance with anticipated trends.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_140.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY LargeMidcap 250"
+ }
+}

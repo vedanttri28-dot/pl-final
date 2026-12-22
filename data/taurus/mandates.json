@@ -1,0 +1,299 @@
+{
+ "Banking & Financial Services Fund": {
+  "schemeId": "taurus:Banking & Financial Services Fund",
+  "providerId": "taurus",
+  "fund": "Banking & Financial Services Fund",
+  "sebiCategory": "Sector Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Banking & Financial Services"
+   ],
+   "sectors": [
+    "Financials",
+    "Ratings"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Bankex Index TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Banking & Financial Services sectors",
+  "description": "The primary objective of the Scheme is to generate capital appreciation through a portfolio that invests predominantly in equity and equity related instruments of Banking, Financial and Non-Banking Financial Companies that form part of the BFSI Sector",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_6345.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Elss Tax Saver Fund": {
+  "schemeId": "taurus:Elss Tax Saver Fund",
+  "providerId": "taurus",
+  "fund": "Elss Tax Saver Fund",
+  "sebiCategory": "ELSS",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide long term capital appreciation over the life of the scheme through investment pre-dominantly in equity shares, besides tax benefits",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_170.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Ethical Fund": {
+  "schemeId": "taurus:Ethical Fund",
+  "providerId": "taurus",
+  "fund": "Ethical Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Ethical / screened"
+   ],
+   "sectors": null,
+   "excluded": [
+    "Alcohol",
+    "Financials",
+    "Media & Entertainment"
+   ],
+   "min": null,
+   "testable": false
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 Shariah TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Ethical / screened: not testable from sector tags",
+  "description": "The prime objective of the scheme is to provide capital appreciation and income distribution to unitholders through investment in a diversified portfolio of equities, which are based on the principles of Shariah/ethical set of principles.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4309.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "taurus:Flexi Cap Fund",
+  "providerId": "taurus",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Multicap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The basic objective of the scheme is to provide long term capital appreciation. Emphasis will be on sharing growth through appreciation as well as on distribution of income by way of dividend",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_166.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Infrastructure Fund": {
+  "schemeId": "taurus:Infrastructure Fund",
+  "providerId": "taurus",
+  "fund": "Infrastructure Fund",
+  "sebiCategory": "Sector Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Infrastructure"
+   ],
+   "sectors": [
+    "Aviation",
+    "Capital Goods",
+    "Construction Materials",
+    "Crude Oil",
+    "Electricals",
+    "Gas Transmission",
+    "Inds. Gases & Fuels",
+    "Infrastructure",
+    "Iron & Steel",
+    "Logistics",
+    "Mining",
+    "Non - Ferrous Metals",
+    "Power",
+    "Realty",
+    "Ship Building",
+    "Telecom"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Infrastructure Index TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Infrastructure sectors",
+  "description": "To provide capital appreciation and income distribution to unitholders by investing pre-dominantly in equity and equity related securities of the Companies belonging to infrastructure sector and its related industries",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_2397.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Large Cap Fund": {
+  "schemeId": "taurus:Large Cap Fund",
+  "providerId": "taurus",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 100 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The investment objective of the Scheme is to provide investors long-term capital appreciation. Investments shall be primarily in Equity and Equity related instruments of Large-cap companies.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_615.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 100"
+ },
+ "Mid Cap Fund": {
+  "schemeId": "taurus:Mid Cap Fund",
+  "providerId": "taurus",
+  "fund": "Mid Cap Fund",
+  "sebiCategory": "Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Midcap 150 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The prime objective of the scheme is to achieve long term capital appreciation by investing in a portfolio consisting of equity and equity related securities predominantly of mid cap companies.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_167.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ }
+}

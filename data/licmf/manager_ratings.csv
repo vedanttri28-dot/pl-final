@@ -1,0 +1,25 @@
+Manager,Mandate,Funds,n,Excess_12m_bps,Months,Track,Conviction_pp,Worst_compliance
+Dhaval Sangoi,Thematic · Pharma & Healthcare,Healthcare Fund,1,-1055.51,12,Behind,56.63,pass
+Mahesh Bendre,Focused,Focused Fund,1,-434.3,12,Behind,75.6,pass
+Mahesh Bendre,Multi Cap,Multi Cap Fund,1,416.8,12,Ahead,71.58,pass
+Mahesh Bendre,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,3.73,fail
+Mahesh Bendre,Thematic · Manufacturing,Manufacturing Fund,1,,0,No matching index,18.59,pass
+Mahesh Bendre,Value,Value Fund,1,-290.67,12,Behind,81.74,pass
+Nikhil Kapoor,ELSS,ELSS Tax Saver Fund,1,,0,Too short to rate,67.67,pass
+Nikhil Kapoor,Flexi Cap,Flexi Cap Fund,1,1433.79,12,Ahead,80.95,pass
+Nikhil Kapoor,Multi Cap,Multi Cap Fund,1,416.8,12,Ahead,71.58,pass
+Nikhil Kapoor,Thematic · Consumption,Consumption Fund,1,446.87,8,Ahead,45.49,warning
+Pratik Shroff,Hybrid,Aggressive Hybrid Fund; Multi Asset Allocation Fund,2,190.36,12,Ahead,57.74,pass
+Rahul Singh,Hybrid,Balanced Advantage Fund,1,-52.25,12,In line,63.33,pass
+Siddharth Panjwani,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund,2,-50.3,12,In line,65.02,pass
+Siddharth Panjwani,Thematic · Technology,Technology Fund,1,,0,Too short to rate,32.77,fail
+Sudhanshu Asthana,Flexi Cap,Flexi Cap Fund,1,1433.79,12,Ahead,80.95,pass
+Sudhanshu Asthana,Large & Mid Cap,Large & Mid Cap Fund,1,-370.12,12,Behind,64.65,pass
+Sudhanshu Asthana,Mid Cap,Mid Cap Fund,1,-831.3,12,Behind,59.61,pass
+Sudhanshu Asthana,Small Cap,Small Cap Fund,1,179.47,12,Ahead,78.38,pass
+Sudhanshu Asthana,Thematic · Banking & Financial Services,Banking And Financial Services Fund,1,-538.51,12,Behind,51.44,pass
+Sudhanshu Asthana,Thematic · Pharma & Healthcare,Healthcare Fund,1,-1055.51,12,Behind,56.63,pass
+Sumit Bhatnagar,Dividend Yield,Dividend Yield Fund,1,133.6,12,Ahead,70.57,pass
+Sumit Bhatnagar,ELSS,ELSS Tax Saver Fund,1,,0,Too short to rate,67.67,pass
+Sumit Bhatnagar,Hybrid,Multi Asset Allocation Fund,1,429.09,12,Ahead,48.76,pass
+Sumit Bhatnagar,Large Cap,Large Cap Fund,1,5.7,12,In line,31.8,warning

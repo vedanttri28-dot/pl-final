@@ -57,6 +57,18 @@ def log_update(house, kind, what, detail=""):
     return _save("assets/update_log.csv", lg.tail(2000).to_csv(index=False), f"log: {house} {kind} {what}")
 
 
+def fund_lines(path):
+    """Each distinct (Fund, FM, Date) line of a holdings file, as text, with n = how many rows carry it. The home page's
+    cards, months table and search all start from this, so a house's 4 MB file is read once per change, not three times."""
+    return _fund_lines(path, os.path.getmtime(path)).copy()
+
+
+@functools.lru_cache(maxsize=128)
+def _fund_lines(path, _mtime):
+    d = pd.read_csv(path, encoding="utf-8-sig", usecols=["Fund", "FM", "Date"], dtype=str)
+    return d.groupby(["Fund", "FM", "Date"], sort=False, dropna=False).size().rename("n").reset_index()
+
+
 def months_status(house, data_path):
     """Cached until the holdings file or the update log changes: the landing page asks for every house on every
     rerun, and reading each house's whole csv each time grows with every house added."""
@@ -64,18 +76,18 @@ def months_status(house, data_path):
     return _months_status(house, data_path, mt(data_path), mt(LOG)).copy()
 
 
-@functools.lru_cache(maxsize=64)
+@functools.lru_cache(maxsize=128)
 def _months_status(house, data_path, _mtime, _log_mtime):
     """One row per month of holdings on file for a house: month, funds, rows, and when it was last added
     (from the update log; 'before the log' for months loaded earlier)."""
     try:
-        df = pd.read_csv(data_path, encoding="utf-8-sig", usecols=["Fund", "FM", "Date"], dtype=str)
+        df = fund_lines(data_path)
     except Exception:
         return pd.DataFrame(columns=["Month", "Funds", "Rows", "Last updated", "How"])
     df = df[(df["Date"] != "Date") & (df["Fund"].str.strip() != df["FM"].str.strip())]   # index rows: FM == Fund
     d = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df = df.assign(M=d.dt.strftime("%b %Y"), _d=d).dropna(subset=["_d"])
-    g = df.groupby("M").agg(Funds=("Fund", "nunique"), Rows=("Fund", "size"), _d=("_d", "max")).reset_index()
+    g = df.groupby("M").agg(Funds=("Fund", "nunique"), Rows=("n", "sum"), _d=("_d", "max")).reset_index()
     lg = load_log()
     lg = lg[(lg["house"] == house) & (lg["kind"] == "month")]
     last = {}
@@ -338,12 +350,17 @@ SECTOR_INDEX = {"Financials": ("BANK NIFTY", "^NSEBANK"), "Bank": ("BANK NIFTY",
                 "Construction Materials": ("NIFTY INFRA", "^CNXINFRA"), "Telecom": ("NIFTY INFRA", "^CNXINFRA")}
 
 
+def pitch_symbols(symbol, sector):
+    """The prices one pitch check reads. A page with many checks asks for all of them in one go first."""
+    idx = SECTOR_INDEX.get(sector)
+    return tuple(["^NSEI", "^INDIAVIX"] + ([symbol] if symbol else []) + ([idx[1]] if idx else []))
+
+
 def live_pitch(rating, symbol, sector, tp, company, items, hours=24):
     """pitch_check() fed from the live tape and the headlines (webdata), for one company."""
     import webdata as W
     idx = SECTOR_INDEX.get(sector)
-    syms = ["^NSEI", "^INDIAVIX"] + ([symbol] if symbol else []) + ([idx[1]] if idx else [])
-    qs = W.quotes(tuple(syms)) or {}
+    qs = W.quotes(pitch_symbols(symbol, sector)) or {}
     pct = lambda s: (qs.get(s) or {}).get("pct") if s else None
     sq = qs.get(symbol) if symbol else None
     macro = []
@@ -400,6 +417,91 @@ def amc_fetch(house, start=None, end=None):
             J["running"] = False
 
     threading.Thread(target=run, name=f"{house}-fetch", daemon=True).start()
+    return True
+
+
+def add_sheets(house, files):
+    """Import holdings files a person picked: [(name, bytes)]. All are checked first; if one is refused, or the import
+    fails, nothing is kept. Runs in the background as the house's own job."""
+    J = _JOBS[house]
+    if J["running"]:
+        return False
+    J.update(running=True, log=["checking the file"], done=None)
+    out = [os.path.join(HERE, f"{house}_{k}.csv") for k in ("data", "hybrid")]
+
+    def run():
+        from providers import amc as A
+        from providers import upload as U
+        undo, before = [], {p: open(p, "rb").read() if os.path.exists(p) else None for p in out}
+        try:
+            months = {}
+            for name, data in files:
+                got, back = U.add(house, name, data)
+                undo.append(back)
+                for m, s in got.items():
+                    months.setdefault(m, set()).update(s)
+            J["log"].append("importing")
+            for m in months:
+                p = os.path.join(HERE, "data", house, m, "normalized.json")
+                before[p] = open(p, "rb").read() if os.path.exists(p) else None
+                A.process_month(house, m, A.inbox(house)[m], log=lambda t: None)
+            note = []
+            A.build(house, log=note.append)
+            path = os.path.join(HERE, f"{house}_data.csv")
+            if not os.path.exists(path):
+                raise U.Refused("No equity scheme was found in it (debt and hybrid funds alone do not open a house).")
+            when = ", ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in sorted(months))
+            pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=when,
+                                                      detail="added by hand on the home page")])]).to_csv(LOG, index=False)   # not log_update: that can commit
+            J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added")
+            J["done"] = "ok"
+        except Exception as e:
+            for back in reversed(undo):
+                back()
+            for p, b in before.items():                    # exactly as it was
+                if b is not None:
+                    with open(p, "wb") as f:
+                        f.write(b)
+                elif os.path.exists(p):
+                    os.remove(p)
+            J["log"].append(str(e) if isinstance(e, U.Refused) else f"import failed: {e!r}")
+            J["done"] = "failed"
+        finally:
+            J["running"] = False
+
+    threading.Thread(target=run, name=f"{house}-upload", daemon=True).start()
+    return True
+
+
+def data_stamp(path):
+    """Fingerprint of a holdings file, the same whatever line endings git gave it."""
+    import hashlib
+    with open(path, "rb") as f:
+        return hashlib.md5(f.read().replace(b"\r", b"")).hexdigest()
+
+
+_RATED = {}                                    # {house: file mtime already checked}, so a page view costs one stat
+
+
+def rate_if_stale(house, path):
+    """Rework this house's mandates and ratings in the background if its holdings changed since they were written."""
+    import subprocess
+    import sys
+    import mandates as M
+    full = os.path.join(HERE, f"{house}_hybrid.csv")
+    path = full if os.path.exists(full) else path
+    try:
+        mt = os.path.getmtime(path)
+        if _RATED.get(house) == mt:
+            return False
+        _RATED[house] = mt
+        p = M.path(house, "ratings_stamp.txt")
+        if os.path.exists(p) and open(p).read().strip() == data_stamp(path):
+            return False
+    except OSError:
+        return False
+    threading.Thread(target=lambda: subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "scripts", "mandates.py"), house],
+                                                   cwd=HERE, capture_output=True, timeout=900), name=f"{house}-rate", daemon=True).start()
     return True
 
 

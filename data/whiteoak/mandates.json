@@ -1,0 +1,732 @@
+{
+ "Aggressive Hybrid Fund": {
+  "schemeId": "whiteoak:Aggressive Hybrid Fund",
+  "providerId": "whiteoak",
+  "fund": "Aggressive Hybrid Fund",
+  "sebiCategory": "Aggressive Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary objective of the Scheme is to provide capital appreciation by investing in equity &amp; equity related instruments and stability through debt investment. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14489.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Balanced Advantage Fund": {
+  "schemeId": "whiteoak:Balanced Advantage Fund",
+  "providerId": "whiteoak",
+  "fund": "Balanced Advantage Fund",
+  "sebiCategory": "Balanced Advantage Fund /Dynamic Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 50+50 - Moderate Index",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary objective of the Scheme is to provide long term capital appreciation and generate income from a dynamically managed portfolio of equity &amp; equity related instruments and debt &amp; money market securities. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13519.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Balanced Hybrid Fund": {
+  "schemeId": "whiteoak:Balanced Hybrid Fund",
+  "providerId": "whiteoak",
+  "fund": "Balanced Hybrid Fund",
+  "sebiCategory": "Balanced Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to provide long term capital appreciation and generate income by investing in a balanced portfolio of equity &amp; equity related instruments and debt &amp; money market securities. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13786.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Banking & Financial Services Fund": {
+  "schemeId": "whiteoak:Banking & Financial Services Fund",
+  "providerId": "whiteoak",
+  "fund": "Banking & Financial Services Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Banking & Financial Services"
+   ],
+   "sectors": [
+    "Financials",
+    "Ratings"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Financial Services TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Banking & Financial Services sectors",
+  "description": "The primary objective of the Scheme is to provide long-term capital appreciation by investing predominantly in equity and equity related instruments of banks &amp; companies engaged in Financial Services Sector. There is no assurance that the investment objective of the Scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13836.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty Financial Services"
+ },
+ "Consumption Opportunities Fund": {
+  "schemeId": "whiteoak:Consumption Opportunities Fund",
+  "providerId": "whiteoak",
+  "fund": "Consumption Opportunities Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Consumption"
+   ],
+   "sectors": [
+    "Agri",
+    "Alcohol",
+    "Automobile & Ancillaries",
+    "Aviation",
+    "Consumer Durables",
+    "Diamond & Jewellery",
+    "FMCG",
+    "Healthcare",
+    "Hospitality",
+    "Internet platforms",
+    "Media & Entertainment",
+    "Paper",
+    "Power",
+    "Realty",
+    "Retailing",
+    "Telecom",
+    "Textile"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty India Consumption Total Return Index (TRI)",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Consumption sectors",
+  "description": "To provide long-term capital appreciation by investing predominantly in equity and equity related instruments of companies engaged in consumption and consumption related activities or allied sectors and/or are expected to benefit from the domestic consumption led demand. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14407.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty India Consumption"
+ },
+ "Digital Bharat Fund": {
+  "schemeId": "whiteoak:Digital Bharat Fund",
+  "providerId": "whiteoak",
+  "fund": "Digital Bharat Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Technology"
+   ],
+   "sectors": [
+    "Business Services",
+    "Education & Training",
+    "IT",
+    "Internet platforms",
+    "Media & Entertainment",
+    "Telecom"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Teck TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Technology sectors",
+  "description": "The investment objective of the scheme is to provide long-term capital appreciation by investing predominantly in equity and equity related instruments of Technology and Technology related companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14010.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY IT"
+ },
+ "Dividend Yield Fund": {
+  "schemeId": "whiteoak:Dividend Yield Fund",
+  "providerId": "whiteoak",
+  "fund": "Dividend Yield Fund",
+  "sebiCategory": "Dividend Yield Fund",
+  "mandateType": "Dividend Yield",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Moderate Risk",
+  "styleTags": [
+   "Dividend Yield"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary objective of the scheme is to generate long-term capital appreciation and regular income by investing predominantly in a well-diversified portfolio of equity and equity related instruments of dividend yielding companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14536.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "whiteoak:ELSS Tax Saver Fund",
+  "providerId": "whiteoak",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "Equity Linked Savings Scheme (“ELSS”)",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate capital appreciation / income from a portfolio, comprising predominantly of equity &amp; equity related instruments. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13139.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "ESG Best-In-Class Strategy Fund": {
+  "schemeId": "whiteoak:ESG Best-In-Class Strategy Fund",
+  "providerId": "whiteoak",
+  "fund": "ESG Best-In-Class Strategy Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "ESG"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": false
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 100 ESG TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + ESG: not testable from sector tags",
+  "description": "The investment objective of the scheme is to achieve long-term capital appreciation by investing in the companies identified based on the Environment, Social and Governance (ESG) theme adopting Best in Class Strategy. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14026.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY100 ESG"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "whiteoak:Flexi Cap Fund",
+  "providerId": "whiteoak",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate long-term capital appreciation by investing predominately in equity &amp; equity related instruments across the spectrum of various market capitalization. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13076.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Large & Mid Cap Fund": {
+  "schemeId": "whiteoak:Large & Mid Cap Fund",
+  "providerId": "whiteoak",
+  "fund": "Large & Mid Cap Fund",
+  "sebiCategory": "Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 250 Large MidCap TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The primary objective of the scheme is to generate long term capital appreciation by investing in and managing a diversified portfolio of equity and equity related instruments of large and mid cap companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13812.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Large Cap Fund": {
+  "schemeId": "whiteoak:Large Cap Fund",
+  "providerId": "whiteoak",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 100 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "To provide long-term capital appreciation/income by investing predominantly in and managing a diversified portfolio of Large-Cap stocks. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13197.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 100"
+ },
+ "Mid Cap Fund": {
+  "schemeId": "whiteoak:Mid Cap Fund",
+  "providerId": "whiteoak",
+  "fund": "Mid Cap Fund",
+  "sebiCategory": "Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE MidCap 150 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "To seek to generate capital appreciation by actively investing in and managing a diversified portfolio primarily composed of mid-cap stocks. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13138.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Multi Asset Allocation Fund": {
+  "schemeId": "whiteoak:Multi Asset Allocation Fund",
+  "providerId": "whiteoak",
+  "fund": "Multi Asset Allocation Fund",
+  "sebiCategory": "Multi Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI (30%) + CRISIL Short Term Bond Index (50%) + Domestic prices of Gold (16%) + Domestic prices of Silver (1%) + iCOMDEX Composite Index (3%)",
+  "riskProfile": "High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide long term capital appreciation and generate income by investing in instruments across multiple asset classes viz. Equity, Debt, Gold/Silver related instruments and Exchange Traded Commodity Derivatives. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13647.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Multi Cap Fund": {
+  "schemeId": "whiteoak:Multi Cap Fund",
+  "providerId": "whiteoak",
+  "fund": "Multi Cap Fund",
+  "sebiCategory": "Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary objective of the Scheme is to provide long-term capital appreciation / income by investing across market capitalisations and managing a diversified portfolio of Large Cap, Mid Cap and Small Cap Stock. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13770.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Pharma and Healthcare Fund": {
+  "schemeId": "whiteoak:Pharma and Healthcare Fund",
+  "providerId": "whiteoak",
+  "fund": "Pharma and Healthcare Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Pharma & Healthcare"
+   ],
+   "sectors": [
+    "Healthcare"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Healthcare TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Pharma & Healthcare sectors",
+  "description": "To provide long-term capital appreciation by investing predominantly in equity and equity related instruments of Pharma and Healthcare companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13844.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY PHARMA"
+ },
+ "Quality Equity Fund": {
+  "schemeId": "whiteoak:Quality Equity Fund",
+  "providerId": "whiteoak",
+  "fund": "Quality Equity Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Sector-agnostic"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE Quality TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The objective of the Scheme is to provide long term capital appreciation by constructing a diversified investment portfolio based on the quality factor theme to provide investors with exposure to companies having strong fundamentals and sustainable competitive advantages, i.e., companies which exhibit long term stability as they may lead to more predictable returns, less volatility, strong management and sustainable growth. There is no assurance that the investment objective of the Scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14091.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Special Opportunities Fund": {
+  "schemeId": "whiteoak:Special Opportunities Fund",
+  "providerId": "whiteoak",
+  "fund": "Special Opportunities Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Sector-agnostic"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate long-term capital appreciation by investing in opportunities presented by special situations such as corporate restructuring (including mergers &amp; acquisitions etc.), government policy and/or regulatory changes, technology led disruption and innovation, new trends, new &amp; emerging sectors, companies/sectors going through temporary unique challenges and other similar instances. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13925.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ }
+}

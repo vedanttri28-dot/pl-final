@@ -1,0 +1,50 @@
+{
+ "Balanced Advt Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Ethical Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Multiasset Alloc Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Mid cap fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

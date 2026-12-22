@@ -1,0 +1,722 @@
+{
+ "Aggressive Hybrid Fund": {
+  "schemeId": "boi:Aggressive Hybrid Fund",
+  "providerId": "boi",
+  "fund": "Aggressive Hybrid Fund",
+  "sebiCategory": "Aggressive Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY MidSmallcap 400 TRI: 70%; CRISIL Short Term Bond Fund Index: 30%",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The scheme&apos;s objective is to provide capital appreciation to investors from a portfolio constituting of mid and small cap equity and equity related securities as well as fixed income securities. However, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_10457.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Balanced Advantage Fund": {
+  "schemeId": "boi:Balanced Advantage Fund",
+  "providerId": "boi",
+  "fund": "Balanced Advantage Fund",
+  "sebiCategory": "Dynamic Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 50 Hybrid Composite Debt 50: 50 Index TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "Bank of India Balanced Advantage Fund aims at providing long term capital appreciation / income from a dynamic mix of equity and debt investments. There is no assurance that the investment objectives of the Scheme will be realized and the Scheme does not assure or guarantee any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_8064.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 50"
+ },
+ "Banking & Financial Services Fund": {
+  "schemeId": "boi:Banking & Financial Services Fund",
+  "providerId": "boi",
+  "fund": "Banking & Financial Services Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Banking & Financial Services"
+   ],
+   "sectors": [
+    "Financials",
+    "Ratings"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Financial Services TRI.",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Banking & Financial Services sectors",
+  "description": "The investment objective of the scheme is to generate long-term capital appreciation by investing predominantly in equity and equity related instruments of banking and financial services companies. However, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14388.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty Financial Services"
+ },
+ "Business Cycle Fund": {
+  "schemeId": "boi:Business Cycle Fund",
+  "providerId": "boi",
+  "fund": "Business Cycle Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Sector-agnostic"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The Investment objective of the Scheme is to generate long-term capital appreciation by investing predominantly in equity and equity related securities through dynamic allocation between various sectors and stocks at different stages of business cycles in the economy. However, there is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13972.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Consumption Fund": {
+  "schemeId": "boi:Consumption Fund",
+  "providerId": "boi",
+  "fund": "Consumption Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Consumption"
+   ],
+   "sectors": [
+    "Agri",
+    "Alcohol",
+    "Automobile & Ancillaries",
+    "Aviation",
+    "Consumer Durables",
+    "Diamond & Jewellery",
+    "FMCG",
+    "Healthcare",
+    "Hospitality",
+    "Internet platforms",
+    "Media & Entertainment",
+    "Paper",
+    "Power",
+    "Realty",
+    "Retailing",
+    "Telecom",
+    "Textile"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty India Consumption TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Consumption sectors",
+  "description": "The Investment objective of the Scheme is to provide long-term capital appreciation from an actively managed portfolio of equity and equity related securities of companies engaged in consumption and consumption related sector or allied sectors. However, there is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14078.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "Nifty India Consumption"
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "boi:ELSS Tax Saver Fund",
+  "providerId": "boi",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "ELSS Tax Saver Fund",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The Scheme seeks to generate long-term capital growth from a diversified portfolio of predominantly equity and equity-related securities across all market capitalisations. The Scheme is not providing any assured or guaranteed returns. However, there is no assurance that the investment objectives of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4295.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "boi:Flexi Cap Fund",
+  "providerId": "boi",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation by investing predominantly in equity and equity-related securities across various market capitalisation. However, there can be no assurance that the investment objectives of the Scheme will be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12125.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Large & Mid Cap Fund": {
+  "schemeId": "boi:Large & Mid Cap Fund",
+  "providerId": "boi",
+  "fund": "Large & Mid Cap Fund",
+  "sebiCategory": "Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 250 LargeMidCap (TRI)",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The Scheme seeks to generate income and long-term capital appreciation by investing through a diversified portfolio of predominantly large cap and mid cap equity and equity related securities including equity derivatives. The Scheme is in the nature of large and mid cap fund. The Scheme is not providing any assured or guaranteed returns. However, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4085.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Large Cap Fund": {
+  "schemeId": "boi:Large Cap Fund",
+  "providerId": "boi",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 100 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The investment objective of the scheme is to provide investors long term capital appreciation by investing predominantly in equity and equity-related instruments of large cap companies. However, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12251.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 100"
+ },
+ "MID CAP TAX FUND Series 2": {
+  "schemeId": "boi:MID CAP TAX FUND Series 2",
+  "providerId": "boi",
+  "fund": "MID CAP TAX FUND Series 2",
+  "sebiCategory": "ELSS",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The scheme seeks to generate capital appreciation over a period of ten years by investing predominantly in equity and equity-related securities of midcap companies along with income tax benefit. However, there is no assurance that the investment objective of the Scheme will be realized and the Scheme does not assure or guarantee any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_11367.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Manufacturing and Infrastructure Fund": {
+  "schemeId": "boi:Manufacturing and Infrastructure Fund",
+  "providerId": "boi",
+  "fund": "Manufacturing and Infrastructure Fund",
+  "sebiCategory": "Sectoral Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Manufacturing",
+    "Infrastructure"
+   ],
+   "sectors": [
+    "Abrasives",
+    "Agri",
+    "Alcohol",
+    "Automobile & Ancillaries",
+    "Aviation",
+    "Capital Goods",
+    "Chemicals",
+    "Construction Materials",
+    "Consumer Durables",
+    "Crude Oil",
+    "Electricals",
+    "FMCG",
+    "Ferro Manganese",
+    "Gas Transmission",
+    "Healthcare",
+    "Inds. Gases & Fuels",
+    "Infrastructure",
+    "Iron & Steel",
+    "Logistics",
+    "Mining",
+    "Non - Ferrous Metals",
+    "Paper",
+    "Plastic Products",
+    "Power",
+    "Realty",
+    "Ship Building",
+    "Telecom",
+    "Textile"
+   ],
+   "excluded": [],
+   "min": 80,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE India Manufacturing Total Return Index (TRI) - 50% & BSE India Infrastructure Total Return Index (TRI) - 50%",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Manufacturing, Infrastructure sectors",
+  "description": "The Scheme seeks to generate long term capital appreciation through a portfolio of predominantly equity and equity related securities of companies engaged in manufacturing and infrastructure related sectors. Further, there can be no assurance that the investment objectives of the scheme will be realized. The Scheme is not providing any assured or guaranteed returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_4457.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Mid Cap Fund": {
+  "schemeId": "boi:Mid Cap Fund",
+  "providerId": "boi",
+  "fund": "Mid Cap Fund",
+  "sebiCategory": "Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Midcap 150 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The investment objective of the scheme is to generate long-term capital appreciation by investing predominantly in equity and equity related instruments of mid cap companies. However, there is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14260.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Mid Cap Tax Fund Series 1": {
+  "schemeId": "boi:Mid Cap Tax Fund Series 1",
+  "providerId": "boi",
+  "fund": "Mid Cap Tax Fund Series 1",
+  "sebiCategory": "ELSS",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The investment objective of the scheme is to generate capital appreciation over a period of ten years by investing predominantly in equity and equity-related securities of midcap companies along with income tax benefit. However, there is no assurance that the investment objective of the Scheme will be realized and the Scheme does not assure or guarantee any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_10954.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Multi Asset Allocation Fund": {
+  "schemeId": "boi:Multi Asset Allocation Fund",
+  "providerId": "boi",
+  "fund": "Multi Asset Allocation Fund",
+  "sebiCategory": "Multi Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "40% of Nifty 500 TRI + 40% of Nifty Composite Debt Index + 15% of Domestic Prices of Gold + 5% of Domestic prices of Silver",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to seek long term capital growth by predominantly investing in equity and equity related securities, debt &amp; money market instruments and Gold ETF/ Silver ETF. However, there can be no assurance that the investment objectives of the Scheme will be realized. The Scheme does not guarantee/ indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13860.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 500"
+ },
+ "Multi Cap FUND": {
+  "schemeId": "boi:Multi Cap FUND",
+  "providerId": "boi",
+  "fund": "Multi Cap FUND",
+  "sebiCategory": "Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 Multicap 50:25:25",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation by investing in equity and equity-related securities across various market capitalisation. However, there can be no assurance that the investment objectives of the Scheme will be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13563.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Small Cap Fund": {
+  "schemeId": "boi:Small Cap Fund",
+  "providerId": "boi",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Smallcap 250 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation by investing predominantly in equity and equity-related securities of small cap companies. However, there can be no assurance that the investment objectives of the Scheme will be realized.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_11653.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ },
+ "Value Fund": {
+  "schemeId": "boi:Value Fund",
+  "providerId": "boi",
+  "fund": "Value Fund",
+  "sebiCategory": "Value Fund",
+  "mandateType": "Value",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Value"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long-term capital appreciation by predominantly investing in equity and equity related instruments by following a value investment strategy. However, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14562.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ }
+}

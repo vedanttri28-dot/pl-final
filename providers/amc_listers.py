@@ -2,8 +2,11 @@
 [(title, absolute url)]: the title names the scheme and the as-on date, so providers.amc.discover can pick the month
 and drop debt, ETF and fund-of-fund files before anything is downloaded. Only public endpoints the page itself calls,
 with robots.txt checked by discover."""
+import datetime
 import json
+import re
 import urllib.request
+from urllib.parse import quote
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
@@ -106,7 +109,6 @@ def baroda():
 def icicipension(start="2025-01"):
     """ICICI Pension Funds (NPS): portfolio_details calls api.icicipension.in/get_check/portfolio/<mon>/<year>, which
     names one workbook a month holding every scheme (E, C, G, Tax Saver, ...). The file URL is a 15-minute S3 link."""
-    import datetime
     from providers.amc import http_get
     out, (y, m) = [], map(int, start.split("-"))
     today = datetime.date.today()
@@ -123,4 +125,186 @@ def icicipension(start="2025-01"):
     return out
 
 
-LISTERS = {"icicipension": icicipension, "baroda": baroda, "mirae": mirae, "absl": absl, "motilal": motilal, "uti": uti, "pgim": pgim}
+def _get(url, timeout=90):
+    from providers.amc import http_get
+    return http_get(url, timeout).decode("utf-8", "ignore").replace("\\u002F", "/").replace('\\"', '"')
+
+
+def _months(start="2025-01"):
+    """(year, month) from start to last month."""
+    import pandas as pd
+    return [(p.year, p.month) for p in pd.period_range(start, pd.Timestamp.today().to_period("M") - 1, freq="M")]
+
+
+def quantum():
+    """Quantum: one workbook a month for all funds, named by a random id; the month is in the link's own text."""
+    h = _get("https://www.quantumamc.com/portfolio/combined/-1/1/0/0")
+    return [(f"Monthly portfolio {t.strip()}", u) for u, t in
+            re.findall(r'<a href="([^"]+\.xlsx?)"[^>]*>.*?</span>\s*(\w+ 20\d\d - All Funds)', h, re.S)]
+
+
+def three60():
+    """360 ONE: the 'Monthly Portfolio' block of the downloads page's own data (the rest is fortnightly and NAV files)."""
+    h = _get("https://www.360.one/asset/mutual-funds/downloads/")
+    return [("Monthly portfolio", u) for u in dict.fromkeys(re.findall(r"https://[^\"\s]+/IN_MF_MONTHLY_PORTFOLIO_[^\"\s]+\.xlsx?", h))]
+
+
+def wealthco():
+    """The Wealth Company: each file's name ('Monthly - The Wealth Company Mid Cap Fund - Nov 30, 2026') is in the page data."""
+    h, base = _get("https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"), "https://www.wealthcompanyamc.in"
+    return [(t, base + u) for t, u in re.findall(r'"name":"(Monthly[^"]+)".{0,900}?"url":"(/uploads/[^"]+\.xlsx?)"', h, re.S)]
+
+
+def njmf():
+    """NJ: links go through viewfile.php?file=<name>; the name holds the scheme code and month."""
+    base = "https://downloads.njmutualfund.com/"
+    h = _get(base + "njmf_download.php?nme=127")
+    return [(re.sub(r"-\d{14}", "", f), f"{base}viewfile.php?file={f}")   # the upload stamp is not the month
+            for f in dict.fromkeys(re.findall(r"viewfile\.php\?file=([^\"'&]+\.xlsx?)", h)) if "ortfolio" in f]
+
+
+def licmf():
+    """LIC MF: the page's own category > scheme > month form, asked for every equity and hybrid scheme."""
+    from urllib.parse import urlencode
+    from providers.amc import UA as ua
+    base = "https://www.licmf.com"
+
+    def post(path, **d):
+        req = urllib.request.Request(base + path, data=urlencode(d).encode(), headers={"User-Agent": ua})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode("utf-8", "ignore")
+    schemes = [x for c in ("Equity", "Hybrid") for x in
+               re.findall(r"<option value='([^']+)'>([^<]+)", post("/downloads/portfolio-filter-options", fund_category=c, filter="category"))]
+
+    def one(a):
+        (code, name), (y, m) = a
+        h = post("/downloads/portfolio-files", scheme_code=code, fund_name=name, type="monthly_portfolio", month=m, year=y)
+        return [(f"{name} Monthly portfolio {y}-{m:02d} {t}", base + quote(u)) for u, t in
+                re.findall(r'<a href="([^"]+\.xlsx?)".*?caption">([^<]*)', h, re.S)]
+    return _each(one, [(s, ym) for s in schemes for ym in _months()])
+
+
+def _each(fn, args, workers=4):
+    """fn over args, a few at a time; one that fails is a month missing, not a house lost."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def safe(a):
+        try:
+            return fn(a)
+        except Exception:
+            return []
+    with ThreadPoolExecutor(workers) as ex:
+        return [x for got in ex.map(safe, args) for x in got]
+
+
+def canara():
+    """Canara Robeco: the page's year / month filter is a plain GET, ten files to a page."""
+    from html import unescape
+    base = "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/"
+
+    def one(ym):
+        out, page, last = {}, 1, 1
+        while page <= last:
+            h = unescape(_get(f"{base}?filteryear={ym[0]}&filtermonth={ym[1]:02d}&pagination={page}"))
+            last = max([last] + [int(n) for n in re.findall(r"pagination=(\d+)", h) if int(n) < 20])
+            for u in re.findall(r'href="([^"]+\.xlsx?)"', h):
+                name = u.rsplit("/", 1)[-1]
+                out[quote(u, safe=":/%")] = f"{re.sub('[-–]+', ' ', name)} Monthly portfolio {ym[0]}-{ym[1]:02d}"
+            page += 1
+        return [(f"{t} as on {datetime.date(*ym, 1):%B %Y}", u) for u, t in out.items()]
+    return _each(one, _months())
+
+
+def taurus():
+    """Taurus: the page's year / month filter (a plain GET); the ids behind the two lists are read off the page."""
+    base = "https://taurusmutualfund.com"
+    opts = {t: v for v, t in re.findall(r'<option\s+value="(\d+)"[^>]*>([^<]+)</option>', _get(base + "/monthly-portfolio"))}
+
+    def one(ym):
+        mon = datetime.date(*ym, 1).strftime("%B")
+        h = _get(f"{base}/monthly-portfolio?field_monthly_portfolio_target_id={opts[str(ym[0])]}&field_month_target_id={opts[mon]}")
+        return [(f"{u.rsplit('/', 1)[-1].replace('_', ' ')} {mon} {ym[0]}", base + quote(u.strip()))
+                for u in dict.fromkeys(re.findall(r'href="([^"]*Monthly_Portfolio[^"]*\.xlsx?)"', h))]
+    return _each(one, _months())
+
+
+def quantmf():
+    """quant: the disclosures page asks for one year at a time; each month is one workbook of every scheme."""
+    base, out = "https://quantmutual.com", []
+    for y in sorted({y for y, _ in _months()}):
+        d = _post_json(base + "/statutorydisclosures.aspx/displaydisclouser", {"id": str(y), "cat": "Monthly Portfolio"},
+                       base + "/statutory-disclosures")["d"]
+        out += [(f"{t} {u.rsplit('/', 1)[-1]}", base + quote(u)) for u, t in
+                re.findall(r"href='([^']+\.xlsx?)'[^>]*>([^<]*)", d)]
+    return out
+
+
+def franklin():
+    """Franklin Templeton: the reports page's public document list; the month-end 'ISIN as on ...' file holds every scheme."""
+    base, out = "https://www.franklintempletonindia.com", []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("id") == "MONTHLY-PORTFOLIO-DSCLR" and re.search(r"\.xlsx?$", o.get("literatureHref") or "") \
+                    and str(o.get("dctermsTitle")).startswith("ISIN as on"):
+                out.append((f"Monthly portfolio {o['dctermsTitle']}", base + "/download" + quote(o["literatureHref"])))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(_get_json(base + "/api/literature/v1/responseLitJson?type=report", base + "/investor/reports"))
+    return list(dict.fromkeys(out))
+
+
+def whiteoak():
+    """WhiteOak: the page reads its file list from cms.whiteoakamc.com, 100 rows at a time; only the monthly ones."""
+    out, page, last = [], 1, 1
+    while page <= last:
+        j = _get_json("https://cms.whiteoakamc.com/api/scheme-portfolios?pagination%5BpageSize%5D=100"
+                      f"&pagination%5Bpage%5D={page}&sort%5B0%5D=published_date:desc&populate=*", "https://mf.whiteoakamc.com/")
+        last, page = j["meta"]["pagination"]["pageCount"], page + 1
+        for a in (d["attributes"] for d in j["data"]):
+            f = (a.get("doc_file") or {}).get("data")
+            if a.get("period") == "Monthly" and f:
+                out.append((re.sub(r"([a-z])(20\d\d)", r"\1 \2", a["doc_name"]), f["attributes"]["url"]))
+    return out
+
+
+def sundaram():
+    """Sundaram: the portfolio page's own 'View' call returns every year's monthly files as links with their titles."""
+    from providers.amc import UA as ua
+    base = "https://www.sundarammutual.com"
+    req = urllib.request.Request(base + "/ajax/Modules_Disclosure_Monthly_Fortnightly_Adhoc_Portfolios,"
+                                 "App_Web_zobwfbif.ashx?_method=GetCategory&_session=no", data=b"Catid=Monthly",
+                                 headers={"User-Agent": ua, "Content-Type": "text/plain;charset=UTF-8",
+                                          "Referer": base + "/Monthly-Fortnightly-Adhoc-Portfolios"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        h = r.read().decode("utf-8", "ignore").replace("\\'", "'").replace('\\"', '"')
+    # the equity file's title ends '& Fund of Funds': dropped, or the title rule would read it as a fund of funds
+    return [(re.sub(r"<[^>]+>|\s+|& Fund of Funds?", " ", t).strip(), base + quote(u)) for u, t in
+            re.findall(r"""href=["']?([^"'\s>]+\.(?:xlsx?|zip))["']?[^>]*>(.*?)</a>""", h, re.S) if "Fixed Income" not in t]
+
+
+def navi():
+    """Navi: the portfolio page's financial-year / month form."""
+    from urllib.parse import urlencode
+    from providers.amc import UA as ua
+
+    def one(ym):
+        fy = ym[0] if ym[1] > 3 else ym[0] - 1
+        mon = datetime.date(*ym, 1).strftime("%B")
+        body = dict(financial_year=f"{fy}-{fy + 1}", value=mon, category=884, type="Monthly", order="DESC")
+        req = urllib.request.Request("https://navi.com/wp-json/nv/v1/documents", data=urlencode(body).encode(),
+                                     headers={"User-Agent": ua, "Referer": "https://navi.com/mutual-fund/downloads/portfolio/"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            h = r.read().decode("utf-8", "ignore").replace("\\/", "/")
+        return [(f"{u.rsplit('/', 1)[-1].replace('_', ' ')[:-20]} Monthly portfolio {mon} {ym[0]}", u) for u in
+                dict.fromkeys(re.findall(r"https://[^\"'\s<>\\]+\.xlsx?", h))
+                if not re.search(r"index|nifty|bse|nasdaq|passive|momentum|qlty", u.rsplit("/", 1)[-1], re.I)]
+    return _each(one, _months())
+
+
+LISTERS = {"icicipension": icicipension, "baroda": baroda, "mirae": mirae, "absl": absl, "motilal": motilal, "uti": uti, "pgim": pgim,
+           "quantum": quantum, "360one": three60, "wealthco": wealthco, "njmf": njmf, "licmf": licmf,
+           "canara": canara, "taurus": taurus, "quantmf": quantmf, "franklin": franklin, "whiteoak": whiteoak, "sundaram": sundaram, "navi": navi}

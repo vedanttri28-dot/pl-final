@@ -26,7 +26,7 @@ WHAT = {"icici": "Equity ULIP funds", "sbi": "Equity ULIP funds", "invesco": "Eq
 from providers.amc_registry import AMCS as _AMCS  # noqa: E402  AMCs onboarded through the standard adapter
 for _id, _c in _AMCS.items():
     ACCENT.setdefault(_id, (_c["accent"][0], _c["accent"][1], _c["accent"][1]))
-    TAG.setdefault(_id, f"{_c['house']} · AMC")
+    TAG.setdefault(_id, f"{_c['house']} · {_c.get('kind', 'AMC')}")
     WHAT.setdefault(_id, "Equity schemes")
 
 
@@ -36,7 +36,7 @@ def _house_css():
     for k, (c1, c2, _) in ACCENT.items():
         out.append(f'.stApp div.st-key-lp_go_{k} .stButton button[data-testid="stBaseButton-primary"] '
                    f'{{ background:linear-gradient(90deg,{c1},{c2}) !important; border-color:{c1} !important; }}'
-                   f'.stApp div.st-key-dk_{k}_fetch button, .stApp div.st-key-dk_{k}_add button {{ height:42px; '
+                   f'.stApp div.st-key-dk_{k}_fetch button, .stApp div.st-key-dk_{k}_add button, .stApp div.st-key-up_{k} button[data-testid="stPopoverButton"] {{ height:42px; '
                    f'border-radius:10px !important; font-weight:700 !important; color:#fff !important; '
                    f'background:{c1} !important; border-color:{c1} !important; }}')
     return "<style>" + "".join(out) + "</style>"
@@ -53,7 +53,7 @@ def house_stats(key, mtime):
     info = PC.PROVIDERS[key]
     out = dict(funds=None, managers=None, months=None, first=None, last=None, aum_cr=None, aum_month=None)
     try:
-        df = pd.read_csv(info["data"], encoding="utf-8-sig", usecols=["Fund", "FM", "Date"], dtype=str)
+        df = DK.fund_lines(info["data"])
         df = df[df["Date"] != "Date"]
         df["Fund"], df["FM"] = df["Fund"].str.strip(), df["FM"].str.strip()
         df = df[(df["Fund"] != df["FM"]) & df["Fund"].notna()]   # index rows carry FM == Fund
@@ -146,7 +146,7 @@ CSS = """<style>
 .hc .t, .hc .w { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .hc .t { min-height:2.9em; line-height:1.45; }
 .hc .w { min-height:2.8em; line-height:1.4; margin-top:auto !important; }
-.hc .hn { font-family:'Fraunces',Georgia,serif; font-size:40px; margin:4px 0 4px; color:#fff !important; line-height:1.05; font-weight:600; }
+.hc .hn { font-family:'Fraunces',Georgia,serif; font-size:40px; margin:4px 0 0; padding-bottom:4px; color:#fff !important; line-height:1.15; font-weight:600; }
 .hc .t { font-size:13.5px; opacity:.85; }
 .hc .g { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:22px; position:relative; z-index:1; }
 .hc .g > div { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:10px 12px; }
@@ -188,22 +188,25 @@ div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
 </style>"""
 
 
-def _house_card(key):
+def _card(key, name, line, cells, foot):
+    """The one house card, with or without data behind it."""
     c1, c2, c3 = ACCENT[key]
+    html(f'<div class="hc" style="--c1:{c1};--c2:{c2};--c3:{c3}"><div class="k">{_esc(TAG[key])}</div><div class="hn">{_esc(name)}</div>'
+         f'<div class="t">{_esc(line)}</div><div class="g">'
+         + "".join(f"<div><b>{b}</b><span>{_esc(t)}</span></div>" for b, t in cells) + f'</div><div class="w">{foot}</div></div>')
+
+
+def _house_card(key):
     s = house_stats(key, _mtime(key))
     v = lambda x, f="{:,}": "—" if x is None else f.format(x)
     span = (f"{s['first']:%b %Y} → {s['last']:%b %Y}" if s["first"] is not None and pd.notna(s["first"]) else "no data on file")
     aum = "—" if s["aum_cr"] is None else (f"₹{s['aum_cr'] / 1e5:,.2f} L cr" if s["aum_cr"] >= 1e5 else f"₹{s['aum_cr']:,.0f} cr")
     aum_note = f"equity fund AUM, {s['aum_month']:%b %Y}" if s["aum_month"] is not None and pd.notna(s["aum_month"]) else "equity fund AUM"
-    html(f'<div class="hc" style="--c1:{c1};--c2:{c2};--c3:{c3}">'
-         f'<div class="k">{TAG[key]}</div><div class="hn">{PC.PROVIDERS[key]["name"]}</div>'
-         f'<div class="t">{WHAT[key]} · holdings month by month · {span}</div>'
-         f'<div class="g"><div><b>{v(s["funds"])}</b><span>equity {PC.PROVIDERS[key]["unit"]}s</span></div>'
-         f'<div><b>{v(s["managers"])}</b><span>{"fund managers" if s["managers"] else "fund managers · not read yet"}</span></div>'
-         f'<div><b>{v(s["months"])}</b><span>months on file</span></div>'
-         f'<div><b>{aum}</b><span>{aum_note}</span></div></div>'
-         f'<div class="w">Command · Call Sheet · Explorer · X-Ray · Deep-Dive · Valuation · Compare · Data</div>'
-         '</div>')
+    _card(key, PC.PROVIDERS[key]["name"], f"{WHAT[key]} · holdings month by month · {span}",
+          [(v(s["funds"]), f"equity {PC.PROVIDERS[key]['unit']}s"),
+           (v(s["managers"]), "fund managers" if s["managers"] else "fund managers · not read yet"),
+           (v(s["months"]), "months on file"), (aum, aum_note)],
+          "Command · Call Sheet · Explorer · X-Ray · Deep-Dive · Valuation · Compare · Data")
     st.button(f"Open {PC.PROVIDERS[key]['name']}  →", key=f"lp_go_{key}", type="primary", width="stretch",
               on_click=_open, args=(key,))
 
@@ -222,7 +225,7 @@ def _chg(q):
     return f'<span class="{cls}">{"▲" if q["chg"] >= 0 else "▼"} {q["pct"]:+.2f}%</span>'
 
 
-@st.fragment(run_every="60s")
+@st.fragment(run_every="60s", parallel=True)
 def market_board():
     import time
     qs, t0 = {}, time.time()
@@ -265,7 +268,7 @@ def market_board():
         f'<div class="c" style="font-size:12.5px">{_chg(qs.get(sym))}</div></div>' for lab, sym in W.TAPE["Overnight"]) + "</div>")
 
 
-@st.fragment(run_every="30s")   # the feeds themselves refresh every 4 min; this only picks up the first fetch fast
+@st.fragment(run_every="30s", parallel=True)   # the feeds themselves refresh every 4 min; this only picks up the first fetch fast
 def macro_news():
     try:
         feeds = tuple(W.load_feeds())
@@ -627,26 +630,86 @@ def desk():
     updates_panel()
 
 
-def waiting_houses():
-    """Houses whose site will not hand its files to a script: where to download them and which folder takes them."""
-    from providers import amc as A
+KIND_GROUP = {"AMC": "Mutual funds", "Life insurer": "Insurers", "General insurer": "Insurers", "Pension fund (NPS)": "Pension funds",
+              "PMS": "PMS and AIF", "AIF": "PMS and AIF"}
+
+
+@functools.lru_cache(maxsize=128)
+def _roster(key, _mtime):
+    """(equity schemes, managers) AMFI lists for a house whose holdings are not in."""
+    try:
+        r = pd.read_csv(os.path.join(DK.HERE, "data", key, "amfi_roster.csv"), encoding="utf-8-sig", dtype=str).fillna("")
+    except (OSError, ValueError):
+        return None, None
+    return len(r) or None, len({p.strip() for t in r["Managers"] for p in t.split("&") if p.strip()}) or None
+
+
+def add_sheet(key, label="＋ Add Excel sheet"):
+    """Pick files, import them, see why not. The house opens like any other as soon as one month is in."""
+    from providers import upload as U
     from providers.amc_registry import AMCS
-    wait = [(k, c) for k, c in AMCS.items() if c.get("inbox_only") and k not in PC.PROVIDERS]
+    c, job = AMCS[key], DK.job(key)
+    with st.container(key=f"up_{key}"), st.popover(label, width="stretch"):
+        ups = st.file_uploader(f"{c['name']} holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
+                               help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
+        if st.button("Import", key=f"up_go_{key}", type="primary", width="stretch", disabled=not ups or job["running"]):
+            DK.add_sheets(key, [(f.name, f.getvalue()) for f in ups])
+            st.rerun()
+        st.download_button("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
+        st.caption("One row per holding: fund, month, company, weight. Files stay on this computer."
+                   + (f" [Open its page]({c['page']})" if c.get("page") else ""))
+    if job["running"] or job["done"]:
+        upload_status(key)
+
+
+@st.fragment(run_every="2s")
+def upload_status(key):
+    job = DK.job(key)
+    last = job["log"][-1] if job["log"] else ""
+    if job["running"]:
+        html(f'<div class="dk-st warn">Importing: {_esc(last)}…</div>')
+    elif job["done"] == "failed":
+        html(f'<div class="dk-st warn">Not added. {_esc(last)}</div>')
+    elif job["done"]:
+        html(f'<div class="dk-st ok">{_esc(last)}</div>')
+        if ss.get(f"up_seen_{key}") != last:                # draw the house among the others, once
+            ss[f"up_seen_{key}"] = last
+            PC.register_amcs()
+            st.cache_data.clear()
+            st.rerun()
+
+
+@st.fragment
+def waiting_houses():
+    """Houses with no holdings yet: the same card, and a way to add the sheet yourself."""
+    from providers.amc_registry import AMCS
+    wait = [k for k in AMCS if k not in PC.PROVIDERS]
     if not wait:
         return
-    _waiting_table(wait)
-
-
-def _waiting_table(wait):
-    from providers import amc as A
-    with st.expander(f"Waiting for files: {len(wait)} houses with no holdings on the dashboard yet"):
-        st.caption("Open the page, download the monthly portfolio workbook(s) (.xlsx or .zip), put them in the folder shown, "
-                   "then run the build for that house. Any file name works; the month is read from inside the workbook.")
-        st.dataframe(pd.DataFrame([dict(House=c["name"], Why=c.get("why", "its site blocks automatic download"), Download_from=c.get("page") or None,
-                                        Put_files_in=os.path.join("inbox", k), Files_there=sum(len(v) for v in A.inbox(k).values()))
-                                   for k, c in wait]),
-                     hide_index=True, use_container_width=True,
-                     column_config={"Download_from": st.column_config.LinkColumn("Download from")})
+    html('<div class="lp-sec"><h3>No data yet</h3><span class="m">houses whose holdings a script cannot read, and why · '
+         'add an Excel sheet and the house opens with every page</span></div>')
+    groups = {}
+    for k in wait:
+        groups.setdefault(KIND_GROUP[AMCS[k].get("kind", "AMC")], []).append(k)
+    names = [g for g in dict.fromkeys(KIND_GROUP.values()) if g in groups]
+    pick = st.segmented_control("Kind of house", names, default=names[0], key="lp_wait_kind", label_visibility="collapsed",
+                                format_func=lambda g: f"{g} ({len(groups[g])})") or names[0]
+    for row in _rows(groups[pick]):
+        for col, k in zip(st.columns(PER_ROW, gap="medium"), row):
+            c = AMCS[k]
+            p = os.path.join(DK.HERE, "data", k, "amfi_roster.csv")
+            funds, mgrs = _roster(k, os.path.getmtime(p) if os.path.exists(p) else 0)
+            with col:
+                _card(k, c["name"], f"No holdings on file: {c.get('why', 'its site blocks automatic download')}",
+                      [(funds or "—", "equity and hybrid schemes"), (mgrs or "—", "fund managers"), (0, "months on file"), ("—", "equity fund AUM")],
+                      "Opens with every page once a month of holdings is added")
+                add_sheet(k)
+    mine = [k for k, c in AMCS.items() if c.get("inbox_only") and k in PC.PROVIDERS]
+    with st.expander("Add a month to a house already on the dashboard"):
+        k = st.selectbox("Fund house", sorted(mine, key=lambda k: AMCS[k]["name"].lower()), index=None, key="lp_more", format_func=lambda k: AMCS[k]["name"],
+                         placeholder="Houses whose months are added by hand")
+        if k:
+            add_sheet(k)
 
 
 def render():

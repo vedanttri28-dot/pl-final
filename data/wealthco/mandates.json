@@ -1,0 +1,322 @@
+{
+ "Balanced Advt Fund": {
+  "schemeId": "wealthco:Balanced Advt Fund",
+  "providerId": "wealthco",
+  "fund": "Balanced Advt Fund",
+  "sebiCategory": null,
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Riskometer",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Ethical Fund": {
+  "schemeId": "wealthco:Ethical Fund",
+  "providerId": "wealthco",
+  "fund": "Ethical Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Ethical / screened"
+   ],
+   "sectors": null,
+   "excluded": [
+    "Alcohol",
+    "Financials",
+    "Media & Entertainment"
+   ],
+   "min": null,
+   "testable": false
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Shariah TRI Index.",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap + Ethical / screened: not testable from sector tags",
+  "description": "The investment objective of the Scheme is to provide investors with opportunities for long term growth in capital through an active management principle in a diversified basket of Ethical compliant equity and equity related instruments. There is no assurance or guarantee that the investment objective of the Scheme will be achieved. The scheme does not assure or guarantee any return.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14315.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "wealthco:Flexi Cap Fund",
+  "providerId": "wealthco",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Index (Total Returns Index)",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide long-term growth in capital and income to investors, through active management of investments in a diversified portfolio of equity and equity-related securities across the entire market capitalization spectrum . There is no assurance or guarantee that the investment objective of the Scheme will be achieved",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14309.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Large & Mid Cap Fund": {
+  "schemeId": "wealthco:Large & Mid Cap Fund",
+  "providerId": "wealthco",
+  "fund": "Large & Mid Cap Fund",
+  "sebiCategory": "Equity – Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Large Midcap 250 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "To provide long-term capital appreciation / income by investing predominantly in equity and equity related securities of large cap and mid cap companies .",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14485.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY LargeMidcap 250"
+ },
+ "Mid cap fund": {
+  "schemeId": "wealthco:Mid cap fund",
+  "providerId": "wealthco",
+  "fund": "Mid cap fund",
+  "sebiCategory": "Equity – Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY Midcap 150 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "To provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies. There is no assurance that the investemnt objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14511.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Multi Cap Fund": {
+  "schemeId": "wealthco:Multi Cap Fund",
+  "providerId": "wealthco",
+  "fund": "Multi Cap Fund",
+  "sebiCategory": "Equity – Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Multi Cap 50:25:25 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long-term capital appreciation by predominantly investing in equity and equity related securities of large cap, mid cap and small cap companies. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14560.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Multiasset Alloc Fund": {
+  "schemeId": "wealthco:Multiasset Alloc Fund",
+  "providerId": "wealthco",
+  "fund": "Multiasset Alloc Fund",
+  "sebiCategory": null,
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Riskometer",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "no mandate wording found: treated as any-cap",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Small Cap Fund": {
+  "schemeId": "wealthco:Small Cap Fund",
+  "providerId": "wealthco",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Equity – Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY SmallCap 250 index (TRI)",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "To provide long-term capital appreciation / income by investing predominantly in equity and equity related securities of Small Cap companies.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14445.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ }
+}

@@ -1,0 +1,57 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+May 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,37892.5,,84.94,15.06,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,2709.7,,99.45,0.55,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,22507.7,,94.89,5.11,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,38378.9,,86.94,13.06,,,,,,,full portfolio,derived: value / % to NAV,84.94,15.06,May 2025
+Jun 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,2900.3,,99.46,0.54,,,,,,,full portfolio,derived: value / % to NAV,99.45,0.55,May 2025
+Jun 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,23521.4,,94.72,5.28,,,,,,,full portfolio,derived: value / % to NAV,94.89,5.11,May 2025
+Jul 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,37925.4,,80.91,19.09,,,,,,,full portfolio,derived: value / % to NAV,86.94,13.06,Jun 2025
+Jul 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,2911.5,,99.31,0.69,,,,,,,full portfolio,derived: value / % to NAV,99.46,0.54,Jun 2025
+Jul 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,23568.4,,94.54,5.46,,,,,,,full portfolio,derived: value / % to NAV,94.72,5.28,Jun 2025
+Sep 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,38151.7,,85.91,14.09,,,,,,,full portfolio,derived: value / % to NAV,80.91,19.09,Jul 2025
+Sep 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,2978.6,,98.11,1.89,,,,,,,full portfolio,derived: value / % to NAV,99.31,0.69,Jul 2025
+Sep 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,24114.9,,94.1,5.9,,,,,,,full portfolio,derived: value / % to NAV,94.54,5.46,Jul 2025
+Oct 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,37810.7,,91.88,8.12,,,,,,,full portfolio,derived: value / % to NAV,85.91,14.09,Sep 2025
+Oct 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3068.8,,99.5,0.5,,,,,,,full portfolio,derived: value / % to NAV,98.11,1.89,Sep 2025
+Oct 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,24387.4,,99.5,0.5,,,,,,,full portfolio,derived: value / % to NAV,94.1,5.9,Sep 2025
+Nov 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,37554.8,,93.49,6.51,,,,,,,full portfolio,derived: value / % to NAV,91.88,8.12,Oct 2025
+Nov 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3118.4,,99.32,0.68,,,,,,,full portfolio,derived: value / % to NAV,99.5,0.5,Oct 2025
+Nov 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,24822.8,,99.56,0.44,,,,,,,full portfolio,derived: value / % to NAV,99.5,0.5,Oct 2025
+Dec 2025,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,37126.2,,93.07,6.93,,,,,,,full portfolio,derived: value / % to NAV,93.49,6.51,Nov 2025
+Dec 2025,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3148.1,,99.56,0.44,,,,,,,full portfolio,derived: value / % to NAV,99.32,0.68,Nov 2025
+Dec 2025,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,25059.5,,99.59,0.41,,,,,,,full portfolio,derived: value / % to NAV,99.56,0.44,Nov 2025
+Jan 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,36098.8,,90.75,9.25,,,,,,,full portfolio,derived: value / % to NAV,93.07,6.93,Dec 2025
+Jan 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3092.3,,99.55,0.45,,,,,,,full portfolio,derived: value / % to NAV,99.56,0.44,Dec 2025
+Jan 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,24636.2,,99.56,0.44,,,,,,,full portfolio,derived: value / % to NAV,99.59,0.41,Dec 2025
+Feb 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,35672.4,,88.95,11.05,,,,,,,full portfolio,derived: value / % to NAV,90.75,9.25,Jan 2026
+Feb 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3143.1,,99.47,0.53,,,,,,,full portfolio,derived: value / % to NAV,99.55,0.45,Jan 2026
+Feb 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,24938.3,,99.55,0.45,,,,,,,full portfolio,derived: value / % to NAV,99.56,0.44,Jan 2026
+Mar 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,33027.1,,78.37,21.63,,,,,,,full portfolio,derived: value / % to NAV,88.95,11.05,Feb 2026
+Mar 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,2948.0,,99.44,0.56,,,,,,,full portfolio,derived: value / % to NAV,99.47,0.53,Feb 2026
+Mar 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,22928.7,,98.32,1.68,,,,,,,full portfolio,derived: value / % to NAV,99.55,0.45,Feb 2026
+Apr 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,34352.0,,90.09,9.91,,,,,,,full portfolio,derived: value / % to NAV,78.37,21.63,Mar 2026
+Apr 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3236.7,,99.14,0.86,,,,,,,full portfolio,derived: value / % to NAV,99.44,0.56,Mar 2026
+Apr 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,25360.3,,97.3,2.7,,,,,,,full portfolio,derived: value / % to NAV,98.32,1.68,Mar 2026
+May 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,33921.2,,91.12,8.88,,,,,,,full portfolio,derived: value / % to NAV,90.09,9.91,Apr 2026
+May 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3276.6,,99.5,0.5,,,,,,,full portfolio,derived: value / % to NAV,99.14,0.86,Apr 2026
+May 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,25599.0,,96.91,3.09,,,,,,,full portfolio,derived: value / % to NAV,97.3,2.7,Apr 2026
+Jun 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,33935.0,,90.38,9.62,,,,,,,full portfolio,derived: value / % to NAV,91.12,8.88,May 2026
+Jun 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3324.0,,99.82,0.18,,,,,,,full portfolio,derived: value / % to NAV,99.5,0.5,May 2026
+Jun 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,25917.3,,96.33,3.67,,,,,,,full portfolio,derived: value / % to NAV,96.91,3.09,May 2026
+Jul 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,34246.7,,90.35,9.65,,,,,,,full portfolio,derived: value / % to NAV,90.38,9.62,Jun 2026
+Jul 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Scheme,Equity,3455.9,,99.23,0.77,,,,,,,full portfolio,derived: value / % to NAV,99.82,0.18,Jun 2026
+Jul 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,26989.3,,97.02,2.98,,,,,,,full portfolio,derived: value / % to NAV,96.33,3.67,Jun 2026
+Aug 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,33853.3,,92.72,7.28,,,,,,,full portfolio,derived: value / % to NAV,90.35,9.65,Jul 2026
+Aug 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Fund,Equity,3490.3,,99.51,0.49,,,,,,,full portfolio,derived: value / % to NAV,99.23,0.77,Jul 2026
+Aug 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,26964.9,,97.32,2.68,,,,,,,full portfolio,derived: value / % to NAV,97.02,2.98,Jul 2026
+Aug 2026,Momentum Fund,Dhaval Patel & Viral Shah & Jaimin Ilavia,,NJ Momentum Fund,Equity,3426.8,,99.29,0.71,,,,,,,full portfolio,derived: value / % to NAV,,,
+Sep 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,32417.6,,90.35,9.65,,,,,,,full portfolio,derived: value / % to NAV,92.72,7.28,Aug 2026
+Sep 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Fund,Equity,3317.5,,99.6,0.4,,,,,,,full portfolio,derived: value / % to NAV,99.51,0.49,Aug 2026
+Sep 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,25716.5,,97.33,2.67,,,,,,,full portfolio,derived: value / % to NAV,97.32,2.68,Aug 2026
+Sep 2026,Momentum Fund,Dhaval Patel & Viral Shah & Jaimin Ilavia,,NJ Momentum Fund,Equity,3651.0,,99.65,0.35,,,,,,,full portfolio,derived: value / % to NAV,99.29,0.71,Aug 2026
+Sep 2026,Value Fund,Dhaval Patel & Viral Shah & Jaimin Ilavia,,NJ Value Fund,Equity,1959.6,,99.37,0.63,,,,,,,full portfolio,derived: value / % to NAV,,,
+Nov 2026,Balanced Advantage Fund,Viral Shah,,NJ Balanced Advantage Fund,Hybrid,33452.0,,93.34,6.66,,,,,,,full portfolio,derived: value / % to NAV,90.35,9.65,Sep 2026
+Nov 2026,ELSS Tax Saver Fund,Viral Shah & Dhaval Patel,,NJ ELSS Tax Saver Fund,Equity,3404.2,,99.65,0.35,,,,,,,full portfolio,derived: value / % to NAV,99.6,0.4,Sep 2026
+Nov 2026,Flexi Cap Fund,Dhaval Patel,,NJ Flexi Cap Fund,Equity,27835.0,,99.75,0.25,,,,,,,full portfolio,derived: value / % to NAV,97.33,2.67,Sep 2026
+Nov 2026,Momentum Fund,Dhaval Patel & Viral Shah & Jaimin Ilavia,,NJ Momentum Fund,Equity,4661.0,,98.93,1.07,,,,,,,full portfolio,derived: value / % to NAV,99.65,0.35,Sep 2026
+Nov 2026,Value Fund,Dhaval Patel & Viral Shah & Jaimin Ilavia,,NJ Value Fund,Equity,2371.3,,99.01,0.99,,,,,,,full portfolio,derived: value / % to NAV,99.37,0.63,Sep 2026

@@ -601,9 +601,12 @@ def quotes(symbols):
     syms = [s for s in dict.fromkeys(symbols) if s]
     if not syms:
         return {}
+    def one(sym):                       # a price another call fetched in the last 30 s is not asked for again
+        at, q = _STORE.get(("stock_quote", (sym,), ()), (0, None))
+        return q if q is not None and time.time() - at < 30 else stock_quote.__wrapped__(sym)
     try:
         with ThreadPoolExecutor(max_workers=min(16, len(syms))) as ex:
-            got = list(ex.map(stock_quote.__wrapped__, syms))
+            got = list(ex.map(one, syms))
     except Exception:
         got = [None] * len(syms)
     if not any(got):
@@ -969,6 +972,7 @@ def yahoo_earnings(symbols):
     return dict(got)
 
 
+@live(60, wait=0, default=[])     # built in the background from the sources below, which can take 8 s on a fresh server
 def results_calendar(symbols=()):
     """Upcoming result dates from every source that answers, in this order of trust:
     BSE forthcoming results -> NSE event calendar -> NSE board-meeting intimations -> Yahoo Finance.

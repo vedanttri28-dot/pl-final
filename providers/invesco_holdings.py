@@ -75,6 +75,15 @@ def _isin_map(names_by_bb):
     return out
 
 
+def _yahoo_industry():
+    """{ISIN: Yahoo's industry}: the fallback sector for a stock whose own workbook prints no usable industry."""
+    try:
+        u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["isin", "yahoo_industry"], dtype=str).dropna()
+    except (OSError, ValueError):
+        return {}
+    return dict(zip(u["isin"].str.strip(), u["yahoo_industry"]))
+
+
 def _nse_names():
     """{ISIN: NSE's company name} from assets/universe.csv: one spelling for a stock no ICICI fund holds."""
     try:
@@ -118,6 +127,7 @@ def build(log=print, src=None):
         if isinstance(r["BB code"], str) and r["BB code"].strip():
             by_bb[r["BB code"].strip()] = hit
     by_isin = _isin_map(by_bb)
+    yahoo = _yahoo_industry()
     nse_name = _nse_names()
 
     rows, fact, top, mgrs, links, problems, gaps = [], [], [], [], [], [], []
@@ -128,7 +138,7 @@ def build(log=print, src=None):
         teams = amfi_ssd.Teams(legal, src.short_name, log=log)
     except Exception as e:
         log(f"AMFI SSD managers unavailable: {e!r}")
-    unmatched, votes, bmap = Counter(), {}, {}
+    unmatched, votes, yvotes, bmap = Counter(), {}, {}, {}
     for month in src.months_on_disk():
         doc = src.load_month(month)
         for scheme, s in sorted(doc["schemes"].items()):
@@ -136,7 +146,7 @@ def build(log=print, src=None):
             if cls not in ("Equity", "Hybrid"):
                 continue
             fund = s.get("fund") or src.short_name(scheme)
-            ms, msrc = s.get("managers") or [], "factsheet"
+            ms, msrc = s.get("managers") or [], "factsheet" if not hasattr(src, "cfg") else "the uploaded sheet"
             if not ms and teams is not None:        # AMFI's Scheme Summary Document: the AMC's own filing
                 ms = teams.team(fund, month)
                 msrc = "AMFI scheme summary document" if all("amfiindia" in (m["source"] or "") for m in ms) else "AMC fund page or factsheet"
@@ -175,6 +185,8 @@ def build(log=print, src=None):
                     company, sector, bb = hit
                     if h["industry"]:
                         votes.setdefault(h["industry"], Counter())[sector] += 1
+                    if h["isin"] in yahoo:
+                        yvotes.setdefault(yahoo[h["isin"]], Counter())[sector] += 1
                 else:
                     # not in ICICI's book, so no BB code; NSE's name for the ISIN, so every house spells it alike
                     company, sector, bb = nse_name.get(h["isin"], h["name"]), None, ""
@@ -189,10 +201,13 @@ def build(log=print, src=None):
     if not rows:
         raise RuntimeError(f"no {label} months on disk with index snapshots: fetch its months first")
 
-    group = {g: c.most_common(1)[0][0] for g, c in votes.items()}
+    # a label counts only when most of its known names agree: quant prints none, and 'Healthcare' won that vote with 15%
+    agreed = lambda v: {g: c.most_common(1)[0][0] for g, c in v.items() if c.most_common(1)[0][1] * 2 >= sum(c.values())}
+    group, ygroup = agreed(votes), agreed(yvotes)
     df = pd.DataFrame(rows)
+    df["Sector"] = df["Sector"].astype(object)      # a house with no known name at all (Taurus) gives an all-empty column
     miss = df["Sector"].isna()
-    df.loc[miss, "Sector"] = df.loc[miss, "_ind"].map(group)
+    df.loc[miss, "Sector"] = df.loc[miss, "_ind"].map(group).fillna(df.loc[miss, "_isin"].map(yahoo).map(ygroup))
     df.loc[df["_etf"] & df["Sector"].isna(), "Sector"] = "ETF"
     df["Sector"] = df["Sector"].fillna("Others")
     df["BB code"] = df["BB code"].fillna("")

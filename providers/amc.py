@@ -73,7 +73,7 @@ def page_url(amc_id):
     cfg = AMCS[amc_id]
     if cfg.get("page"):
         return cfg["page"]
-    return json.load(open(AMFI, encoding="utf-8")).get(cfg["amfi"], {}).get("monthly") or None
+    return json.load(open(AMFI, encoding="utf-8")).get(cfg.get("amfi"), {}).get("monthly") or None
 
 
 # ── which link is which month ────────────────────────────────────────────────
@@ -161,7 +161,7 @@ def _discover_web(amc_id, log=print):
         raise RuntimeError(f"robots.txt disallows {url}")
     html = http_get(url, AMCS[amc_id].get("timeout", 60)).decode("utf-8", "ignore")   # HSBC's page is 4.6 MB and slow
     out, loose = {}, {}
-    for href in set(re.findall(r'''["']([^"'\s<>]+\.(?:xlsx|xls|zip)(?:\?[^"'\s<>]*)?)["']''', html, re.I)):
+    for href in set(re.findall(r'''["']([^"'\s<>\\]+\.(?:xlsx|xls|zip)(?:\?[^"'\s<>\\]*)?)["'\\]''', html, re.I)):
         name = os.path.basename(urlparse(href).path)
         m = month_from(name)
         if not m or SKIP_LINK.search(name):
@@ -234,7 +234,7 @@ def scheme_name(t, prefix=""):
         return None
     if prefix and not t.lower().startswith(prefix.lower().split()[0]):
         return None
-    name = re.split(r"\s*\(", t, maxsplit=1)[0].strip(" -:.")
+    name = re.split(r"\s*\(|\s+-\s+An? open[ -]ended", t, maxsplit=1, flags=re.I)[0].strip(" -:.")   # 360 ONE: '... Fund - An Open Ended ...'
     return name if len(name) > 8 else None
 
 
@@ -247,6 +247,8 @@ def parse_sheet(cells, prefix=""):
         lab = [_txt(v) for v in r if _txt(v)]
         if len(lab) >= 2 and re.fullmatch(r"(?i)name of the scheme", lab[0]) and not out["scheme"]:
             out["scheme"] = lab[1]                          # NPS: 'Name of the scheme | Scheme E- Tier I'
+        if len(lab) >= 2 and hdr is None and re.fullmatch(r"(?i)fund managers?", lab[0]):   # providers/upload.py's own sheets
+            out["managers"] = [x.strip() for x in re.split(r"[&;]", lab[1]) if x.strip()]
         if len(lab) >= 2 and re.search(r"(?i)as (on|at|of)\s*:?$", lab[0]) and not out["as_of"]:
             out["as_of"] = _as_of(f"as on {lab[1].split(' ')[0]}")   # NPS: 'Portfolio Statement as on | 2026-11-30'
         for v in r:
@@ -260,9 +262,9 @@ def parse_sheet(cells, prefix=""):
             name = scheme_name(t, prefix)
             if not out["scheme"] and name:
                 out["scheme"] = name
-                g = re.search(r"\((.+)\)", t)
+                g = re.search(r"\((.+)\)", t) or re.search(r"\s-\s+(An? open[ -]ended.+)", t, re.I)
                 out["description"] = g[1] if g else ""
-        if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE)?", _txt(v).upper()) for v in r):
+        if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE| NUMBER)?", _txt(v).upper()) for v in r):
             hdr = i
             cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
     if hdr is None or not out["scheme"]:
@@ -285,7 +287,7 @@ def parse_sheet(cells, prefix=""):
         low = head.lower()
         if section == "equity" and re.match(r"^equity (&|and) equity.*\btotal$", low):     # Tata: 'EQUITY & EQUITY RELATED TOTAL'
             low = "total"
-        if re.match(r"^equity (&|and) equity|^equity shares|^equity instruments$", low):
+        if re.match(r"^(\(?[a-z]\)\s*)?equity (&|and) equity|^equity shares|^equity instruments$", low):   # Sundaram: 'A) Equity & ...'
             # foreign equity (PPFAS, DSP) carries non-Indian ISINs: not part of the Indian equity book
             section = "other" if re.search(r"foreign|overseas|international", low) else "equity"
             continue
@@ -319,8 +321,8 @@ def parse_sheet(cells, prefix=""):
                                     value_lakh=num(g(c_val)), weight=w))
         for v in r:
             t = _txt(v)
-            if re.match(r"^benchmark\b", t, re.I) and not out["benchmark"]:
-                out["benchmark"] = re.sub(r"^benchmark( name| index)?\s*[-:]*\s*", "", t, flags=re.I).strip() or None
+            if re.match(r"^(primary )?benchmark\b", t, re.I) and not out["benchmark"]:
+                out["benchmark"] = re.sub(r"^(?:primary )?benchmark( name| index)?\s*[-:]*\s*", "", t, flags=re.I).strip() or None
     s = sum(x["weight"] for x in out["rows"])
     tot = out["equity_total"]
     if out["rows"] and (s <= 1.5 if tot is None else tot <= 1.5):       # weights printed as fractions of 1
@@ -377,7 +379,7 @@ def _classify_name(scheme, description=""):
     n = scheme
     if re.search(r"\b(gold|silver|commodit)", n, re.I):
         return "Passive"
-    if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe)", n, re.I):
+    if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe|asian)", n, re.I):
         return "International"
     if re.search(r"fixed horizon|capital protection|retirement fund\s*-?\s*income", n, re.I):
         return "Debt"
@@ -462,7 +464,10 @@ def process_month(amc_id, month, urls, log=print):
     manifest = json.load(open(man_p, encoding="utf-8")) if os.path.exists(man_p) else {}
     schemes, warnings, files = {}, [], {"new": 0, "on disk": 0}
     for u in urls:
-        fn = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(urlparse(u).path))
+        base = os.path.basename(urlparse(u).path)
+        if not re.search(r"\.(xlsx?|xlsm|zip)$", base, re.I):   # NJ: viewfile.php?file=<the real name>
+            base = u.rsplit("=", 1)[-1]
+        fn = re.sub(r"[^A-Za-z0-9._-]", "_", base)
         path = os.path.join(raw, fn)
         res = _download(u, path, manifest)
         if res in ("ok", "skip"):
@@ -498,7 +503,7 @@ def process_month(amc_id, month, urls, log=print):
                 scheme=p["scheme"], fund=src.short_name(p["scheme"]), classification=cls,
                 description=p["description"], as_of=p["as_of"], benchmark=p["benchmark"],
                 equity_total=p["equity_total"], holdings=p["rows"], aum_cr=aum_cr, aum_source="derived: value / % to NAV",
-                managers=[], portfolio_links=[dict(label="Monthly portfolio", url=public_link(u, src.cfg), kind="workbook")],
+                managers=[dict(name=n, role=None, since=None, source=None) for n in p.get("managers", [])], portfolio_links=[dict(label="Monthly portfolio", url=public_link(u, src.cfg), kind="workbook")],
                 holdings_disclosure="full", problems=p["problems"], sheet=f"{fn}:{sname}")
             if cls == "Unclassified":
                 warnings.append(f"{p['scheme']}: Unclassified, review (description: {p['description'][:120]!r})")

@@ -70,6 +70,9 @@ def _since(t):
     m = re.search(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-/ ,.]*(?:\d{1,2}(?:st|nd|rd|th)?[-/ ,.]+)?(\d{4})", t)
     if m:
         return f"{m[2]}-{MONTHS[m[1]]:02d}"
+    if re.fullmatch(r"\s*4\d{4}\s*", t):               # quant files the date as Excel's day number
+        import datetime
+        return (datetime.date(1899, 12, 30) + datetime.timedelta(days=int(t))).strftime("%Y-%m")
     m = re.search(r"\b\d{1,2}[-/.](\d{1,2})[-/.](\d{4})\b", t)
     if m and 1 <= int(m[1]) <= 12:
         return f"{m[2]}-{int(m[1]):02d}"
@@ -88,6 +91,9 @@ def _split_fm(text):
     if not text or text.upper() in ("NA", "N.A.", "-"):
         return []
     text = re.sub(r"[^,;:]*:\s*(?=FM\s*-?\s*\d)", ",", text, flags=re.I)     # 'Debt Portion: FM 4 - A': a heading, not a person
+    if re.search(r"\bFund Manager\s*\d+\s*:", text, re.I):                # Unifi: 'Fund Manager 1: Mr. A ( CIO & Fund Manager)'
+        text = re.sub(r"\([^)]*\)", lambda m: m[0].replace("&", "/"), text)
+        text = re.sub(r"\bFund Manager\s*\d+\s*:", ",", text, flags=re.I)
     text = re.sub(r"\bFM\s*-?\s*\d+\s*[-:)]?", ",", text, flags=re.I)       # the 'FM n' tags only separate
     text = re.sub(r"^.*?\bmanaged by\b", "", text, flags=re.I)              # 'the scheme shall be managed by Mr. A'
     text = re.sub(r"\s+(?=(?:Mr|Ms|Mrs|Dr)\.?\s)", ",", text)               # 'Viraj Kulkarni Mr. Gautam Kaul': two people
@@ -110,9 +116,15 @@ def _norm(label):
 
 def _sheet_fields(t):
     """{normalised label: value} from an SSD filed as a SpreadsheetML workbook; {} for the tagged layout."""
-    if "<Fund_Manager_Name>" in t or "Row" not in t:
+    if "<Fund_Manager_Name>" in t:
         return {}
     out = {}
+    if "Row" not in t:         # quant: <Fund_Manager_1-Name>x</...>; Taurus and Unifi: a label tag followed by a value tag
+        for tag, v in re.findall(r"<(Fund_Manager_\d+-\w+)>([^<]*)</", t):
+            out.setdefault(_norm(tag), html.unescape(v).strip())
+        for lab, v in re.findall(r"<(?:Node1|SCHEME_x0020_SUMMARY_x0020_DOCUMENT)>([^<]+)</[^>]+>\s*<(?:Node2|F3)>([^<]*)</", t):
+            out.setdefault(_norm(lab), html.unescape(v).strip())
+        return out
     for row in re.split(r"<(?:ss:)?Row\b", t)[1:]:     # split, not a lazy (.*?)</Row> match: that goes quadratic on <Row/>
         row = re.split(r"</(?:ss:)?Row>", row, maxsplit=1)[0]
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c.split(">", 1)[-1])).strip()
@@ -180,7 +192,8 @@ def parse(xml, scheme_id=None):
                 since[i] if i < len(since) else since[0] if len(since) == 1 else "")
         mgrs.append(dict(name=name, role=role, since=_since(when), source=src))
     return dict(name=g("Fund_Name") or None, category=g("Category_as_Per_SEBI_Categorization_Circular") or None,
-                benchmark=g("Benchmark_Tier_1") or None, allotment=g("Allotment_Date") or None,
+                benchmark=g("Benchmark_Tier_1") or None, risk=g("Riskometer_as_on_Date") or None,
+                objective=g("Description_Objective_of_the_scheme")[:600] or None, allotment=g("Allotment_Date") or None,
                 isins=re.findall(r"IN[FE][A-Z0-9]{9}", g("ISINs")), managers=mgrs)
 
 

@@ -1,0 +1,191 @@
+{
+ "Balanced Advantage Fund": {
+  "schemeId": "nj:Balanced Advantage Fund",
+  "providerId": "nj",
+  "fund": "Balanced Advantage Fund",
+  "sebiCategory": "Dynamic Asset Allocation or Balanced Advantage",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "NJ Balanced Advantage Fund is an an open ended dynamic asset allocation fund The investment objective of the Scheme is to generate capital appreciation by dynamically allocating its assets between equity and specified debt securities. However, there is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12321.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 50"
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "nj:ELSS Tax Saver Fund",
+  "providerId": "nj",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "ELSS",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "NJ ELSS Tax Saver Scheme is an open ended equity linked saving scheme with a statutory lock in of 3 years and tax benefit The investment objective of the Scheme is to generate income and long-term capital appreciation from a diversified portfolio of predominantly equity and equity-related instruments. However, there is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13608.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "nj:Flexi Cap Fund",
+  "providerId": "nj",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "NJ Flexi Cap Fund is an open ended dynamic equity scheme investing across large cap, mid cap, small cap stocks. The investment objective of the Scheme is to generate long term capital appreciation by investing in equity and equity related instruments across market capitalizations. However, there is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13692.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Momentum Fund": {
+  "schemeId": "nj:Momentum Fund",
+  "providerId": "nj",
+  "fund": "Momentum Fund",
+  "sebiCategory": "Thematic Fund",
+  "mandateType": "Quant / Factor",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Quant / Factor"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to generate long term capital appreciation by predominantly investing in equity and equity related instruments of companies that exhibit strong momentum. However, there is no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14501.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Value Fund": {
+  "schemeId": "nj:Value Fund",
+  "providerId": "nj",
+  "fund": "Value Fund",
+  "sebiCategory": "Value Fund",
+  "mandateType": "Value",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [
+   "Value"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to generate long term capital appreciation by investing predominantly in equity and equity related instruments of companies by following a value investment strategy. However, there is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14502.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ }
+}

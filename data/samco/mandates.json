@@ -1,0 +1,472 @@
+{
+ "Active Momentum Fund": {
+  "schemeId": "samco:Active Momentum Fund",
+  "providerId": "samco",
+  "fund": "Active Momentum Fund",
+  "sebiCategory": "Sectoral/Thematic",
+  "mandateType": "Quant / Factor",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31,2026)",
+  "styleTags": [
+   "Quant / Factor"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to seek to generate long-term capital appreciation by investing in stocks showing strong momentum. Momentum stocks are such that exhibit positive price momentum – based on the phenomenon that stocks which have performed well in the past relative to other stocks (winners) continue to perform well in the future, and stocks that have performed relatively poorly (losers) continue to perform poorly. \nHowever, there can be no assurance or guarantee that the investment objective of the scheme would be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13650.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Dynamic Asset Allocation Fund": {
+  "schemeId": "samco:Dynamic Asset Allocation Fund",
+  "providerId": "samco",
+  "fund": "Dynamic Asset Allocation Fund",
+  "sebiCategory": "Hybrid Scheme - Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty50 Hybrid Composite Debt 50:50 Index",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on September 30, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to seek to generate income/long-term capital appreciation by investing in equity, equity derivatives, fixed income instruments and foreign securities. The allocation between equity instruments and fixed income will be managed dynamically so as to provide investors with long term capital appreciation while managing downside risk.However, there can be no assurance or guarantee that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13802.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 50"
+ },
+ "ELSS Tax Saver Fund": {
+  "schemeId": "samco:ELSS Tax Saver Fund",
+  "providerId": "samco",
+  "fund": "ELSS Tax Saver Fund",
+  "sebiCategory": "Equity Scheme - ELSS Tax Saver Fund",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation through investments made predominantly in equity and equity related instruments. However, there can be no assurance or guarantee that the investment objective of the scheme would be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13208.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Equity Savings Fund": {
+  "schemeId": "samco:Equity Savings Fund",
+  "providerId": "samco",
+  "fund": "Equity Savings Fund",
+  "sebiCategory": "Equity Savings Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Equity Savings TRI",
+  "riskProfile": "Moderately High Risk (The above product labelling assigned during the New Fund Offer (NFO) is based on internal assessment of the scheme characteristics or model portfolio and the same may vary post NFO when the actual investments are made.)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to generate long-term capital appreciation from a diversified\nportfolio predominantly consisting of equity & equity related instruments, arbitrage opportunities, and\nfixed income instruments (including debt and money market instruments).\nHowever, there is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14594.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Flexicap Fund": {
+  "schemeId": "samco:Flexicap Fund",
+  "providerId": "samco",
+  "fund": "Flexicap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to seek to generate long-term capital growth from an actively managed portfolio of Indian & foreign equity instruments across market capitalisation. However, there is no assurance or guarantee that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12368.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ },
+ "Large & Mid Cap Fund": {
+  "schemeId": "samco:Large & Mid Cap Fund",
+  "providerId": "samco",
+  "fund": "Large & Mid Cap Fund",
+  "sebiCategory": "Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Large Midcap 250 TRI",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The investment objective of the Scheme is to generate long term capital appreciation from a diversified portfolio of predominantly Large Cap and Mid Cap equity and equity-related securities.\nThere is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14200.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY LargeMidcap 250"
+ },
+ "Large Cap Fund": {
+  "schemeId": "samco:Large Cap Fund",
+  "providerId": "samco",
+  "fund": "Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 100 TRI",
+  "riskProfile": "Very High Risk (The Scheme Risk-o-meter is based on evaluation of the portfolio data as on October 31, 2026.)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The investment objective of the Scheme is to generate long-term capital appreciation from a diversified portfolio predominantly consisting of equity and equity related instruments of large cap companies. \nThere is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14107.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 100"
+ },
+ "Mid Cap Fund": {
+  "schemeId": "samco:Mid Cap Fund",
+  "providerId": "samco",
+  "fund": "Mid Cap Fund",
+  "sebiCategory": "Equity Scheme - Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Midcap 150 Total Returns Index",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "The investment objective of the Scheme is to generate long-term capital appreciation from a diversified portfolio predominantly consisting of equity and equity related instruments of mid cap companies. \nThere is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14395.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 150 MidCap"
+ },
+ "Multi Asset Allocation Fund": {
+  "schemeId": "samco:Multi Asset Allocation Fund",
+  "providerId": "samco",
+  "fund": "Multi Asset Allocation Fund",
+  "sebiCategory": "Multi Asset Allocation Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "65% Nifty 50 TRI + 20% CRISIL Short Term Bond Fund Index +10% Domestic Price of Gold + 5% Domestic Price of Silver",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation by investing in a diversified portfolio of equity and equity related instruements, debt and money market instruments, Exchange Traded Commodity Derivatives / Units of Gold ETFs, Silver ETF & units of REITs/InvITs\nThere is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14065.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": "NIFTY 50"
+ },
+ "Multi Cap Fund": {
+  "schemeId": "samco:Multi Cap Fund",
+  "providerId": "samco",
+  "fund": "Multi Cap Fund",
+  "sebiCategory": "Equity Scheme - Multi Cap Fund",
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 Multicap 50:25:25 Total Returns Index",
+  "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to generate long term capital appreciation by investing in a portfolio of equity and equity related securities of large cap, midcap and small cap companies. \nThere is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13991.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": null
+ },
+ "Small Cap Fund": {
+  "schemeId": "samco:Small Cap Fund",
+  "providerId": "samco",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Smallcap 250 TRI",
+  "riskProfile": "Very High Risk(The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "The investment objective of the Scheme is to generate long-term capital appreciation from a diversified portfolio predominantly consisting of equity and equity related instruments of small cap companies.\nThere is no assurance that the investment objective of the scheme will be\nachieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14308.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ },
+ "Special Opportunities Fund": {
+  "schemeId": "samco:Special Opportunities Fund",
+  "providerId": "samco",
+  "fund": "Special Opportunities Fund",
+  "sebiCategory": "Sectoral/Thematic",
+  "mandateType": "Thematic",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [
+    "Sector-agnostic"
+   ],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500 TRI",
+  "riskProfile": "Very High Risk(The Scheme risk-o-meter isbased on evalution of the portfolio data as on September 30, 2026)",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to achieve long-term capital appreciation by investing in a portfolio of securities that are involved in special situations such as restructurings, turnarounds, spin-offs, mergers & acquisitions, new trends, new & emerging sectors, digitization, premiumization, and other special corporate actions. These situations often create mispricings and undervalued opportunities that the fund aims to exploit for potential capital appreciation. \n\nHowever, there can be no assurance or guarantee that the investment objective of the scheme would be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13909.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ }
+}

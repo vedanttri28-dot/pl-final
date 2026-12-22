@@ -1,0 +1,76 @@
+{
+ "Dynamic Asset Allocation Fund": {
+  "schemeId": "unifi:Dynamic Asset Allocation Fund",
+  "providerId": "unifi",
+  "fund": "Dynamic Asset Allocation Fund",
+  "sebiCategory": "Hybrid -Dynamic Asset Allocation",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Tier 1 - CRISIL Hybrid 50 + 50 Moderate Index",
+  "riskProfile": "Moderately High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate income and/or capital appreciation by investing in a dynamically managed \nportfolio of fixed income instruments, equity & equity derivatives and other permissible \nequity/hybrid instruments.\nHowever, there is no assurance that the investment objective of the scheme will be achieved. \nThe scheme does not guarantee or assure any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14147.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid",
+  "benchIndex": null
+ },
+ "Flexi Cap Fund": {
+  "schemeId": "unifi:Flexi Cap Fund",
+  "providerId": "unifi",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Equity Scheme- Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Tier 1- Nifty 500 TRI",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate long term capital appreciation by pursuing active management and bottom-up investing, primarily in equity and equity related instruments across sectors and market cap spectrum. The scheme will anchor to investing in growth businesses and is best suited for investors with long term investment horizon. \n\nHowever, there is no assurance that the investment objective of the scheme will be achieved. The scheme does not guarantee or assure any returns",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14203.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "NIFTY 500"
+ }
+}

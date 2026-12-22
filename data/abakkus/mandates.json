@@ -1,0 +1,80 @@
+{
+ "Flexi Cap Fund": {
+  "schemeId": "abakkus:Flexi Cap Fund",
+  "providerId": "abakkus",
+  "fund": "Flexi Cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500 Index (TRI)",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The primary investment objective of the scheme is to generate capital appreciation &amp; provide long-term growth opportunities through equity and equity related instruments by investing in a diversified portfolio of large cap, mid cap and small cap securities and the secondary objective is to generate consistent returns by investing in money market instruments. “There is no assurance that the investment objective of the Scheme will be achieved.”",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14372.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P Bse 500"
+ },
+ "Small Cap Fund": {
+  "schemeId": "abakkus:Small Cap Fund",
+  "providerId": "abakkus",
+  "fund": "Small Cap Fund",
+  "sebiCategory": "Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY SmallCap 250 TRI",
+  "riskProfile": "Very High risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "The Scheme seeks to generate long-term capital appreciation by investing predominantly in equity and equity related securities of Small Cap companies. The Scheme does not guarantee/indicate any returns. There is no assurance that the investment objective of the Scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14429.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity",
+  "benchIndex": "S&P BSE 250 SmallCap"
+ }
+}

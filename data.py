@@ -28,6 +28,7 @@ import pandas as pd
 import streamlit as st
 
 import engine as E
+import mandates as M
 import refdata as R
 import provider_ctx as PC
 
@@ -42,7 +43,25 @@ def PC_mandate(indices):
     except (OSError, ValueError):
         return {}
     avail = {str(b).strip().lower(): b for b in indices}
-    return {f: avail[v["index"].lower()] for f, v in bm.items() if v["index"].lower() in avail}
+    return {**{f: avail[v["index"].lower()] for f, v in bm.items() if v["index"].lower() in avail},
+            **filed_bench(PC.current(), indices)}
+
+
+def filed_bench(house, indices):
+    """{fund: index} from each scheme's own AMFI filing, where the portfolio workbook named no index we hold (HDFC's prints
+    'Riskometer:' there, so every HDFC fund was measured against the NIFTY 500)."""
+    import json
+    try:
+        bm = json.load(open(PC.PROVIDERS[house]["benchmarks"], encoding="utf-8"))
+    except (OSError, ValueError, KeyError):
+        return {}
+    avail = {str(b).strip().lower(): b for b in indices}
+    out = {}
+    for f, p in M.profiles(house, bm).items():
+        ix = str(p.get("benchIndex") or "").strip().lower()
+        if bm[f].get("note") and ix in avail:
+            out[f] = avail[ix]
+    return out
 
 
 def data_gaps():
@@ -102,7 +121,12 @@ def load_core():
     except FileNotFoundError:
         pass
     lt = E.look_through(raw, etf_map)
-    caps = E.cap_classification(lt)
+    caps = E.cap_classification(lt)               # index membership, corrected below by AMFI's own ranking
+    _bb = lt.dropna(subset=["BB code"]).drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
+    for _c in lt["Company"].dropna().unique():
+        _r = M.rank(_c, _bb.get(_c))
+        if _r:
+            caps[_c] = M.bucket(_r)
 
     funds = lt[~lt["is_index"]].copy()
     funds["Cap"] = funds["Company"].map(caps).fillna("Unlisted / Other")
@@ -714,7 +738,7 @@ def skill_points(core, start, end, override, ashare):
                          excess_pp=float(v["Fund"].iloc[-1] - v["Benchmark"].iloc[-1]),
                          fund_100=float(v["Fund"].iloc[-1]), bench_100=float(v["Benchmark"].iloc[-1]),
                          aum=fund_aum(f), bench=b, periods=len(v) - 1))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["Fund", "FM", "active_share", "excess_pp", "fund_100", "bench_100", "aum", "bench", "periods"])
 
 
 QUADRANTS = {
@@ -891,18 +915,14 @@ def fund_monthly(_core, fund, override=MANDATE, key="v1"):
     return pd.DataFrame(rows, columns=["d0", "d1", "fund_ret", "bench_ret", "excess_bps", "active_share"])
 
 
-def mandate_caps(core, funds, override=MANDATE):
-    """The cap buckets a set of funds may be pitched new names in: {"Mid"} when every fund's
-    benchmark is a midcap index, {"Small"} for smallcap, else None (no restriction)."""
-    benches = {bench_of(core, f, override) for f in funds}
-    if not benches:
-        return None
-    low = {b.lower().replace(" ", "") for b in benches}
-    if all("midcap" in b or "mid" in b and "cap" in b for b in low):
-        return {"Mid"}
-    if all("smallcap" in b for b in low):
-        return {"Small"}
-    return None
+def mandates(core):
+    """{fund: mandate profile} for the house on screen."""
+    return M.profiles(PC.current(), list(core["fund_bench"]), PC.info().get("kind", "AMC"))
+
+
+def tag_of(core, company, bb=None):
+    """Cap, sector, PSU and related-party tags of one stock, as the house on screen sees it."""
+    return M.tag(company, all_bb_cached(core).get(company) or bb, core["sector_all"].get(company), PC.current())
 
 
 UNIVERSE_INDEX = "S&P Bse 500"
@@ -914,6 +934,11 @@ def all_bb(core):
     lt = lt[~lt["BB code"].astype(str).str.upper().isin(["-", "", "NAN", "<NA>"])]
     out = lt.sort_values("Date").drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
     return {**out, **company_bb(core)}
+
+
+@st.cache_data(show_spinner=False)
+def all_bb_cached(_core):
+    return all_bb(_core)
 
 
 def universe(core, index=UNIVERSE_INDEX):

@@ -1,0 +1,116 @@
+{
+ "Franklin Build India Fund": {
+  "index": "NIFTY 500",
+  "printed": "BSE India Infrastructure Index (Effective June 1, 2024, the benchmark of the scheme has been renamed from S&P BSE India Infrastructure Index)",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Franklin India Balanced Advantage Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 Hybrid Composite Debt 50:50 Index",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Franklin India Large Cap Fund": {
+  "index": "NIFTY 100",
+  "printed": "Nifty 100",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India ELSS Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LargeMidcap 250",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Retirement Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Short Term Debt Hybrid 60+40 Index (Effective August 12, 2024, the benchmark is changed from 40% Nifty 500+60% Crisil Composite Bond Index)",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Franklin India Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Equity Savings Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Franklin India Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Focused Equity Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 Multi Cap 50:25:25 Total Returns Index",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Mid Cap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "Nifty Midcap 150",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "Nifty Smallcap 250",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Technology Fund": {
+  "index": "NIFTY IT",
+  "printed": "BSE Teck (Effective June 1, 2024, the benchmark of the scheme has been renamed from S&P BSE Teck)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Templeton India Value Fund": {
+  "index": "NIFTY 500",
+  "printed": "Tier-1 Index: Nifty 500 (Effective August 1, 2023, the benchmark of the scheme has been changed from NIFTY500 Value 50)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Franklin India Dividend Yield Fund": {
+  "index": "NIFTY 500",
+  "printed": "Tier-1 Index: Nifty 500 (Effective August 1, 2023, the benchmark of the scheme has been changed from Nifty Dividend Opportunities 50 )",
+  "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Multi Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "65% Nifty 500+ 20% Nifty Short Duration Index+ 5% Domestic price of gold+ 5% Domestic price of silver+ 5% iCOMDEX",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Franklin India Multi-Factor Fund": {
+  "index": "S&P Bse 200",
+  "printed": "BSE 200 TRI",
+  "classification": "Equity",
+  "note": null
+ }
+}
