@@ -22,9 +22,9 @@ class Search(unittest.TestCase):
     def test_life_insurer_and_amc_of_same_group_are_separate(self):
         hits = self.find("sbi")
         self.assertIn(("house", "sbi"), {(r[1], r[2]) for r in hits})
-        mf = [r for r in hits if r[1] == "pending" and r[4] == "SBI Mutual Fund"]
+        mf = [r for r in hits if r[1] in ("house", "pending") and "SBI Mutual Fund" in r[0]]
         self.assertEqual(len(mf), 1)
-        self.assertIsNone(mf[0][2])                          # not openable, never routed to SBI Life
+        self.assertNotEqual(mf[0][2], "sbi")                 # its own house, never routed to SBI Life
 
     def test_joint_managers_are_each_findable(self):
         people = [r for r in self.idx if r[1] == "manager"]

@@ -1,0 +1,14 @@
+{
+ "Flexi Cap Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 Index (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "NIFTY SmallCap 250 TRI",
+  "classification": "Equity",
+  "note": null
+ }
+}

@@ -110,6 +110,31 @@ class Nippon(unittest.TestCase):
         self.assertEqual(len(files), len(set(files)))
 
 
+class NewLayouts(unittest.TestCase):
+    def test_ssd_one_item_per_manager(self):
+        from providers import amfi_ssd as S
+        one = lambda n, d: (f'<item type="object"><Name type="string">{n}</Name><FundManagerType type="string"> </FundManagerType>'
+                            f'<FundManagerFromDate type="string">{d}</FundManagerFromDate></item>')
+        x = ('<root type="object"><Fund_Name type="string">SBI Small Cap Fund</Fund_Name><Fund_Manager_1 type="array">'
+             + one("Mr. R Srinivasan", "16-Nov-2013") + one("Ms. A Person", "01-Jan-2024") + "</Fund_Manager_1></root>")
+        got = S.parse(x)["managers"]
+        self.assertEqual([m["name"] for m in got], ["R Srinivasan", "A Person"])
+        self.assertEqual([m["since"][:7] for m in got], ["2013-11", "2024-01"])
+
+    def test_nps_sheet(self):
+        from providers import amc as A
+        p = A.parse_sheet([["Name of the Pension Fund", "ICICI Pension Fund Management Limited"], ["Name of the scheme", "Scheme E- Tier I"],
+                           ["Portfolio Statement as on", "2026-11-30 00:00:00"],
+                           ["Particulars", "ISIN No.", "Industry", "Quantity", "Market Value", "% of Portfolio"],
+                           ["Equity Instruments"], ["Shares"], ["HDFC Bank Limited.", "INE040A01034", "Banks", 10, 95, 0.95],
+                           ["Subtotal", None, None, 10, 95, 0.95], ["Debt Instruments"]])
+        self.assertEqual((p["scheme"], p["as_of"], len(p["rows"]), p["equity_total"]), ("Scheme E- Tier I", "2026-11-30", 1, 95.0))
+
+    def test_house_title_is_not_a_scheme(self):
+        from providers import amc as A
+        self.assertIsNone(A.scheme_name("ITI MUTUAL FUND (LIVE SCHEMES)", "ITI"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

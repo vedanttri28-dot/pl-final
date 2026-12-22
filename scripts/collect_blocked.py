@@ -67,7 +67,7 @@ def save_click(page, el, path, house, source):
         return False
     try:
         with page.expect_download(timeout=30000) as dl:
-            el.click()
+            press(el)
         dl.value.save_as(path)
         log(house=house, file=os.path.basename(path), source=source, status="downloaded")
         return True
@@ -76,6 +76,19 @@ def save_click(page, el, path, house, source):
         return False
     finally:
         pause()
+
+
+def holds(path, house, scheme):
+    """True when the workbook really is this scheme's: its own title says so, not the name we asked for."""
+    key = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("&", "and"))
+    with open(path, "rb") as f:
+        sheets = [A.parse_sheet(rows, A.AMCS[house]["prefix"]) for _, rows in A._books(f.read(), path)]
+    return any(p and key(p["scheme"]) == key(scheme) for p in sheets)
+
+
+def press(el):
+    """Click the element itself: a chat bubble or banner lying over it must not swallow the click."""
+    el.evaluate("e => { e.removeAttribute('target'); e.click(); }")   # same tab, so the download is caught
 
 
 def vis_text(page, text, exact=True):
@@ -90,13 +103,13 @@ def choose(page, current, wanted):
     btn = page.get_by_role("button", name=current, exact=True)
     if not btn.count():
         return False
-    btn.first.click()
+    press(btn.first)
     time.sleep(1.2)
     opts = vis_text(page, wanted)
     if not opts:
         page.keyboard.press("Escape")
         return False
-    opts[-1].click()
+    press(opts[-1])
     time.sleep(2.5)
     return True
 
@@ -157,10 +170,10 @@ def bandhan(page, months):
     vis = [sw.nth(i) for i in range(sw.count()) if sw.nth(i).is_visible()]
     if not vis:
         raise RuntimeError("the 'Monthly and Half Yearly' switch did not appear")
-    vis[0].click()
+    press(vis[0])
     time.sleep(6)
     sb = lambda: page.locator("button").filter(has_text=re.compile(r"^Bandhan ")).first
-    sb().click()
+    press(sb())
     time.sleep(2)
     names = [t.strip() for t in page.locator("li, [role=option], div, span, p").filter(
         has_text=re.compile(r"^Bandhan .+(Fund|FOF|Plan)")).all_inner_texts()]
@@ -188,11 +201,94 @@ def bandhan(page, months):
             if not rows:
                 log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month")
                 continue
-            got += save_click(page, rows[0], path, "bandhan", url)
+            for _ in range(3):                              # the row can still be the previous fund's for some seconds
+                if not save_click(page, rows[0], path, "bandhan", url):
+                    break
+                if holds(path, "bandhan", s):
+                    got += 1
+                    break
+                os.remove(path)
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="page still showed another fund, file dropped")
+                page.wait_for_timeout(5000)
+                rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
+                if not rows:
+                    break
     return got
 
 
-COLLECTORS = {"bandhan": bandhan, "iti": iti, "boi": boi}
+def sbimf(page, months):
+    """SBI: the page lists one all-schemes workbook a month as plain links."""
+    url = "https://www.sbimf.com/portfolios"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_selector("a[href*='monthly-portfolio']", state="attached", timeout=60000)
+    page.wait_for_timeout(4000)
+    got, links = 0, page.locator("a[href*='all-scheme'][href*='monthly-portfolio']")
+    by_month = {}
+    for i in range(links.count()):
+        m = A.month_from(os.path.basename((links.nth(i).get_attribute("href") or "").split("?")[0]))
+        by_month.setdefault(m, links.nth(i))
+    for y, m in months:
+        el = by_month.get(f"{y}-{m:02d}")
+        if el is None:
+            log(house="sbimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_click(page, el, target("sbimf", y, m, "all_schemes"), "sbimf", url)
+    return got
+
+
+def tata(page, months):
+    """Tata: one all-schemes workbook a month, plain links under a heading per year."""
+    url = "https://www.tatamutualfund.com/schemes-related/portfolio"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(9000)
+    got = 0
+    for y, m in months:
+        links = page.locator("a[href*='onthly']").filter(has_text=re.compile(rf"as on .*{MONTH_NAMES[m - 1]},? {y}", re.I))
+        if not links.count():
+            head = page.locator("button", has_text=f"For the year {y}")
+            if head.count():
+                press(head.first)
+                page.wait_for_timeout(2500)
+        if not links.count():
+            log(house="tata", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_click(page, links.first, target("tata", y, m, "all_schemes"), "tata", url)
+    return got
+
+
+def hdfc(page, months):
+    """HDFC: one workbook per scheme for the month picked in the 'Nov - 2026' box."""
+    url = "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(9000)
+    got = 0
+    for y, m in months:
+        want = f"{MONTH_NAMES[m - 1]} {y}"
+        links = page.locator("a[href*='files.hdfcfund.com']").filter(has_text=re.compile(rf"\b{want}", re.I))
+        if not links.count():                          # the 'Nov - 2026' box: pick the year, then the month
+            box = page.locator("button", has_text=re.compile(r"^\s*[A-Z][a-z]{2} - 20\d\d\s*$"))
+            if box.count():
+                press(box.first)
+                page.wait_for_timeout(1500)
+                for want_li in (str(y), MONTH_NAMES[m - 1][:3], MONTH_NAMES[m - 1]):
+                    li = page.locator("li", has_text=re.compile(rf"^\s*{want_li}\s*$"))
+                    if li.count():
+                        press(li.first)
+                        page.wait_for_timeout(2000)
+                page.wait_for_timeout(5000)
+        if not links.count():
+            log(house="hdfc", month=f"{y}-{m:02d}", source=url, status="not on the page as opened")
+            continue
+        for i in range(links.count()):
+            name = re.sub(r"\s+", " ", links.nth(i).inner_text()).strip()
+            scheme = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$", "", name)
+            if NOT_EQUITY.search(scheme) or re.search(r"\b(FMP|ETF|FOF|Index|Liquid|Overnight|Gilt|Debt)\b", scheme, re.I):
+                continue
+            got += save_click(page, links.nth(i), target("hdfc", y, m, scheme), "hdfc", url)
+    return got
+
+
+COLLECTORS = {"tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
 # robots.txt forbids scripts on these pages: never automated, listed for one click each
 MANUAL = {
     "mahindra": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",

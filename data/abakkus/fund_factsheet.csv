@@ -1,0 +1,10 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+Dec 2025,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,24971.3,,19.24,80.76,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,,,
+Jan 2026,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,28085.2,,86.38,13.62,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,19.24,80.76,Dec 2025
+Feb 2026,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,30732.7,,93.2,6.8,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,86.38,13.62,Jan 2026
+Mar 2026,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,31418.8,,91.69,8.31,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,93.2,6.8,Feb 2026
+Mar 2026,Small Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Small Cap Fund,Equity,4537.0,,50.23,49.77,NIFTY SmallCap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,39038.1,,92.22,7.78,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,91.69,8.31,Mar 2026
+Apr 2026,Small Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Small Cap Fund,Equity,8164.7,,76.31,23.69,NIFTY SmallCap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,50.23,49.77,Mar 2026
+Jun 2026,Flexi Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Flexi Cap Fund,Equity,52964.1,,93.32,6.68,BSE 500 Index (TRI),,,,,,full portfolio,derived: value / % to NAV,92.22,7.78,Apr 2026
+Jun 2026,Small Cap Fund,Sanjay Doshi & Abhishek Krishnaswami Srinivas,,Abakkus Small Cap Fund,Equity,14961.6,,88.81,11.19,NIFTY SmallCap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,76.31,23.69,Apr 2026

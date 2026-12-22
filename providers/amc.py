@@ -262,7 +262,7 @@ def parse_sheet(cells, prefix=""):
                 out["scheme"] = name
                 g = re.search(r"\((.+)\)", t)
                 out["description"] = g[1] if g else ""
-        if hdr is None and any(re.fullmatch(r"ISIN( NO\.?)?", _txt(v).upper()) for v in r):
+        if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE)?", _txt(v).upper()) for v in r):
             hdr = i
             cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
     if hdr is None or not out["scheme"]:
@@ -270,21 +270,34 @@ def parse_sheet(cells, prefix=""):
     pick = lambda *keys: next((j for k, j in cols.items() if any(x in k for x in keys)), None)
     c_name, c_isin = pick("instrument", "name of", "security", "issuer", "company", "particulars"), pick("isin")
     c_ind, c_qty = pick("industry", "sector", "rating"), pick("quantity")
-    c_val, c_pct = pick("market", "value"), pick("% to nav", "% to net", "net assets", "% of nav", "% to aum", "% of portfolio", "%")
+    c_val = pick("market", "mkt val", "value")
+    c_pct = next((c for k in ("% to nav", "% to net", "net assets", "% of nav", "% to aum", "% of portfolio", "%")
+                  if (c := pick(k)) is not None), None)      # best label first: 'Coupon (%)' can stand left of '% to NAV'
     if c_name is None or c_pct is None:
         out["problems"].append("header row without an instrument or % column")
         return out
     num = I._num
-    section = None
+    section, subs = None, []
     for r in cells[hdr + 1:]:
         g = lambda j: r[j] if j is not None and j < len(r) else None
         name = _txt(g(c_name))
-        low = name.lower()
+        head = name or next((_txt(v) for v in r if len(_txt(v)) > 2), "")   # HDFC: headings sit left of the name column
+        low = head.lower()
+        if section == "equity" and re.match(r"^equity (&|and) equity.*\btotal$", low):     # Tata: 'EQUITY & EQUITY RELATED TOTAL'
+            low = "total"
         if re.match(r"^equity (&|and) equity|^equity shares|^equity instruments$", low):
             # foreign equity (PPFAS, DSP) carries non-Indian ISINs: not part of the Indian equity book
             section = "other" if re.search(r"foreign|overseas|international", low) else "equity"
             continue
-        if section == "equity" and re.match(r"^(sub-?\s?)?total\b", low):
+        if section == "equity" and re.match(r"^sub-?\s?total\b", low):
+            subs.append(num(g(c_pct)) or 0)            # a part of the equity block; the next part may be equity too
+            continue
+        if section == "equity" and subs and re.match(r"^(\([a-z]\)\s*)?(units issued by (reit|invit)|real estate investment|"
+                                                     r"infrastructure investment|debt instruments|money market)", low):
+            out["equity_total"] = (out["equity_total"] or 0) + sum(subs)      # no 'Total' of its own (HDFC, NPS)
+            section = "done"
+            continue
+        if section == "equity" and re.match(r"^total\b", low):
             t = num(g(c_pct))
             out["equity_total"] = t if out["equity_total"] is None or t is None else out["equity_total"] + t
             section = "done"
@@ -470,6 +483,8 @@ def process_month(amc_id, month, urls, log=print):
             if p["as_of"] and p["as_of"][:7] != month:
                 warnings.append(f"{p['scheme']}: sheet is as on {p['as_of']}, filed under {month}; kept under {month}")
             cls = classify(p["scheme"], p["description"], p["benchmark"], p["equity_total"], len(p["rows"]))
+            if cls == "Equity" and re.search(r"conservative|savings plan", p["scheme"], re.I) and (p["equity_total"] or 100) < 50:
+                cls = "Hybrid"                             # SBI Children's Savings Plan, Retirement Conservative: ~20% equity
             if cls == "Unclassified" and src.cfg.get("classify_by_equity"):   # NPS 'Scheme E': the name says no asset class
                 et = p["equity_total"] or 0
                 cls = "Equity" if et >= 65 else "Hybrid" if et >= 10 else "Debt"

@@ -1,0 +1,14 @@
+{
+ "Dynamic Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Risk-o-meter is high.",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Risk-o-meter is very high",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

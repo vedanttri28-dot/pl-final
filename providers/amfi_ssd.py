@@ -123,6 +123,8 @@ def _sheet_fields(t):
 def parse(xml, scheme_id=None):
     """dict(name, category, benchmark, allotment, isins, managers=[{name, role, since, source}])."""
     t = xml.decode("utf-8", "ignore") if isinstance(xml, bytes) else xml
+    t = re.sub(r'(<\w+) type="\w+">', r"\1>", t)     # SBI: '<Fund_Name type="string">'
+    items = re.findall(r"<item>\s*<Name>(.*?)</item>", " ".join(re.findall(r"<Fund_Manager_\d+>.*?</Fund_Manager_\d+>", t, re.S)), re.S)
     rows = _sheet_fields(t)            # some AMCs file the SSD as an Excel 2003 XML sheet: number | label | value
 
     def g(tag):
@@ -132,7 +134,12 @@ def parse(xml, scheme_id=None):
         k = _norm(tag)
         v = rows.get(k) or next((v for lk, v in rows.items() if lk.startswith(k[:24]) or k.startswith(lk[:24])), "")
         return re.sub(r"[ \t]+", " ", v).strip()
-    if rows and not rows.get("fundmanagername"):   # 'Fund Manager 1 Name', 'Fund Manager 2 Name', ...
+    if items:                          # SBI: one <item> per manager, each with its own role and date
+        part = lambda it, tag: html.unescape((re.search(rf"<{tag}>(.*?)</{tag}>", it, re.S) or ["", ""])[1]).strip()
+        names = [html.unescape(it.split("</Name>")[0]).strip() for it in items]
+        roles, since = ([part(it, x) for it in items] for x in ("FundManagerType", "FundManagerFromDate"))
+        raw_names, raw_roles, raw_since = "; ".join(names), "; ".join(roles), "; ".join(since)
+    elif rows and not rows.get("fundmanagername"):   # 'Fund Manager 1 Name', 'Fund Manager 2 Name', ...
         # 'Fund Manager 1 Name' or, at ABSL, 'Fund Manager I Name' / 'Fund Manager II Name'
         roman = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8}
         order = lambda n: int(n) if n.isdigit() else roman.get(n, 99)
@@ -159,7 +166,6 @@ def parse(xml, scheme_id=None):
                 or re.search(r"\b(january|february|march|april|may|june|july|august|september|october|november|"
                              r"december)\b|\d", name, re.I)                                # a date, not a person
                 or re.search(r"\b(dealer|analyst|equity|debt|research|head|cio|officer|trader)\b", name, re.I)):  # a title
-            continue
             continue
         seen.add(name.casefold())
         role = own_role or (roles[i] if i < len(roles) else roles[0] if len(roles) == 1 else "") or "Fund Manager"
