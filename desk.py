@@ -368,6 +368,13 @@ def sbi_fetch(start=None, end=None):
             added = sorted(mon() - before, key=lambda m: pd.Timestamp("01 " + m))
             log(f"sbi_data.csv rebuilt: {len(out):,} rows" + (f", new months: {', '.join(added)}" if added else ""))
             if n["ok"] or added:
+                # keep GitHub in step (when a token is configured), so a Cloud copy shows the same months
+                for rel in ("sbi_data.csv", "data/sbi/fund_factsheet.csv", "data/sbi/fund_top_sectors.csv",
+                            "data/sbi/data_gaps.csv"):
+                    full = os.path.join(HERE, rel)
+                    if os.path.exists(full):
+                        for lvl, m in _save(rel, open(full, encoding="utf-8-sig").read(), f"data: sbi fetch {rel}"):
+                            log(m)
                 log_update("sbi", "month", ", ".join(added) or "portfolio files", f"fetched from sbilife.co.in · "
                                                                                    f"{n['ok']} new PDFs")
             _JOB["done"] = "ok"
