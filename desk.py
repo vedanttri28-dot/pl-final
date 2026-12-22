@@ -9,13 +9,14 @@ months are logged with their house ('icici' / 'sbi') and never mixed.
 
 Also here, as plain functions with no Streamlit:
     pitch_check()   is today a good day to pitch a PL call? Fixed rules over live prices and macro headlines.
-    sbi_fetch()     download the SBI Life months not yet on disk and rebuild sbi_data.csv.
+    fetch(house)    download a fetched house's months not yet on disk (SBI Life, Invesco MF) and rebuild its file.
 """
 from __future__ import annotations
 
 import hashlib
 import io
 import json
+import functools
 import os
 import re
 import threading
@@ -57,6 +58,14 @@ def log_update(house, kind, what, detail=""):
 
 
 def months_status(house, data_path):
+    """Cached until the holdings file or the update log changes: the landing page asks for every house on every
+    rerun, and reading each house's whole csv each time grows with every house added."""
+    mt = lambda p: os.path.getmtime(p) if os.path.exists(p) else 0
+    return _months_status(house, data_path, mt(data_path), mt(LOG)).copy()
+
+
+@functools.lru_cache(maxsize=64)
+def _months_status(house, data_path, _mtime, _log_mtime):
     """One row per month of holdings on file for a house: month, funds, rows, and when it was last added
     (from the update log; 'before the log' for months loaded earlier)."""
     try:
@@ -123,11 +132,25 @@ def add_call(row):
     return True, f"Saved: {row['company']} → {row['rating']}"
 
 
-def delete_call(idx):
+def delete_calls(keys):
+    """Delete calls by (company, date). The copy written to research_notes.csv goes too. Returns how many went."""
+    keys = {(str(c), str(d)) for c, d in keys}
+    if not keys:
+        return 0
     calls = load_calls()
-    if 0 <= idx < len(calls):
-        calls = calls.drop(index=calls.index[idx])
-        _save("assets/calls_log.csv", calls.to_csv(index=False), "calls: delete one")
+    hit = [(c, d) in keys for c, d in zip(calls["company"], calls["date"])]
+    n = sum(hit)
+    if n:
+        _save("assets/calls_log.csv", calls[[not h for h in hit]].to_csv(index=False), f"calls: delete {n}")
+        import research as RS
+        notes = RS.load_notes()
+        drop = [(c, d) in keys and s == "weekly call (home screen)"
+                for c, d, s in zip(notes["company"], notes["date"], notes["source"])]
+        if any(drop):
+            _save("assets/research_notes.csv", notes[[not x for x in drop]].to_csv(index=False), "data: delete PL calls")
+        log_update("pl", "call", f"deleted {n} call" + ("s" if n > 1 else ""),
+                   "; ".join(f"{c} ({d})" for c, d in sorted(keys))[:300])
+    return n
 
 
 # ── equity reports ──────────────────────────────────────────────────────────
@@ -230,8 +253,23 @@ def add_report(data, filename, company="", fields=None):
 
 
 def delete_report(sha):
-    reps = [r for r in load_reports() if r["sha"] != sha]
-    _save("assets/equity_reports.json", json.dumps(reps, indent=1, ensure_ascii=False), "reports: delete one")
+    return delete_reports([sha])
+
+
+def delete_reports(shas):
+    """Delete reports by file hash, with their stored PDFs. Returns how many went."""
+    shas, reps = set(shas), load_reports()
+    gone = [r for r in reps if r["sha"] in shas]
+    if gone:
+        _save("assets/equity_reports.json", json.dumps([r for r in reps if r["sha"] not in shas], indent=1,
+                                                       ensure_ascii=False), f"reports: delete {len(gone)}")
+        for r in gone:
+            f = os.path.join(REPORT_DIR, r.get("stored") or "")
+            if r.get("stored") and os.path.isfile(f):
+                os.remove(f)
+        log_update("pl", "report", f"deleted {len(gone)} report" + ("s" if len(gone) > 1 else ""),
+                   "; ".join(r.get("company") or r.get("file", "") for r in gone)[:300])
+    return len(gone)
 
 
 # ── is today a good day to pitch it? ────────────────────────────────────────
@@ -318,12 +356,99 @@ def live_pitch(rating, symbol, sector, tp, company, items, hours=24):
                        pct("^NSEI"), pct("^INDIAVIX"), up, macro[:4])
 
 
-# ── SBI Life: fetch the months not yet on disk ──────────────────────────────
-_JOB = {"running": False, "log": [], "done": None}
+# ── fetched houses: one independent background job each ─────────────────────
+from providers.amc_registry import AMCS as _AMCS  # noqa: E402
+FETCHED = ("sbi", "invesco") + tuple(_AMCS)       # houses whose months are fetched, never uploaded
+_JOBS = {h: {"running": False, "log": [], "done": None} for h in FETCHED}
+
+
+def job(house):
+    j = _JOBS[house]
+    return dict(j, log=list(j["log"][-40:]))
+
+
+def fetch(house, **kw):
+    """Start one house's fetch. A running or failing job never touches another house's job or files."""
+    if house in _AMCS:
+        return amc_fetch(house, **kw)
+    return {"sbi": sbi_fetch, "invesco": invesco_fetch}[house](**kw)
+
+
+def amc_fetch(house, start=None, end=None):
+    """Any AMC on the standard adapter: its disclosure page (from AMFI's list), the monthly portfolio workbooks not on
+    disk, then <house>_data.csv. Its own job: a failure here never touches another house."""
+    J = _JOBS[house]
+    if J["running"]:
+        return False
+    J.update(running=True, log=[], done=None)
+
+    def log(m):
+        J["log"].append(f"{datetime.now():%H:%M:%S} {m}")
+
+    def run():
+        try:
+            from providers import amc as A
+            done = A.refresh(house, start or (now_ist() - pd.DateOffset(months=3)).strftime("%Y-%m"), end, log=log)
+            A.build(house, log=log)
+            log_update(house, "month", ", ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in done) or "checked, nothing new",
+                       f"fetched from {A.page_url(house)}")
+            J["done"] = "ok"
+        except Exception as e:
+            log(f"FAILED {e!r}")
+            J["done"] = "failed"
+        finally:
+            J["running"] = False
+
+    threading.Thread(target=run, name=f"{house}-fetch", daemon=True).start()
+    return True
 
 
 def sbi_job():
-    return dict(_JOB, log=list(_JOB["log"][-40:]))
+    return job("sbi")
+
+
+def _commit(rels, msg, log):
+    """Keep GitHub in step (when a token is configured), so a Cloud copy shows the same months."""
+    for rel in rels:
+        full = os.path.join(HERE, rel)
+        if os.path.exists(full):
+            for _, m in _save(rel, open(full, encoding="utf-8-sig").read(), msg):
+                log(m)
+
+
+def invesco_fetch(start=None, end=None):
+    """In a background thread: Invesco's latest month (factsheet + every equity/hybrid scheme's full monthly
+    portfolio), then rebuild invesco_data.csv. Files already on disk are skipped; re-published files replace."""
+    J = _JOBS["invesco"]
+    if J["running"]:
+        return False
+    J.update(running=True, log=[], done=None)
+
+    def log(m):
+        J["log"].append(f"{datetime.now():%H:%M:%S} {m}")
+
+    def run():
+        try:
+            from providers import invesco as I, invesco_holdings as H
+            before = set(months_status("invesco", H.OUT_CSV)["Month"]) if os.path.exists(H.OUT_CSV) else set()
+            done = I.refresh(start, end, log=log)
+            H.build(log=log)
+            added = sorted(set(months_status("invesco", H.OUT_CSV)["Month"]) - before, key=lambda m: pd.Timestamp("01 " + m))
+            _commit(["invesco_data.csv", "invesco_hybrid.csv", "data/invesco/fund_factsheet.csv",
+                     "data/invesco/fund_top_sectors.csv", "data/invesco/fund_benchmark.json",
+                     "data/invesco/fund_managers.csv", "data/invesco/portfolio_links.csv",
+                     "data/invesco/data_gaps.csv"], "data: invesco fetch", log)
+            log_update("invesco", "month", ", ".join(added) or ", ".join(done) or "checked, nothing new",
+                       "fetched from invescomutualfund.com")
+            J["done"] = "ok"
+        except Exception as e:
+            log(f"FAILED {e!r}")
+            J["done"] = "failed"
+        finally:
+            J["running"] = False
+
+    threading.Thread(target=run, name="invesco-fetch", daemon=True).start()
+    return True
 
 
 def sbi_fetch(start=None, end=None):
@@ -331,6 +456,7 @@ def sbi_fetch(start=None, end=None):
     portfolio PDF in the listing that is not on disk yet, then rebuild sbi_data.csv. A month already on
     disk is skipped; a month fetched again replaces the old rows (the builder keeps one snapshot per fund
     and month). ICICI's files are never touched."""
+    _JOB = _JOBS["sbi"]
     if _JOB["running"]:
         return False
     _JOB.update(running=True, log=[], done=None)
@@ -369,7 +495,7 @@ def sbi_fetch(start=None, end=None):
             log(f"sbi_data.csv rebuilt: {len(out):,} rows" + (f", new months: {', '.join(added)}" if added else ""))
             if n["ok"] or added:
                 # keep GitHub in step (when a token is configured), so a Cloud copy shows the same months
-                for rel in ("sbi_data.csv", "data/sbi/fund_factsheet.csv", "data/sbi/fund_top_sectors.csv",
+                for rel in ("sbi_data.csv", "sbi_hybrid.csv", "data/sbi/fund_factsheet.csv", "data/sbi/fund_top_sectors.csv",
                             "data/sbi/data_gaps.csv"):
                     full = os.path.join(HERE, rel)
                     if os.path.exists(full):
@@ -392,3 +518,109 @@ def result_season(today=None):
     """Quarterly results months for listed life insurers: Jan, Apr, Jul, Oct (results of the quarter just ended)."""
     t = pd.Timestamp(today or now_ist())
     return t.month in (1, 4, 7, 10)
+
+
+# ── PL ratings: one workbook upload every few weeks, not one call at a time ───
+COVERAGE = os.path.join(HERE, "pl_coverage.csv")
+RATING_LOG = os.path.join(HERE, "assets", "pl_rating_log.csv")
+RATING_LOG_COLS = ["uploaded", "file", "as_of", "ticker", "company", "change", "old_rating", "new_rating", "old_tp", "new_tp",
+                   "cmp"]
+VAL_DIR = os.path.join(HERE, "assets", "pl_valuation")
+_ORDER = {"BUY": 5, "ACCUMULATE": 4, "HOLD": 3, "REDUCE": 2, "SELL": 1}
+
+
+def load_rating_log():
+    if not os.path.exists(RATING_LOG):
+        return pd.DataFrame(columns=RATING_LOG_COLS)
+    return pd.read_csv(RATING_LOG, dtype=str, keep_default_na=False)
+
+
+def _as_of(name):
+    """'PL_Valuation_Sheet11Dec2026.xlsx' -> '2026-12-11'; today when the name carries no date."""
+    m = re.search(r"(\d{1,2})[\s_-]*([A-Za-z]{3})[a-z]*[\s_-]*(\d{4})", name)
+    d = pd.to_datetime(f"{m[1]} {m[2]} {m[3]}", errors="coerce") if m else None
+    return (d if d is not None and pd.notna(d) else now_ist()).strftime("%Y-%m-%d")
+
+
+def rating_changes(old, new):
+    """Rows of what changed between two coverage tables (by ticker): upgrade, downgrade, TP raised / cut,
+    newly covered, dropped. A TP move under 0.5% is rounding, not a change."""
+    o = old.set_index("ticker") if len(old) else pd.DataFrame(columns=["company", "rating", "tp", "cmp"])
+    n = new.set_index("ticker")
+    out = []
+    for t, r in n.iterrows():
+        if t not in o.index:
+            out.append(dict(ticker=t, company=r["company"], change="newly covered", old_rating="", new_rating=r["rating"],
+                            old_tp="", new_tp=r["tp"], cmp=r["cmp"]))
+            continue
+        p = o.loc[t]
+        ro, rn = str(p["rating"]).upper(), str(r["rating"]).upper()
+        to, tn = _num(p["tp"]), _num(r["tp"])
+        kinds = []
+        if ro != rn:
+            kinds.append("upgrade" if _ORDER.get(rn, 0) > _ORDER.get(ro, 0) else "downgrade" if _ORDER.get(rn, 0) < _ORDER.get(ro, 0)
+                         else "rating changed")
+        if to and tn and abs(tn / to - 1) >= 0.005:
+            kinds.append("TP raised" if tn > to else "TP cut")
+        if kinds:
+            out.append(dict(ticker=t, company=r["company"], change=" + ".join(kinds), old_rating=p["rating"],
+                            new_rating=r["rating"], old_tp=p["tp"], new_tp=r["tp"], cmp=r["cmp"]))
+    for t in o.index.difference(n.index):
+        p = o.loc[t]
+        out.append(dict(ticker=t, company=p["company"], change="dropped from coverage", old_rating=p["rating"],
+                        new_rating="", old_tp=p["tp"], new_tp="", cmp=p.get("cmp", "")))
+    return pd.DataFrame(out, columns=["ticker", "company", "change", "old_rating", "new_rating", "old_tp", "new_tp", "cmp"])
+
+
+def import_valuation(data, name):
+    """The PL valuation workbook (sheet 'PLValuation', as parse_coverage.py reads it): every rating, TP and estimate
+    replaced at once in pl_coverage.csv; what changed goes to the rating logbook and, as this upload's calls, to
+    the calls list. The same workbook twice changes nothing. Returns (ok, message, changes DataFrame)."""
+    import parse_coverage as PCV
+    sha = hashlib.sha1(data).hexdigest()[:12]
+    log = load_rating_log()
+    if (log["file"].str.endswith(f"[{sha}]")).any():
+        return False, f"{name} was uploaded before ({sha}): nothing to change.", pd.DataFrame()
+    os.makedirs(VAL_DIR, exist_ok=True)
+    path = os.path.join(VAL_DIR, f"{now_ist():%Y%m%d_%H%M}_{re.sub(r'[^A-Za-z0-9._-]', '_', name)}")
+    with open(path, "wb") as fh:
+        fh.write(data)
+    try:
+        new = PCV.parse(path)
+    except Exception as e:
+        os.remove(path)
+        return False, f"Not a PL valuation workbook this app can read ({e}). Expected the 'PLValuation' sheet.", pd.DataFrame()
+    if len(new) < 20 or not {"ticker", "company", "rating", "tp", "cmp"} <= set(new.columns):
+        os.remove(path)
+        return False, f"Only {len(new)} stocks read from {name}: not replacing the coverage file.", pd.DataFrame()
+    old = pd.read_csv(COVERAGE, dtype=str) if os.path.exists(COVERAGE) else pd.DataFrame()
+    ch = rating_changes(old, new.astype(str).replace({"nan": ""}))
+    as_of, when = _as_of(name), now_ist().strftime("%Y-%m-%d %H:%M")
+    _save("pl_coverage.csv", new.to_csv(index=False), f"data: PL valuation {name}")
+    rows = ch.assign(uploaded=when, file=f"{name} [{sha}]", as_of=as_of)
+    if rows.empty:                                    # still logged: the upload happened and confirmed no change
+        rows = pd.DataFrame([dict(uploaded=when, file=f"{name} [{sha}]", as_of=as_of, change="no rating or TP change")])
+    log = pd.concat([log, rows.reindex(columns=RATING_LOG_COLS).fillna("")], ignore_index=True)
+    _save("assets/pl_rating_log.csv", log.to_csv(index=False), f"log: PL ratings {name}")
+    for r in ch[~ch["change"].str.startswith("dropped")].itertuples(index=False):   # this upload's calls
+        add_call(dict(date=as_of, company=r.company, bb=r.ticker, rating=r.new_rating, tp=_fmt_tp(r.new_tp),
+                      cmp=_fmt_tp(r.cmp), note=_call_note(r), added=when))
+    log_update("pl", "ratings", f"{len(new)} stocks from {name}",
+               f"{len(ch)} changes: " + ", ".join(f"{k} {v}" for k, v in ch["change"].value_counts().items()) if len(ch) else "no change")
+    return True, f"{len(new)} PL ratings updated from {name}; {len(ch)} changes logged.", ch
+
+
+def _fmt_tp(v):
+    x = _num(v)
+    return f"{x:,.0f}".replace(",", "") if x else ""
+
+
+def _call_note(r):
+    if r.change == "newly covered":
+        return "Initiated in this PL valuation sheet"
+    bits = []
+    if r.old_rating and r.old_rating != r.new_rating:
+        bits.append(f"{str(r.change).split(' + ')[0].capitalize()} from {r.old_rating}")
+    if "TP" in r.change and _num(r.old_tp):
+        bits.append(f"TP ₹{_fmt_tp(r.old_tp)} → ₹{_fmt_tp(r.new_tp)}")
+    return "; ".join(bits)

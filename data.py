@@ -84,7 +84,7 @@ SECTOR_INDICES = {"NIFTY BANK", "Nifty Financial Services", "NIFTY IT",
 # ─────────────────────────────────────────────────────────────────────────────
 #  Core load
 # ─────────────────────────────────────────────────────────────────────────────
-@st.cache_data(show_spinner="Loading holdings, looking through ETFs, pricing…")
+@st.cache_data(show_spinner="Loading holdings, looking through ETFs, pricing…", max_entries=8)   # one per house (and hybrid view): ~100 MB each, so not all houses at once
 def load_core():
     raw = E.load_holdings()
     etf_map, etf_unmapped = E.etf_mapping(raw)
@@ -437,7 +437,7 @@ def stock_lines(core, company, sector, bench, start, end):
 # ─────────────────────────────────────────────────────────────────────────────
 #  Trades, net of passive drift
 # ─────────────────────────────────────────────────────────────────────────────
-@st.cache_data(show_spinner="Separating real trades from price drift…")
+@st.cache_data(show_spinner="Separating real trades from price drift…", max_entries=8)   # one per house (and hybrid view): ~100 MB each, so not all houses at once
 def trades(_core, key="v2"):
     """Every real trade per fund per disclosure period.
 
@@ -649,14 +649,25 @@ def top_sectors(key="v1"):
     return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame()
 
 
+@st.cache_resource(show_spinner=False)
+def _aum_map(path, mtime):
+    """{fund: AUM ₹ cr} from the factsheet's latest month per fund. A resource, not cache_data: cache_data copies
+    the whole table on every call, and pages ask for AUM dozens of times (UTI's command page: 82 calls, 23 s)."""
+    fs = pd.read_csv(path)
+    if fs.empty or "AUM_mn" not in fs:
+        return {}
+    fs = fs.assign(_m=pd.to_datetime(fs["Month"], format="%b %Y", errors="coerce")).sort_values("_m")
+    last = fs.dropna(subset=["AUM_mn"]).groupby("Fund").tail(1)   # latest month, whatever the file order (SBI keeps every month)
+    return {f: float(v) / 10 for f, v in zip(last["Fund"], last["AUM_mn"])}
+
+
 def fund_aum(fund):
-    """AUM in ₹ crore: ICICI's latest Summary sheet (₹ mn ÷ 10), else the older reference figure."""
-    fs = factsheet()
-    if len(fs):
-        hit = fs[fs["Fund"] == fund]
-        if len(hit):   # latest month, whatever the file order (SBI keeps every month)
-            hit = hit.iloc[[pd.to_datetime(hit["Month"], format="%b %Y").values.argmax()]]
-            return float(hit["AUM_mn"].iloc[-1]) / 10
+    """AUM in ₹ crore: the house's latest Summary sheet (₹ mn ÷ 10), else the older reference figure."""
+    p = PC.info()["factsheet"]
+    if os.path.exists(p):
+        m = _aum_map(p, os.path.getmtime(p))
+        if fund in m:
+            return m[fund]
     v = R.NAV_AUM.get(fund, {}).get("aum") if PC.current() == "icici" else None
     return float(v) if v else None
 

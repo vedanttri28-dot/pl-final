@@ -1,0 +1,3332 @@
+Month,Fund,Sector_NIC,Pct
+Apr 2025,Aggressive Hybrid Fund,Banks,17.16
+Apr 2025,Aggressive Hybrid Fund,IT - Software,6.07
+Apr 2025,Aggressive Hybrid Fund,Telecom - Services,4.27
+Apr 2025,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,3.99
+Apr 2025,Aggressive Hybrid Fund,Automobiles,3.93
+Apr 2025,Aggressive Hybrid Fund,Diversified FMCG,3.02
+Apr 2025,Aggressive Hybrid Fund,Petroleum Products,2.98
+Apr 2025,Aggressive Hybrid Fund,Finance,2.7
+Apr 2025,Aggressive Hybrid Fund,Transport Services,2.69
+Apr 2025,Aggressive Hybrid Fund,Oil,2.28
+Apr 2025,Balanced Advantage Fund,Banks,19.99
+Apr 2025,Balanced Advantage Fund,IT - Software,7.06
+Apr 2025,Balanced Advantage Fund,Automobiles,5.24
+Apr 2025,Balanced Advantage Fund,Telecom - Services,4.6
+Apr 2025,Balanced Advantage Fund,Petroleum Products,4.04
+Apr 2025,Balanced Advantage Fund,Consumer Durables,2.49
+Apr 2025,Balanced Advantage Fund,Finance,2.39
+Apr 2025,Balanced Advantage Fund,Insurance,2.25
+Apr 2025,Balanced Advantage Fund,Power,2.04
+Apr 2025,Balanced Advantage Fund,Diversified FMCG,1.58
+Apr 2025,Banking and Financial Services Fund,Banks,61.64
+Apr 2025,Banking and Financial Services Fund,Finance,25.04
+Apr 2025,Banking and Financial Services Fund,Insurance,7.42
+Apr 2025,Banking and Financial Services Fund,Capital Markets,4.25
+Apr 2025,Children's Equity Fund,Banks,21.76
+Apr 2025,Children's Equity Fund,IT - Software,9.19
+Apr 2025,Children's Equity Fund,Finance,5.73
+Apr 2025,Children's Equity Fund,Consumer Durables,5.07
+Apr 2025,Children's Equity Fund,Petroleum Products,4.79
+Apr 2025,Children's Equity Fund,Telecom - Services,4.71
+Apr 2025,Children's Equity Fund,Retailing,4.47
+Apr 2025,Children's Equity Fund,Automobiles,4.05
+Apr 2025,Children's Equity Fund,Auto Components,3.33
+Apr 2025,Children's Equity Fund,Industrial Products,2.97
+Apr 2025,Children's Hybrid Fund,Banks,8.77
+Apr 2025,Children's Hybrid Fund,IT - Software,3.78
+Apr 2025,Children's Hybrid Fund,Finance,2.36
+Apr 2025,Children's Hybrid Fund,Consumer Durables,2.08
+Apr 2025,Children's Hybrid Fund,Petroleum Products,1.93
+Apr 2025,Children's Hybrid Fund,Telecom - Services,1.89
+Apr 2025,Children's Hybrid Fund,Retailing,1.81
+Apr 2025,Children's Hybrid Fund,Automobiles,1.69
+Apr 2025,Children's Hybrid Fund,Auto Components,1.37
+Apr 2025,Children's Hybrid Fund,Insurance,1.23
+Apr 2025,Conservative Hybrid Fund,Banks,7.06
+Apr 2025,Conservative Hybrid Fund,IT - Software,2.5
+Apr 2025,Conservative Hybrid Fund,Automobiles,1.75
+Apr 2025,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.42
+Apr 2025,Conservative Hybrid Fund,Petroleum Products,1.08
+Apr 2025,Conservative Hybrid Fund,Telecom - Services,1.04
+Apr 2025,Conservative Hybrid Fund,Consumer Durables,0.98
+Apr 2025,Conservative Hybrid Fund,Insurance,0.69
+Apr 2025,Conservative Hybrid Fund,Retailing,0.57
+Apr 2025,Conservative Hybrid Fund,Personal Products,0.56
+Apr 2025,Dividend Yield Fund,Banks,22.45
+Apr 2025,Dividend Yield Fund,IT - Software,12.1
+Apr 2025,Dividend Yield Fund,Automobiles,8.08
+Apr 2025,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.33
+Apr 2025,Dividend Yield Fund,Power,5.76
+Apr 2025,Dividend Yield Fund,Diversified FMCG,3.87
+Apr 2025,Dividend Yield Fund,Consumer Durables,3.69
+Apr 2025,Dividend Yield Fund,Personal Products,3.62
+Apr 2025,Dividend Yield Fund,Insurance,3.54
+Apr 2025,Dividend Yield Fund,Capital Markets,2.86
+Apr 2025,ELSS Tax Saver Fund,Banks,21.77
+Apr 2025,ELSS Tax Saver Fund,IT - Software,9.23
+Apr 2025,ELSS Tax Saver Fund,Finance,5.74
+Apr 2025,ELSS Tax Saver Fund,Consumer Durables,5.08
+Apr 2025,ELSS Tax Saver Fund,Petroleum Products,4.8
+Apr 2025,ELSS Tax Saver Fund,Telecom - Services,4.73
+Apr 2025,ELSS Tax Saver Fund,Retailing,4.51
+Apr 2025,ELSS Tax Saver Fund,Automobiles,4.06
+Apr 2025,ELSS Tax Saver Fund,Auto Components,3.33
+Apr 2025,ELSS Tax Saver Fund,Industrial Products,2.98
+Apr 2025,Equity Savings Fund,Banks,19.87
+Apr 2025,Equity Savings Fund,Automobiles,9.39
+Apr 2025,Equity Savings Fund,IT - Software,5.91
+Apr 2025,Equity Savings Fund,Cement & Cement Products,4.28
+Apr 2025,Equity Savings Fund,Telecom - Services,3.77
+Apr 2025,Equity Savings Fund,Insurance,2.74
+Apr 2025,Equity Savings Fund,Finance,2.74
+Apr 2025,Equity Savings Fund,Petroleum Products,2.63
+Apr 2025,Equity Savings Fund,Power,2.49
+Apr 2025,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.42
+Apr 2025,Flexi Cap Fund,Banks,18.56
+Apr 2025,Flexi Cap Fund,Retailing,14.8
+Apr 2025,Flexi Cap Fund,IT - Software,11.63
+Apr 2025,Flexi Cap Fund,Consumer Durables,10.44
+Apr 2025,Flexi Cap Fund,Finance,6.78
+Apr 2025,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.46
+Apr 2025,Flexi Cap Fund,Automobiles,4.08
+Apr 2025,Flexi Cap Fund,Industrial Products,3.71
+Apr 2025,Flexi Cap Fund,Healthcare Services,3.3
+Apr 2025,Flexi Cap Fund,Telecom - Services,2.57
+Apr 2025,Focused Fund,Banks,21.13
+Apr 2025,Focused Fund,IT - Software,9.26
+Apr 2025,Focused Fund,Finance,7.02
+Apr 2025,Focused Fund,Automobiles,5.53
+Apr 2025,Focused Fund,Retailing,5.14
+Apr 2025,Focused Fund,Telecom - Services,4.73
+Apr 2025,Focused Fund,Personal Products,4.43
+Apr 2025,Focused Fund,Consumer Durables,3.96
+Apr 2025,Focused Fund,Petroleum Products,3.93
+Apr 2025,Focused Fund,Healthcare Services,3.57
+Apr 2025,Healthcare Fund,Pharmaceuticals & Biotechnology,73.36
+Apr 2025,Healthcare Fund,Healthcare Services,22.82
+Apr 2025,Healthcare Fund,Healthcare Equipment & Supplies,1.58
+Apr 2025,Healthcare Fund,Commercial Services & Supplies,1.16
+Apr 2025,India Consumer Fund,Automobiles,18.4
+Apr 2025,India Consumer Fund,Retailing,15.63
+Apr 2025,India Consumer Fund,Consumer Durables,11.54
+Apr 2025,India Consumer Fund,Telecom - Services,8.09
+Apr 2025,India Consumer Fund,Diversified FMCG,7.86
+Apr 2025,India Consumer Fund,Beverages,5.03
+Apr 2025,India Consumer Fund,Personal Products,4.33
+Apr 2025,India Consumer Fund,Food Products,3.49
+Apr 2025,India Consumer Fund,Leisure Services,3.2
+Apr 2025,India Consumer Fund,Industrial Products,3.06
+Apr 2025,Infrastructure Fund,Telecom - Services,14.78
+Apr 2025,Infrastructure Fund,Construction,13.96
+Apr 2025,Infrastructure Fund,Petroleum Products,9.43
+Apr 2025,Infrastructure Fund,Power,8.81
+Apr 2025,Infrastructure Fund,Cement & Cement Products,6.8
+Apr 2025,Infrastructure Fund,Banks,6.63
+Apr 2025,Infrastructure Fund,Transport Services,5.99
+Apr 2025,Infrastructure Fund,Industrial Products,4.59
+Apr 2025,Infrastructure Fund,Transport Infrastructure,3.67
+Apr 2025,Infrastructure Fund,Oil,3.3
+Apr 2025,Innovation Fund,Retailing,27.73
+Apr 2025,Innovation Fund,IT - Software,15.83
+Apr 2025,Innovation Fund,Financial Technology (Fintech),10.45
+Apr 2025,Innovation Fund,IT - Services,8.28
+Apr 2025,Innovation Fund,Entertainment,4.3
+Apr 2025,Innovation Fund,Commercial Services & Supplies,4.03
+Apr 2025,Innovation Fund,Chemicals & Petrochemicals,3.59
+Apr 2025,Innovation Fund,Industrial Manufacturing,3.5
+Apr 2025,Innovation Fund,Minerals & Mining,3.44
+Apr 2025,Innovation Fund,Electrical Equipment,3.1
+Apr 2025,Large & Mid Cap Fund,Banks,20.32
+Apr 2025,Large & Mid Cap Fund,IT - Software,7.12
+Apr 2025,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,6.49
+Apr 2025,Large & Mid Cap Fund,Telecom - Services,5.68
+Apr 2025,Large & Mid Cap Fund,Finance,5.27
+Apr 2025,Large & Mid Cap Fund,Automobiles,4.25
+Apr 2025,Large & Mid Cap Fund,Insurance,3.52
+Apr 2025,Large & Mid Cap Fund,Transport Services,3.18
+Apr 2025,Large & Mid Cap Fund,Diversified FMCG,3.06
+Apr 2025,Large & Mid Cap Fund,Capital Markets,2.93
+Apr 2025,Large Cap Fund,Banks,27.46
+Apr 2025,Large Cap Fund,IT - Software,10.71
+Apr 2025,Large Cap Fund,Petroleum Products,5.82
+Apr 2025,Large Cap Fund,Automobiles,5.66
+Apr 2025,Large Cap Fund,Retailing,5.41
+Apr 2025,Large Cap Fund,Telecom - Services,4.37
+Apr 2025,Large Cap Fund,Pharmaceuticals & Biotechnology,4.12
+Apr 2025,Large Cap Fund,Finance,4.04
+Apr 2025,Large Cap Fund,Insurance,3.36
+Apr 2025,Large Cap Fund,Diversified FMCG,3.0
+Apr 2025,MNC Fund,Pharmaceuticals & Biotechnology,14.93
+Apr 2025,MNC Fund,Automobiles,11.27
+Apr 2025,MNC Fund,IT - Software,9.88
+Apr 2025,MNC Fund,Food Products,9.16
+Apr 2025,MNC Fund,Auto Components,7.45
+Apr 2025,MNC Fund,Beverages,7.19
+Apr 2025,MNC Fund,Industrial Products,5.47
+Apr 2025,MNC Fund,Diversified Metals,4.03
+Apr 2025,MNC Fund,Diversified FMCG,3.82
+Apr 2025,MNC Fund,Diversified,3.13
+Apr 2025,Master Equity Plan Unit Scheme,Banks,27.25
+Apr 2025,Master Equity Plan Unit Scheme,IT - Software,10.64
+Apr 2025,Master Equity Plan Unit Scheme,Petroleum Products,5.71
+Apr 2025,Master Equity Plan Unit Scheme,Automobiles,5.37
+Apr 2025,Master Equity Plan Unit Scheme,Retailing,5.29
+Apr 2025,Master Equity Plan Unit Scheme,Telecom - Services,4.42
+Apr 2025,Master Equity Plan Unit Scheme,Finance,4.0
+Apr 2025,Master Equity Plan Unit Scheme,Pharmaceuticals & Biotechnology,3.97
+Apr 2025,Master Equity Plan Unit Scheme,Insurance,3.42
+Apr 2025,Master Equity Plan Unit Scheme,Diversified FMCG,2.96
+Apr 2025,Mid Cap Fund,Auto Components,8.96
+Apr 2025,Mid Cap Fund,Industrial Products,7.71
+Apr 2025,Mid Cap Fund,Pharmaceuticals & Biotechnology,7.19
+Apr 2025,Mid Cap Fund,Consumer Durables,7.16
+Apr 2025,Mid Cap Fund,IT - Software,6.93
+Apr 2025,Mid Cap Fund,Finance,6.82
+Apr 2025,Mid Cap Fund,Banks,4.54
+Apr 2025,Mid Cap Fund,Healthcare Services,4.5
+Apr 2025,Mid Cap Fund,Retailing,3.65
+Apr 2025,Mid Cap Fund,Chemicals & Petrochemicals,3.58
+Apr 2025,Multi Asset Allocation Fund,IT - Software,10.96
+Apr 2025,Multi Asset Allocation Fund,Banks,8.32
+Apr 2025,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,5.07
+Apr 2025,Multi Asset Allocation Fund,Finance,4.42
+Apr 2025,Multi Asset Allocation Fund,Consumer Durables,4.16
+Apr 2025,Multi Asset Allocation Fund,Diversified FMCG,3.59
+Apr 2025,Multi Asset Allocation Fund,Food Products,3.15
+Apr 2025,Multi Asset Allocation Fund,Telecom - Services,2.92
+Apr 2025,Multi Asset Allocation Fund,Automobiles,2.48
+Apr 2025,Multi Asset Allocation Fund,Petroleum Products,1.95
+Apr 2025,Quant Fund,IT - Software,19.43
+Apr 2025,Quant Fund,Food Products,8.86
+Apr 2025,Quant Fund,Capital Markets,8.05
+Apr 2025,Quant Fund,Aerospace & Defense,7.1
+Apr 2025,Quant Fund,Consumer Durables,6.37
+Apr 2025,Quant Fund,Diversified FMCG,5.12
+Apr 2025,Quant Fund,Pharmaceuticals & Biotechnology,4.58
+Apr 2025,Quant Fund,Automobiles,4.32
+Apr 2025,Quant Fund,Consumable Fuels,4.08
+Apr 2025,Quant Fund,Personal Products,3.73
+Apr 2025,Retirement Fund,Banks,9.55
+Apr 2025,Retirement Fund,IT - Software,3.46
+Apr 2025,Retirement Fund,Telecom - Services,2.52
+Apr 2025,Retirement Fund,Pharmaceuticals & Biotechnology,2.2
+Apr 2025,Retirement Fund,Automobiles,2.18
+Apr 2025,Retirement Fund,Diversified FMCG,1.77
+Apr 2025,Retirement Fund,Petroleum Products,1.49
+Apr 2025,Retirement Fund,Finance,1.46
+Apr 2025,Retirement Fund,Oil,1.3
+Apr 2025,Retirement Fund,Transport Services,1.29
+Apr 2025,Small Cap Fund,Industrial Products,8.96
+Apr 2025,Small Cap Fund,Consumer Durables,8.49
+Apr 2025,Small Cap Fund,Pharmaceuticals & Biotechnology,8.04
+Apr 2025,Small Cap Fund,Chemicals & Petrochemicals,7.14
+Apr 2025,Small Cap Fund,Capital Markets,6.27
+Apr 2025,Small Cap Fund,Banks,5.75
+Apr 2025,Small Cap Fund,IT - Software,5.75
+Apr 2025,Small Cap Fund,Healthcare Services,5.48
+Apr 2025,Small Cap Fund,Commercial Services & Supplies,5.12
+Apr 2025,Small Cap Fund,Finance,4.88
+Apr 2025,Transportation and Logistics Fund,Automobiles,54.67
+Apr 2025,Transportation and Logistics Fund,Auto Components,17.56
+Apr 2025,Transportation and Logistics Fund,Transport Services,8.59
+Apr 2025,Transportation and Logistics Fund,Transport Infrastructure,5.62
+Apr 2025,Transportation and Logistics Fund,Retailing,5.18
+Apr 2025,Transportation and Logistics Fund,Industrial Products,2.06
+Apr 2025,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",1.88
+Apr 2025,Transportation and Logistics Fund,Commercial Services & Supplies,0.1
+Apr 2025,Value Fund,Banks,29.32
+Apr 2025,Value Fund,IT - Software,10.5
+Apr 2025,Value Fund,Automobiles,7.35
+Apr 2025,Value Fund,Pharmaceuticals & Biotechnology,5.79
+Apr 2025,Value Fund,Petroleum Products,4.47
+Apr 2025,Value Fund,Telecom - Services,4.28
+Apr 2025,Value Fund,Consumer Durables,4.0
+Apr 2025,Value Fund,Insurance,2.89
+Apr 2025,Value Fund,Retailing,2.39
+Apr 2025,Value Fund,Personal Products,2.34
+Jun 2025,Aggressive Hybrid Fund,Banks,16.23
+Jun 2025,Aggressive Hybrid Fund,IT - Software,6.99
+Jun 2025,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.58
+Jun 2025,Aggressive Hybrid Fund,Telecom - Services,4.15
+Jun 2025,Aggressive Hybrid Fund,Automobiles,3.64
+Jun 2025,Aggressive Hybrid Fund,Petroleum Products,3.3
+Jun 2025,Aggressive Hybrid Fund,Transport Services,2.79
+Jun 2025,Aggressive Hybrid Fund,Finance,2.74
+Jun 2025,Aggressive Hybrid Fund,Diversified FMCG,2.68
+Jun 2025,Aggressive Hybrid Fund,Oil,2.19
+Jun 2025,Balanced Advantage Fund,Banks,19.9
+Jun 2025,Balanced Advantage Fund,IT - Software,7.38
+Jun 2025,Balanced Advantage Fund,Automobiles,4.64
+Jun 2025,Balanced Advantage Fund,Telecom - Services,4.34
+Jun 2025,Balanced Advantage Fund,Petroleum Products,4.23
+Jun 2025,Balanced Advantage Fund,Finance,2.79
+Jun 2025,Balanced Advantage Fund,Insurance,2.48
+Jun 2025,Balanced Advantage Fund,Consumer Durables,2.45
+Jun 2025,Balanced Advantage Fund,Power,1.88
+Jun 2025,Balanced Advantage Fund,Diversified FMCG,1.67
+Jun 2025,Banking and Financial Services Fund,Banks,61.83
+Jun 2025,Banking and Financial Services Fund,Finance,22.27
+Jun 2025,Banking and Financial Services Fund,Insurance,8.03
+Jun 2025,Banking and Financial Services Fund,Capital Markets,5.81
+Jun 2025,Children's Equity Fund,Banks,21.38
+Jun 2025,Children's Equity Fund,IT - Software,9.41
+Jun 2025,Children's Equity Fund,Finance,6.25
+Jun 2025,Children's Equity Fund,Consumer Durables,4.98
+Jun 2025,Children's Equity Fund,Petroleum Products,4.85
+Jun 2025,Children's Equity Fund,Telecom - Services,4.82
+Jun 2025,Children's Equity Fund,Retailing,4.82
+Jun 2025,Children's Equity Fund,Automobiles,3.8
+Jun 2025,Children's Equity Fund,Auto Components,3.69
+Jun 2025,Children's Equity Fund,Industrial Products,3.51
+Jun 2025,Children's Hybrid Fund,Banks,8.77
+Jun 2025,Children's Hybrid Fund,IT - Software,3.89
+Jun 2025,Children's Hybrid Fund,Finance,2.6
+Jun 2025,Children's Hybrid Fund,Consumer Durables,2.04
+Jun 2025,Children's Hybrid Fund,Petroleum Products,2.01
+Jun 2025,Children's Hybrid Fund,Retailing,2.01
+Jun 2025,Children's Hybrid Fund,Telecom - Services,2.0
+Jun 2025,Children's Hybrid Fund,Automobiles,1.6
+Jun 2025,Children's Hybrid Fund,Auto Components,1.53
+Jun 2025,Children's Hybrid Fund,Industrial Products,1.46
+Jun 2025,Conservative Hybrid Fund,Banks,6.83
+Jun 2025,Conservative Hybrid Fund,IT - Software,2.65
+Jun 2025,Conservative Hybrid Fund,Automobiles,1.75
+Jun 2025,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.35
+Jun 2025,Conservative Hybrid Fund,Telecom - Services,1.09
+Jun 2025,Conservative Hybrid Fund,Consumer Durables,1.07
+Jun 2025,Conservative Hybrid Fund,Petroleum Products,1.06
+Jun 2025,Conservative Hybrid Fund,Insurance,0.73
+Jun 2025,Conservative Hybrid Fund,Healthcare Services,0.56
+Jun 2025,Conservative Hybrid Fund,Personal Products,0.53
+Jun 2025,Dividend Yield Fund,Banks,21.82
+Jun 2025,Dividend Yield Fund,IT - Software,12.46
+Jun 2025,Dividend Yield Fund,Automobiles,7.93
+Jun 2025,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.23
+Jun 2025,Dividend Yield Fund,Power,5.4
+Jun 2025,Dividend Yield Fund,Consumer Durables,3.96
+Jun 2025,Dividend Yield Fund,Diversified FMCG,3.61
+Jun 2025,Dividend Yield Fund,Insurance,3.57
+Jun 2025,Dividend Yield Fund,Personal Products,3.28
+Jun 2025,Dividend Yield Fund,Capital Markets,3.07
+Jun 2025,ELSS Tax Saver Fund,Banks,23.28
+Jun 2025,ELSS Tax Saver Fund,IT - Software,9.89
+Jun 2025,ELSS Tax Saver Fund,Finance,5.32
+Jun 2025,ELSS Tax Saver Fund,Consumer Durables,5.16
+Jun 2025,ELSS Tax Saver Fund,Petroleum Products,4.76
+Jun 2025,ELSS Tax Saver Fund,Telecom - Services,4.66
+Jun 2025,ELSS Tax Saver Fund,Retailing,4.61
+Jun 2025,ELSS Tax Saver Fund,Automobiles,4.41
+Jun 2025,ELSS Tax Saver Fund,Auto Components,3.59
+Jun 2025,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,3.45
+Jun 2025,Equity Savings Fund,Banks,19.34
+Jun 2025,Equity Savings Fund,Automobiles,7.83
+Jun 2025,Equity Savings Fund,IT - Software,7.21
+Jun 2025,Equity Savings Fund,Cement & Cement Products,4.03
+Jun 2025,Equity Savings Fund,Petroleum Products,4.02
+Jun 2025,Equity Savings Fund,Telecom - Services,3.52
+Jun 2025,Equity Savings Fund,Insurance,3.44
+Jun 2025,Equity Savings Fund,Power,2.4
+Jun 2025,Equity Savings Fund,Finance,2.25
+Jun 2025,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.11
+Jun 2025,Flexi Cap Fund,Banks,17.74
+Jun 2025,Flexi Cap Fund,Retailing,15.61
+Jun 2025,Flexi Cap Fund,IT - Software,12.72
+Jun 2025,Flexi Cap Fund,Consumer Durables,9.77
+Jun 2025,Flexi Cap Fund,Finance,6.93
+Jun 2025,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.22
+Jun 2025,Flexi Cap Fund,Industrial Products,3.96
+Jun 2025,Flexi Cap Fund,Automobiles,3.94
+Jun 2025,Flexi Cap Fund,Healthcare Services,3.12
+Jun 2025,Flexi Cap Fund,Telecom - Services,2.66
+Jun 2025,Focused Fund,Banks,21.32
+Jun 2025,Focused Fund,IT - Software,9.17
+Jun 2025,Focused Fund,Finance,7.29
+Jun 2025,Focused Fund,Retailing,6.79
+Jun 2025,Focused Fund,Automobiles,5.48
+Jun 2025,Focused Fund,Telecom - Services,4.87
+Jun 2025,Focused Fund,Petroleum Products,4.02
+Jun 2025,Focused Fund,Personal Products,3.97
+Jun 2025,Focused Fund,Consumer Durables,3.67
+Jun 2025,Focused Fund,Healthcare Services,3.58
+Jun 2025,Healthcare Fund,Pharmaceuticals & Biotechnology,72.86
+Jun 2025,Healthcare Fund,Healthcare Services,24.07
+Jun 2025,Healthcare Fund,Commercial Services & Supplies,1.03
+Jun 2025,Healthcare Fund,Healthcare Equipment & Supplies,0.93
+Jun 2025,India Consumer Fund,Automobiles,18.68
+Jun 2025,India Consumer Fund,Retailing,18.25
+Jun 2025,India Consumer Fund,Consumer Durables,12.18
+Jun 2025,India Consumer Fund,Telecom - Services,8.4
+Jun 2025,India Consumer Fund,Diversified FMCG,6.62
+Jun 2025,India Consumer Fund,Food Products,5.12
+Jun 2025,India Consumer Fund,Personal Products,3.9
+Jun 2025,India Consumer Fund,Industrial Products,3.4
+Jun 2025,India Consumer Fund,Leisure Services,3.32
+Jun 2025,India Consumer Fund,Beverages,3.04
+Jun 2025,Infrastructure Fund,Telecom - Services,14.86
+Jun 2025,Infrastructure Fund,Construction,13.65
+Jun 2025,Infrastructure Fund,Petroleum Products,9.58
+Jun 2025,Infrastructure Fund,Power,7.88
+Jun 2025,Infrastructure Fund,Cement & Cement Products,6.66
+Jun 2025,Infrastructure Fund,Transport Services,6.15
+Jun 2025,Infrastructure Fund,Banks,5.56
+Jun 2025,Infrastructure Fund,Industrial Products,5.36
+Jun 2025,Infrastructure Fund,Electrical Equipment,4.21
+Jun 2025,Infrastructure Fund,Transport Infrastructure,3.53
+Jun 2025,Innovation Fund,Retailing,27.62
+Jun 2025,Innovation Fund,IT - Software,16.04
+Jun 2025,Innovation Fund,Financial Technology (Fintech),10.51
+Jun 2025,Innovation Fund,IT - Services,8.36
+Jun 2025,Innovation Fund,Entertainment,4.68
+Jun 2025,Innovation Fund,Chemicals & Petrochemicals,4.06
+Jun 2025,Innovation Fund,Commercial Services & Supplies,3.67
+Jun 2025,Innovation Fund,Minerals & Mining,3.53
+Jun 2025,Innovation Fund,Industrial Manufacturing,3.51
+Jun 2025,Innovation Fund,Electrical Equipment,3.39
+Jun 2025,Large & Mid Cap Fund,Banks,18.15
+Jun 2025,Large & Mid Cap Fund,IT - Software,9.24
+Jun 2025,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.53
+Jun 2025,Large & Mid Cap Fund,Telecom - Services,5.35
+Jun 2025,Large & Mid Cap Fund,Finance,5.13
+Jun 2025,Large & Mid Cap Fund,Automobiles,4.19
+Jun 2025,Large & Mid Cap Fund,Petroleum Products,3.9
+Jun 2025,Large & Mid Cap Fund,Capital Markets,3.41
+Jun 2025,Large & Mid Cap Fund,Insurance,3.39
+Jun 2025,Large & Mid Cap Fund,Transport Services,3.26
+Jun 2025,Large Cap Fund,Banks,27.5
+Jun 2025,Large Cap Fund,IT - Software,11.48
+Jun 2025,Large Cap Fund,Retailing,5.94
+Jun 2025,Large Cap Fund,Automobiles,5.01
+Jun 2025,Large Cap Fund,Telecom - Services,4.54
+Jun 2025,Large Cap Fund,Petroleum Products,4.54
+Jun 2025,Large Cap Fund,Finance,4.04
+Jun 2025,Large Cap Fund,Pharmaceuticals & Biotechnology,3.86
+Jun 2025,Large Cap Fund,Construction,3.52
+Jun 2025,Large Cap Fund,Insurance,3.15
+Jun 2025,MNC Fund,Pharmaceuticals & Biotechnology,16.94
+Jun 2025,MNC Fund,IT - Software,10.8
+Jun 2025,MNC Fund,Automobiles,9.92
+Jun 2025,MNC Fund,Food Products,9.01
+Jun 2025,MNC Fund,Auto Components,7.02
+Jun 2025,MNC Fund,Industrial Products,6.36
+Jun 2025,MNC Fund,Beverages,5.73
+Jun 2025,MNC Fund,Diversified Metals,4.15
+Jun 2025,MNC Fund,Diversified FMCG,3.51
+Jun 2025,MNC Fund,Consumer Durables,2.88
+Jun 2025,Master Equity Plan Unit Scheme,Banks,27.39
+Jun 2025,Master Equity Plan Unit Scheme,IT - Software,11.37
+Jun 2025,Master Equity Plan Unit Scheme,Retailing,5.81
+Jun 2025,Master Equity Plan Unit Scheme,Automobiles,4.73
+Jun 2025,Master Equity Plan Unit Scheme,Telecom - Services,4.58
+Jun 2025,Master Equity Plan Unit Scheme,Petroleum Products,4.46
+Jun 2025,Master Equity Plan Unit Scheme,Finance,4.0
+Jun 2025,Master Equity Plan Unit Scheme,Pharmaceuticals & Biotechnology,3.72
+Jun 2025,Master Equity Plan Unit Scheme,Construction,3.5
+Jun 2025,Master Equity Plan Unit Scheme,Insurance,3.35
+Jun 2025,Mid Cap Fund,Auto Components,9.12
+Jun 2025,Mid Cap Fund,Industrial Products,8.03
+Jun 2025,Mid Cap Fund,IT - Software,7.31
+Jun 2025,Mid Cap Fund,Consumer Durables,7.04
+Jun 2025,Mid Cap Fund,Pharmaceuticals & Biotechnology,6.9
+Jun 2025,Mid Cap Fund,Finance,6.59
+Jun 2025,Mid Cap Fund,Banks,4.56
+Jun 2025,Mid Cap Fund,Healthcare Services,4.04
+Jun 2025,Mid Cap Fund,Retailing,3.73
+Jun 2025,Mid Cap Fund,Chemicals & Petrochemicals,3.53
+Jun 2025,Multi Asset Allocation Fund,IT - Software,12.51
+Jun 2025,Multi Asset Allocation Fund,Banks,7.62
+Jun 2025,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,6.66
+Jun 2025,Multi Asset Allocation Fund,Consumer Durables,4.05
+Jun 2025,Multi Asset Allocation Fund,Finance,3.73
+Jun 2025,Multi Asset Allocation Fund,Food Products,3.46
+Jun 2025,Multi Asset Allocation Fund,Diversified FMCG,3.29
+Jun 2025,Multi Asset Allocation Fund,Telecom - Services,2.95
+Jun 2025,Multi Asset Allocation Fund,Capital Markets,2.45
+Jun 2025,Multi Asset Allocation Fund,Automobiles,2.38
+Jun 2025,Multi Cap Fund,Banks,17.63
+Jun 2025,Multi Cap Fund,Pharmaceuticals & Biotechnology,6.5
+Jun 2025,Multi Cap Fund,IT - Software,6.28
+Jun 2025,Multi Cap Fund,Consumer Durables,5.91
+Jun 2025,Multi Cap Fund,Retailing,5.49
+Jun 2025,Multi Cap Fund,Auto Components,5.36
+Jun 2025,Multi Cap Fund,Capital Markets,4.37
+Jun 2025,Multi Cap Fund,Industrial Products,4.29
+Jun 2025,Multi Cap Fund,Construction,4.25
+Jun 2025,Multi Cap Fund,Finance,4.21
+Jun 2025,Quant Fund,IT - Software,19.06
+Jun 2025,Quant Fund,Capital Markets,8.67
+Jun 2025,Quant Fund,Food Products,8.51
+Jun 2025,Quant Fund,Aerospace & Defense,7.85
+Jun 2025,Quant Fund,Consumer Durables,5.6
+Jun 2025,Quant Fund,Diversified FMCG,4.5
+Jun 2025,Quant Fund,Pharmaceuticals & Biotechnology,4.15
+Jun 2025,Quant Fund,Automobiles,4.09
+Jun 2025,Quant Fund,Consumable Fuels,3.8
+Jun 2025,Quant Fund,Personal Products,3.15
+Jun 2025,Retirement Fund,Banks,9.16
+Jun 2025,Retirement Fund,IT - Software,4.0
+Jun 2025,Retirement Fund,Pharmaceuticals & Biotechnology,2.63
+Jun 2025,Retirement Fund,Telecom - Services,2.34
+Jun 2025,Retirement Fund,Automobiles,2.03
+Jun 2025,Retirement Fund,Petroleum Products,1.71
+Jun 2025,Retirement Fund,Diversified FMCG,1.49
+Jun 2025,Retirement Fund,Finance,1.38
+Jun 2025,Retirement Fund,Transport Services,1.25
+Jun 2025,Retirement Fund,Oil,1.24
+Jun 2025,Small Cap Fund,Industrial Products,9.38
+Jun 2025,Small Cap Fund,Consumer Durables,8.19
+Jun 2025,Small Cap Fund,Pharmaceuticals & Biotechnology,7.68
+Jun 2025,Small Cap Fund,Chemicals & Petrochemicals,7.16
+Jun 2025,Small Cap Fund,Capital Markets,7.02
+Jun 2025,Small Cap Fund,Banks,6.23
+Jun 2025,Small Cap Fund,IT - Software,5.7
+Jun 2025,Small Cap Fund,Finance,5.33
+Jun 2025,Small Cap Fund,Commercial Services & Supplies,5.26
+Jun 2025,Small Cap Fund,Healthcare Services,5.01
+Jun 2025,Transportation and Logistics Fund,Automobiles,52.28
+Jun 2025,Transportation and Logistics Fund,Auto Components,18.61
+Jun 2025,Transportation and Logistics Fund,Transport Services,8.8
+Jun 2025,Transportation and Logistics Fund,Retailing,6.01
+Jun 2025,Transportation and Logistics Fund,Transport Infrastructure,5.59
+Jun 2025,Transportation and Logistics Fund,Industrial Products,2.72
+Jun 2025,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",1.83
+Jun 2025,Transportation and Logistics Fund,Commercial Services & Supplies,0.09
+Jun 2025,Value Fund,Banks,27.97
+Jun 2025,Value Fund,IT - Software,10.82
+Jun 2025,Value Fund,Automobiles,7.16
+Jun 2025,Value Fund,Pharmaceuticals & Biotechnology,5.31
+Jun 2025,Value Fund,Telecom - Services,4.37
+Jun 2025,Value Fund,Petroleum Products,4.29
+Jun 2025,Value Fund,Consumer Durables,4.26
+Jun 2025,Value Fund,Insurance,2.95
+Jun 2025,Value Fund,Healthcare Services,2.29
+Jun 2025,Value Fund,Retailing,2.17
+Oct 2025,Aggressive Hybrid Fund,Banks,15.03
+Oct 2025,Aggressive Hybrid Fund,IT - Software,7.77
+Oct 2025,Aggressive Hybrid Fund,Automobiles,4.83
+Oct 2025,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.27
+Oct 2025,Aggressive Hybrid Fund,Petroleum Products,4.21
+Oct 2025,Aggressive Hybrid Fund,Telecom - Services,3.32
+Oct 2025,Aggressive Hybrid Fund,Diversified FMCG,3.13
+Oct 2025,Aggressive Hybrid Fund,Construction,2.98
+Oct 2025,Aggressive Hybrid Fund,Finance,2.92
+Oct 2025,Aggressive Hybrid Fund,Transport Services,2.49
+Oct 2025,Balanced Advantage Fund,Banks,20.83
+Oct 2025,Balanced Advantage Fund,IT - Software,7.09
+Oct 2025,Balanced Advantage Fund,Automobiles,5.64
+Oct 2025,Balanced Advantage Fund,Telecom - Services,4.43
+Oct 2025,Balanced Advantage Fund,Petroleum Products,4.14
+Oct 2025,Balanced Advantage Fund,Finance,3.22
+Oct 2025,Balanced Advantage Fund,Construction,3.15
+Oct 2025,Balanced Advantage Fund,Retailing,2.74
+Oct 2025,Balanced Advantage Fund,Consumer Durables,2.62
+Oct 2025,Balanced Advantage Fund,Insurance,2.14
+Oct 2025,Banking and Financial Services Fund,Banks,66.71
+Oct 2025,Banking and Financial Services Fund,Finance,19.85
+Oct 2025,Banking and Financial Services Fund,Insurance,7.85
+Oct 2025,Banking and Financial Services Fund,Capital Markets,3.82
+Oct 2025,Banking and Financial Services Fund,Financial Technology (Fintech),0.83
+Oct 2025,Children's Equity Fund,Banks,21.67
+Oct 2025,Children's Equity Fund,IT - Software,9.85
+Oct 2025,Children's Equity Fund,Finance,5.69
+Oct 2025,Children's Equity Fund,Petroleum Products,5.14
+Oct 2025,Children's Equity Fund,Automobiles,5.02
+Oct 2025,Children's Equity Fund,Consumer Durables,4.93
+Oct 2025,Children's Equity Fund,Telecom - Services,4.65
+Oct 2025,Children's Equity Fund,Retailing,4.33
+Oct 2025,Children's Equity Fund,Healthcare Services,3.25
+Oct 2025,Children's Equity Fund,Auto Components,3.22
+Oct 2025,Children's Hybrid Fund,Banks,8.76
+Oct 2025,Children's Hybrid Fund,IT - Software,4.02
+Oct 2025,Children's Hybrid Fund,Finance,2.29
+Oct 2025,Children's Hybrid Fund,Consumer Durables,2.09
+Oct 2025,Children's Hybrid Fund,Petroleum Products,2.06
+Oct 2025,Children's Hybrid Fund,Automobiles,2.04
+Oct 2025,Children's Hybrid Fund,Telecom - Services,1.88
+Oct 2025,Children's Hybrid Fund,Retailing,1.76
+Oct 2025,Children's Hybrid Fund,Healthcare Services,1.39
+Oct 2025,Children's Hybrid Fund,Auto Components,1.35
+Oct 2025,Conservative Hybrid Fund,Banks,7.08
+Oct 2025,Conservative Hybrid Fund,IT - Software,2.39
+Oct 2025,Conservative Hybrid Fund,Automobiles,1.97
+Oct 2025,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.33
+Oct 2025,Conservative Hybrid Fund,Telecom - Services,1.11
+Oct 2025,Conservative Hybrid Fund,Petroleum Products,1.01
+Oct 2025,Conservative Hybrid Fund,Retailing,0.92
+Oct 2025,Conservative Hybrid Fund,Consumer Durables,0.82
+Oct 2025,Conservative Hybrid Fund,Insurance,0.64
+Oct 2025,Conservative Hybrid Fund,Healthcare Services,0.64
+Oct 2025,Dividend Yield Fund,Banks,21.86
+Oct 2025,Dividend Yield Fund,IT - Software,12.03
+Oct 2025,Dividend Yield Fund,Automobiles,9.15
+Oct 2025,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.73
+Oct 2025,Dividend Yield Fund,Power,4.39
+Oct 2025,Dividend Yield Fund,Consumer Durables,3.85
+Oct 2025,Dividend Yield Fund,Diversified FMCG,3.76
+Oct 2025,Dividend Yield Fund,Personal Products,3.37
+Oct 2025,Dividend Yield Fund,Telecom - Services,3.0
+Oct 2025,Dividend Yield Fund,Capital Markets,2.84
+Oct 2025,ELSS Tax Saver Fund,Banks,26.06
+Oct 2025,ELSS Tax Saver Fund,IT - Software,10.13
+Oct 2025,ELSS Tax Saver Fund,Automobiles,7.02
+Oct 2025,ELSS Tax Saver Fund,Retailing,5.16
+Oct 2025,ELSS Tax Saver Fund,Telecom - Services,4.76
+Oct 2025,ELSS Tax Saver Fund,Finance,4.74
+Oct 2025,ELSS Tax Saver Fund,Petroleum Products,4.52
+Oct 2025,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,4.29
+Oct 2025,ELSS Tax Saver Fund,Consumer Durables,3.87
+Oct 2025,ELSS Tax Saver Fund,Auto Components,3.14
+Oct 2025,Equity Savings Fund,Banks,19.03
+Oct 2025,Equity Savings Fund,Automobiles,8.68
+Oct 2025,Equity Savings Fund,IT - Software,6.04
+Oct 2025,Equity Savings Fund,Petroleum Products,4.13
+Oct 2025,Equity Savings Fund,Cement & Cement Products,3.96
+Oct 2025,Equity Savings Fund,Finance,3.18
+Oct 2025,Equity Savings Fund,Insurance,3.06
+Oct 2025,Equity Savings Fund,Telecom - Services,2.76
+Oct 2025,Equity Savings Fund,Power,2.5
+Oct 2025,Equity Savings Fund,Construction,2.26
+Oct 2025,Flexi Cap Fund,Banks,16.44
+Oct 2025,Flexi Cap Fund,Retailing,15.8
+Oct 2025,Flexi Cap Fund,IT - Software,11.63
+Oct 2025,Flexi Cap Fund,Consumer Durables,10.17
+Oct 2025,Flexi Cap Fund,Finance,7.19
+Oct 2025,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.09
+Oct 2025,Flexi Cap Fund,Automobiles,5.42
+Oct 2025,Flexi Cap Fund,Industrial Products,4.28
+Oct 2025,Flexi Cap Fund,Healthcare Services,3.66
+Oct 2025,Flexi Cap Fund,Telecom - Services,2.87
+Oct 2025,Focused Fund,Banks,18.61
+Oct 2025,Focused Fund,Finance,9.84
+Oct 2025,Focused Fund,IT - Software,9.1
+Oct 2025,Focused Fund,Automobiles,6.62
+Oct 2025,Focused Fund,Retailing,5.17
+Oct 2025,Focused Fund,Telecom - Services,5.02
+Oct 2025,Focused Fund,Construction,4.28
+Oct 2025,Focused Fund,Petroleum Products,4.14
+Oct 2025,Focused Fund,Consumer Durables,4.06
+Oct 2025,Focused Fund,Healthcare Services,3.66
+Oct 2025,Healthcare Fund,Pharmaceuticals & Biotechnology,75.29
+Oct 2025,Healthcare Fund,Healthcare Services,22.4
+Oct 2025,Healthcare Fund,Healthcare Equipment & Supplies,0.43
+Oct 2025,India Consumer Fund,Automobiles,20.99
+Oct 2025,India Consumer Fund,Retailing,16.47
+Oct 2025,India Consumer Fund,Consumer Durables,14.74
+Oct 2025,India Consumer Fund,Telecom - Services,8.18
+Oct 2025,India Consumer Fund,Diversified FMCG,7.16
+Oct 2025,India Consumer Fund,Food Products,3.38
+Oct 2025,India Consumer Fund,Industrial Products,3.36
+Oct 2025,India Consumer Fund,Healthcare Services,3.27
+Oct 2025,India Consumer Fund,Personal Products,3.2
+Oct 2025,India Consumer Fund,Beverages,3.12
+Oct 2025,Infrastructure Fund,Construction,14.86
+Oct 2025,Infrastructure Fund,Telecom - Services,14.33
+Oct 2025,Infrastructure Fund,Petroleum Products,10.76
+Oct 2025,Infrastructure Fund,Power,7.82
+Oct 2025,Infrastructure Fund,Cement & Cement Products,6.58
+Oct 2025,Infrastructure Fund,Transport Services,6.12
+Oct 2025,Infrastructure Fund,Banks,4.94
+Oct 2025,Infrastructure Fund,Electrical Equipment,4.24
+Oct 2025,Infrastructure Fund,Transport Infrastructure,3.57
+Oct 2025,Infrastructure Fund,Oil,3.51
+Oct 2025,Innovation Fund,Retailing,29.6
+Oct 2025,Innovation Fund,IT - Software,16.98
+Oct 2025,Innovation Fund,Financial Technology (Fintech),11.19
+Oct 2025,Innovation Fund,IT - Services,7.44
+Oct 2025,Innovation Fund,Transport Services,3.76
+Oct 2025,Innovation Fund,Entertainment,3.42
+Oct 2025,Innovation Fund,Commercial Services & Supplies,3.32
+Oct 2025,Innovation Fund,Minerals & Mining,3.13
+Oct 2025,Innovation Fund,Leisure Services,2.98
+Oct 2025,Innovation Fund,Chemicals & Petrochemicals,2.97
+Oct 2025,Large & Mid Cap Fund,Banks,17.47
+Oct 2025,Large & Mid Cap Fund,IT - Software,10.15
+Oct 2025,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.63
+Oct 2025,Large & Mid Cap Fund,Automobiles,6.34
+Oct 2025,Large & Mid Cap Fund,Finance,5.12
+Oct 2025,Large & Mid Cap Fund,Petroleum Products,4.86
+Oct 2025,Large & Mid Cap Fund,Telecom - Services,4.02
+Oct 2025,Large & Mid Cap Fund,Insurance,3.47
+Oct 2025,Large & Mid Cap Fund,Construction,3.2
+Oct 2025,Large & Mid Cap Fund,Transport Services,3.07
+Oct 2025,Large Cap Fund,Banks,26.73
+Oct 2025,Large Cap Fund,IT - Software,11.4
+Oct 2025,Large Cap Fund,Retailing,6.2
+Oct 2025,Large Cap Fund,Petroleum Products,4.68
+Oct 2025,Large Cap Fund,Consumer Durables,4.48
+Oct 2025,Large Cap Fund,Telecom - Services,4.14
+Oct 2025,Large Cap Fund,Finance,3.92
+Oct 2025,Large Cap Fund,Construction,3.82
+Oct 2025,Large Cap Fund,Automobiles,3.79
+Oct 2025,Large Cap Fund,Diversified FMCG,2.87
+Oct 2025,MNC Fund,Pharmaceuticals & Biotechnology,16.97
+Oct 2025,MNC Fund,IT - Software,11.57
+Oct 2025,MNC Fund,Automobiles,11.36
+Oct 2025,MNC Fund,Food Products,9.42
+Oct 2025,MNC Fund,Auto Components,7.6
+Oct 2025,MNC Fund,Industrial Products,5.23
+Oct 2025,MNC Fund,Beverages,5.18
+Oct 2025,MNC Fund,Diversified Metals,4.39
+Oct 2025,MNC Fund,Diversified FMCG,4.23
+Oct 2025,MNC Fund,Consumer Durables,3.75
+Oct 2025,Master Equity Plan Unit Scheme,Banks,26.67
+Oct 2025,Master Equity Plan Unit Scheme,IT - Software,11.13
+Oct 2025,Master Equity Plan Unit Scheme,Retailing,6.37
+Oct 2025,Master Equity Plan Unit Scheme,Petroleum Products,4.67
+Oct 2025,Master Equity Plan Unit Scheme,Consumer Durables,4.34
+Oct 2025,Master Equity Plan Unit Scheme,Telecom - Services,4.19
+Oct 2025,Master Equity Plan Unit Scheme,Finance,4.01
+Oct 2025,Master Equity Plan Unit Scheme,Construction,3.87
+Oct 2025,Master Equity Plan Unit Scheme,Automobiles,3.71
+Oct 2025,Master Equity Plan Unit Scheme,Diversified FMCG,2.88
+Oct 2025,Mid Cap Fund,Industrial Products,8.52
+Oct 2025,Mid Cap Fund,Banks,8.48
+Oct 2025,Mid Cap Fund,Auto Components,8.43
+Oct 2025,Mid Cap Fund,Consumer Durables,8.24
+Oct 2025,Mid Cap Fund,Pharmaceuticals & Biotechnology,7.85
+Oct 2025,Mid Cap Fund,IT - Software,7.34
+Oct 2025,Mid Cap Fund,Finance,4.89
+Oct 2025,Mid Cap Fund,Electrical Equipment,3.75
+Oct 2025,Mid Cap Fund,Insurance,3.47
+Oct 2025,Mid Cap Fund,Realty,3.32
+Oct 2025,Multi Asset Allocation Fund,IT - Software,8.57
+Oct 2025,Multi Asset Allocation Fund,Banks,7.5
+Oct 2025,Multi Asset Allocation Fund,Automobiles,5.22
+Oct 2025,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,4.44
+Oct 2025,Multi Asset Allocation Fund,Consumer Durables,4.42
+Oct 2025,Multi Asset Allocation Fund,Diversified FMCG,3.77
+Oct 2025,Multi Asset Allocation Fund,Food Products,3.73
+Oct 2025,Multi Asset Allocation Fund,Finance,3.67
+Oct 2025,Multi Asset Allocation Fund,Capital Markets,3.62
+Oct 2025,Multi Asset Allocation Fund,Telecom - Services,2.92
+Oct 2025,Multi Cap Fund,Banks,18.2
+Oct 2025,Multi Cap Fund,IT - Software,8.77
+Oct 2025,Multi Cap Fund,Consumer Durables,7.42
+Oct 2025,Multi Cap Fund,Pharmaceuticals & Biotechnology,6.94
+Oct 2025,Multi Cap Fund,Retailing,5.02
+Oct 2025,Multi Cap Fund,Auto Components,4.74
+Oct 2025,Multi Cap Fund,Petroleum Products,3.51
+Oct 2025,Multi Cap Fund,Construction,3.47
+Oct 2025,Multi Cap Fund,Capital Markets,3.41
+Oct 2025,Multi Cap Fund,Industrial Products,3.35
+Oct 2025,Quant Fund,IT - Software,19.27
+Oct 2025,Quant Fund,Aerospace & Defense,9.59
+Oct 2025,Quant Fund,Food Products,8.57
+Oct 2025,Quant Fund,Capital Markets,7.55
+Oct 2025,Quant Fund,Diversified FMCG,5.35
+Oct 2025,Quant Fund,Banks,4.53
+Oct 2025,Quant Fund,Consumable Fuels,4.05
+Oct 2025,Quant Fund,Consumer Durables,3.55
+Oct 2025,Quant Fund,Chemicals & Petrochemicals,2.76
+Oct 2025,Quant Fund,Finance,2.49
+Oct 2025,Retirement Fund,Banks,8.11
+Oct 2025,Retirement Fund,IT - Software,4.18
+Oct 2025,Retirement Fund,Automobiles,2.45
+Oct 2025,Retirement Fund,Pharmaceuticals & Biotechnology,2.29
+Oct 2025,Retirement Fund,Petroleum Products,2.19
+Oct 2025,Retirement Fund,Finance,1.7
+Oct 2025,Retirement Fund,Telecom - Services,1.7
+Oct 2025,Retirement Fund,Diversified FMCG,1.65
+Oct 2025,Retirement Fund,Construction,1.55
+Oct 2025,Retirement Fund,Diversified Metals,1.22
+Oct 2025,Small Cap Fund,Consumer Durables,9.49
+Oct 2025,Small Cap Fund,Industrial Products,9.24
+Oct 2025,Small Cap Fund,Pharmaceuticals & Biotechnology,7.57
+Oct 2025,Small Cap Fund,Chemicals & Petrochemicals,6.29
+Oct 2025,Small Cap Fund,Banks,6.26
+Oct 2025,Small Cap Fund,Healthcare Services,5.9
+Oct 2025,Small Cap Fund,Commercial Services & Supplies,5.9
+Oct 2025,Small Cap Fund,IT - Software,5.7
+Oct 2025,Small Cap Fund,Finance,5.27
+Oct 2025,Small Cap Fund,Capital Markets,4.94
+Oct 2025,Transportation and Logistics Fund,Automobiles,53.24
+Oct 2025,Transportation and Logistics Fund,Auto Components,17.16
+Oct 2025,Transportation and Logistics Fund,Retailing,7.26
+Oct 2025,Transportation and Logistics Fund,Transport Services,7.18
+Oct 2025,Transportation and Logistics Fund,Transport Infrastructure,4.42
+Oct 2025,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",1.86
+Oct 2025,Transportation and Logistics Fund,Industrial Products,1.77
+Oct 2025,Transportation and Logistics Fund,Commercial Services & Supplies,0.07
+Oct 2025,Value Fund,Banks,28.34
+Oct 2025,Value Fund,IT - Software,9.89
+Oct 2025,Value Fund,Automobiles,8.09
+Oct 2025,Value Fund,Pharmaceuticals & Biotechnology,5.26
+Oct 2025,Value Fund,Telecom - Services,4.49
+Oct 2025,Value Fund,Petroleum Products,4.13
+Oct 2025,Value Fund,Retailing,3.75
+Oct 2025,Value Fund,Consumer Durables,3.43
+Oct 2025,Value Fund,Healthcare Services,2.6
+Oct 2025,Value Fund,Insurance,2.49
+Nov 2025,Aggressive Hybrid Fund,Banks,14.42
+Nov 2025,Aggressive Hybrid Fund,IT - Software,8.04
+Nov 2025,Aggressive Hybrid Fund,Automobiles,4.94
+Nov 2025,Aggressive Hybrid Fund,Petroleum Products,4.39
+Nov 2025,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.25
+Nov 2025,Aggressive Hybrid Fund,Telecom - Services,3.46
+Nov 2025,Aggressive Hybrid Fund,Finance,3.1
+Nov 2025,Aggressive Hybrid Fund,Construction,2.96
+Nov 2025,Aggressive Hybrid Fund,Diversified FMCG,2.95
+Nov 2025,Aggressive Hybrid Fund,Transport Services,2.53
+Nov 2025,Balanced Advantage Fund,Banks,21.1
+Nov 2025,Balanced Advantage Fund,IT - Software,7.91
+Nov 2025,Balanced Advantage Fund,Automobiles,6.06
+Nov 2025,Balanced Advantage Fund,Telecom - Services,4.49
+Nov 2025,Balanced Advantage Fund,Petroleum Products,4.43
+Nov 2025,Balanced Advantage Fund,Construction,3.13
+Nov 2025,Balanced Advantage Fund,Finance,3.1
+Nov 2025,Balanced Advantage Fund,Consumer Durables,2.62
+Nov 2025,Balanced Advantage Fund,Insurance,2.4
+Nov 2025,Balanced Advantage Fund,Retailing,2.39
+Nov 2025,Banking and Financial Services Fund,Banks,67.34
+Nov 2025,Banking and Financial Services Fund,Finance,18.77
+Nov 2025,Banking and Financial Services Fund,Insurance,7.98
+Nov 2025,Banking and Financial Services Fund,Capital Markets,3.49
+Nov 2025,Banking and Financial Services Fund,Financial Technology (Fintech),0.65
+Nov 2025,Children's Equity Fund,Banks,22.12
+Nov 2025,Children's Equity Fund,IT - Software,10.53
+Nov 2025,Children's Equity Fund,Finance,5.57
+Nov 2025,Children's Equity Fund,Petroleum Products,5.33
+Nov 2025,Children's Equity Fund,Automobiles,5.03
+Nov 2025,Children's Equity Fund,Consumer Durables,4.74
+Nov 2025,Children's Equity Fund,Telecom - Services,4.72
+Nov 2025,Children's Equity Fund,Retailing,3.61
+Nov 2025,Children's Equity Fund,Healthcare Services,3.25
+Nov 2025,Children's Equity Fund,Auto Components,3.1
+Nov 2025,Children's Hybrid Fund,Banks,9.02
+Nov 2025,Children's Hybrid Fund,IT - Software,4.33
+Nov 2025,Children's Hybrid Fund,Finance,2.27
+Nov 2025,Children's Hybrid Fund,Petroleum Products,2.15
+Nov 2025,Children's Hybrid Fund,Automobiles,2.06
+Nov 2025,Children's Hybrid Fund,Consumer Durables,2.02
+Nov 2025,Children's Hybrid Fund,Telecom - Services,1.92
+Nov 2025,Children's Hybrid Fund,Retailing,1.45
+Nov 2025,Children's Hybrid Fund,Healthcare Services,1.42
+Nov 2025,Children's Hybrid Fund,Auto Components,1.3
+Nov 2025,Conservative Hybrid Fund,Banks,7.4
+Nov 2025,Conservative Hybrid Fund,IT - Software,2.52
+Nov 2025,Conservative Hybrid Fund,Automobiles,1.96
+Nov 2025,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.41
+Nov 2025,Conservative Hybrid Fund,Telecom - Services,1.14
+Nov 2025,Conservative Hybrid Fund,Petroleum Products,1.05
+Nov 2025,Conservative Hybrid Fund,Consumer Durables,0.89
+Nov 2025,Conservative Hybrid Fund,Retailing,0.88
+Nov 2025,Conservative Hybrid Fund,Insurance,0.63
+Nov 2025,Conservative Hybrid Fund,Realty,0.62
+Nov 2025,Dividend Yield Fund,Banks,23.55
+Nov 2025,Dividend Yield Fund,IT - Software,12.77
+Nov 2025,Dividend Yield Fund,Automobiles,8.82
+Nov 2025,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.77
+Nov 2025,Dividend Yield Fund,Power,4.14
+Nov 2025,Dividend Yield Fund,Consumer Durables,4.02
+Nov 2025,Dividend Yield Fund,Personal Products,3.39
+Nov 2025,Dividend Yield Fund,Telecom - Services,3.04
+Nov 2025,Dividend Yield Fund,Capital Markets,2.75
+Nov 2025,Dividend Yield Fund,Diversified FMCG,2.67
+Nov 2025,ELSS Tax Saver Fund,Banks,26.59
+Nov 2025,ELSS Tax Saver Fund,IT - Software,10.78
+Nov 2025,ELSS Tax Saver Fund,Automobiles,7.04
+Nov 2025,ELSS Tax Saver Fund,Telecom - Services,4.72
+Nov 2025,ELSS Tax Saver Fund,Retailing,4.64
+Nov 2025,ELSS Tax Saver Fund,Finance,4.53
+Nov 2025,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,4.43
+Nov 2025,ELSS Tax Saver Fund,Petroleum Products,4.29
+Nov 2025,ELSS Tax Saver Fund,Consumer Durables,4.12
+Nov 2025,ELSS Tax Saver Fund,Realty,3.11
+Nov 2025,Equity Savings Fund,Banks,19.49
+Nov 2025,Equity Savings Fund,Automobiles,8.61
+Nov 2025,Equity Savings Fund,IT - Software,6.4
+Nov 2025,Equity Savings Fund,Petroleum Products,4.28
+Nov 2025,Equity Savings Fund,Cement & Cement Products,3.29
+Nov 2025,Equity Savings Fund,Finance,3.1
+Nov 2025,Equity Savings Fund,Insurance,2.99
+Nov 2025,Equity Savings Fund,Telecom - Services,2.85
+Nov 2025,Equity Savings Fund,Construction,2.45
+Nov 2025,Equity Savings Fund,Power,2.22
+Nov 2025,Flexi Cap Fund,Banks,16.89
+Nov 2025,Flexi Cap Fund,Retailing,15.09
+Nov 2025,Flexi Cap Fund,IT - Software,12.25
+Nov 2025,Flexi Cap Fund,Consumer Durables,10.27
+Nov 2025,Flexi Cap Fund,Finance,7.07
+Nov 2025,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.04
+Nov 2025,Flexi Cap Fund,Automobiles,5.71
+Nov 2025,Flexi Cap Fund,Industrial Products,4.17
+Nov 2025,Flexi Cap Fund,Healthcare Services,3.59
+Nov 2025,Flexi Cap Fund,Telecom - Services,2.95
+Nov 2025,Focused Fund,Banks,19.27
+Nov 2025,Focused Fund,Finance,9.72
+Nov 2025,Focused Fund,IT - Software,9.63
+Nov 2025,Focused Fund,Automobiles,6.9
+Nov 2025,Focused Fund,Petroleum Products,5.05
+Nov 2025,Focused Fund,Retailing,4.44
+Nov 2025,Focused Fund,Construction,4.32
+Nov 2025,Focused Fund,Telecom - Services,3.98
+Nov 2025,Focused Fund,Consumer Durables,3.73
+Nov 2025,Focused Fund,Healthcare Services,3.65
+Nov 2025,Healthcare Fund,Pharmaceuticals & Biotechnology,76.1
+Nov 2025,Healthcare Fund,Healthcare Services,22.27
+Nov 2025,Healthcare Fund,Healthcare Equipment & Supplies,0.37
+Nov 2025,India Consumer Fund,Automobiles,22.78
+Nov 2025,India Consumer Fund,Consumer Durables,15.89
+Nov 2025,India Consumer Fund,Retailing,14.05
+Nov 2025,India Consumer Fund,Telecom - Services,8.33
+Nov 2025,India Consumer Fund,Diversified FMCG,6.95
+Nov 2025,India Consumer Fund,Industrial Products,3.28
+Nov 2025,India Consumer Fund,Beverages,3.17
+Nov 2025,India Consumer Fund,Healthcare Services,3.14
+Nov 2025,India Consumer Fund,Personal Products,2.8
+Nov 2025,India Consumer Fund,Agricultural Food & other Products,2.54
+Nov 2025,Infrastructure Fund,Construction,14.69
+Nov 2025,Infrastructure Fund,Telecom - Services,14.6
+Nov 2025,Infrastructure Fund,Petroleum Products,10.57
+Nov 2025,Infrastructure Fund,Power,7.69
+Nov 2025,Infrastructure Fund,Cement & Cement Products,6.38
+Nov 2025,Infrastructure Fund,Transport Services,6.35
+Nov 2025,Infrastructure Fund,Banks,5.16
+Nov 2025,Infrastructure Fund,Electrical Equipment,4.19
+Nov 2025,Infrastructure Fund,Transport Infrastructure,3.7
+Nov 2025,Infrastructure Fund,Industrial Products,3.69
+Nov 2025,Innovation Fund,Retailing,29.02
+Nov 2025,Innovation Fund,IT - Software,17.65
+Nov 2025,Innovation Fund,Financial Technology (Fintech),11.39
+Nov 2025,Innovation Fund,IT - Services,6.95
+Nov 2025,Innovation Fund,Leisure Services,3.62
+Nov 2025,Innovation Fund,Transport Services,3.52
+Nov 2025,Innovation Fund,Minerals & Mining,3.5
+Nov 2025,Innovation Fund,Entertainment,3.35
+Nov 2025,Innovation Fund,Aerospace & Defense,3.31
+Nov 2025,Innovation Fund,Commercial Services & Supplies,3.04
+Nov 2025,Large & Mid Cap Fund,Banks,17.11
+Nov 2025,Large & Mid Cap Fund,IT - Software,10.31
+Nov 2025,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.49
+Nov 2025,Large & Mid Cap Fund,Automobiles,6.54
+Nov 2025,Large & Mid Cap Fund,Finance,5.22
+Nov 2025,Large & Mid Cap Fund,Petroleum Products,4.94
+Nov 2025,Large & Mid Cap Fund,Insurance,3.85
+Nov 2025,Large & Mid Cap Fund,Telecom - Services,3.7
+Nov 2025,Large & Mid Cap Fund,Construction,3.23
+Nov 2025,Large & Mid Cap Fund,Transport Services,3.11
+Nov 2025,Large Cap Fund,Banks,27.17
+Nov 2025,Large Cap Fund,IT - Software,11.49
+Nov 2025,Large Cap Fund,Petroleum Products,5.94
+Nov 2025,Large Cap Fund,Retailing,5.85
+Nov 2025,Large Cap Fund,Consumer Durables,5.57
+Nov 2025,Large Cap Fund,Telecom - Services,4.19
+Nov 2025,Large Cap Fund,Construction,3.81
+Nov 2025,Large Cap Fund,Automobiles,3.76
+Nov 2025,Large Cap Fund,Finance,3.65
+Nov 2025,Large Cap Fund,Diversified FMCG,2.73
+Nov 2025,MNC Fund,Pharmaceuticals & Biotechnology,15.59
+Nov 2025,MNC Fund,IT - Software,11.79
+Nov 2025,MNC Fund,Automobiles,10.59
+Nov 2025,MNC Fund,Food Products,8.66
+Nov 2025,MNC Fund,Auto Components,7.24
+Nov 2025,MNC Fund,Beverages,5.25
+Nov 2025,MNC Fund,Industrial Products,5.01
+Nov 2025,MNC Fund,Diversified Metals,4.54
+Nov 2025,MNC Fund,Diversified FMCG,4.28
+Nov 2025,MNC Fund,Consumer Durables,3.64
+Nov 2025,Master Equity Plan Unit Scheme,Banks,27.09
+Nov 2025,Master Equity Plan Unit Scheme,IT - Software,11.24
+Nov 2025,Master Equity Plan Unit Scheme,Petroleum Products,5.89
+Nov 2025,Master Equity Plan Unit Scheme,Retailing,5.88
+Nov 2025,Master Equity Plan Unit Scheme,Consumer Durables,5.43
+Nov 2025,Master Equity Plan Unit Scheme,Telecom - Services,4.24
+Nov 2025,Master Equity Plan Unit Scheme,Construction,3.86
+Nov 2025,Master Equity Plan Unit Scheme,Finance,3.72
+Nov 2025,Master Equity Plan Unit Scheme,Automobiles,3.69
+Nov 2025,Master Equity Plan Unit Scheme,Diversified FMCG,2.73
+Nov 2025,Mid Cap Fund,Banks,8.71
+Nov 2025,Mid Cap Fund,Auto Components,8.16
+Nov 2025,Mid Cap Fund,Industrial Products,8.04
+Nov 2025,Mid Cap Fund,IT - Software,7.98
+Nov 2025,Mid Cap Fund,Consumer Durables,7.9
+Nov 2025,Mid Cap Fund,Pharmaceuticals & Biotechnology,7.61
+Nov 2025,Mid Cap Fund,Finance,5.03
+Nov 2025,Mid Cap Fund,Insurance,3.68
+Nov 2025,Mid Cap Fund,Electrical Equipment,3.67
+Nov 2025,Mid Cap Fund,Realty,3.34
+Nov 2025,Multi Asset Allocation Fund,IT - Software,9.03
+Nov 2025,Multi Asset Allocation Fund,Banks,8.28
+Nov 2025,Multi Asset Allocation Fund,Automobiles,5.86
+Nov 2025,Multi Asset Allocation Fund,Consumer Durables,4.72
+Nov 2025,Multi Asset Allocation Fund,Capital Markets,3.96
+Nov 2025,Multi Asset Allocation Fund,Food Products,3.79
+Nov 2025,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.62
+Nov 2025,Multi Asset Allocation Fund,Diversified FMCG,3.52
+Nov 2025,Multi Asset Allocation Fund,Telecom - Services,3.07
+Nov 2025,Multi Asset Allocation Fund,Finance,2.77
+Nov 2025,Multi Cap Fund,Banks,17.59
+Nov 2025,Multi Cap Fund,IT - Software,8.84
+Nov 2025,Multi Cap Fund,Pharmaceuticals & Biotechnology,6.63
+Nov 2025,Multi Cap Fund,Consumer Durables,6.6
+Nov 2025,Multi Cap Fund,Auto Components,4.46
+Nov 2025,Multi Cap Fund,Ferrous Metals,4.02
+Nov 2025,Multi Cap Fund,Retailing,3.93
+Nov 2025,Multi Cap Fund,Petroleum Products,3.68
+Nov 2025,Multi Cap Fund,Finance,3.6
+Nov 2025,Multi Cap Fund,Industrial Products,3.51
+Nov 2025,Quant Fund,IT - Software,20.72
+Nov 2025,Quant Fund,Aerospace & Defense,9.27
+Nov 2025,Quant Fund,Food Products,8.46
+Nov 2025,Quant Fund,Capital Markets,7.82
+Nov 2025,Quant Fund,Diversified FMCG,5.09
+Nov 2025,Quant Fund,Banks,4.61
+Nov 2025,Quant Fund,Consumable Fuels,3.92
+Nov 2025,Quant Fund,Consumer Durables,3.41
+Nov 2025,Quant Fund,Chemicals & Petrochemicals,2.65
+Nov 2025,Quant Fund,Finance,2.54
+Nov 2025,Retirement Fund,Banks,7.88
+Nov 2025,Retirement Fund,IT - Software,4.39
+Nov 2025,Retirement Fund,Automobiles,2.52
+Nov 2025,Retirement Fund,Pharmaceuticals & Biotechnology,2.27
+Nov 2025,Retirement Fund,Petroleum Products,2.26
+Nov 2025,Retirement Fund,Finance,1.81
+Nov 2025,Retirement Fund,Telecom - Services,1.8
+Nov 2025,Retirement Fund,Diversified FMCG,1.58
+Nov 2025,Retirement Fund,Construction,1.52
+Nov 2025,Retirement Fund,Diversified Metals,1.19
+Nov 2025,Small Cap Fund,Industrial Products,8.99
+Nov 2025,Small Cap Fund,Consumer Durables,8.8
+Nov 2025,Small Cap Fund,Pharmaceuticals & Biotechnology,7.81
+Nov 2025,Small Cap Fund,Banks,6.94
+Nov 2025,Small Cap Fund,Chemicals & Petrochemicals,6.29
+Nov 2025,Small Cap Fund,Commercial Services & Supplies,6.02
+Nov 2025,Small Cap Fund,IT - Software,5.88
+Nov 2025,Small Cap Fund,Healthcare Services,5.86
+Nov 2025,Small Cap Fund,Finance,5.37
+Nov 2025,Small Cap Fund,Capital Markets,4.42
+Nov 2025,Transportation and Logistics Fund,Automobiles,53.43
+Nov 2025,Transportation and Logistics Fund,Auto Components,17.01
+Nov 2025,Transportation and Logistics Fund,Transport Services,7.17
+Nov 2025,Transportation and Logistics Fund,Retailing,6.76
+Nov 2025,Transportation and Logistics Fund,Transport Infrastructure,4.49
+Nov 2025,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",3.74
+Nov 2025,Transportation and Logistics Fund,Industrial Products,1.33
+Nov 2025,Transportation and Logistics Fund,Commercial Services & Supplies,0.07
+Nov 2025,Value Fund,Banks,29.72
+Nov 2025,Value Fund,IT - Software,10.41
+Nov 2025,Value Fund,Automobiles,7.99
+Nov 2025,Value Fund,Pharmaceuticals & Biotechnology,5.54
+Nov 2025,Value Fund,Telecom - Services,4.56
+Nov 2025,Value Fund,Petroleum Products,4.19
+Nov 2025,Value Fund,Consumer Durables,3.63
+Nov 2025,Value Fund,Retailing,3.61
+Nov 2025,Value Fund,Realty,2.5
+Nov 2025,Value Fund,Insurance,2.46
+Dec 2025,Aggressive Hybrid Fund,Banks,13.93
+Dec 2025,Aggressive Hybrid Fund,IT - Software,8.18
+Dec 2025,Aggressive Hybrid Fund,Petroleum Products,4.45
+Dec 2025,Aggressive Hybrid Fund,Automobiles,4.33
+Dec 2025,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.27
+Dec 2025,Aggressive Hybrid Fund,Telecom - Services,3.55
+Dec 2025,Aggressive Hybrid Fund,Finance,3.24
+Dec 2025,Aggressive Hybrid Fund,Construction,2.97
+Dec 2025,Aggressive Hybrid Fund,Diversified FMCG,2.93
+Dec 2025,Aggressive Hybrid Fund,Diversified Metals,2.29
+Dec 2025,Balanced Advantage Fund,Banks,20.5
+Dec 2025,Balanced Advantage Fund,IT - Software,7.86
+Dec 2025,Balanced Advantage Fund,Automobiles,6.01
+Dec 2025,Balanced Advantage Fund,Telecom - Services,4.48
+Dec 2025,Balanced Advantage Fund,Petroleum Products,4.46
+Dec 2025,Balanced Advantage Fund,Construction,3.1
+Dec 2025,Balanced Advantage Fund,Finance,2.95
+Dec 2025,Balanced Advantage Fund,Consumer Durables,2.41
+Dec 2025,Balanced Advantage Fund,Insurance,2.28
+Dec 2025,Balanced Advantage Fund,Retailing,2.11
+Dec 2025,Banking and Financial Services Fund,Banks,67.19
+Dec 2025,Banking and Financial Services Fund,Finance,18.49
+Dec 2025,Banking and Financial Services Fund,Insurance,7.94
+Dec 2025,Banking and Financial Services Fund,Capital Markets,4.04
+Dec 2025,Banking and Financial Services Fund,Financial Technology (Fintech),0.58
+Dec 2025,Children's Equity Fund,Banks,21.77
+Dec 2025,Children's Equity Fund,IT - Software,10.53
+Dec 2025,Children's Equity Fund,Petroleum Products,5.42
+Dec 2025,Children's Equity Fund,Finance,5.39
+Dec 2025,Children's Equity Fund,Automobiles,5.39
+Dec 2025,Children's Equity Fund,Consumer Durables,5.32
+Dec 2025,Children's Equity Fund,Telecom - Services,4.74
+Dec 2025,Children's Equity Fund,Healthcare Services,3.76
+Dec 2025,Children's Equity Fund,Retailing,3.49
+Dec 2025,Children's Equity Fund,Auto Components,3.04
+Dec 2025,Children's Hybrid Fund,Banks,8.88
+Dec 2025,Children's Hybrid Fund,IT - Software,4.34
+Dec 2025,Children's Hybrid Fund,Consumer Durables,2.34
+Dec 2025,Children's Hybrid Fund,Automobiles,2.22
+Dec 2025,Children's Hybrid Fund,Petroleum Products,2.2
+Dec 2025,Children's Hybrid Fund,Finance,2.19
+Dec 2025,Children's Hybrid Fund,Telecom - Services,1.94
+Dec 2025,Children's Hybrid Fund,Healthcare Services,1.62
+Dec 2025,Children's Hybrid Fund,Retailing,1.41
+Dec 2025,Children's Hybrid Fund,Auto Components,1.28
+Dec 2025,Conservative Hybrid Fund,Banks,7.36
+Dec 2025,Conservative Hybrid Fund,IT - Software,2.49
+Dec 2025,Conservative Hybrid Fund,Automobiles,1.98
+Dec 2025,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.38
+Dec 2025,Conservative Hybrid Fund,Telecom - Services,1.14
+Dec 2025,Conservative Hybrid Fund,Petroleum Products,1.06
+Dec 2025,Conservative Hybrid Fund,Retailing,0.91
+Dec 2025,Conservative Hybrid Fund,Consumer Durables,0.87
+Dec 2025,Conservative Hybrid Fund,Realty,0.64
+Dec 2025,Conservative Hybrid Fund,Insurance,0.63
+Dec 2025,Dividend Yield Fund,Banks,22.6
+Dec 2025,Dividend Yield Fund,IT - Software,12.79
+Dec 2025,Dividend Yield Fund,Automobiles,8.99
+Dec 2025,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.68
+Dec 2025,Dividend Yield Fund,Consumer Durables,4.42
+Dec 2025,Dividend Yield Fund,Power,4.11
+Dec 2025,Dividend Yield Fund,Personal Products,3.34
+Dec 2025,Dividend Yield Fund,Telecom - Services,3.04
+Dec 2025,Dividend Yield Fund,Capital Markets,2.7
+Dec 2025,Dividend Yield Fund,Diversified FMCG,2.66
+Dec 2025,ELSS Tax Saver Fund,Banks,27.08
+Dec 2025,ELSS Tax Saver Fund,IT - Software,10.54
+Dec 2025,ELSS Tax Saver Fund,Automobiles,7.2
+Dec 2025,ELSS Tax Saver Fund,Telecom - Services,4.76
+Dec 2025,ELSS Tax Saver Fund,Retailing,4.57
+Dec 2025,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,4.39
+Dec 2025,ELSS Tax Saver Fund,Petroleum Products,4.3
+Dec 2025,ELSS Tax Saver Fund,Finance,4.25
+Dec 2025,ELSS Tax Saver Fund,Consumer Durables,4.15
+Dec 2025,ELSS Tax Saver Fund,Auto Components,2.89
+Dec 2025,Equity Savings Fund,Banks,19.05
+Dec 2025,Equity Savings Fund,Automobiles,8.9
+Dec 2025,Equity Savings Fund,IT - Software,6.39
+Dec 2025,Equity Savings Fund,Petroleum Products,4.15
+Dec 2025,Equity Savings Fund,Cement & Cement Products,3.23
+Dec 2025,Equity Savings Fund,Finance,3.0
+Dec 2025,Equity Savings Fund,Insurance,2.93
+Dec 2025,Equity Savings Fund,Telecom - Services,2.7
+Dec 2025,Equity Savings Fund,Construction,2.42
+Dec 2025,Equity Savings Fund,Power,2.15
+Dec 2025,Flexi Cap Fund,Banks,17.16
+Dec 2025,Flexi Cap Fund,Retailing,14.92
+Dec 2025,Flexi Cap Fund,IT - Software,11.59
+Dec 2025,Flexi Cap Fund,Consumer Durables,10.08
+Dec 2025,Flexi Cap Fund,Finance,6.87
+Dec 2025,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.19
+Dec 2025,Flexi Cap Fund,Automobiles,6.05
+Dec 2025,Flexi Cap Fund,Industrial Products,4.25
+Dec 2025,Flexi Cap Fund,Healthcare Services,3.68
+Dec 2025,Flexi Cap Fund,Telecom - Services,3.01
+Dec 2025,Focused Fund,Banks,18.62
+Dec 2025,Focused Fund,IT - Software,9.58
+Dec 2025,Focused Fund,Finance,8.89
+Dec 2025,Focused Fund,Automobiles,6.05
+Dec 2025,Focused Fund,Consumer Durables,6.03
+Dec 2025,Focused Fund,Petroleum Products,5.11
+Dec 2025,Focused Fund,Retailing,4.79
+Dec 2025,Focused Fund,Construction,4.69
+Dec 2025,Focused Fund,Telecom - Services,4.03
+Dec 2025,Focused Fund,Healthcare Services,3.58
+Dec 2025,Healthcare Fund,Pharmaceuticals & Biotechnology,75.59
+Dec 2025,Healthcare Fund,Healthcare Services,23.45
+Dec 2025,Healthcare Fund,Healthcare Equipment & Supplies,0.37
+Dec 2025,India Consumer Fund,Automobiles,22.85
+Dec 2025,India Consumer Fund,Consumer Durables,15.82
+Dec 2025,India Consumer Fund,Retailing,13.79
+Dec 2025,India Consumer Fund,Telecom - Services,8.35
+Dec 2025,India Consumer Fund,Diversified FMCG,6.79
+Dec 2025,India Consumer Fund,Industrial Products,3.36
+Dec 2025,India Consumer Fund,Beverages,3.2
+Dec 2025,India Consumer Fund,Personal Products,2.99
+Dec 2025,India Consumer Fund,Healthcare Services,2.96
+Dec 2025,India Consumer Fund,Agricultural Food & other Products,2.59
+Dec 2025,Infrastructure Fund,Construction,14.88
+Dec 2025,Infrastructure Fund,Telecom - Services,14.51
+Dec 2025,Infrastructure Fund,Petroleum Products,10.59
+Dec 2025,Infrastructure Fund,Power,7.83
+Dec 2025,Infrastructure Fund,Cement & Cement Products,6.55
+Dec 2025,Infrastructure Fund,Transport Services,5.99
+Dec 2025,Infrastructure Fund,Banks,5.14
+Dec 2025,Infrastructure Fund,Industrial Products,4.9
+Dec 2025,Infrastructure Fund,Electrical Equipment,4.32
+Dec 2025,Infrastructure Fund,Transport Infrastructure,3.68
+Dec 2025,Innovation Fund,Retailing,28.01
+Dec 2025,Innovation Fund,IT - Software,17.73
+Dec 2025,Innovation Fund,Financial Technology (Fintech),10.7
+Dec 2025,Innovation Fund,IT - Services,7.54
+Dec 2025,Innovation Fund,Leisure Services,3.68
+Dec 2025,Innovation Fund,Minerals & Mining,3.63
+Dec 2025,Innovation Fund,Transport Services,3.38
+Dec 2025,Innovation Fund,Entertainment,3.34
+Dec 2025,Innovation Fund,Aerospace & Defense,3.22
+Dec 2025,Innovation Fund,Commercial Services & Supplies,2.84
+Dec 2025,Large & Mid Cap Fund,Banks,15.74
+Dec 2025,Large & Mid Cap Fund,IT - Software,10.31
+Dec 2025,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.38
+Dec 2025,Large & Mid Cap Fund,Finance,6.0
+Dec 2025,Large & Mid Cap Fund,Automobiles,5.68
+Dec 2025,Large & Mid Cap Fund,Petroleum Products,4.97
+Dec 2025,Large & Mid Cap Fund,Insurance,3.92
+Dec 2025,Large & Mid Cap Fund,Telecom - Services,3.74
+Dec 2025,Large & Mid Cap Fund,Construction,3.14
+Dec 2025,Large & Mid Cap Fund,Realty,2.93
+Dec 2025,Large Cap Fund,Banks,26.75
+Dec 2025,Large Cap Fund,IT - Software,11.26
+Dec 2025,Large Cap Fund,Petroleum Products,6.05
+Dec 2025,Large Cap Fund,Consumer Durables,5.74
+Dec 2025,Large Cap Fund,Retailing,5.58
+Dec 2025,Large Cap Fund,Automobiles,4.69
+Dec 2025,Large Cap Fund,Telecom - Services,4.12
+Dec 2025,Large Cap Fund,Construction,3.75
+Dec 2025,Large Cap Fund,Finance,3.5
+Dec 2025,Large Cap Fund,Diversified FMCG,2.74
+Dec 2025,MNC Fund,Pharmaceuticals & Biotechnology,15.61
+Dec 2025,MNC Fund,IT - Software,11.05
+Dec 2025,MNC Fund,Automobiles,10.8
+Dec 2025,MNC Fund,Food Products,7.55
+Dec 2025,MNC Fund,Auto Components,7.33
+Dec 2025,MNC Fund,Beverages,5.22
+Dec 2025,MNC Fund,Industrial Products,5.03
+Dec 2025,MNC Fund,Diversified Metals,4.78
+Dec 2025,MNC Fund,Consumer Durables,4.38
+Dec 2025,MNC Fund,Diversified FMCG,4.04
+Dec 2025,Master Equity Plan Unit Scheme,Banks,26.51
+Dec 2025,Master Equity Plan Unit Scheme,IT - Software,10.81
+Dec 2025,Master Equity Plan Unit Scheme,Petroleum Products,6.01
+Dec 2025,Master Equity Plan Unit Scheme,Retailing,5.62
+Dec 2025,Master Equity Plan Unit Scheme,Consumer Durables,5.59
+Dec 2025,Master Equity Plan Unit Scheme,Automobiles,4.61
+Dec 2025,Master Equity Plan Unit Scheme,Telecom - Services,4.16
+Dec 2025,Master Equity Plan Unit Scheme,Construction,3.79
+Dec 2025,Master Equity Plan Unit Scheme,Finance,3.57
+Dec 2025,Master Equity Plan Unit Scheme,Diversified FMCG,2.74
+Dec 2025,Mid Cap Fund,Banks,8.93
+Dec 2025,Mid Cap Fund,Consumer Durables,8.2
+Dec 2025,Mid Cap Fund,Industrial Products,8.09
+Dec 2025,Mid Cap Fund,Auto Components,7.93
+Dec 2025,Mid Cap Fund,Pharmaceuticals & Biotechnology,7.79
+Dec 2025,Mid Cap Fund,IT - Software,7.47
+Dec 2025,Mid Cap Fund,Finance,5.32
+Dec 2025,Mid Cap Fund,Electrical Equipment,3.86
+Dec 2025,Mid Cap Fund,Capital Markets,3.6
+Dec 2025,Mid Cap Fund,Realty,3.55
+Dec 2025,Multi Asset Allocation Fund,Banks,8.73
+Dec 2025,Multi Asset Allocation Fund,IT - Software,8.57
+Dec 2025,Multi Asset Allocation Fund,Automobiles,6.95
+Dec 2025,Multi Asset Allocation Fund,Consumer Durables,4.76
+Dec 2025,Multi Asset Allocation Fund,Food Products,3.79
+Dec 2025,Multi Asset Allocation Fund,Capital Markets,3.76
+Dec 2025,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.54
+Dec 2025,Multi Asset Allocation Fund,Diversified FMCG,3.38
+Dec 2025,Multi Asset Allocation Fund,Telecom - Services,3.04
+Dec 2025,Multi Asset Allocation Fund,Finance,2.94
+Dec 2025,Multi Cap Fund,Banks,15.03
+Dec 2025,Multi Cap Fund,IT - Software,8.69
+Dec 2025,Multi Cap Fund,Consumer Durables,7.22
+Dec 2025,Multi Cap Fund,Pharmaceuticals & Biotechnology,6.45
+Dec 2025,Multi Cap Fund,Petroleum Products,5.15
+Dec 2025,Multi Cap Fund,Ferrous Metals,4.17
+Dec 2025,Multi Cap Fund,Capital Markets,4.03
+Dec 2025,Multi Cap Fund,Finance,3.94
+Dec 2025,Multi Cap Fund,Industrial Products,3.93
+Dec 2025,Multi Cap Fund,Auto Components,3.51
+Dec 2025,Quant Fund,IT - Software,20.85
+Dec 2025,Quant Fund,Aerospace & Defense,9.07
+Dec 2025,Quant Fund,Food Products,8.85
+Dec 2025,Quant Fund,Capital Markets,7.69
+Dec 2025,Quant Fund,Diversified FMCG,5.08
+Dec 2025,Quant Fund,Banks,4.99
+Dec 2025,Quant Fund,Consumable Fuels,4.19
+Dec 2025,Quant Fund,Consumer Durables,3.89
+Dec 2025,Quant Fund,Finance,3.53
+Dec 2025,Quant Fund,Industrial Products,3.08
+Dec 2025,Retirement Fund,Banks,7.68
+Dec 2025,Retirement Fund,IT - Software,4.49
+Dec 2025,Retirement Fund,Petroleum Products,2.31
+Dec 2025,Retirement Fund,Pharmaceuticals & Biotechnology,2.29
+Dec 2025,Retirement Fund,Automobiles,2.2
+Dec 2025,Retirement Fund,Finance,1.91
+Dec 2025,Retirement Fund,Telecom - Services,1.86
+Dec 2025,Retirement Fund,Diversified FMCG,1.57
+Dec 2025,Retirement Fund,Construction,1.51
+Dec 2025,Retirement Fund,Diversified Metals,1.27
+Dec 2025,Small Cap Fund,Industrial Products,9.25
+Dec 2025,Small Cap Fund,Consumer Durables,8.68
+Dec 2025,Small Cap Fund,Pharmaceuticals & Biotechnology,7.78
+Dec 2025,Small Cap Fund,Banks,7.42
+Dec 2025,Small Cap Fund,Chemicals & Petrochemicals,6.13
+Dec 2025,Small Cap Fund,Commercial Services & Supplies,6.09
+Dec 2025,Small Cap Fund,IT - Software,5.94
+Dec 2025,Small Cap Fund,Healthcare Services,5.7
+Dec 2025,Small Cap Fund,Finance,5.41
+Dec 2025,Small Cap Fund,Capital Markets,5.02
+Dec 2025,Transportation and Logistics Fund,Automobiles,54.73
+Dec 2025,Transportation and Logistics Fund,Auto Components,17.2
+Dec 2025,Transportation and Logistics Fund,Transport Services,6.85
+Dec 2025,Transportation and Logistics Fund,Retailing,6.83
+Dec 2025,Transportation and Logistics Fund,Transport Infrastructure,4.38
+Dec 2025,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.15
+Dec 2025,Transportation and Logistics Fund,Industrial Products,1.74
+Dec 2025,Transportation and Logistics Fund,Not Applicable,0.23
+Dec 2025,Transportation and Logistics Fund,Commercial Services & Supplies,0.07
+Dec 2025,Value Fund,Banks,29.82
+Dec 2025,Value Fund,IT - Software,10.35
+Dec 2025,Value Fund,Automobiles,8.07
+Dec 2025,Value Fund,Pharmaceuticals & Biotechnology,5.44
+Dec 2025,Value Fund,Telecom - Services,4.56
+Dec 2025,Value Fund,Petroleum Products,4.23
+Dec 2025,Value Fund,Retailing,3.62
+Dec 2025,Value Fund,Consumer Durables,3.49
+Dec 2025,Value Fund,Realty,2.58
+Dec 2025,Value Fund,Insurance,2.51
+Feb 2026,Aggressive Hybrid Fund,Banks,13.46
+Feb 2026,Aggressive Hybrid Fund,IT - Software,7.21
+Feb 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.53
+Feb 2026,Aggressive Hybrid Fund,Petroleum Products,3.67
+Feb 2026,Aggressive Hybrid Fund,Construction,3.58
+Feb 2026,Aggressive Hybrid Fund,Automobiles,3.56
+Feb 2026,Aggressive Hybrid Fund,Finance,3.41
+Feb 2026,Aggressive Hybrid Fund,Telecom - Services,3.11
+Feb 2026,Aggressive Hybrid Fund,Insurance,2.68
+Feb 2026,Aggressive Hybrid Fund,Diversified Metals,2.35
+Feb 2026,Balanced Advantage Fund,Banks,22.05
+Feb 2026,Balanced Advantage Fund,IT - Software,6.71
+Feb 2026,Balanced Advantage Fund,Automobiles,5.38
+Feb 2026,Balanced Advantage Fund,Telecom - Services,3.83
+Feb 2026,Balanced Advantage Fund,Petroleum Products,3.79
+Feb 2026,Balanced Advantage Fund,Construction,3.56
+Feb 2026,Balanced Advantage Fund,Finance,3.01
+Feb 2026,Balanced Advantage Fund,Consumer Durables,2.58
+Feb 2026,Balanced Advantage Fund,Retailing,2.1
+Feb 2026,Balanced Advantage Fund,Insurance,1.99
+Feb 2026,Banking and Financial Services Fund,Banks,66.68
+Feb 2026,Banking and Financial Services Fund,Finance,17.05
+Feb 2026,Banking and Financial Services Fund,Insurance,7.99
+Feb 2026,Banking and Financial Services Fund,Capital Markets,4.47
+Feb 2026,Banking and Financial Services Fund,Financial Technology (Fintech),0.51
+Feb 2026,Children's Equity Fund,Banks,23.19
+Feb 2026,Children's Equity Fund,IT - Software,8.85
+Feb 2026,Children's Equity Fund,Finance,5.33
+Feb 2026,Children's Equity Fund,Consumer Durables,5.27
+Feb 2026,Children's Equity Fund,Automobiles,5.11
+Feb 2026,Children's Equity Fund,Petroleum Products,5.0
+Feb 2026,Children's Equity Fund,Telecom - Services,4.39
+Feb 2026,Children's Equity Fund,Healthcare Services,3.56
+Feb 2026,Children's Equity Fund,Retailing,3.44
+Feb 2026,Children's Equity Fund,Ferrous Metals,3.32
+Feb 2026,Children's Hybrid Fund,Banks,9.15
+Feb 2026,Children's Hybrid Fund,IT - Software,3.52
+Feb 2026,Children's Hybrid Fund,Consumer Durables,2.26
+Feb 2026,Children's Hybrid Fund,Finance,2.13
+Feb 2026,Children's Hybrid Fund,Automobiles,2.09
+Feb 2026,Children's Hybrid Fund,Petroleum Products,1.99
+Feb 2026,Children's Hybrid Fund,Telecom - Services,1.76
+Feb 2026,Children's Hybrid Fund,Healthcare Services,1.51
+Feb 2026,Children's Hybrid Fund,Retailing,1.35
+Feb 2026,Children's Hybrid Fund,Ferrous Metals,1.29
+Feb 2026,Conservative Hybrid Fund,Banks,7.5
+Feb 2026,Conservative Hybrid Fund,IT - Software,1.99
+Feb 2026,Conservative Hybrid Fund,Automobiles,1.96
+Feb 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.3
+Feb 2026,Conservative Hybrid Fund,Telecom - Services,1.03
+Feb 2026,Conservative Hybrid Fund,Petroleum Products,0.95
+Feb 2026,Conservative Hybrid Fund,Consumer Durables,0.92
+Feb 2026,Conservative Hybrid Fund,Retailing,0.78
+Feb 2026,Conservative Hybrid Fund,Healthcare Services,0.62
+Feb 2026,Conservative Hybrid Fund,Insurance,0.62
+Feb 2026,Dividend Yield Fund,Banks,22.89
+Feb 2026,Dividend Yield Fund,IT - Software,10.08
+Feb 2026,Dividend Yield Fund,Automobiles,8.68
+Feb 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.71
+Feb 2026,Dividend Yield Fund,Power,4.71
+Feb 2026,Dividend Yield Fund,Consumer Durables,4.44
+Feb 2026,Dividend Yield Fund,Personal Products,3.21
+Feb 2026,Dividend Yield Fund,Aerospace & Defense,2.98
+Feb 2026,Dividend Yield Fund,Telecom - Services,2.76
+Feb 2026,Dividend Yield Fund,Capital Markets,2.67
+Feb 2026,ELSS Tax Saver Fund,Banks,27.93
+Feb 2026,ELSS Tax Saver Fund,IT - Software,9.0
+Feb 2026,ELSS Tax Saver Fund,Automobiles,7.02
+Feb 2026,ELSS Tax Saver Fund,Consumer Durables,4.54
+Feb 2026,ELSS Tax Saver Fund,Retailing,4.43
+Feb 2026,ELSS Tax Saver Fund,Finance,4.21
+Feb 2026,ELSS Tax Saver Fund,Telecom - Services,4.17
+Feb 2026,ELSS Tax Saver Fund,Petroleum Products,3.86
+Feb 2026,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,3.53
+Feb 2026,ELSS Tax Saver Fund,Auto Components,3.41
+Feb 2026,Equity Savings Fund,Banks,19.49
+Feb 2026,Equity Savings Fund,Automobiles,8.25
+Feb 2026,Equity Savings Fund,IT - Software,5.25
+Feb 2026,Equity Savings Fund,Telecom - Services,3.43
+Feb 2026,Equity Savings Fund,Cement & Cement Products,3.19
+Feb 2026,Equity Savings Fund,Finance,3.16
+Feb 2026,Equity Savings Fund,Petroleum Products,3.03
+Feb 2026,Equity Savings Fund,Insurance,2.97
+Feb 2026,Equity Savings Fund,Power,2.63
+Feb 2026,Equity Savings Fund,Construction,2.57
+Feb 2026,Flexi Cap Fund,Banks,17.41
+Feb 2026,Flexi Cap Fund,Retailing,14.46
+Feb 2026,Flexi Cap Fund,Consumer Durables,10.63
+Feb 2026,Flexi Cap Fund,IT - Software,8.68
+Feb 2026,Flexi Cap Fund,Finance,7.28
+Feb 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.76
+Feb 2026,Flexi Cap Fund,Automobiles,6.67
+Feb 2026,Flexi Cap Fund,Industrial Products,5.34
+Feb 2026,Flexi Cap Fund,Healthcare Services,3.7
+Feb 2026,Flexi Cap Fund,Telecom - Services,2.91
+Feb 2026,Focused Fund,Banks,21.37
+Feb 2026,Focused Fund,IT - Software,7.86
+Feb 2026,Focused Fund,Consumer Durables,7.57
+Feb 2026,Focused Fund,Finance,7.26
+Feb 2026,Focused Fund,Construction,5.96
+Feb 2026,Focused Fund,Automobiles,5.82
+Feb 2026,Focused Fund,Petroleum Products,4.9
+Feb 2026,Focused Fund,Retailing,4.81
+Feb 2026,Focused Fund,Ferrous Metals,3.81
+Feb 2026,Focused Fund,Telecom - Services,3.74
+Feb 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,75.25
+Feb 2026,Healthcare Fund,Healthcare Services,22.7
+Feb 2026,Healthcare Fund,Healthcare Equipment & Supplies,0.26
+Feb 2026,India Consumer Fund,Automobiles,25.34
+Feb 2026,India Consumer Fund,Consumer Durables,16.44
+Feb 2026,India Consumer Fund,Retailing,14.16
+Feb 2026,India Consumer Fund,Telecom - Services,7.03
+Feb 2026,India Consumer Fund,Diversified FMCG,5.94
+Feb 2026,India Consumer Fund,Industrial Products,3.95
+Feb 2026,India Consumer Fund,Healthcare Services,3.2
+Feb 2026,India Consumer Fund,Beverages,3.13
+Feb 2026,India Consumer Fund,Food Products,2.95
+Feb 2026,India Consumer Fund,Agricultural Food & other Products,2.56
+Feb 2026,Infrastructure Fund,Construction,14.65
+Feb 2026,Infrastructure Fund,Telecom - Services,13.0
+Feb 2026,Infrastructure Fund,Petroleum Products,8.81
+Feb 2026,Infrastructure Fund,Power,8.52
+Feb 2026,Infrastructure Fund,Cement & Cement Products,6.38
+Feb 2026,Infrastructure Fund,Industrial Products,5.83
+Feb 2026,Infrastructure Fund,Transport Services,5.56
+Feb 2026,Infrastructure Fund,Banks,5.49
+Feb 2026,Infrastructure Fund,Electrical Equipment,4.68
+Feb 2026,Infrastructure Fund,Transport Infrastructure,4.34
+Feb 2026,Innovation Fund,Retailing,30.04
+Feb 2026,Innovation Fund,IT - Software,15.86
+Feb 2026,Innovation Fund,Financial Technology (Fintech),10.51
+Feb 2026,Innovation Fund,IT - Services,6.99
+Feb 2026,Innovation Fund,Aerospace & Defense,6.1
+Feb 2026,Innovation Fund,Transport Services,4.37
+Feb 2026,Innovation Fund,Minerals & Mining,3.8
+Feb 2026,Innovation Fund,Pharmaceuticals & Biotechnology,3.51
+Feb 2026,Innovation Fund,Entertainment,3.38
+Feb 2026,Innovation Fund,Leisure Services,3.03
+Feb 2026,Large & Mid Cap Fund,Banks,15.15
+Feb 2026,Large & Mid Cap Fund,IT - Software,9.46
+Feb 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.76
+Feb 2026,Large & Mid Cap Fund,Finance,6.22
+Feb 2026,Large & Mid Cap Fund,Automobiles,4.67
+Feb 2026,Large & Mid Cap Fund,Insurance,4.62
+Feb 2026,Large & Mid Cap Fund,Telecom - Services,3.76
+Feb 2026,Large & Mid Cap Fund,Construction,3.73
+Feb 2026,Large & Mid Cap Fund,Petroleum Products,3.69
+Feb 2026,Large & Mid Cap Fund,Diversified Metals,2.77
+Feb 2026,Large Cap Fund,Banks,28.38
+Feb 2026,Large Cap Fund,IT - Software,10.19
+Feb 2026,Large Cap Fund,Consumer Durables,5.78
+Feb 2026,Large Cap Fund,Retailing,5.68
+Feb 2026,Large Cap Fund,Automobiles,5.43
+Feb 2026,Large Cap Fund,Petroleum Products,5.34
+Feb 2026,Large Cap Fund,Construction,4.64
+Feb 2026,Large Cap Fund,Finance,4.01
+Feb 2026,Large Cap Fund,Telecom - Services,3.57
+Feb 2026,Large Cap Fund,Ferrous Metals,2.63
+Feb 2026,MNC Fund,Pharmaceuticals & Biotechnology,14.78
+Feb 2026,MNC Fund,Automobiles,12.03
+Feb 2026,MNC Fund,Food Products,8.46
+Feb 2026,MNC Fund,Auto Components,8.03
+Feb 2026,MNC Fund,IT - Software,7.3
+Feb 2026,MNC Fund,Industrial Products,5.98
+Feb 2026,MNC Fund,Diversified Metals,5.96
+Feb 2026,MNC Fund,Diversified FMCG,5.03
+Feb 2026,MNC Fund,Beverages,4.84
+Feb 2026,MNC Fund,Consumer Durables,4.84
+Feb 2026,Master Equity Plan Unit Scheme,Banks,27.72
+Feb 2026,Master Equity Plan Unit Scheme,IT - Software,9.68
+Feb 2026,Master Equity Plan Unit Scheme,Consumer Durables,5.6
+Feb 2026,Master Equity Plan Unit Scheme,Retailing,5.52
+Feb 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.36
+Feb 2026,Master Equity Plan Unit Scheme,Automobiles,5.3
+Feb 2026,Master Equity Plan Unit Scheme,Construction,4.7
+Feb 2026,Master Equity Plan Unit Scheme,Finance,4.01
+Feb 2026,Master Equity Plan Unit Scheme,Telecom - Services,3.61
+Feb 2026,Master Equity Plan Unit Scheme,Ferrous Metals,2.37
+Feb 2026,Mid Cap Fund,Industrial Products,9.45
+Feb 2026,Mid Cap Fund,Banks,9.12
+Feb 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,8.36
+Feb 2026,Mid Cap Fund,Consumer Durables,8.29
+Feb 2026,Mid Cap Fund,Auto Components,8.06
+Feb 2026,Mid Cap Fund,IT - Software,5.82
+Feb 2026,Mid Cap Fund,Finance,5.54
+Feb 2026,Mid Cap Fund,Electrical Equipment,3.62
+Feb 2026,Mid Cap Fund,Insurance,3.37
+Feb 2026,Mid Cap Fund,Capital Markets,3.34
+Feb 2026,Multi Asset Allocation Fund,Banks,9.25
+Feb 2026,Multi Asset Allocation Fund,IT - Software,7.4
+Feb 2026,Multi Asset Allocation Fund,Automobiles,6.72
+Feb 2026,Multi Asset Allocation Fund,Consumer Durables,4.49
+Feb 2026,Multi Asset Allocation Fund,Capital Markets,3.83
+Feb 2026,Multi Asset Allocation Fund,Food Products,3.7
+Feb 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.45
+Feb 2026,Multi Asset Allocation Fund,Diversified FMCG,3.0
+Feb 2026,Multi Asset Allocation Fund,Telecom - Services,2.96
+Feb 2026,Multi Asset Allocation Fund,Finance,2.82
+Feb 2026,Multi Cap Fund,Banks,16.63
+Feb 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,8.12
+Feb 2026,Multi Cap Fund,Consumer Durables,6.82
+Feb 2026,Multi Cap Fund,Finance,6.19
+Feb 2026,Multi Cap Fund,IT - Software,5.36
+Feb 2026,Multi Cap Fund,Auto Components,5.12
+Feb 2026,Multi Cap Fund,Ferrous Metals,4.22
+Feb 2026,Multi Cap Fund,Petroleum Products,3.93
+Feb 2026,Multi Cap Fund,Retailing,3.73
+Feb 2026,Multi Cap Fund,Construction,3.68
+Feb 2026,Quant Fund,IT - Software,17.34
+Feb 2026,Quant Fund,Aerospace & Defense,9.78
+Feb 2026,Quant Fund,Food Products,9.55
+Feb 2026,Quant Fund,Capital Markets,7.87
+Feb 2026,Quant Fund,Banks,4.96
+Feb 2026,Quant Fund,Consumable Fuels,4.83
+Feb 2026,Quant Fund,Diversified FMCG,4.39
+Feb 2026,Quant Fund,Consumer Durables,3.62
+Feb 2026,Quant Fund,Finance,3.57
+Feb 2026,Quant Fund,Industrial Products,3.57
+Feb 2026,Retirement Fund,Banks,7.44
+Feb 2026,Retirement Fund,IT - Software,3.92
+Feb 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.44
+Feb 2026,Retirement Fund,Automobiles,1.97
+Feb 2026,Retirement Fund,Petroleum Products,1.85
+Feb 2026,Retirement Fund,Construction,1.77
+Feb 2026,Retirement Fund,Finance,1.67
+Feb 2026,Retirement Fund,Telecom - Services,1.6
+Feb 2026,Retirement Fund,Insurance,1.47
+Feb 2026,Retirement Fund,Diversified Metals,1.27
+Feb 2026,Small Cap Fund,Industrial Products,10.09
+Feb 2026,Small Cap Fund,Consumer Durables,8.61
+Feb 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,8.22
+Feb 2026,Small Cap Fund,Banks,7.71
+Feb 2026,Small Cap Fund,Healthcare Services,6.23
+Feb 2026,Small Cap Fund,Chemicals & Petrochemicals,6.14
+Feb 2026,Small Cap Fund,Finance,5.24
+Feb 2026,Small Cap Fund,Capital Markets,4.9
+Feb 2026,Small Cap Fund,Commercial Services & Supplies,4.64
+Feb 2026,Small Cap Fund,Electrical Equipment,4.41
+Feb 2026,Transportation and Logistics Fund,Automobiles,52.16
+Feb 2026,Transportation and Logistics Fund,Auto Components,16.87
+Feb 2026,Transportation and Logistics Fund,Retailing,6.92
+Feb 2026,Transportation and Logistics Fund,Transport Services,6.62
+Feb 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",5.27
+Feb 2026,Transportation and Logistics Fund,Transport Infrastructure,5.06
+Feb 2026,Transportation and Logistics Fund,Industrial Products,1.6
+Feb 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.05
+Feb 2026,Value Fund,Banks,30.91
+Feb 2026,Value Fund,IT - Software,8.53
+Feb 2026,Value Fund,Automobiles,8.06
+Feb 2026,Value Fund,Pharmaceuticals & Biotechnology,5.33
+Feb 2026,Value Fund,Telecom - Services,4.18
+Feb 2026,Value Fund,Petroleum Products,3.92
+Feb 2026,Value Fund,Consumer Durables,3.85
+Feb 2026,Value Fund,Retailing,3.17
+Feb 2026,Value Fund,Insurance,2.57
+Feb 2026,Value Fund,Realty,2.57
+Mar 2026,Aggressive Hybrid Fund,Banks,12.32
+Mar 2026,Aggressive Hybrid Fund,IT - Software,7.52
+Mar 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.73
+Mar 2026,Aggressive Hybrid Fund,Telecom - Services,3.9
+Mar 2026,Aggressive Hybrid Fund,Automobiles,3.67
+Mar 2026,Aggressive Hybrid Fund,Petroleum Products,3.45
+Mar 2026,Aggressive Hybrid Fund,Construction,3.39
+Mar 2026,Aggressive Hybrid Fund,Finance,3.02
+Mar 2026,Aggressive Hybrid Fund,Power,2.95
+Mar 2026,Aggressive Hybrid Fund,Insurance,2.74
+Mar 2026,Balanced Advantage Fund,Banks,21.26
+Mar 2026,Balanced Advantage Fund,IT - Software,7.13
+Mar 2026,Balanced Advantage Fund,Petroleum Products,5.06
+Mar 2026,Balanced Advantage Fund,Automobiles,4.96
+Mar 2026,Balanced Advantage Fund,Telecom - Services,3.52
+Mar 2026,Balanced Advantage Fund,Consumer Durables,2.78
+Mar 2026,Balanced Advantage Fund,Retailing,2.62
+Mar 2026,Balanced Advantage Fund,Finance,2.52
+Mar 2026,Balanced Advantage Fund,Pharmaceuticals & Biotechnology,2.22
+Mar 2026,Balanced Advantage Fund,Insurance,1.84
+Mar 2026,Banking and Financial Services Fund,Banks,61.41
+Mar 2026,Banking and Financial Services Fund,Finance,21.33
+Mar 2026,Banking and Financial Services Fund,Insurance,8.11
+Mar 2026,Banking and Financial Services Fund,Capital Markets,4.81
+Mar 2026,Banking and Financial Services Fund,Financial Technology (Fintech),0.53
+Mar 2026,Children's Equity Fund,Banks,23.18
+Mar 2026,Children's Equity Fund,IT - Software,9.49
+Mar 2026,Children's Equity Fund,Consumer Durables,5.72
+Mar 2026,Children's Equity Fund,Petroleum Products,4.98
+Mar 2026,Children's Equity Fund,Finance,4.84
+Mar 2026,Children's Equity Fund,Automobiles,4.81
+Mar 2026,Children's Equity Fund,Telecom - Services,4.67
+Mar 2026,Children's Equity Fund,Retailing,4.01
+Mar 2026,Children's Equity Fund,Healthcare Services,3.82
+Mar 2026,Children's Equity Fund,Ferrous Metals,3.38
+Mar 2026,Children's Hybrid Fund,Banks,8.59
+Mar 2026,Children's Hybrid Fund,IT - Software,3.57
+Mar 2026,Children's Hybrid Fund,Consumer Durables,2.3
+Mar 2026,Children's Hybrid Fund,Petroleum Products,1.93
+Mar 2026,Children's Hybrid Fund,Automobiles,1.86
+Mar 2026,Children's Hybrid Fund,Finance,1.84
+Mar 2026,Children's Hybrid Fund,Telecom - Services,1.78
+Mar 2026,Children's Hybrid Fund,Healthcare Services,1.54
+Mar 2026,Children's Hybrid Fund,Retailing,1.37
+Mar 2026,Children's Hybrid Fund,Ferrous Metals,1.24
+Mar 2026,Conservative Hybrid Fund,Banks,7.0
+Mar 2026,Conservative Hybrid Fund,IT - Software,2.05
+Mar 2026,Conservative Hybrid Fund,Automobiles,1.83
+Mar 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.33
+Mar 2026,Conservative Hybrid Fund,Telecom - Services,1.02
+Mar 2026,Conservative Hybrid Fund,Consumer Durables,0.9
+Mar 2026,Conservative Hybrid Fund,Petroleum Products,0.85
+Mar 2026,Conservative Hybrid Fund,Retailing,0.76
+Mar 2026,Conservative Hybrid Fund,Realty,0.67
+Mar 2026,Conservative Hybrid Fund,Insurance,0.59
+Mar 2026,Dividend Yield Fund,Banks,21.92
+Mar 2026,Dividend Yield Fund,IT - Software,11.47
+Mar 2026,Dividend Yield Fund,Automobiles,8.34
+Mar 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.83
+Mar 2026,Dividend Yield Fund,Power,4.91
+Mar 2026,Dividend Yield Fund,Consumer Durables,4.55
+Mar 2026,Dividend Yield Fund,Personal Products,2.94
+Mar 2026,Dividend Yield Fund,Telecom - Services,2.91
+Mar 2026,Dividend Yield Fund,Aerospace & Defense,2.91
+Mar 2026,Dividend Yield Fund,Oil,2.85
+Mar 2026,ELSS Tax Saver Fund,Banks,26.87
+Mar 2026,ELSS Tax Saver Fund,IT - Software,9.78
+Mar 2026,ELSS Tax Saver Fund,Automobiles,5.66
+Mar 2026,ELSS Tax Saver Fund,Retailing,5.38
+Mar 2026,ELSS Tax Saver Fund,Telecom - Services,4.49
+Mar 2026,ELSS Tax Saver Fund,Consumer Durables,4.32
+Mar 2026,ELSS Tax Saver Fund,Finance,3.93
+Mar 2026,ELSS Tax Saver Fund,Petroleum Products,3.78
+Mar 2026,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,3.31
+Mar 2026,ELSS Tax Saver Fund,Auto Components,3.3
+Mar 2026,Equity Savings Fund,Banks,19.03
+Mar 2026,Equity Savings Fund,Automobiles,7.19
+Mar 2026,Equity Savings Fund,IT - Software,5.21
+Mar 2026,Equity Savings Fund,Finance,4.23
+Mar 2026,Equity Savings Fund,Telecom - Services,4.21
+Mar 2026,Equity Savings Fund,Power,3.47
+Mar 2026,Equity Savings Fund,Cement & Cement Products,3.09
+Mar 2026,Equity Savings Fund,Insurance,2.74
+Mar 2026,Equity Savings Fund,Petroleum Products,2.36
+Mar 2026,Equity Savings Fund,Construction,2.23
+Mar 2026,Flexi Cap Fund,Banks,16.56
+Mar 2026,Flexi Cap Fund,Retailing,15.47
+Mar 2026,Flexi Cap Fund,Consumer Durables,10.81
+Mar 2026,Flexi Cap Fund,IT - Software,9.19
+Mar 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,7.07
+Mar 2026,Flexi Cap Fund,Finance,6.57
+Mar 2026,Flexi Cap Fund,Automobiles,6.53
+Mar 2026,Flexi Cap Fund,Industrial Products,4.86
+Mar 2026,Flexi Cap Fund,Healthcare Services,3.69
+Mar 2026,Flexi Cap Fund,Telecom - Services,3.11
+Mar 2026,Focused Fund,Banks,21.25
+Mar 2026,Focused Fund,IT - Software,8.76
+Mar 2026,Focused Fund,Retailing,7.78
+Mar 2026,Focused Fund,Finance,6.38
+Mar 2026,Focused Fund,Consumer Durables,5.73
+Mar 2026,Focused Fund,Petroleum Products,5.36
+Mar 2026,Focused Fund,Construction,4.75
+Mar 2026,Focused Fund,Automobiles,4.62
+Mar 2026,Focused Fund,Telecom - Services,4.03
+Mar 2026,Focused Fund,Ferrous Metals,3.9
+Mar 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,75.0
+Mar 2026,Healthcare Fund,Healthcare Services,23.06
+Mar 2026,Healthcare Fund,Healthcare Equipment & Supplies,0.6
+Mar 2026,India Consumer Fund,Automobiles,26.19
+Mar 2026,India Consumer Fund,Retailing,18.56
+Mar 2026,India Consumer Fund,Consumer Durables,14.74
+Mar 2026,India Consumer Fund,Telecom - Services,7.55
+Mar 2026,India Consumer Fund,Diversified FMCG,6.06
+Mar 2026,India Consumer Fund,Industrial Products,3.52
+Mar 2026,India Consumer Fund,Food Products,3.17
+Mar 2026,India Consumer Fund,Healthcare Services,2.83
+Mar 2026,India Consumer Fund,Beverages,2.59
+Mar 2026,India Consumer Fund,Agricultural Food & other Products,2.58
+Mar 2026,Infrastructure Fund,Construction,13.99
+Mar 2026,Infrastructure Fund,Telecom - Services,13.98
+Mar 2026,Infrastructure Fund,Petroleum Products,8.68
+Mar 2026,Infrastructure Fund,Power,7.98
+Mar 2026,Infrastructure Fund,Cement & Cement Products,6.09
+Mar 2026,Infrastructure Fund,Industrial Products,5.98
+Mar 2026,Infrastructure Fund,Transport Services,5.4
+Mar 2026,Infrastructure Fund,Banks,5.22
+Mar 2026,Infrastructure Fund,Electrical Equipment,4.99
+Mar 2026,Infrastructure Fund,Oil,4.5
+Mar 2026,Innovation Fund,Retailing,29.84
+Mar 2026,Innovation Fund,IT - Software,14.58
+Mar 2026,Innovation Fund,Financial Technology (Fintech),10.2
+Mar 2026,Innovation Fund,Electrical Equipment,8.77
+Mar 2026,Innovation Fund,IT - Services,7.85
+Mar 2026,Innovation Fund,Transport Services,4.63
+Mar 2026,Innovation Fund,Pharmaceuticals & Biotechnology,4.59
+Mar 2026,Innovation Fund,Minerals & Mining,3.42
+Mar 2026,Innovation Fund,Industrial Manufacturing,3.19
+Mar 2026,Innovation Fund,Entertainment,2.82
+Mar 2026,Large & Mid Cap Fund,Banks,13.12
+Mar 2026,Large & Mid Cap Fund,IT - Software,9.9
+Mar 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,8.27
+Mar 2026,Large & Mid Cap Fund,Finance,5.82
+Mar 2026,Large & Mid Cap Fund,Automobiles,4.56
+Mar 2026,Large & Mid Cap Fund,Insurance,4.51
+Mar 2026,Large & Mid Cap Fund,Telecom - Services,4.41
+Mar 2026,Large & Mid Cap Fund,Power,3.88
+Mar 2026,Large & Mid Cap Fund,Construction,3.6
+Mar 2026,Large & Mid Cap Fund,Petroleum Products,3.21
+Mar 2026,Large Cap Fund,Banks,26.56
+Mar 2026,Large Cap Fund,IT - Software,10.92
+Mar 2026,Large Cap Fund,Petroleum Products,6.01
+Mar 2026,Large Cap Fund,Retailing,5.88
+Mar 2026,Large Cap Fund,Automobiles,5.8
+Mar 2026,Large Cap Fund,Consumer Durables,5.71
+Mar 2026,Large Cap Fund,Construction,3.97
+Mar 2026,Large Cap Fund,Telecom - Services,3.82
+Mar 2026,Large Cap Fund,Finance,3.65
+Mar 2026,Large Cap Fund,Pharmaceuticals & Biotechnology,2.7
+Mar 2026,MNC Fund,Pharmaceuticals & Biotechnology,16.5
+Mar 2026,MNC Fund,Automobiles,11.16
+Mar 2026,MNC Fund,Food Products,8.61
+Mar 2026,MNC Fund,IT - Software,7.37
+Mar 2026,MNC Fund,Auto Components,7.22
+Mar 2026,MNC Fund,Diversified Metals,5.69
+Mar 2026,MNC Fund,Diversified FMCG,5.59
+Mar 2026,MNC Fund,Industrial Products,5.18
+Mar 2026,MNC Fund,Consumer Durables,4.94
+Mar 2026,MNC Fund,Beverages,4.82
+Mar 2026,Master Equity Plan Unit Scheme,Banks,25.98
+Mar 2026,Master Equity Plan Unit Scheme,IT - Software,10.36
+Mar 2026,Master Equity Plan Unit Scheme,Petroleum Products,6.21
+Mar 2026,Master Equity Plan Unit Scheme,Retailing,5.76
+Mar 2026,Master Equity Plan Unit Scheme,Consumer Durables,5.53
+Mar 2026,Master Equity Plan Unit Scheme,Automobiles,5.47
+Mar 2026,Master Equity Plan Unit Scheme,Construction,4.02
+Mar 2026,Master Equity Plan Unit Scheme,Telecom - Services,3.87
+Mar 2026,Master Equity Plan Unit Scheme,Finance,3.65
+Mar 2026,Master Equity Plan Unit Scheme,Pharmaceuticals & Biotechnology,2.6
+Mar 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,9.11
+Mar 2026,Mid Cap Fund,Banks,8.78
+Mar 2026,Mid Cap Fund,Industrial Products,8.04
+Mar 2026,Mid Cap Fund,Auto Components,7.97
+Mar 2026,Mid Cap Fund,Consumer Durables,7.82
+Mar 2026,Mid Cap Fund,IT - Software,6.14
+Mar 2026,Mid Cap Fund,Finance,5.24
+Mar 2026,Mid Cap Fund,Electrical Equipment,4.09
+Mar 2026,Mid Cap Fund,Capital Markets,3.6
+Mar 2026,Mid Cap Fund,Retailing,3.35
+Mar 2026,Multi Asset Allocation Fund,Banks,9.47
+Mar 2026,Multi Asset Allocation Fund,IT - Software,7.7
+Mar 2026,Multi Asset Allocation Fund,Automobiles,6.75
+Mar 2026,Multi Asset Allocation Fund,Consumer Durables,4.48
+Mar 2026,Multi Asset Allocation Fund,Capital Markets,3.87
+Mar 2026,Multi Asset Allocation Fund,Food Products,3.66
+Mar 2026,Multi Asset Allocation Fund,Telecom - Services,3.06
+Mar 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.02
+Mar 2026,Multi Asset Allocation Fund,Diversified FMCG,3.01
+Mar 2026,Multi Asset Allocation Fund,Finance,2.76
+Mar 2026,Multi Cap Fund,Banks,15.18
+Mar 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,8.73
+Mar 2026,Multi Cap Fund,Consumer Durables,5.75
+Mar 2026,Multi Cap Fund,Finance,5.72
+Mar 2026,Multi Cap Fund,Auto Components,5.18
+Mar 2026,Multi Cap Fund,Retailing,5.15
+Mar 2026,Multi Cap Fund,Petroleum Products,4.97
+Mar 2026,Multi Cap Fund,IT - Software,4.74
+Mar 2026,Multi Cap Fund,Insurance,3.78
+Mar 2026,Multi Cap Fund,Ferrous Metals,2.94
+Mar 2026,Quant Fund,Banks,18.23
+Mar 2026,Quant Fund,IT - Software,13.0
+Mar 2026,Quant Fund,Food Products,7.06
+Mar 2026,Quant Fund,Aerospace & Defense,5.42
+Mar 2026,Quant Fund,Automobiles,5.41
+Mar 2026,Quant Fund,Consumer Durables,5.39
+Mar 2026,Quant Fund,Diversified FMCG,4.49
+Mar 2026,Quant Fund,Capital Markets,3.72
+Mar 2026,Quant Fund,Electrical Equipment,3.01
+Mar 2026,Quant Fund,Industrial Products,3.0
+Mar 2026,Retirement Fund,Banks,6.59
+Mar 2026,Retirement Fund,IT - Software,3.99
+Mar 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.49
+Mar 2026,Retirement Fund,Automobiles,1.91
+Mar 2026,Retirement Fund,Telecom - Services,1.82
+Mar 2026,Retirement Fund,Petroleum Products,1.76
+Mar 2026,Retirement Fund,Construction,1.67
+Mar 2026,Retirement Fund,Power,1.54
+Mar 2026,Retirement Fund,Insurance,1.45
+Mar 2026,Retirement Fund,Finance,1.44
+Mar 2026,Small Cap Fund,Industrial Products,8.38
+Mar 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,8.02
+Mar 2026,Small Cap Fund,Banks,7.42
+Mar 2026,Small Cap Fund,Healthcare Services,6.44
+Mar 2026,Small Cap Fund,Capital Markets,6.4
+Mar 2026,Small Cap Fund,Consumer Durables,6.28
+Mar 2026,Small Cap Fund,Electrical Equipment,5.66
+Mar 2026,Small Cap Fund,Chemicals & Petrochemicals,5.59
+Mar 2026,Small Cap Fund,Finance,5.27
+Mar 2026,Small Cap Fund,Commercial Services & Supplies,4.55
+Mar 2026,Transportation and Logistics Fund,Automobiles,52.41
+Mar 2026,Transportation and Logistics Fund,Auto Components,15.83
+Mar 2026,Transportation and Logistics Fund,Retailing,8.17
+Mar 2026,Transportation and Logistics Fund,Transport Services,5.72
+Mar 2026,Transportation and Logistics Fund,Transport Infrastructure,5.66
+Mar 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.71
+Mar 2026,Transportation and Logistics Fund,Industrial Products,1.5
+Mar 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.05
+Mar 2026,Value Fund,Banks,29.33
+Mar 2026,Value Fund,IT - Software,9.27
+Mar 2026,Value Fund,Automobiles,7.63
+Mar 2026,Value Fund,Pharmaceuticals & Biotechnology,5.61
+Mar 2026,Value Fund,Telecom - Services,4.48
+Mar 2026,Value Fund,Consumer Durables,4.0
+Mar 2026,Value Fund,Petroleum Products,3.83
+Mar 2026,Value Fund,Retailing,3.36
+Mar 2026,Value Fund,Realty,2.87
+Mar 2026,Value Fund,Insurance,2.62
+Apr 2026,Aggressive Hybrid Fund,Banks,12.31
+Apr 2026,Aggressive Hybrid Fund,IT - Software,6.74
+Apr 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.59
+Apr 2026,Aggressive Hybrid Fund,Telecom - Services,4.02
+Apr 2026,Aggressive Hybrid Fund,Finance,3.76
+Apr 2026,Aggressive Hybrid Fund,Construction,3.74
+Apr 2026,Aggressive Hybrid Fund,Automobiles,3.47
+Apr 2026,Aggressive Hybrid Fund,Power,3.43
+Apr 2026,Aggressive Hybrid Fund,Insurance,2.93
+Apr 2026,Aggressive Hybrid Fund,Petroleum Products,2.92
+Apr 2026,Balanced Advantage Fund,Banks,21.53
+Apr 2026,Balanced Advantage Fund,IT - Software,6.14
+Apr 2026,Balanced Advantage Fund,Automobiles,5.33
+Apr 2026,Balanced Advantage Fund,Petroleum Products,5.12
+Apr 2026,Balanced Advantage Fund,Telecom - Services,3.54
+Apr 2026,Balanced Advantage Fund,Consumer Durables,3.02
+Apr 2026,Balanced Advantage Fund,Retailing,2.67
+Apr 2026,Balanced Advantage Fund,Finance,2.59
+Apr 2026,Balanced Advantage Fund,Pharmaceuticals & Biotechnology,2.24
+Apr 2026,Balanced Advantage Fund,Construction,1.92
+Apr 2026,Banking and Financial Services Fund,Banks,56.68
+Apr 2026,Banking and Financial Services Fund,Finance,24.12
+Apr 2026,Banking and Financial Services Fund,Insurance,9.55
+Apr 2026,Banking and Financial Services Fund,Capital Markets,5.06
+Apr 2026,Banking and Financial Services Fund,Financial Technology (Fintech),1.47
+Apr 2026,Children's Equity Fund,Banks,23.01
+Apr 2026,Children's Equity Fund,IT - Software,8.82
+Apr 2026,Children's Equity Fund,Consumer Durables,5.74
+Apr 2026,Children's Equity Fund,Finance,5.18
+Apr 2026,Children's Equity Fund,Petroleum Products,4.89
+Apr 2026,Children's Equity Fund,Automobiles,4.73
+Apr 2026,Children's Equity Fund,Telecom - Services,4.56
+Apr 2026,Children's Equity Fund,Retailing,4.37
+Apr 2026,Children's Equity Fund,Healthcare Services,3.85
+Apr 2026,Children's Equity Fund,Ferrous Metals,3.43
+Apr 2026,Children's Hybrid Fund,Banks,8.83
+Apr 2026,Children's Hybrid Fund,IT - Software,3.49
+Apr 2026,Children's Hybrid Fund,Consumer Durables,2.53
+Apr 2026,Children's Hybrid Fund,Finance,2.06
+Apr 2026,Children's Hybrid Fund,Petroleum Products,1.98
+Apr 2026,Children's Hybrid Fund,Automobiles,1.91
+Apr 2026,Children's Hybrid Fund,Telecom - Services,1.82
+Apr 2026,Children's Hybrid Fund,Healthcare Services,1.61
+Apr 2026,Children's Hybrid Fund,Retailing,1.52
+Apr 2026,Children's Hybrid Fund,Ferrous Metals,1.32
+Apr 2026,Conservative Hybrid Fund,Banks,7.27
+Apr 2026,Conservative Hybrid Fund,IT - Software,1.92
+Apr 2026,Conservative Hybrid Fund,Automobiles,1.76
+Apr 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.43
+Apr 2026,Conservative Hybrid Fund,Telecom - Services,1.08
+Apr 2026,Conservative Hybrid Fund,Consumer Durables,1.03
+Apr 2026,Conservative Hybrid Fund,Realty,1.0
+Apr 2026,Conservative Hybrid Fund,Petroleum Products,0.88
+Apr 2026,Conservative Hybrid Fund,Retailing,0.77
+Apr 2026,Conservative Hybrid Fund,Healthcare Services,0.63
+Apr 2026,Dividend Yield Fund,Banks,22.43
+Apr 2026,Dividend Yield Fund,IT - Software,10.0
+Apr 2026,Dividend Yield Fund,Automobiles,7.88
+Apr 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.85
+Apr 2026,Dividend Yield Fund,Consumer Durables,4.82
+Apr 2026,Dividend Yield Fund,Power,4.69
+Apr 2026,Dividend Yield Fund,Aerospace & Defense,3.12
+Apr 2026,Dividend Yield Fund,Telecom - Services,3.02
+Apr 2026,Dividend Yield Fund,Personal Products,3.02
+Apr 2026,Dividend Yield Fund,Oil,2.79
+Apr 2026,ELSS Tax Saver Fund,Banks,26.46
+Apr 2026,ELSS Tax Saver Fund,IT - Software,8.33
+Apr 2026,ELSS Tax Saver Fund,Automobiles,5.67
+Apr 2026,ELSS Tax Saver Fund,Retailing,5.17
+Apr 2026,ELSS Tax Saver Fund,Consumer Durables,4.53
+Apr 2026,ELSS Tax Saver Fund,Telecom - Services,4.39
+Apr 2026,ELSS Tax Saver Fund,Finance,4.09
+Apr 2026,ELSS Tax Saver Fund,Petroleum Products,3.72
+Apr 2026,ELSS Tax Saver Fund,Auto Components,3.44
+Apr 2026,ELSS Tax Saver Fund,Realty,3.32
+Apr 2026,Equity Savings Fund,Banks,18.65
+Apr 2026,Equity Savings Fund,Automobiles,7.31
+Apr 2026,Equity Savings Fund,IT - Software,4.91
+Apr 2026,Equity Savings Fund,Finance,4.59
+Apr 2026,Equity Savings Fund,Telecom - Services,4.16
+Apr 2026,Equity Savings Fund,Power,3.6
+Apr 2026,Equity Savings Fund,Cement & Cement Products,3.24
+Apr 2026,Equity Savings Fund,Insurance,2.74
+Apr 2026,Equity Savings Fund,Construction,2.46
+Apr 2026,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.15
+Apr 2026,Flexi Cap Fund,Banks,16.25
+Apr 2026,Flexi Cap Fund,Retailing,15.85
+Apr 2026,Flexi Cap Fund,Consumer Durables,11.15
+Apr 2026,Flexi Cap Fund,IT - Software,8.71
+Apr 2026,Flexi Cap Fund,Finance,7.15
+Apr 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,6.72
+Apr 2026,Flexi Cap Fund,Automobiles,6.61
+Apr 2026,Flexi Cap Fund,Industrial Products,4.72
+Apr 2026,Flexi Cap Fund,Healthcare Services,3.78
+Apr 2026,Flexi Cap Fund,Telecom - Services,3.2
+Apr 2026,Focused Fund,Banks,20.77
+Apr 2026,Focused Fund,IT - Software,7.21
+Apr 2026,Focused Fund,Retailing,6.79
+Apr 2026,Focused Fund,Finance,6.72
+Apr 2026,Focused Fund,Consumer Durables,5.55
+Apr 2026,Focused Fund,Petroleum Products,5.52
+Apr 2026,Focused Fund,Construction,5.03
+Apr 2026,Focused Fund,Automobiles,4.81
+Apr 2026,Focused Fund,Pharmaceuticals & Biotechnology,4.49
+Apr 2026,Focused Fund,Telecom - Services,3.91
+Apr 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,68.83
+Apr 2026,Healthcare Fund,Healthcare Services,23.47
+Apr 2026,Healthcare Fund,Chemicals & Petrochemicals,1.99
+Apr 2026,Healthcare Fund,Healthcare Equipment & Supplies,0.98
+Apr 2026,India Consumer Fund,Automobiles,24.85
+Apr 2026,India Consumer Fund,Retailing,19.75
+Apr 2026,India Consumer Fund,Consumer Durables,14.33
+Apr 2026,India Consumer Fund,Telecom - Services,7.22
+Apr 2026,India Consumer Fund,Diversified FMCG,6.0
+Apr 2026,India Consumer Fund,Industrial Products,3.55
+Apr 2026,India Consumer Fund,Food Products,3.4
+Apr 2026,India Consumer Fund,Realty,3.15
+Apr 2026,India Consumer Fund,Beverages,2.85
+Apr 2026,India Consumer Fund,Agricultural Food & other Products,2.63
+Apr 2026,Infrastructure Fund,Construction,14.29
+Apr 2026,Infrastructure Fund,Telecom - Services,13.47
+Apr 2026,Infrastructure Fund,Petroleum Products,8.75
+Apr 2026,Infrastructure Fund,Power,6.67
+Apr 2026,Infrastructure Fund,Industrial Products,6.11
+Apr 2026,Infrastructure Fund,Cement & Cement Products,5.39
+Apr 2026,Infrastructure Fund,Transport Services,5.36
+Apr 2026,Infrastructure Fund,Electrical Equipment,5.28
+Apr 2026,Infrastructure Fund,Banks,4.86
+Apr 2026,Infrastructure Fund,Transport Infrastructure,4.79
+Apr 2026,Innovation Fund,Retailing,27.33
+Apr 2026,Innovation Fund,IT - Software,16.42
+Apr 2026,Innovation Fund,Electrical Equipment,10.81
+Apr 2026,Innovation Fund,Financial Technology (Fintech),9.45
+Apr 2026,Innovation Fund,IT - Services,6.92
+Apr 2026,Innovation Fund,Transport Services,4.38
+Apr 2026,Innovation Fund,Pharmaceuticals & Biotechnology,3.93
+Apr 2026,Innovation Fund,Minerals & Mining,3.57
+Apr 2026,Innovation Fund,Industrial Manufacturing,3.46
+Apr 2026,Innovation Fund,Chemicals & Petrochemicals,3.13
+Apr 2026,Large & Mid Cap Fund,Banks,12.73
+Apr 2026,Large & Mid Cap Fund,IT - Software,8.94
+Apr 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.74
+Apr 2026,Large & Mid Cap Fund,Finance,6.02
+Apr 2026,Large & Mid Cap Fund,Insurance,4.4
+Apr 2026,Large & Mid Cap Fund,Automobiles,4.22
+Apr 2026,Large & Mid Cap Fund,Power,4.17
+Apr 2026,Large & Mid Cap Fund,Telecom - Services,4.13
+Apr 2026,Large & Mid Cap Fund,Construction,3.79
+Apr 2026,Large & Mid Cap Fund,Capital Markets,3.2
+Apr 2026,Large Cap Fund,Banks,26.67
+Apr 2026,Large Cap Fund,IT - Software,9.67
+Apr 2026,Large Cap Fund,Retailing,6.23
+Apr 2026,Large Cap Fund,Automobiles,6.17
+Apr 2026,Large Cap Fund,Petroleum Products,5.94
+Apr 2026,Large Cap Fund,Consumer Durables,5.08
+Apr 2026,Large Cap Fund,Construction,4.23
+Apr 2026,Large Cap Fund,Telecom - Services,4.17
+Apr 2026,Large Cap Fund,Finance,3.96
+Apr 2026,Large Cap Fund,Ferrous Metals,2.28
+Apr 2026,MNC Fund,Pharmaceuticals & Biotechnology,14.34
+Apr 2026,MNC Fund,Automobiles,11.08
+Apr 2026,MNC Fund,Food Products,9.38
+Apr 2026,MNC Fund,IT - Software,8.92
+Apr 2026,MNC Fund,Auto Components,8.3
+Apr 2026,MNC Fund,Diversified FMCG,5.58
+Apr 2026,MNC Fund,Industrial Products,5.51
+Apr 2026,MNC Fund,Consumer Durables,5.04
+Apr 2026,MNC Fund,Beverages,4.74
+Apr 2026,MNC Fund,Personal Products,3.19
+Apr 2026,Master Equity Plan Unit Scheme,Banks,26.05
+Apr 2026,Master Equity Plan Unit Scheme,IT - Software,9.41
+Apr 2026,Master Equity Plan Unit Scheme,Petroleum Products,6.15
+Apr 2026,Master Equity Plan Unit Scheme,Retailing,5.89
+Apr 2026,Master Equity Plan Unit Scheme,Automobiles,5.82
+Apr 2026,Master Equity Plan Unit Scheme,Consumer Durables,4.94
+Apr 2026,Master Equity Plan Unit Scheme,Construction,4.28
+Apr 2026,Master Equity Plan Unit Scheme,Telecom - Services,4.22
+Apr 2026,Master Equity Plan Unit Scheme,Finance,3.96
+Apr 2026,Master Equity Plan Unit Scheme,Ferrous Metals,2.22
+Apr 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,9.26
+Apr 2026,Mid Cap Fund,Banks,8.99
+Apr 2026,Mid Cap Fund,Consumer Durables,7.93
+Apr 2026,Mid Cap Fund,Auto Components,7.86
+Apr 2026,Mid Cap Fund,Industrial Products,7.65
+Apr 2026,Mid Cap Fund,Finance,5.35
+Apr 2026,Mid Cap Fund,IT - Software,5.11
+Apr 2026,Mid Cap Fund,Electrical Equipment,4.82
+Apr 2026,Mid Cap Fund,Capital Markets,4.43
+Apr 2026,Mid Cap Fund,Retailing,3.61
+Apr 2026,Multi Asset Allocation Fund,Banks,12.1
+Apr 2026,Multi Asset Allocation Fund,IT - Software,7.4
+Apr 2026,Multi Asset Allocation Fund,Food Products,4.44
+Apr 2026,Multi Asset Allocation Fund,Consumer Durables,4.21
+Apr 2026,Multi Asset Allocation Fund,Automobiles,4.07
+Apr 2026,Multi Asset Allocation Fund,Capital Markets,3.77
+Apr 2026,Multi Asset Allocation Fund,Diversified FMCG,3.67
+Apr 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,2.56
+Apr 2026,Multi Asset Allocation Fund,Finance,2.37
+Apr 2026,Multi Asset Allocation Fund,Telecom - Services,2.1
+Apr 2026,Multi Cap Fund,Banks,14.59
+Apr 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,8.42
+Apr 2026,Multi Cap Fund,Finance,6.74
+Apr 2026,Multi Cap Fund,Consumer Durables,5.51
+Apr 2026,Multi Cap Fund,Retailing,5.3
+Apr 2026,Multi Cap Fund,Auto Components,5.28
+Apr 2026,Multi Cap Fund,Petroleum Products,5.01
+Apr 2026,Multi Cap Fund,IT - Software,4.69
+Apr 2026,Multi Cap Fund,Insurance,4.2
+Apr 2026,Multi Cap Fund,Industrial Products,3.24
+Apr 2026,Quant Fund,Banks,17.88
+Apr 2026,Quant Fund,IT - Software,10.92
+Apr 2026,Quant Fund,Food Products,7.41
+Apr 2026,Quant Fund,Aerospace & Defense,5.52
+Apr 2026,Quant Fund,Consumer Durables,5.42
+Apr 2026,Quant Fund,Diversified FMCG,4.45
+Apr 2026,Quant Fund,Automobiles,4.15
+Apr 2026,Quant Fund,Capital Markets,4.09
+Apr 2026,Quant Fund,Electrical Equipment,3.69
+Apr 2026,Quant Fund,Non - Ferrous Metals,3.2
+Apr 2026,Retirement Fund,Banks,6.71
+Apr 2026,Retirement Fund,IT - Software,3.55
+Apr 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.5
+Apr 2026,Retirement Fund,Telecom - Services,1.96
+Apr 2026,Retirement Fund,Automobiles,1.9
+Apr 2026,Retirement Fund,Construction,1.89
+Apr 2026,Retirement Fund,Power,1.8
+Apr 2026,Retirement Fund,Finance,1.69
+Apr 2026,Retirement Fund,Petroleum Products,1.58
+Apr 2026,Retirement Fund,Insurance,1.52
+Apr 2026,Small Cap Fund,Industrial Products,8.32
+Apr 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,7.91
+Apr 2026,Small Cap Fund,Electrical Equipment,6.63
+Apr 2026,Small Cap Fund,Capital Markets,6.49
+Apr 2026,Small Cap Fund,Banks,6.48
+Apr 2026,Small Cap Fund,Chemicals & Petrochemicals,5.99
+Apr 2026,Small Cap Fund,Consumer Durables,5.88
+Apr 2026,Small Cap Fund,Healthcare Services,5.81
+Apr 2026,Small Cap Fund,Finance,5.21
+Apr 2026,Small Cap Fund,Commercial Services & Supplies,4.53
+Apr 2026,Transportation and Logistics Fund,Automobiles,51.2
+Apr 2026,Transportation and Logistics Fund,Auto Components,15.9
+Apr 2026,Transportation and Logistics Fund,Retailing,9.07
+Apr 2026,Transportation and Logistics Fund,Transport Infrastructure,6.48
+Apr 2026,Transportation and Logistics Fund,Transport Services,5.78
+Apr 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.34
+Apr 2026,Transportation and Logistics Fund,Industrial Products,1.62
+Apr 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.06
+Apr 2026,Value Fund,Banks,28.99
+Apr 2026,Value Fund,IT - Software,7.86
+Apr 2026,Value Fund,Automobiles,6.92
+Apr 2026,Value Fund,Pharmaceuticals & Biotechnology,5.67
+Apr 2026,Value Fund,Telecom - Services,4.4
+Apr 2026,Value Fund,Consumer Durables,4.29
+Apr 2026,Value Fund,Realty,3.97
+Apr 2026,Value Fund,Petroleum Products,3.75
+Apr 2026,Value Fund,Retailing,3.23
+Apr 2026,Value Fund,Healthcare Services,2.62
+Jun 2026,Aggressive Hybrid Fund,Banks,15.03
+Jun 2026,Aggressive Hybrid Fund,IT - Software,5.66
+Jun 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,5.24
+Jun 2026,Aggressive Hybrid Fund,Finance,4.08
+Jun 2026,Aggressive Hybrid Fund,Telecom - Services,4.05
+Jun 2026,Aggressive Hybrid Fund,Construction,3.98
+Jun 2026,Aggressive Hybrid Fund,Automobiles,3.51
+Jun 2026,Aggressive Hybrid Fund,Power,3.04
+Jun 2026,Aggressive Hybrid Fund,Insurance,2.97
+Jun 2026,Aggressive Hybrid Fund,Transport Services,2.57
+Jun 2026,Balanced Advantage Fund,Banks,22.45
+Jun 2026,Balanced Advantage Fund,IT - Software,5.66
+Jun 2026,Balanced Advantage Fund,Automobiles,5.01
+Jun 2026,Balanced Advantage Fund,Petroleum Products,4.42
+Jun 2026,Balanced Advantage Fund,Telecom - Services,3.48
+Jun 2026,Balanced Advantage Fund,Consumer Durables,3.37
+Jun 2026,Balanced Advantage Fund,Retailing,2.93
+Jun 2026,Balanced Advantage Fund,Finance,2.72
+Jun 2026,Balanced Advantage Fund,Pharmaceuticals & Biotechnology,2.41
+Jun 2026,Balanced Advantage Fund,Construction,2.25
+Jun 2026,Banking and Financial Services Fund,Banks,61.06
+Jun 2026,Banking and Financial Services Fund,Finance,23.32
+Jun 2026,Banking and Financial Services Fund,Insurance,9.44
+Jun 2026,Banking and Financial Services Fund,Capital Markets,2.72
+Jun 2026,Banking and Financial Services Fund,Financial Technology (Fintech),0.93
+Jun 2026,Children's Equity Fund,Banks,23.82
+Jun 2026,Children's Equity Fund,IT - Software,7.81
+Jun 2026,Children's Equity Fund,Consumer Durables,6.05
+Jun 2026,Children's Equity Fund,Finance,5.56
+Jun 2026,Children's Equity Fund,Automobiles,4.45
+Jun 2026,Children's Equity Fund,Retailing,4.43
+Jun 2026,Children's Equity Fund,Telecom - Services,4.42
+Jun 2026,Children's Equity Fund,Petroleum Products,4.28
+Jun 2026,Children's Equity Fund,Healthcare Services,3.66
+Jun 2026,Children's Equity Fund,Ferrous Metals,3.01
+Jun 2026,Children's Hybrid Fund,Banks,9.13
+Jun 2026,Children's Hybrid Fund,IT - Software,3.09
+Jun 2026,Children's Hybrid Fund,Consumer Durables,2.63
+Jun 2026,Children's Hybrid Fund,Finance,2.21
+Jun 2026,Children's Hybrid Fund,Telecom - Services,1.76
+Jun 2026,Children's Hybrid Fund,Automobiles,1.75
+Jun 2026,Children's Hybrid Fund,Petroleum Products,1.72
+Jun 2026,Children's Hybrid Fund,Healthcare Services,1.68
+Jun 2026,Children's Hybrid Fund,Retailing,1.5
+Jun 2026,Children's Hybrid Fund,Ferrous Metals,1.16
+Jun 2026,Conservative Hybrid Fund,Banks,7.48
+Jun 2026,Conservative Hybrid Fund,IT - Software,1.9
+Jun 2026,Conservative Hybrid Fund,Automobiles,1.83
+Jun 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.54
+Jun 2026,Conservative Hybrid Fund,Realty,1.13
+Jun 2026,Conservative Hybrid Fund,Telecom - Services,1.06
+Jun 2026,Conservative Hybrid Fund,Consumer Durables,1.01
+Jun 2026,Conservative Hybrid Fund,Petroleum Products,0.85
+Jun 2026,Conservative Hybrid Fund,Retailing,0.73
+Jun 2026,Conservative Hybrid Fund,Healthcare Services,0.65
+Jun 2026,Dividend Yield Fund,Banks,24.06
+Jun 2026,Dividend Yield Fund,IT - Software,8.95
+Jun 2026,Dividend Yield Fund,Automobiles,7.71
+Jun 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.29
+Jun 2026,Dividend Yield Fund,Consumer Durables,5.1
+Jun 2026,Dividend Yield Fund,Power,4.31
+Jun 2026,Dividend Yield Fund,Aerospace & Defense,3.05
+Jun 2026,Dividend Yield Fund,Telecom - Services,2.96
+Jun 2026,Dividend Yield Fund,Healthcare Services,2.83
+Jun 2026,Dividend Yield Fund,Personal Products,2.81
+Jun 2026,ELSS Tax Saver Fund,Banks,27.39
+Jun 2026,ELSS Tax Saver Fund,IT - Software,7.74
+Jun 2026,ELSS Tax Saver Fund,Automobiles,5.74
+Jun 2026,ELSS Tax Saver Fund,Retailing,4.99
+Jun 2026,ELSS Tax Saver Fund,Consumer Durables,4.52
+Jun 2026,ELSS Tax Saver Fund,Finance,4.38
+Jun 2026,ELSS Tax Saver Fund,Telecom - Services,4.26
+Jun 2026,ELSS Tax Saver Fund,Auto Components,3.75
+Jun 2026,ELSS Tax Saver Fund,Petroleum Products,3.62
+Jun 2026,ELSS Tax Saver Fund,Realty,3.21
+Jun 2026,Equity Savings Fund,Banks,19.52
+Jun 2026,Equity Savings Fund,Automobiles,7.21
+Jun 2026,Equity Savings Fund,Telecom - Services,4.96
+Jun 2026,Equity Savings Fund,Finance,4.82
+Jun 2026,Equity Savings Fund,IT - Software,3.61
+Jun 2026,Equity Savings Fund,Cement & Cement Products,3.56
+Jun 2026,Equity Savings Fund,Power,2.88
+Jun 2026,Equity Savings Fund,Construction,2.44
+Jun 2026,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.34
+Jun 2026,Equity Savings Fund,Insurance,2.23
+Jun 2026,Flexi Cap Fund,Banks,15.94
+Jun 2026,Flexi Cap Fund,Retailing,15.73
+Jun 2026,Flexi Cap Fund,Consumer Durables,10.82
+Jun 2026,Flexi Cap Fund,IT - Software,8.08
+Jun 2026,Flexi Cap Fund,Finance,7.86
+Jun 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,7.44
+Jun 2026,Flexi Cap Fund,Automobiles,6.98
+Jun 2026,Flexi Cap Fund,Industrial Products,4.71
+Jun 2026,Flexi Cap Fund,Healthcare Services,3.89
+Jun 2026,Flexi Cap Fund,Telecom - Services,3.44
+Jun 2026,Focused Fund,Banks,21.9
+Jun 2026,Focused Fund,Finance,7.1
+Jun 2026,Focused Fund,IT - Software,6.26
+Jun 2026,Focused Fund,Petroleum Products,5.63
+Jun 2026,Focused Fund,Consumer Durables,5.56
+Jun 2026,Focused Fund,Pharmaceuticals & Biotechnology,5.44
+Jun 2026,Focused Fund,Retailing,5.2
+Jun 2026,Focused Fund,Automobiles,5.2
+Jun 2026,Focused Fund,Construction,4.6
+Jun 2026,Focused Fund,Telecom - Services,3.84
+Jun 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,68.65
+Jun 2026,Healthcare Fund,Healthcare Services,23.66
+Jun 2026,Healthcare Fund,Chemicals & Petrochemicals,1.72
+Jun 2026,Healthcare Fund,Healthcare Equipment & Supplies,1.03
+Jun 2026,India Consumer Fund,Automobiles,24.81
+Jun 2026,India Consumer Fund,Retailing,20.8
+Jun 2026,India Consumer Fund,Consumer Durables,14.12
+Jun 2026,India Consumer Fund,Telecom - Services,5.75
+Jun 2026,India Consumer Fund,Diversified FMCG,5.43
+Jun 2026,India Consumer Fund,Realty,3.36
+Jun 2026,India Consumer Fund,Industrial Products,3.24
+Jun 2026,India Consumer Fund,Food Products,3.2
+Jun 2026,India Consumer Fund,Beverages,2.79
+Jun 2026,India Consumer Fund,Healthcare Services,2.53
+Jun 2026,Infrastructure Fund,Telecom - Services,13.4
+Jun 2026,Infrastructure Fund,Construction,13.15
+Jun 2026,Infrastructure Fund,Petroleum Products,8.74
+Jun 2026,Infrastructure Fund,Industrial Products,7.07
+Jun 2026,Infrastructure Fund,Transport Services,6.41
+Jun 2026,Infrastructure Fund,Electrical Equipment,5.87
+Jun 2026,Infrastructure Fund,Power,5.4
+Jun 2026,Infrastructure Fund,Cement & Cement Products,4.94
+Jun 2026,Infrastructure Fund,Transport Infrastructure,4.93
+Jun 2026,Infrastructure Fund,Banks,4.82
+Jun 2026,Innovation Fund,Retailing,29.69
+Jun 2026,Innovation Fund,IT - Software,17.19
+Jun 2026,Innovation Fund,Financial Technology (Fintech),9.01
+Jun 2026,Innovation Fund,Electrical Equipment,7.23
+Jun 2026,Innovation Fund,IT - Services,6.48
+Jun 2026,Innovation Fund,Pharmaceuticals & Biotechnology,5.38
+Jun 2026,Innovation Fund,Transport Services,4.27
+Jun 2026,Innovation Fund,Leisure Services,3.54
+Jun 2026,Innovation Fund,Minerals & Mining,3.44
+Jun 2026,Innovation Fund,Industrial Manufacturing,2.94
+Jun 2026,Large & Mid Cap Fund,Banks,15.94
+Jun 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,8.72
+Jun 2026,Large & Mid Cap Fund,IT - Software,7.72
+Jun 2026,Large & Mid Cap Fund,Finance,7.2
+Jun 2026,Large & Mid Cap Fund,Insurance,5.24
+Jun 2026,Large & Mid Cap Fund,Telecom - Services,4.29
+Jun 2026,Large & Mid Cap Fund,Automobiles,4.26
+Jun 2026,Large & Mid Cap Fund,Construction,3.97
+Jun 2026,Large & Mid Cap Fund,Power,3.56
+Jun 2026,Large & Mid Cap Fund,Realty,3.33
+Jun 2026,Large Cap Fund,Banks,29.24
+Jun 2026,Large Cap Fund,IT - Software,8.26
+Jun 2026,Large Cap Fund,Automobiles,6.61
+Jun 2026,Large Cap Fund,Retailing,5.85
+Jun 2026,Large Cap Fund,Petroleum Products,5.74
+Jun 2026,Large Cap Fund,Telecom - Services,4.12
+Jun 2026,Large Cap Fund,Construction,4.08
+Jun 2026,Large Cap Fund,Consumer Durables,4.07
+Jun 2026,Large Cap Fund,Finance,3.96
+Jun 2026,Large Cap Fund,Pharmaceuticals & Biotechnology,3.33
+Jun 2026,MNC Fund,Pharmaceuticals & Biotechnology,17.07
+Jun 2026,MNC Fund,Automobiles,11.5
+Jun 2026,MNC Fund,Auto Components,8.83
+Jun 2026,MNC Fund,IT - Software,8.29
+Jun 2026,MNC Fund,Food Products,8.19
+Jun 2026,MNC Fund,Industrial Products,5.33
+Jun 2026,MNC Fund,Diversified FMCG,5.15
+Jun 2026,MNC Fund,Consumer Durables,4.72
+Jun 2026,MNC Fund,Personal Products,2.84
+Jun 2026,MNC Fund,Chemicals & Petrochemicals,2.76
+Jun 2026,Master Equity Plan Unit Scheme,Banks,28.84
+Jun 2026,Master Equity Plan Unit Scheme,IT - Software,8.04
+Jun 2026,Master Equity Plan Unit Scheme,Automobiles,6.59
+Jun 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.83
+Jun 2026,Master Equity Plan Unit Scheme,Retailing,5.77
+Jun 2026,Master Equity Plan Unit Scheme,Construction,4.31
+Jun 2026,Master Equity Plan Unit Scheme,Telecom - Services,4.14
+Jun 2026,Master Equity Plan Unit Scheme,Consumer Durables,3.98
+Jun 2026,Master Equity Plan Unit Scheme,Finance,3.92
+Jun 2026,Master Equity Plan Unit Scheme,Pharmaceuticals & Biotechnology,3.2
+Jun 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,10.27
+Jun 2026,Mid Cap Fund,Banks,8.47
+Jun 2026,Mid Cap Fund,Industrial Products,8.04
+Jun 2026,Mid Cap Fund,Auto Components,7.75
+Jun 2026,Mid Cap Fund,Consumer Durables,7.08
+Jun 2026,Mid Cap Fund,Finance,6.64
+Jun 2026,Mid Cap Fund,Capital Markets,5.27
+Jun 2026,Mid Cap Fund,IT - Software,4.94
+Jun 2026,Mid Cap Fund,Electrical Equipment,4.71
+Jun 2026,Mid Cap Fund,Retailing,3.52
+Jun 2026,Multi Asset Allocation Fund,Banks,13.99
+Jun 2026,Multi Asset Allocation Fund,IT - Software,6.34
+Jun 2026,Multi Asset Allocation Fund,Food Products,4.26
+Jun 2026,Multi Asset Allocation Fund,Consumer Durables,4.08
+Jun 2026,Multi Asset Allocation Fund,Capital Markets,3.66
+Jun 2026,Multi Asset Allocation Fund,Diversified FMCG,3.46
+Jun 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.17
+Jun 2026,Multi Asset Allocation Fund,Automobiles,3.12
+Jun 2026,Multi Asset Allocation Fund,Transport Services,2.3
+Jun 2026,Multi Asset Allocation Fund,Industrial Products,2.15
+Jun 2026,Multi Cap Fund,Banks,16.29
+Jun 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,7.97
+Jun 2026,Multi Cap Fund,Finance,6.6
+Jun 2026,Multi Cap Fund,Retailing,5.3
+Jun 2026,Multi Cap Fund,IT - Software,4.78
+Jun 2026,Multi Cap Fund,Consumer Durables,4.36
+Jun 2026,Multi Cap Fund,Petroleum Products,4.31
+Jun 2026,Multi Cap Fund,Auto Components,4.0
+Jun 2026,Multi Cap Fund,Healthcare Services,3.88
+Jun 2026,Multi Cap Fund,Insurance,3.34
+Jun 2026,Quant Fund,Banks,19.02
+Jun 2026,Quant Fund,IT - Software,10.21
+Jun 2026,Quant Fund,Food Products,6.98
+Jun 2026,Quant Fund,Aerospace & Defense,5.43
+Jun 2026,Quant Fund,Consumer Durables,5.16
+Jun 2026,Quant Fund,Capital Markets,4.25
+Jun 2026,Quant Fund,Diversified FMCG,4.21
+Jun 2026,Quant Fund,Electrical Equipment,4.12
+Jun 2026,Quant Fund,Automobiles,3.74
+Jun 2026,Quant Fund,Industrial Products,3.67
+Jun 2026,Retirement Fund,Banks,8.17
+Jun 2026,Retirement Fund,IT - Software,3.14
+Jun 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.79
+Jun 2026,Retirement Fund,Automobiles,2.02
+Jun 2026,Retirement Fund,Construction,2.0
+Jun 2026,Retirement Fund,Finance,1.91
+Jun 2026,Retirement Fund,Telecom - Services,1.87
+Jun 2026,Retirement Fund,Power,1.59
+Jun 2026,Retirement Fund,Insurance,1.55
+Jun 2026,Retirement Fund,Petroleum Products,1.42
+Jun 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,9.99
+Jun 2026,Small Cap Fund,Industrial Products,9.1
+Jun 2026,Small Cap Fund,Healthcare Services,6.22
+Jun 2026,Small Cap Fund,Banks,6.04
+Jun 2026,Small Cap Fund,Electrical Equipment,5.94
+Jun 2026,Small Cap Fund,Chemicals & Petrochemicals,5.89
+Jun 2026,Small Cap Fund,Finance,5.86
+Jun 2026,Small Cap Fund,Consumer Durables,5.63
+Jun 2026,Small Cap Fund,Auto Components,4.75
+Jun 2026,Small Cap Fund,Commercial Services & Supplies,4.06
+Jun 2026,Transportation and Logistics Fund,Automobiles,49.85
+Jun 2026,Transportation and Logistics Fund,Auto Components,17.08
+Jun 2026,Transportation and Logistics Fund,Retailing,9.87
+Jun 2026,Transportation and Logistics Fund,Transport Infrastructure,6.99
+Jun 2026,Transportation and Logistics Fund,Transport Services,6.06
+Jun 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.25
+Jun 2026,Transportation and Logistics Fund,Industrial Products,1.67
+Jun 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.05
+Jun 2026,Value Fund,Banks,30.05
+Jun 2026,Value Fund,Automobiles,7.27
+Jun 2026,Value Fund,IT - Software,7.05
+Jun 2026,Value Fund,Pharmaceuticals & Biotechnology,6.11
+Jun 2026,Value Fund,Realty,4.41
+Jun 2026,Value Fund,Telecom - Services,4.32
+Jun 2026,Value Fund,Consumer Durables,4.24
+Jun 2026,Value Fund,Petroleum Products,3.75
+Jun 2026,Value Fund,Retailing,3.05
+Jun 2026,Value Fund,Healthcare Services,2.73
+Jul 2026,Aggressive Hybrid Fund,Banks,16.17
+Jul 2026,Aggressive Hybrid Fund,IT - Software,6.45
+Jul 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.53
+Jul 2026,Aggressive Hybrid Fund,Finance,4.04
+Jul 2026,Aggressive Hybrid Fund,Telecom - Services,4.0
+Jul 2026,Aggressive Hybrid Fund,Automobiles,3.91
+Jul 2026,Aggressive Hybrid Fund,Construction,3.86
+Jul 2026,Aggressive Hybrid Fund,Petroleum Products,3.46
+Jul 2026,Aggressive Hybrid Fund,Insurance,2.83
+Jul 2026,Aggressive Hybrid Fund,Power,2.8
+Jul 2026,Balanced Advantage Fund,Banks,22.18
+Jul 2026,Balanced Advantage Fund,IT - Software,6.48
+Jul 2026,Balanced Advantage Fund,Automobiles,5.32
+Jul 2026,Balanced Advantage Fund,Petroleum Products,4.39
+Jul 2026,Balanced Advantage Fund,Telecom - Services,3.65
+Jul 2026,Balanced Advantage Fund,Consumer Durables,3.43
+Jul 2026,Balanced Advantage Fund,Retailing,3.03
+Jul 2026,Balanced Advantage Fund,Finance,2.94
+Jul 2026,Balanced Advantage Fund,Pharmaceuticals & Biotechnology,2.34
+Jul 2026,Balanced Advantage Fund,Construction,1.92
+Jul 2026,Banking and Financial Services Fund,Banks,62.07
+Jul 2026,Banking and Financial Services Fund,Finance,20.25
+Jul 2026,Banking and Financial Services Fund,Insurance,9.29
+Jul 2026,Banking and Financial Services Fund,Capital Markets,3.12
+Jul 2026,Banking and Financial Services Fund,Financial Technology (Fintech),1.67
+Jul 2026,Children's Equity Fund,Banks,22.9
+Jul 2026,Children's Equity Fund,IT - Software,8.84
+Jul 2026,Children's Equity Fund,Consumer Durables,6.02
+Jul 2026,Children's Equity Fund,Finance,5.98
+Jul 2026,Children's Equity Fund,Automobiles,4.69
+Jul 2026,Children's Equity Fund,Telecom - Services,4.58
+Jul 2026,Children's Equity Fund,Petroleum Products,4.21
+Jul 2026,Children's Equity Fund,Retailing,4.0
+Jul 2026,Children's Equity Fund,Healthcare Services,3.4
+Jul 2026,Children's Equity Fund,Cement & Cement Products,2.63
+Jul 2026,Children's Hybrid Fund,Banks,8.94
+Jul 2026,Children's Hybrid Fund,IT - Software,3.57
+Jul 2026,Children's Hybrid Fund,Consumer Durables,2.68
+Jul 2026,Children's Hybrid Fund,Finance,2.42
+Jul 2026,Children's Hybrid Fund,Automobiles,1.89
+Jul 2026,Children's Hybrid Fund,Telecom - Services,1.86
+Jul 2026,Children's Hybrid Fund,Petroleum Products,1.73
+Jul 2026,Children's Hybrid Fund,Healthcare Services,1.61
+Jul 2026,Children's Hybrid Fund,Retailing,1.39
+Jul 2026,Children's Hybrid Fund,Cement & Cement Products,1.07
+Jul 2026,Conservative Hybrid Fund,Banks,7.02
+Jul 2026,Conservative Hybrid Fund,IT - Software,2.16
+Jul 2026,Conservative Hybrid Fund,Automobiles,1.96
+Jul 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.47
+Jul 2026,Conservative Hybrid Fund,Telecom - Services,1.12
+Jul 2026,Conservative Hybrid Fund,Realty,1.11
+Jul 2026,Conservative Hybrid Fund,Consumer Durables,0.87
+Jul 2026,Conservative Hybrid Fund,Petroleum Products,0.82
+Jul 2026,Conservative Hybrid Fund,Retailing,0.78
+Jul 2026,Conservative Hybrid Fund,Healthcare Services,0.66
+Jul 2026,Dividend Yield Fund,Banks,22.36
+Jul 2026,Dividend Yield Fund,IT - Software,10.22
+Jul 2026,Dividend Yield Fund,Automobiles,8.6
+Jul 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.2
+Jul 2026,Dividend Yield Fund,Consumer Durables,4.66
+Jul 2026,Dividend Yield Fund,Power,4.3
+Jul 2026,Dividend Yield Fund,Capital Markets,3.23
+Jul 2026,Dividend Yield Fund,Telecom - Services,3.1
+Jul 2026,Dividend Yield Fund,Aerospace & Defense,2.93
+Jul 2026,Dividend Yield Fund,Healthcare Services,2.86
+Jul 2026,ELSS Tax Saver Fund,Banks,25.59
+Jul 2026,ELSS Tax Saver Fund,IT - Software,7.99
+Jul 2026,ELSS Tax Saver Fund,Automobiles,6.07
+Jul 2026,ELSS Tax Saver Fund,Retailing,5.37
+Jul 2026,ELSS Tax Saver Fund,Finance,4.6
+Jul 2026,ELSS Tax Saver Fund,Telecom - Services,4.48
+Jul 2026,ELSS Tax Saver Fund,Consumer Durables,4.39
+Jul 2026,ELSS Tax Saver Fund,Auto Components,3.58
+Jul 2026,ELSS Tax Saver Fund,Petroleum Products,3.51
+Jul 2026,ELSS Tax Saver Fund,Realty,3.26
+Jul 2026,Equity Savings Fund,Banks,20.72
+Jul 2026,Equity Savings Fund,Automobiles,8.25
+Jul 2026,Equity Savings Fund,Finance,5.32
+Jul 2026,Equity Savings Fund,Telecom - Services,5.1
+Jul 2026,Equity Savings Fund,IT - Software,3.87
+Jul 2026,Equity Savings Fund,Cement & Cement Products,3.45
+Jul 2026,Equity Savings Fund,Construction,2.35
+Jul 2026,Equity Savings Fund,Power,2.35
+Jul 2026,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.27
+Jul 2026,Equity Savings Fund,Insurance,1.91
+Jul 2026,Flexi Cap Fund,Retailing,15.32
+Jul 2026,Flexi Cap Fund,Banks,14.6
+Jul 2026,Flexi Cap Fund,Consumer Durables,11.27
+Jul 2026,Flexi Cap Fund,IT - Software,9.21
+Jul 2026,Flexi Cap Fund,Finance,8.47
+Jul 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,7.41
+Jul 2026,Flexi Cap Fund,Automobiles,7.19
+Jul 2026,Flexi Cap Fund,Industrial Products,4.45
+Jul 2026,Flexi Cap Fund,Healthcare Services,3.98
+Jul 2026,Flexi Cap Fund,Telecom - Services,3.48
+Jul 2026,Focused Fund,Banks,21.52
+Jul 2026,Focused Fund,Finance,7.47
+Jul 2026,Focused Fund,IT - Software,6.82
+Jul 2026,Focused Fund,Automobiles,6.4
+Jul 2026,Focused Fund,Petroleum Products,5.81
+Jul 2026,Focused Fund,Retailing,5.5
+Jul 2026,Focused Fund,Pharmaceuticals & Biotechnology,5.39
+Jul 2026,Focused Fund,Consumer Durables,5.17
+Jul 2026,Focused Fund,Construction,4.77
+Jul 2026,Focused Fund,Telecom - Services,3.98
+Jul 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,69.47
+Jul 2026,Healthcare Fund,Healthcare Services,23.95
+Jul 2026,Healthcare Fund,Chemicals & Petrochemicals,1.71
+Jul 2026,Healthcare Fund,Healthcare Equipment & Supplies,1.02
+Jul 2026,India Consumer Fund,Automobiles,25.55
+Jul 2026,India Consumer Fund,Retailing,20.24
+Jul 2026,India Consumer Fund,Consumer Durables,14.39
+Jul 2026,India Consumer Fund,Telecom - Services,5.52
+Jul 2026,India Consumer Fund,Diversified FMCG,5.0
+Jul 2026,India Consumer Fund,Realty,3.28
+Jul 2026,India Consumer Fund,Food Products,3.15
+Jul 2026,India Consumer Fund,Industrial Products,2.9
+Jul 2026,India Consumer Fund,Beverages,2.87
+Jul 2026,India Consumer Fund,Healthcare Services,2.52
+Jul 2026,Infrastructure Fund,Telecom - Services,14.24
+Jul 2026,Infrastructure Fund,Construction,12.85
+Jul 2026,Infrastructure Fund,Petroleum Products,9.28
+Jul 2026,Infrastructure Fund,Industrial Products,6.42
+Jul 2026,Infrastructure Fund,Transport Services,6.13
+Jul 2026,Infrastructure Fund,Power,5.42
+Jul 2026,Infrastructure Fund,Electrical Equipment,5.22
+Jul 2026,Infrastructure Fund,Cement & Cement Products,5.03
+Jul 2026,Infrastructure Fund,Banks,4.67
+Jul 2026,Infrastructure Fund,Transport Infrastructure,4.11
+Jul 2026,Innovation Fund,Retailing,31.61
+Jul 2026,Innovation Fund,IT - Software,17.87
+Jul 2026,Innovation Fund,Financial Technology (Fintech),9.54
+Jul 2026,Innovation Fund,IT - Services,7.04
+Jul 2026,Innovation Fund,Pharmaceuticals & Biotechnology,4.53
+Jul 2026,Innovation Fund,Transport Services,4.23
+Jul 2026,Innovation Fund,Electrical Equipment,3.89
+Jul 2026,Innovation Fund,Leisure Services,3.64
+Jul 2026,Innovation Fund,Minerals & Mining,3.32
+Jul 2026,Innovation Fund,Entertainment,3.17
+Jul 2026,Large & Mid Cap Fund,Banks,17.44
+Jul 2026,Large & Mid Cap Fund,IT - Software,8.7
+Jul 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,8.16
+Jul 2026,Large & Mid Cap Fund,Finance,6.9
+Jul 2026,Large & Mid Cap Fund,Insurance,4.96
+Jul 2026,Large & Mid Cap Fund,Automobiles,4.79
+Jul 2026,Large & Mid Cap Fund,Telecom - Services,4.33
+Jul 2026,Large & Mid Cap Fund,Construction,3.79
+Jul 2026,Large & Mid Cap Fund,Power,3.41
+Jul 2026,Large & Mid Cap Fund,Petroleum Products,3.26
+Jul 2026,Large Cap Fund,Banks,27.78
+Jul 2026,Large Cap Fund,IT - Software,8.75
+Jul 2026,Large Cap Fund,Automobiles,7.0
+Jul 2026,Large Cap Fund,Retailing,5.71
+Jul 2026,Large Cap Fund,Petroleum Products,5.47
+Jul 2026,Large Cap Fund,Telecom - Services,4.27
+Jul 2026,Large Cap Fund,Finance,3.82
+Jul 2026,Large Cap Fund,Construction,3.77
+Jul 2026,Large Cap Fund,Consumer Durables,3.53
+Jul 2026,Large Cap Fund,Insurance,2.33
+Jul 2026,MNC Fund,Pharmaceuticals & Biotechnology,16.42
+Jul 2026,MNC Fund,Automobiles,11.19
+Jul 2026,MNC Fund,Auto Components,10.41
+Jul 2026,MNC Fund,Food Products,9.33
+Jul 2026,MNC Fund,IT - Software,8.32
+Jul 2026,MNC Fund,Industrial Products,5.61
+Jul 2026,MNC Fund,Diversified FMCG,5.02
+Jul 2026,MNC Fund,Consumer Durables,4.41
+Jul 2026,MNC Fund,Personal Products,2.67
+Jul 2026,MNC Fund,Chemicals & Petrochemicals,2.63
+Jul 2026,Master Equity Plan Unit Scheme,Banks,27.47
+Jul 2026,Master Equity Plan Unit Scheme,IT - Software,8.51
+Jul 2026,Master Equity Plan Unit Scheme,Automobiles,6.96
+Jul 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.52
+Jul 2026,Master Equity Plan Unit Scheme,Retailing,5.51
+Jul 2026,Master Equity Plan Unit Scheme,Telecom - Services,4.28
+Jul 2026,Master Equity Plan Unit Scheme,Construction,3.98
+Jul 2026,Master Equity Plan Unit Scheme,Finance,3.78
+Jul 2026,Master Equity Plan Unit Scheme,Consumer Durables,3.45
+Jul 2026,Master Equity Plan Unit Scheme,Insurance,2.13
+Jul 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,9.55
+Jul 2026,Mid Cap Fund,Banks,8.68
+Jul 2026,Mid Cap Fund,Industrial Products,7.62
+Jul 2026,Mid Cap Fund,Consumer Durables,6.43
+Jul 2026,Mid Cap Fund,Finance,6.32
+Jul 2026,Mid Cap Fund,Auto Components,6.06
+Jul 2026,Mid Cap Fund,Electrical Equipment,5.61
+Jul 2026,Mid Cap Fund,IT - Software,5.59
+Jul 2026,Mid Cap Fund,Retailing,5.51
+Jul 2026,Mid Cap Fund,Capital Markets,4.95
+Jul 2026,Multi Asset Allocation Fund,Banks,13.78
+Jul 2026,Multi Asset Allocation Fund,IT - Software,7.32
+Jul 2026,Multi Asset Allocation Fund,Food Products,4.46
+Jul 2026,Multi Asset Allocation Fund,Consumer Durables,4.16
+Jul 2026,Multi Asset Allocation Fund,Capital Markets,3.5
+Jul 2026,Multi Asset Allocation Fund,Automobiles,3.37
+Jul 2026,Multi Asset Allocation Fund,Diversified FMCG,3.34
+Jul 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.29
+Jul 2026,Multi Asset Allocation Fund,Transport Services,2.19
+Jul 2026,Multi Asset Allocation Fund,Telecom - Services,2.17
+Jul 2026,Multi Cap Fund,Banks,17.29
+Jul 2026,Multi Cap Fund,Retailing,6.25
+Jul 2026,Multi Cap Fund,Finance,6.05
+Jul 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,4.95
+Jul 2026,Multi Cap Fund,Consumer Durables,4.81
+Jul 2026,Multi Cap Fund,IT - Software,4.75
+Jul 2026,Multi Cap Fund,Healthcare Services,3.77
+Jul 2026,Multi Cap Fund,Petroleum Products,3.63
+Jul 2026,Multi Cap Fund,Insurance,3.26
+Jul 2026,Multi Cap Fund,Telecom - Services,3.24
+Jul 2026,Quant Fund,Banks,18.54
+Jul 2026,Quant Fund,IT - Software,11.65
+Jul 2026,Quant Fund,Food Products,7.1
+Jul 2026,Quant Fund,Consumer Durables,5.65
+Jul 2026,Quant Fund,Aerospace & Defense,5.15
+Jul 2026,Quant Fund,Automobiles,4.22
+Jul 2026,Quant Fund,Capital Markets,4.05
+Jul 2026,Quant Fund,Diversified FMCG,3.94
+Jul 2026,Quant Fund,Non - Ferrous Metals,3.55
+Jul 2026,Quant Fund,Electrical Equipment,3.48
+Jul 2026,Retirement Fund,Banks,8.54
+Jul 2026,Retirement Fund,IT - Software,3.73
+Jul 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.5
+Jul 2026,Retirement Fund,Automobiles,2.25
+Jul 2026,Retirement Fund,Petroleum Products,2.0
+Jul 2026,Retirement Fund,Construction,1.94
+Jul 2026,Retirement Fund,Telecom - Services,1.89
+Jul 2026,Retirement Fund,Finance,1.86
+Jul 2026,Retirement Fund,Power,1.56
+Jul 2026,Retirement Fund,Insurance,1.48
+Jul 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,10.11
+Jul 2026,Small Cap Fund,Industrial Products,7.47
+Jul 2026,Small Cap Fund,Healthcare Services,6.69
+Jul 2026,Small Cap Fund,Banks,6.61
+Jul 2026,Small Cap Fund,Chemicals & Petrochemicals,5.85
+Jul 2026,Small Cap Fund,Consumer Durables,5.67
+Jul 2026,Small Cap Fund,Auto Components,5.04
+Jul 2026,Small Cap Fund,Finance,4.96
+Jul 2026,Small Cap Fund,IT - Software,4.64
+Jul 2026,Small Cap Fund,Commercial Services & Supplies,4.52
+Jul 2026,Transportation and Logistics Fund,Automobiles,50.87
+Jul 2026,Transportation and Logistics Fund,Auto Components,16.65
+Jul 2026,Transportation and Logistics Fund,Retailing,11.35
+Jul 2026,Transportation and Logistics Fund,Transport Infrastructure,6.03
+Jul 2026,Transportation and Logistics Fund,Transport Services,5.77
+Jul 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.14
+Jul 2026,Transportation and Logistics Fund,Industrial Products,1.51
+Jul 2026,Transportation and Logistics Fund,Metals & Minerals Trading,0.41
+Jul 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.04
+Jul 2026,Value Fund,Banks,27.93
+Jul 2026,Value Fund,IT - Software,8.56
+Jul 2026,Value Fund,Automobiles,7.71
+Jul 2026,Value Fund,Pharmaceuticals & Biotechnology,5.8
+Jul 2026,Value Fund,Telecom - Services,4.44
+Jul 2026,Value Fund,Realty,4.38
+Jul 2026,Value Fund,Consumer Durables,3.66
+Jul 2026,Value Fund,Petroleum Products,3.53
+Jul 2026,Value Fund,Retailing,3.24
+Jul 2026,Value Fund,Healthcare Services,2.69
+Aug 2026,Aggressive Hybrid Fund,Banks,15.92
+Aug 2026,Aggressive Hybrid Fund,IT - Software,6.35
+Aug 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.61
+Aug 2026,Aggressive Hybrid Fund,Construction,3.97
+Aug 2026,Aggressive Hybrid Fund,Petroleum Products,3.95
+Aug 2026,Aggressive Hybrid Fund,Insurance,3.53
+Aug 2026,Aggressive Hybrid Fund,Finance,3.52
+Aug 2026,Aggressive Hybrid Fund,Telecom - Services,3.34
+Aug 2026,Aggressive Hybrid Fund,Automobiles,3.25
+Aug 2026,Aggressive Hybrid Fund,Transport Services,2.69
+Aug 2026,Balanced Advantage Fund,Banks,22.96
+Aug 2026,Balanced Advantage Fund,IT - Software,6.6
+Aug 2026,Balanced Advantage Fund,Automobiles,5.03
+Aug 2026,Balanced Advantage Fund,Petroleum Products,4.36
+Aug 2026,Balanced Advantage Fund,Consumer Durables,3.44
+Aug 2026,Balanced Advantage Fund,Telecom - Services,3.41
+Aug 2026,Balanced Advantage Fund,Retailing,3.18
+Aug 2026,Balanced Advantage Fund,Finance,2.39
+Aug 2026,Balanced Advantage Fund,Construction,1.97
+Aug 2026,Balanced Advantage Fund,Insurance,1.61
+Aug 2026,Banking and Financial Services Fund,Banks,63.34
+Aug 2026,Banking and Financial Services Fund,Finance,17.0
+Aug 2026,Banking and Financial Services Fund,Insurance,10.07
+Aug 2026,Banking and Financial Services Fund,Capital Markets,5.04
+Aug 2026,Banking and Financial Services Fund,Financial Technology (Fintech),0.8
+Aug 2026,Children's Equity Fund,Banks,24.23
+Aug 2026,Children's Equity Fund,IT - Software,9.03
+Aug 2026,Children's Equity Fund,Consumer Durables,5.84
+Aug 2026,Children's Equity Fund,Finance,5.7
+Aug 2026,Children's Equity Fund,Automobiles,5.36
+Aug 2026,Children's Equity Fund,Telecom - Services,4.24
+Aug 2026,Children's Equity Fund,Petroleum Products,4.14
+Aug 2026,Children's Equity Fund,Retailing,3.93
+Aug 2026,Children's Equity Fund,Healthcare Services,3.29
+Aug 2026,Children's Equity Fund,Realty,2.58
+Aug 2026,Children's Hybrid Fund,Banks,9.04
+Aug 2026,Children's Hybrid Fund,IT - Software,3.67
+Aug 2026,Children's Hybrid Fund,Consumer Durables,2.6
+Aug 2026,Children's Hybrid Fund,Finance,2.31
+Aug 2026,Children's Hybrid Fund,Automobiles,1.85
+Aug 2026,Children's Hybrid Fund,Telecom - Services,1.72
+Aug 2026,Children's Hybrid Fund,Petroleum Products,1.71
+Aug 2026,Children's Hybrid Fund,Healthcare Services,1.6
+Aug 2026,Children's Hybrid Fund,Retailing,1.43
+Aug 2026,Children's Hybrid Fund,Realty,1.06
+Aug 2026,Conservative Hybrid Fund,Banks,7.01
+Aug 2026,Conservative Hybrid Fund,IT - Software,2.19
+Aug 2026,Conservative Hybrid Fund,Automobiles,2.02
+Aug 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.39
+Aug 2026,Conservative Hybrid Fund,Realty,1.19
+Aug 2026,Conservative Hybrid Fund,Telecom - Services,1.02
+Aug 2026,Conservative Hybrid Fund,Petroleum Products,0.82
+Aug 2026,Conservative Hybrid Fund,Consumer Durables,0.8
+Aug 2026,Conservative Hybrid Fund,Retailing,0.78
+Aug 2026,Conservative Hybrid Fund,Healthcare Services,0.64
+Aug 2026,Dividend Yield Fund,Banks,22.51
+Aug 2026,Dividend Yield Fund,IT - Software,10.56
+Aug 2026,Dividend Yield Fund,Automobiles,8.47
+Aug 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.09
+Aug 2026,Dividend Yield Fund,Consumer Durables,4.61
+Aug 2026,Dividend Yield Fund,Power,4.06
+Aug 2026,Dividend Yield Fund,Healthcare Services,3.64
+Aug 2026,Dividend Yield Fund,Capital Markets,3.19
+Aug 2026,Dividend Yield Fund,Aerospace & Defense,2.99
+Aug 2026,Dividend Yield Fund,Telecom - Services,2.88
+Aug 2026,ELSS Tax Saver Fund,Banks,26.13
+Aug 2026,ELSS Tax Saver Fund,IT - Software,8.21
+Aug 2026,ELSS Tax Saver Fund,Automobiles,5.98
+Aug 2026,ELSS Tax Saver Fund,Retailing,5.55
+Aug 2026,ELSS Tax Saver Fund,Finance,4.43
+Aug 2026,ELSS Tax Saver Fund,Consumer Durables,4.25
+Aug 2026,ELSS Tax Saver Fund,Telecom - Services,4.16
+Aug 2026,ELSS Tax Saver Fund,Auto Components,3.83
+Aug 2026,ELSS Tax Saver Fund,Realty,3.5
+Aug 2026,ELSS Tax Saver Fund,Petroleum Products,3.49
+Aug 2026,Equity Savings Fund,Banks,21.82
+Aug 2026,Equity Savings Fund,Automobiles,8.25
+Aug 2026,Equity Savings Fund,Telecom - Services,4.68
+Aug 2026,Equity Savings Fund,Finance,4.62
+Aug 2026,Equity Savings Fund,IT - Software,3.97
+Aug 2026,Equity Savings Fund,Cement & Cement Products,3.72
+Aug 2026,Equity Savings Fund,Construction,2.49
+Aug 2026,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.39
+Aug 2026,Equity Savings Fund,Power,2.28
+Aug 2026,Equity Savings Fund,Insurance,1.94
+Aug 2026,Flexi Cap Fund,Retailing,16.08
+Aug 2026,Flexi Cap Fund,Banks,14.5
+Aug 2026,Flexi Cap Fund,Consumer Durables,11.02
+Aug 2026,Flexi Cap Fund,IT - Software,9.57
+Aug 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,7.98
+Aug 2026,Flexi Cap Fund,Finance,7.85
+Aug 2026,Flexi Cap Fund,Automobiles,7.44
+Aug 2026,Flexi Cap Fund,Industrial Products,4.5
+Aug 2026,Flexi Cap Fund,Healthcare Services,4.09
+Aug 2026,Flexi Cap Fund,Telecom - Services,3.23
+Aug 2026,Focused Fund,Banks,21.49
+Aug 2026,Focused Fund,Retailing,8.42
+Aug 2026,Focused Fund,Finance,7.3
+Aug 2026,Focused Fund,IT - Software,7.09
+Aug 2026,Focused Fund,Automobiles,6.07
+Aug 2026,Focused Fund,Petroleum Products,5.96
+Aug 2026,Focused Fund,Pharmaceuticals & Biotechnology,5.67
+Aug 2026,Focused Fund,Construction,4.88
+Aug 2026,Focused Fund,Telecom - Services,3.64
+Aug 2026,Focused Fund,Ferrous Metals,2.89
+Aug 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,67.86
+Aug 2026,Healthcare Fund,Healthcare Services,23.98
+Aug 2026,Healthcare Fund,Chemicals & Petrochemicals,1.42
+Aug 2026,Healthcare Fund,Healthcare Equipment & Supplies,0.98
+Aug 2026,India Consumer Fund,Automobiles,25.13
+Aug 2026,India Consumer Fund,Retailing,20.27
+Aug 2026,India Consumer Fund,Consumer Durables,14.15
+Aug 2026,India Consumer Fund,Telecom - Services,5.34
+Aug 2026,India Consumer Fund,Diversified FMCG,4.62
+Aug 2026,India Consumer Fund,Realty,3.46
+Aug 2026,India Consumer Fund,Food Products,3.3
+Aug 2026,India Consumer Fund,Industrial Products,3.01
+Aug 2026,India Consumer Fund,Beverages,2.99
+Aug 2026,India Consumer Fund,Agricultural Food & other Products,2.67
+Aug 2026,Infrastructure Fund,Telecom - Services,13.54
+Aug 2026,Infrastructure Fund,Construction,12.98
+Aug 2026,Infrastructure Fund,Petroleum Products,9.82
+Aug 2026,Infrastructure Fund,Industrial Products,5.72
+Aug 2026,Infrastructure Fund,Electrical Equipment,5.66
+Aug 2026,Infrastructure Fund,Power,5.37
+Aug 2026,Infrastructure Fund,Banks,4.93
+Aug 2026,Infrastructure Fund,Cement & Cement Products,4.88
+Aug 2026,Infrastructure Fund,Transport Services,4.81
+Aug 2026,Infrastructure Fund,Transport Infrastructure,4.15
+Aug 2026,Innovation Fund,Retailing,29.13
+Aug 2026,Innovation Fund,IT - Software,16.69
+Aug 2026,Innovation Fund,Financial Technology (Fintech),10.39
+Aug 2026,Innovation Fund,IT - Services,6.71
+Aug 2026,Innovation Fund,Pharmaceuticals & Biotechnology,6.23
+Aug 2026,Innovation Fund,Transport Services,4.49
+Aug 2026,Innovation Fund,Electrical Equipment,4.26
+Aug 2026,Innovation Fund,Leisure Services,3.61
+Aug 2026,Innovation Fund,Minerals & Mining,3.48
+Aug 2026,Innovation Fund,Entertainment,3.29
+Aug 2026,Large & Mid Cap Fund,Banks,16.62
+Aug 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,8.86
+Aug 2026,Large & Mid Cap Fund,IT - Software,8.52
+Aug 2026,Large & Mid Cap Fund,Finance,6.16
+Aug 2026,Large & Mid Cap Fund,Insurance,5.73
+Aug 2026,Large & Mid Cap Fund,Automobiles,4.1
+Aug 2026,Large & Mid Cap Fund,Construction,3.85
+Aug 2026,Large & Mid Cap Fund,Telecom - Services,3.73
+Aug 2026,Large & Mid Cap Fund,Petroleum Products,3.72
+Aug 2026,Large & Mid Cap Fund,Transport Services,3.12
+Aug 2026,Large Cap Fund,Banks,28.67
+Aug 2026,Large Cap Fund,IT - Software,8.45
+Aug 2026,Large Cap Fund,Retailing,7.01
+Aug 2026,Large Cap Fund,Automobiles,6.03
+Aug 2026,Large Cap Fund,Petroleum Products,5.4
+Aug 2026,Large Cap Fund,Telecom - Services,3.96
+Aug 2026,Large Cap Fund,Construction,3.91
+Aug 2026,Large Cap Fund,Finance,3.59
+Aug 2026,Large Cap Fund,Consumer Durables,3.39
+Aug 2026,Large Cap Fund,Insurance,2.26
+Aug 2026,MNC Fund,Pharmaceuticals & Biotechnology,17.1
+Aug 2026,MNC Fund,Auto Components,12.43
+Aug 2026,MNC Fund,Automobiles,10.48
+Aug 2026,MNC Fund,IT - Software,9.07
+Aug 2026,MNC Fund,Food Products,7.2
+Aug 2026,MNC Fund,Industrial Products,5.57
+Aug 2026,MNC Fund,Diversified FMCG,4.65
+Aug 2026,MNC Fund,Consumer Durables,3.95
+Aug 2026,MNC Fund,Non - Ferrous Metals,2.89
+Aug 2026,MNC Fund,Chemicals & Petrochemicals,2.83
+Aug 2026,Master Equity Plan Unit Scheme,Banks,28.32
+Aug 2026,Master Equity Plan Unit Scheme,IT - Software,8.17
+Aug 2026,Master Equity Plan Unit Scheme,Retailing,6.96
+Aug 2026,Master Equity Plan Unit Scheme,Automobiles,5.94
+Aug 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.45
+Aug 2026,Master Equity Plan Unit Scheme,Construction,4.11
+Aug 2026,Master Equity Plan Unit Scheme,Telecom - Services,3.95
+Aug 2026,Master Equity Plan Unit Scheme,Finance,3.53
+Aug 2026,Master Equity Plan Unit Scheme,Consumer Durables,3.33
+Aug 2026,Master Equity Plan Unit Scheme,Ferrous Metals,2.1
+Aug 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,9.7
+Aug 2026,Mid Cap Fund,Banks,8.61
+Aug 2026,Mid Cap Fund,Industrial Products,8.2
+Aug 2026,Mid Cap Fund,Retailing,6.42
+Aug 2026,Mid Cap Fund,Finance,6.26
+Aug 2026,Mid Cap Fund,Consumer Durables,5.96
+Aug 2026,Mid Cap Fund,IT - Software,5.82
+Aug 2026,Mid Cap Fund,Electrical Equipment,5.7
+Aug 2026,Mid Cap Fund,Auto Components,5.34
+Aug 2026,Mid Cap Fund,Capital Markets,5.18
+Aug 2026,Multi Asset Allocation Fund,Banks,13.89
+Aug 2026,Multi Asset Allocation Fund,IT - Software,7.26
+Aug 2026,Multi Asset Allocation Fund,Food Products,4.32
+Aug 2026,Multi Asset Allocation Fund,Capital Markets,3.58
+Aug 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.37
+Aug 2026,Multi Asset Allocation Fund,Automobiles,3.31
+Aug 2026,Multi Asset Allocation Fund,Consumer Durables,3.25
+Aug 2026,Multi Asset Allocation Fund,Diversified FMCG,3.03
+Aug 2026,Multi Asset Allocation Fund,Transport Services,2.16
+Aug 2026,Multi Asset Allocation Fund,Telecom - Services,2.03
+Aug 2026,Multi Cap Fund,Banks,18.29
+Aug 2026,Multi Cap Fund,Retailing,5.93
+Aug 2026,Multi Cap Fund,Finance,5.66
+Aug 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,5.24
+Aug 2026,Multi Cap Fund,Consumer Durables,4.0
+Aug 2026,Multi Cap Fund,Electrical Equipment,3.88
+Aug 2026,Multi Cap Fund,Healthcare Services,3.67
+Aug 2026,Multi Cap Fund,IT - Software,3.62
+Aug 2026,Multi Cap Fund,Petroleum Products,3.57
+Aug 2026,Multi Cap Fund,Auto Components,3.38
+Aug 2026,Quant Fund,Banks,18.9
+Aug 2026,Quant Fund,IT - Software,10.97
+Aug 2026,Quant Fund,Food Products,7.06
+Aug 2026,Quant Fund,Aerospace & Defense,5.19
+Aug 2026,Quant Fund,Capital Markets,4.2
+Aug 2026,Quant Fund,Automobiles,4.12
+Aug 2026,Quant Fund,Consumer Durables,3.86
+Aug 2026,Quant Fund,Non - Ferrous Metals,3.74
+Aug 2026,Quant Fund,Diversified FMCG,3.62
+Aug 2026,Quant Fund,Electrical Equipment,3.59
+Aug 2026,Retirement Fund,Banks,8.39
+Aug 2026,Retirement Fund,IT - Software,3.73
+Aug 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.56
+Aug 2026,Retirement Fund,Petroleum Products,2.14
+Aug 2026,Retirement Fund,Construction,2.01
+Aug 2026,Retirement Fund,Automobiles,1.82
+Aug 2026,Retirement Fund,Finance,1.77
+Aug 2026,Retirement Fund,Insurance,1.7
+Aug 2026,Retirement Fund,Telecom - Services,1.61
+Aug 2026,Retirement Fund,Power,1.41
+Aug 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,10.77
+Aug 2026,Small Cap Fund,Industrial Products,7.68
+Aug 2026,Small Cap Fund,Healthcare Services,6.63
+Aug 2026,Small Cap Fund,Banks,6.53
+Aug 2026,Small Cap Fund,Chemicals & Petrochemicals,5.95
+Aug 2026,Small Cap Fund,Capital Markets,5.73
+Aug 2026,Small Cap Fund,Auto Components,4.95
+Aug 2026,Small Cap Fund,Finance,4.62
+Aug 2026,Small Cap Fund,Consumer Durables,4.52
+Aug 2026,Small Cap Fund,Electrical Equipment,4.33
+Aug 2026,Transportation and Logistics Fund,Automobiles,49.27
+Aug 2026,Transportation and Logistics Fund,Auto Components,18.58
+Aug 2026,Transportation and Logistics Fund,Retailing,11.95
+Aug 2026,Transportation and Logistics Fund,Transport Infrastructure,5.81
+Aug 2026,Transportation and Logistics Fund,Transport Services,5.68
+Aug 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.14
+Aug 2026,Transportation and Logistics Fund,Industrial Products,1.36
+Aug 2026,Transportation and Logistics Fund,Metals & Minerals Trading,0.39
+Aug 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.05
+Aug 2026,Value Fund,Banks,28.12
+Aug 2026,Value Fund,IT - Software,8.7
+Aug 2026,Value Fund,Automobiles,7.96
+Aug 2026,Value Fund,Pharmaceuticals & Biotechnology,5.66
+Aug 2026,Value Fund,Realty,4.67
+Aug 2026,Value Fund,Telecom - Services,4.12
+Aug 2026,Value Fund,Petroleum Products,3.41
+Aug 2026,Value Fund,Consumer Durables,3.39
+Aug 2026,Value Fund,Retailing,3.17
+Aug 2026,Value Fund,Healthcare Services,2.65
+Oct 2026,Aggressive Hybrid Fund,Banks,16.52
+Oct 2026,Aggressive Hybrid Fund,IT - Software,6.58
+Oct 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.64
+Oct 2026,Aggressive Hybrid Fund,Petroleum Products,4.07
+Oct 2026,Aggressive Hybrid Fund,Construction,3.74
+Oct 2026,Aggressive Hybrid Fund,Telecom - Services,3.26
+Oct 2026,Aggressive Hybrid Fund,Finance,3.02
+Oct 2026,Aggressive Hybrid Fund,Diversified FMCG,2.91
+Oct 2026,Aggressive Hybrid Fund,Automobiles,2.91
+Oct 2026,Aggressive Hybrid Fund,Insurance,2.81
+Oct 2026,Balanced Advantage Fund,Banks,23.22
+Oct 2026,Balanced Advantage Fund,IT - Software,7.23
+Oct 2026,Balanced Advantage Fund,Automobiles,4.7
+Oct 2026,Balanced Advantage Fund,Petroleum Products,4.39
+Oct 2026,Balanced Advantage Fund,Telecom - Services,4.22
+Oct 2026,Balanced Advantage Fund,Retailing,3.54
+Oct 2026,Balanced Advantage Fund,Consumer Durables,3.3
+Oct 2026,Balanced Advantage Fund,Finance,2.28
+Oct 2026,Balanced Advantage Fund,Pharmaceuticals & Biotechnology,2.15
+Oct 2026,Balanced Advantage Fund,Insurance,1.98
+Oct 2026,Balanced Hybrid Fund,Banks,9.85
+Oct 2026,Balanced Hybrid Fund,IT - Software,3.86
+Oct 2026,Balanced Hybrid Fund,Finance,3.33
+Oct 2026,Balanced Hybrid Fund,Automobiles,2.69
+Oct 2026,Balanced Hybrid Fund,Consumer Durables,2.59
+Oct 2026,Balanced Hybrid Fund,Retailing,1.95
+Oct 2026,Balanced Hybrid Fund,Telecom - Services,1.93
+Oct 2026,Balanced Hybrid Fund,Petroleum Products,1.54
+Oct 2026,Balanced Hybrid Fund,Healthcare Services,1.48
+Oct 2026,Balanced Hybrid Fund,Pharmaceuticals & Biotechnology,1.23
+Oct 2026,Banking and Financial Services Fund,Banks,59.4
+Oct 2026,Banking and Financial Services Fund,Finance,22.38
+Oct 2026,Banking and Financial Services Fund,Insurance,8.08
+Oct 2026,Banking and Financial Services Fund,Capital Markets,4.95
+Oct 2026,Banking and Financial Services Fund,Financial Technology (Fintech),1.62
+Oct 2026,Banking and Financial Services Fund,Not Applicable,0.67
+Oct 2026,Children's Equity Fund,Banks,24.56
+Oct 2026,Children's Equity Fund,IT - Software,9.07
+Oct 2026,Children's Equity Fund,Consumer Durables,5.57
+Oct 2026,Children's Equity Fund,Automobiles,4.94
+Oct 2026,Children's Equity Fund,Finance,4.94
+Oct 2026,Children's Equity Fund,Telecom - Services,4.56
+Oct 2026,Children's Equity Fund,Petroleum Products,4.27
+Oct 2026,Children's Equity Fund,Retailing,4.16
+Oct 2026,Children's Equity Fund,Healthcare Services,3.22
+Oct 2026,Children's Equity Fund,Pharmaceuticals & Biotechnology,3.03
+Oct 2026,Conservative Hybrid Fund,Banks,6.99
+Oct 2026,Conservative Hybrid Fund,IT - Software,2.26
+Oct 2026,Conservative Hybrid Fund,Automobiles,1.93
+Oct 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.47
+Oct 2026,Conservative Hybrid Fund,Telecom - Services,1.16
+Oct 2026,Conservative Hybrid Fund,Realty,1.1
+Oct 2026,Conservative Hybrid Fund,Power,0.73
+Oct 2026,Conservative Hybrid Fund,Retailing,0.7
+Oct 2026,Conservative Hybrid Fund,Healthcare Services,0.62
+Oct 2026,Conservative Hybrid Fund,Petroleum Products,0.57
+Oct 2026,Dividend Yield Fund,Banks,23.01
+Oct 2026,Dividend Yield Fund,IT - Software,11.54
+Oct 2026,Dividend Yield Fund,Automobiles,8.06
+Oct 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,7.33
+Oct 2026,Dividend Yield Fund,Power,4.4
+Oct 2026,Dividend Yield Fund,Consumer Durables,4.04
+Oct 2026,Dividend Yield Fund,Telecom - Services,3.31
+Oct 2026,Dividend Yield Fund,Healthcare Services,3.23
+Oct 2026,Dividend Yield Fund,Capital Markets,2.84
+Oct 2026,Dividend Yield Fund,Aerospace & Defense,2.59
+Oct 2026,ELSS Tax Saver Fund,Banks,27.29
+Oct 2026,ELSS Tax Saver Fund,IT - Software,8.43
+Oct 2026,ELSS Tax Saver Fund,Automobiles,5.65
+Oct 2026,ELSS Tax Saver Fund,Retailing,5.54
+Oct 2026,ELSS Tax Saver Fund,Telecom - Services,4.9
+Oct 2026,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,4.79
+Oct 2026,ELSS Tax Saver Fund,Finance,4.26
+Oct 2026,ELSS Tax Saver Fund,Consumer Durables,3.87
+Oct 2026,ELSS Tax Saver Fund,Auto Components,3.45
+Oct 2026,ELSS Tax Saver Fund,Realty,3.44
+Oct 2026,Equity Savings Fund,Banks,21.81
+Oct 2026,Equity Savings Fund,Automobiles,7.24
+Oct 2026,Equity Savings Fund,Telecom - Services,5.07
+Oct 2026,Equity Savings Fund,IT - Software,4.52
+Oct 2026,Equity Savings Fund,Finance,4.06
+Oct 2026,Equity Savings Fund,Cement & Cement Products,3.11
+Oct 2026,Equity Savings Fund,Petroleum Products,2.71
+Oct 2026,Equity Savings Fund,Construction,2.44
+Oct 2026,Equity Savings Fund,Power,2.27
+Oct 2026,Equity Savings Fund,Pharmaceuticals & Biotechnology,2.1
+Oct 2026,Flexi Cap Fund,Retailing,16.74
+Oct 2026,Flexi Cap Fund,Banks,15.24
+Oct 2026,Flexi Cap Fund,IT - Software,10.32
+Oct 2026,Flexi Cap Fund,Consumer Durables,9.54
+Oct 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,8.3
+Oct 2026,Flexi Cap Fund,Finance,7.59
+Oct 2026,Flexi Cap Fund,Automobiles,7.48
+Oct 2026,Flexi Cap Fund,Industrial Products,4.47
+Oct 2026,Flexi Cap Fund,Healthcare Services,3.98
+Oct 2026,Flexi Cap Fund,Telecom - Services,3.8
+Oct 2026,Focused Fund,Banks,23.16
+Oct 2026,Focused Fund,Retailing,8.15
+Oct 2026,Focused Fund,IT - Software,6.93
+Oct 2026,Focused Fund,Finance,6.23
+Oct 2026,Focused Fund,Petroleum Products,5.82
+Oct 2026,Focused Fund,Pharmaceuticals & Biotechnology,5.55
+Oct 2026,Focused Fund,Automobiles,5.3
+Oct 2026,Focused Fund,Telecom - Services,5.27
+Oct 2026,Focused Fund,Construction,5.0
+Oct 2026,Focused Fund,Agricultural Food & other Products,3.09
+Oct 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,68.69
+Oct 2026,Healthcare Fund,Healthcare Services,25.75
+Oct 2026,Healthcare Fund,Not Applicable,1.44
+Oct 2026,Healthcare Fund,Healthcare Equipment & Supplies,1.14
+Oct 2026,Healthcare Fund,Chemicals & Petrochemicals,0.97
+Oct 2026,India Consumer Fund,Automobiles,24.38
+Oct 2026,India Consumer Fund,Retailing,20.26
+Oct 2026,India Consumer Fund,Consumer Durables,12.22
+Oct 2026,India Consumer Fund,Telecom - Services,6.44
+Oct 2026,India Consumer Fund,Diversified FMCG,4.27
+Oct 2026,India Consumer Fund,Food Products,3.65
+Oct 2026,India Consumer Fund,Industrial Products,3.28
+Oct 2026,India Consumer Fund,Agricultural Food & other Products,3.27
+Oct 2026,India Consumer Fund,Realty,3.12
+Oct 2026,India Consumer Fund,Beverages,2.97
+Oct 2026,Infrastructure Fund,Telecom - Services,15.79
+Oct 2026,Infrastructure Fund,Construction,12.47
+Oct 2026,Infrastructure Fund,Petroleum Products,10.56
+Oct 2026,Infrastructure Fund,Power,6.21
+Oct 2026,Infrastructure Fund,Banks,4.96
+Oct 2026,Infrastructure Fund,Electrical Equipment,4.87
+Oct 2026,Infrastructure Fund,Industrial Products,4.81
+Oct 2026,Infrastructure Fund,Transport Infrastructure,4.7
+Oct 2026,Infrastructure Fund,Cement & Cement Products,4.32
+Oct 2026,Infrastructure Fund,Transport Services,4.06
+Oct 2026,Innovation Fund,Retailing,30.58
+Oct 2026,Innovation Fund,IT - Software,15.36
+Oct 2026,Innovation Fund,Pharmaceuticals & Biotechnology,8.26
+Oct 2026,Innovation Fund,Financial Technology (Fintech),7.69
+Oct 2026,Innovation Fund,IT - Services,6.8
+Oct 2026,Innovation Fund,Electrical Equipment,4.61
+Oct 2026,Innovation Fund,Transport Services,4.37
+Oct 2026,Innovation Fund,Leisure Services,2.99
+Oct 2026,Innovation Fund,Chemicals & Petrochemicals,2.68
+Oct 2026,Innovation Fund,Capital Markets,2.43
+Oct 2026,Large & Mid Cap Fund,Banks,18.4
+Oct 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,8.72
+Oct 2026,Large & Mid Cap Fund,IT - Software,7.62
+Oct 2026,Large & Mid Cap Fund,Finance,5.79
+Oct 2026,Large & Mid Cap Fund,Insurance,5.04
+Oct 2026,Large & Mid Cap Fund,Telecom - Services,4.22
+Oct 2026,Large & Mid Cap Fund,Petroleum Products,3.89
+Oct 2026,Large & Mid Cap Fund,Construction,3.78
+Oct 2026,Large & Mid Cap Fund,Automobiles,3.68
+Oct 2026,Large & Mid Cap Fund,Power,3.41
+Oct 2026,Large Cap Fund,Banks,28.64
+Oct 2026,Large Cap Fund,IT - Software,9.01
+Oct 2026,Large Cap Fund,Automobiles,6.06
+Oct 2026,Large Cap Fund,Retailing,5.41
+Oct 2026,Large Cap Fund,Petroleum Products,5.2
+Oct 2026,Large Cap Fund,Telecom - Services,5.0
+Oct 2026,Large Cap Fund,Finance,4.12
+Oct 2026,Large Cap Fund,Construction,3.96
+Oct 2026,Large Cap Fund,Pharmaceuticals & Biotechnology,2.92
+Oct 2026,Large Cap Fund,Insurance,2.49
+Oct 2026,MNC Fund,Pharmaceuticals & Biotechnology,17.62
+Oct 2026,MNC Fund,Auto Components,12.53
+Oct 2026,MNC Fund,Automobiles,10.54
+Oct 2026,MNC Fund,IT - Software,10.13
+Oct 2026,MNC Fund,Industrial Products,5.85
+Oct 2026,MNC Fund,Diversified FMCG,4.85
+Oct 2026,MNC Fund,Food Products,4.32
+Oct 2026,MNC Fund,Consumer Durables,3.44
+Oct 2026,MNC Fund,Non - Ferrous Metals,2.6
+Oct 2026,MNC Fund,Personal Products,2.39
+Oct 2026,Master Equity Plan Unit Scheme,Banks,28.12
+Oct 2026,Master Equity Plan Unit Scheme,IT - Software,8.54
+Oct 2026,Master Equity Plan Unit Scheme,Automobiles,5.8
+Oct 2026,Master Equity Plan Unit Scheme,Retailing,5.51
+Oct 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.08
+Oct 2026,Master Equity Plan Unit Scheme,Telecom - Services,4.95
+Oct 2026,Master Equity Plan Unit Scheme,Construction,4.12
+Oct 2026,Master Equity Plan Unit Scheme,Finance,4.04
+Oct 2026,Master Equity Plan Unit Scheme,Pharmaceuticals & Biotechnology,2.65
+Oct 2026,Master Equity Plan Unit Scheme,Insurance,2.34
+Oct 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,10.03
+Oct 2026,Mid Cap Fund,Banks,8.47
+Oct 2026,Mid Cap Fund,Auto Components,6.54
+Oct 2026,Mid Cap Fund,Consumer Durables,6.34
+Oct 2026,Mid Cap Fund,IT - Software,6.22
+Oct 2026,Mid Cap Fund,Finance,6.22
+Oct 2026,Mid Cap Fund,Retailing,6.19
+Oct 2026,Mid Cap Fund,Industrial Products,6.1
+Oct 2026,Mid Cap Fund,Electrical Equipment,5.27
+Oct 2026,Mid Cap Fund,Capital Markets,4.62
+Oct 2026,Multi Asset Allocation Fund,Banks,13.62
+Oct 2026,Multi Asset Allocation Fund,IT - Software,8.84
+Oct 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,3.94
+Oct 2026,Multi Asset Allocation Fund,Food Products,3.69
+Oct 2026,Multi Asset Allocation Fund,Consumer Durables,3.64
+Oct 2026,Multi Asset Allocation Fund,Capital Markets,3.43
+Oct 2026,Multi Asset Allocation Fund,Diversified FMCG,3.32
+Oct 2026,Multi Asset Allocation Fund,Aerospace & Defense,3.09
+Oct 2026,Multi Asset Allocation Fund,Automobiles,2.83
+Oct 2026,Multi Asset Allocation Fund,Industrial Products,2.46
+Oct 2026,Multi Cap Fund,Banks,18.85
+Oct 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,6.65
+Oct 2026,Multi Cap Fund,Finance,5.88
+Oct 2026,Multi Cap Fund,Telecom - Services,4.27
+Oct 2026,Multi Cap Fund,IT - Software,3.96
+Oct 2026,Multi Cap Fund,Consumer Durables,3.92
+Oct 2026,Multi Cap Fund,Retailing,3.85
+Oct 2026,Multi Cap Fund,Petroleum Products,3.62
+Oct 2026,Multi Cap Fund,Electrical Equipment,3.28
+Oct 2026,Multi Cap Fund,Automobiles,2.97
+Oct 2026,Quant Fund,IT - Software,18.27
+Oct 2026,Quant Fund,Banks,16.05
+Oct 2026,Quant Fund,Aerospace & Defense,6.8
+Oct 2026,Quant Fund,Pharmaceuticals & Biotechnology,5.63
+Oct 2026,Quant Fund,Industrial Products,5.15
+Oct 2026,Quant Fund,Capital Markets,4.94
+Oct 2026,Quant Fund,Food Products,4.92
+Oct 2026,Quant Fund,Chemicals & Petrochemicals,4.86
+Oct 2026,Quant Fund,Diversified FMCG,4.62
+Oct 2026,Quant Fund,Automobiles,2.98
+Oct 2026,Retirement Fund,Banks,8.54
+Oct 2026,Retirement Fund,IT - Software,3.73
+Oct 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.6
+Oct 2026,Retirement Fund,Petroleum Products,2.19
+Oct 2026,Retirement Fund,Construction,1.93
+Oct 2026,Retirement Fund,Telecom - Services,1.64
+Oct 2026,Retirement Fund,Power,1.58
+Oct 2026,Retirement Fund,Finance,1.5
+Oct 2026,Retirement Fund,Diversified FMCG,1.47
+Oct 2026,Retirement Fund,Automobiles,1.44
+Oct 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,11.44
+Oct 2026,Small Cap Fund,Capital Markets,6.81
+Oct 2026,Small Cap Fund,Industrial Products,6.66
+Oct 2026,Small Cap Fund,Healthcare Services,6.16
+Oct 2026,Small Cap Fund,Chemicals & Petrochemicals,5.85
+Oct 2026,Small Cap Fund,Banks,5.63
+Oct 2026,Small Cap Fund,Electrical Equipment,5.24
+Oct 2026,Small Cap Fund,Auto Components,4.91
+Oct 2026,Small Cap Fund,Consumer Durables,4.4
+Oct 2026,Small Cap Fund,Finance,4.38
+Oct 2026,Transportation and Logistics Fund,Automobiles,47.18
+Oct 2026,Transportation and Logistics Fund,Auto Components,17.26
+Oct 2026,Transportation and Logistics Fund,Retailing,13.21
+Oct 2026,Transportation and Logistics Fund,Transport Infrastructure,7.11
+Oct 2026,Transportation and Logistics Fund,Transport Services,5.71
+Oct 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.07
+Oct 2026,Transportation and Logistics Fund,Industrial Products,1.17
+Oct 2026,Transportation and Logistics Fund,Metals & Minerals Trading,0.38
+Oct 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.01
+Oct 2026,Value Fund,Banks,28.68
+Oct 2026,Value Fund,IT - Software,9.26
+Oct 2026,Value Fund,Automobiles,7.88
+Oct 2026,Value Fund,Pharmaceuticals & Biotechnology,5.85
+Oct 2026,Value Fund,Telecom - Services,4.78
+Oct 2026,Value Fund,Realty,4.42
+Oct 2026,Value Fund,Power,3.05
+Oct 2026,Value Fund,Retailing,2.89
+Oct 2026,Value Fund,Healthcare Services,2.61
+Oct 2026,Value Fund,Petroleum Products,2.4
+Nov 2026,Aggressive Hybrid Fund,Banks,18.41
+Nov 2026,Aggressive Hybrid Fund,IT - Software,6.05
+Nov 2026,Aggressive Hybrid Fund,Pharmaceuticals & Biotechnology,4.11
+Nov 2026,Aggressive Hybrid Fund,Petroleum Products,3.98
+Nov 2026,Aggressive Hybrid Fund,Construction,3.69
+Nov 2026,Aggressive Hybrid Fund,Diversified FMCG,3.26
+Nov 2026,Aggressive Hybrid Fund,Telecom - Services,3.17
+Nov 2026,Aggressive Hybrid Fund,Finance,3.15
+Nov 2026,Aggressive Hybrid Fund,Automobiles,3.05
+Nov 2026,Aggressive Hybrid Fund,Insurance,3.04
+Nov 2026,Balanced Advantage Fund,Banks,26.34
+Nov 2026,Balanced Advantage Fund,IT - Software,6.56
+Nov 2026,Balanced Advantage Fund,Petroleum Products,4.91
+Nov 2026,Balanced Advantage Fund,Telecom - Services,4.47
+Nov 2026,Balanced Advantage Fund,Automobiles,4.21
+Nov 2026,Balanced Advantage Fund,Retailing,3.27
+Nov 2026,Balanced Advantage Fund,Consumer Durables,2.8
+Nov 2026,Balanced Advantage Fund,Finance,2.51
+Nov 2026,Balanced Advantage Fund,Construction,2.06
+Nov 2026,Balanced Advantage Fund,Insurance,2.05
+Nov 2026,Balanced Hybrid Fund,Banks,11.15
+Nov 2026,Balanced Hybrid Fund,Finance,4.36
+Nov 2026,Balanced Hybrid Fund,IT - Software,3.71
+Nov 2026,Balanced Hybrid Fund,Automobiles,3.06
+Nov 2026,Balanced Hybrid Fund,Consumer Durables,2.42
+Nov 2026,Balanced Hybrid Fund,Retailing,2.25
+Nov 2026,Balanced Hybrid Fund,Telecom - Services,1.99
+Nov 2026,Balanced Hybrid Fund,Petroleum Products,1.74
+Nov 2026,Balanced Hybrid Fund,Healthcare Services,1.57
+Nov 2026,Balanced Hybrid Fund,Realty,1.24
+Nov 2026,Banking and Financial Services Fund,Banks,58.99
+Nov 2026,Banking and Financial Services Fund,Finance,20.04
+Nov 2026,Banking and Financial Services Fund,Insurance,7.88
+Nov 2026,Banking and Financial Services Fund,Capital Markets,5.76
+Nov 2026,Banking and Financial Services Fund,Financial Technology (Fintech),1.46
+Nov 2026,Children's Equity Fund,Banks,26.77
+Nov 2026,Children's Equity Fund,IT - Software,8.51
+Nov 2026,Children's Equity Fund,Automobiles,5.54
+Nov 2026,Children's Equity Fund,Consumer Durables,5.38
+Nov 2026,Children's Equity Fund,Finance,5.13
+Nov 2026,Children's Equity Fund,Petroleum Products,4.55
+Nov 2026,Children's Equity Fund,Telecom - Services,4.47
+Nov 2026,Children's Equity Fund,Retailing,3.88
+Nov 2026,Children's Equity Fund,Healthcare Services,3.38
+Nov 2026,Children's Equity Fund,Pharmaceuticals & Biotechnology,2.68
+Nov 2026,Conservative Hybrid Fund,Banks,7.39
+Nov 2026,Conservative Hybrid Fund,IT - Software,2.11
+Nov 2026,Conservative Hybrid Fund,Automobiles,2.04
+Nov 2026,Conservative Hybrid Fund,Pharmaceuticals & Biotechnology,1.41
+Nov 2026,Conservative Hybrid Fund,Telecom - Services,1.29
+Nov 2026,Conservative Hybrid Fund,Realty,1.17
+Nov 2026,Conservative Hybrid Fund,Power,0.76
+Nov 2026,Conservative Hybrid Fund,Retailing,0.7
+Nov 2026,Conservative Hybrid Fund,Healthcare Services,0.63
+Nov 2026,Conservative Hybrid Fund,Petroleum Products,0.61
+Nov 2026,Dividend Yield Fund,Banks,25.15
+Nov 2026,Dividend Yield Fund,IT - Software,10.62
+Nov 2026,Dividend Yield Fund,Automobiles,8.69
+Nov 2026,Dividend Yield Fund,Pharmaceuticals & Biotechnology,6.63
+Nov 2026,Dividend Yield Fund,Power,4.43
+Nov 2026,Dividend Yield Fund,Consumer Durables,4.1
+Nov 2026,Dividend Yield Fund,Capital Markets,3.7
+Nov 2026,Dividend Yield Fund,Telecom - Services,3.29
+Nov 2026,Dividend Yield Fund,Healthcare Services,2.89
+Nov 2026,Dividend Yield Fund,Aerospace & Defense,2.6
+Nov 2026,ELSS Tax Saver Fund,Banks,28.5
+Nov 2026,ELSS Tax Saver Fund,IT - Software,7.69
+Nov 2026,ELSS Tax Saver Fund,Automobiles,6.09
+Nov 2026,ELSS Tax Saver Fund,Retailing,5.39
+Nov 2026,ELSS Tax Saver Fund,Telecom - Services,4.76
+Nov 2026,ELSS Tax Saver Fund,Finance,4.47
+Nov 2026,ELSS Tax Saver Fund,Pharmaceuticals & Biotechnology,4.26
+Nov 2026,ELSS Tax Saver Fund,Consumer Durables,3.88
+Nov 2026,ELSS Tax Saver Fund,Realty,3.6
+Nov 2026,ELSS Tax Saver Fund,Auto Components,3.59
+Nov 2026,Equity Savings Fund,Banks,23.87
+Nov 2026,Equity Savings Fund,Automobiles,7.99
+Nov 2026,Equity Savings Fund,Telecom - Services,4.87
+Nov 2026,Equity Savings Fund,Finance,4.31
+Nov 2026,Equity Savings Fund,IT - Software,3.4
+Nov 2026,Equity Savings Fund,Cement & Cement Products,3.27
+Nov 2026,Equity Savings Fund,Petroleum Products,2.82
+Nov 2026,Equity Savings Fund,Construction,2.11
+Nov 2026,Equity Savings Fund,Insurance,1.95
+Nov 2026,Equity Savings Fund,Power,1.74
+Nov 2026,Flexi Cap Fund,Retailing,16.96
+Nov 2026,Flexi Cap Fund,Banks,16.56
+Nov 2026,Flexi Cap Fund,IT - Software,9.65
+Nov 2026,Flexi Cap Fund,Consumer Durables,9.46
+Nov 2026,Flexi Cap Fund,Pharmaceuticals & Biotechnology,8.14
+Nov 2026,Flexi Cap Fund,Automobiles,7.98
+Nov 2026,Flexi Cap Fund,Finance,7.75
+Nov 2026,Flexi Cap Fund,Industrial Products,3.94
+Nov 2026,Flexi Cap Fund,Healthcare Services,3.91
+Nov 2026,Flexi Cap Fund,Telecom - Services,3.73
+Nov 2026,Focused Fund,Banks,24.88
+Nov 2026,Focused Fund,Retailing,7.33
+Nov 2026,Focused Fund,IT - Software,6.37
+Nov 2026,Focused Fund,Finance,6.36
+Nov 2026,Focused Fund,Petroleum Products,6.16
+Nov 2026,Focused Fund,Automobiles,5.51
+Nov 2026,Focused Fund,Telecom - Services,4.94
+Nov 2026,Focused Fund,Pharmaceuticals & Biotechnology,4.86
+Nov 2026,Focused Fund,Construction,4.68
+Nov 2026,Focused Fund,Agricultural Food & other Products,2.99
+Nov 2026,Healthcare Fund,Pharmaceuticals & Biotechnology,65.18
+Nov 2026,Healthcare Fund,Healthcare Services,26.42
+Nov 2026,Healthcare Fund,Healthcare Equipment & Supplies,2.57
+Nov 2026,Healthcare Fund,Chemicals & Petrochemicals,1.07
+Nov 2026,India Consumer Fund,Automobiles,25.79
+Nov 2026,India Consumer Fund,Retailing,20.07
+Nov 2026,India Consumer Fund,Consumer Durables,12.3
+Nov 2026,India Consumer Fund,Telecom - Services,6.31
+Nov 2026,India Consumer Fund,Diversified FMCG,4.35
+Nov 2026,India Consumer Fund,Food Products,4.23
+Nov 2026,India Consumer Fund,Agricultural Food & other Products,3.19
+Nov 2026,India Consumer Fund,Beverages,3.02
+Nov 2026,India Consumer Fund,Realty,2.96
+Nov 2026,India Consumer Fund,Industrial Products,2.89
+Nov 2026,Infrastructure Fund,Telecom - Services,14.76
+Nov 2026,Infrastructure Fund,Construction,11.66
+Nov 2026,Infrastructure Fund,Petroleum Products,11.12
+Nov 2026,Infrastructure Fund,Power,6.1
+Nov 2026,Infrastructure Fund,Industrial Products,5.4
+Nov 2026,Infrastructure Fund,Banks,5.24
+Nov 2026,Infrastructure Fund,Electrical Equipment,4.99
+Nov 2026,Infrastructure Fund,Cement & Cement Products,4.64
+Nov 2026,Infrastructure Fund,Industrial Manufacturing,4.38
+Nov 2026,Infrastructure Fund,Transport Infrastructure,4.36
+Nov 2026,Innovation Fund,Retailing,30.28
+Nov 2026,Innovation Fund,IT - Software,14.0
+Nov 2026,Innovation Fund,Financial Technology (Fintech),8.32
+Nov 2026,Innovation Fund,IT - Services,7.66
+Nov 2026,Innovation Fund,Pharmaceuticals & Biotechnology,7.42
+Nov 2026,Innovation Fund,Industrial Manufacturing,4.46
+Nov 2026,Innovation Fund,Electrical Equipment,4.31
+Nov 2026,Innovation Fund,Transport Services,4.29
+Nov 2026,Innovation Fund,Leisure Services,3.42
+Nov 2026,Innovation Fund,Capital Markets,2.72
+Nov 2026,Large & Mid Cap Fund,Banks,19.84
+Nov 2026,Large & Mid Cap Fund,Pharmaceuticals & Biotechnology,7.91
+Nov 2026,Large & Mid Cap Fund,IT - Software,6.46
+Nov 2026,Large & Mid Cap Fund,Finance,6.0
+Nov 2026,Large & Mid Cap Fund,Insurance,5.62
+Nov 2026,Large & Mid Cap Fund,Telecom - Services,3.99
+Nov 2026,Large & Mid Cap Fund,Petroleum Products,3.88
+Nov 2026,Large & Mid Cap Fund,Automobiles,3.82
+Nov 2026,Large & Mid Cap Fund,Construction,3.64
+Nov 2026,Large & Mid Cap Fund,Diversified FMCG,3.5
+Nov 2026,Large Cap Fund,Banks,29.16
+Nov 2026,Large Cap Fund,IT - Software,9.47
+Nov 2026,Large Cap Fund,Petroleum Products,5.33
+Nov 2026,Large Cap Fund,Retailing,5.11
+Nov 2026,Large Cap Fund,Telecom - Services,4.87
+Nov 2026,Large Cap Fund,Automobiles,4.73
+Nov 2026,Large Cap Fund,Finance,4.57
+Nov 2026,Large Cap Fund,Construction,3.64
+Nov 2026,Large Cap Fund,Insurance,2.83
+Nov 2026,Large Cap Fund,Pharmaceuticals & Biotechnology,2.46
+Nov 2026,MNC Fund,Pharmaceuticals & Biotechnology,17.95
+Nov 2026,MNC Fund,Auto Components,14.51
+Nov 2026,MNC Fund,IT - Software,10.33
+Nov 2026,MNC Fund,Automobiles,9.76
+Nov 2026,MNC Fund,Industrial Products,5.74
+Nov 2026,MNC Fund,Food Products,4.54
+Nov 2026,MNC Fund,Diversified FMCG,4.23
+Nov 2026,MNC Fund,Consumer Durables,3.7
+Nov 2026,MNC Fund,Non - Ferrous Metals,2.58
+Nov 2026,MNC Fund,Personal Products,2.31
+Nov 2026,Master Equity Plan Unit Scheme,Banks,28.95
+Nov 2026,Master Equity Plan Unit Scheme,IT - Software,9.44
+Nov 2026,Master Equity Plan Unit Scheme,Retailing,5.25
+Nov 2026,Master Equity Plan Unit Scheme,Petroleum Products,5.21
+Nov 2026,Master Equity Plan Unit Scheme,Telecom - Services,4.67
+Nov 2026,Master Equity Plan Unit Scheme,Automobiles,4.6
+Nov 2026,Master Equity Plan Unit Scheme,Finance,4.46
+Nov 2026,Master Equity Plan Unit Scheme,Construction,3.76
+Nov 2026,Master Equity Plan Unit Scheme,Insurance,2.68
+Nov 2026,Master Equity Plan Unit Scheme,Cement & Cement Products,2.3
+Nov 2026,Mid Cap Fund,Pharmaceuticals & Biotechnology,10.04
+Nov 2026,Mid Cap Fund,Banks,8.92
+Nov 2026,Mid Cap Fund,Auto Components,7.35
+Nov 2026,Mid Cap Fund,Finance,6.5
+Nov 2026,Mid Cap Fund,Retailing,6.33
+Nov 2026,Mid Cap Fund,Consumer Durables,6.22
+Nov 2026,Mid Cap Fund,IT - Software,5.42
+Nov 2026,Mid Cap Fund,Capital Markets,5.21
+Nov 2026,Mid Cap Fund,Industrial Products,4.04
+Nov 2026,Mid Cap Fund,Electrical Equipment,3.87
+Nov 2026,Multi Asset Allocation Fund,Banks,14.49
+Nov 2026,Multi Asset Allocation Fund,IT - Software,8.25
+Nov 2026,Multi Asset Allocation Fund,Consumer Durables,4.4
+Nov 2026,Multi Asset Allocation Fund,Pharmaceuticals & Biotechnology,4.22
+Nov 2026,Multi Asset Allocation Fund,Aerospace & Defense,3.85
+Nov 2026,Multi Asset Allocation Fund,Food Products,3.73
+Nov 2026,Multi Asset Allocation Fund,Diversified FMCG,3.6
+Nov 2026,Multi Asset Allocation Fund,Capital Markets,3.58
+Nov 2026,Multi Asset Allocation Fund,Finance,2.82
+Nov 2026,Multi Asset Allocation Fund,Automobiles,2.56
+Nov 2026,Multi Cap Fund,Banks,20.18
+Nov 2026,Multi Cap Fund,Pharmaceuticals & Biotechnology,7.23
+Nov 2026,Multi Cap Fund,Finance,4.82
+Nov 2026,Multi Cap Fund,Auto Components,4.37
+Nov 2026,Multi Cap Fund,Consumer Durables,4.28
+Nov 2026,Multi Cap Fund,Telecom - Services,4.16
+Nov 2026,Multi Cap Fund,Petroleum Products,3.78
+Nov 2026,Multi Cap Fund,IT - Software,3.73
+Nov 2026,Multi Cap Fund,Industrial Manufacturing,3.57
+Nov 2026,Multi Cap Fund,Healthcare Services,3.2
+Nov 2026,Quant Fund,Banks,17.66
+Nov 2026,Quant Fund,IT - Software,16.81
+Nov 2026,Quant Fund,Aerospace & Defense,6.97
+Nov 2026,Quant Fund,Pharmaceuticals & Biotechnology,5.3
+Nov 2026,Quant Fund,Capital Markets,5.28
+Nov 2026,Quant Fund,Diversified FMCG,5.0
+Nov 2026,Quant Fund,Chemicals & Petrochemicals,4.95
+Nov 2026,Quant Fund,Food Products,4.82
+Nov 2026,Quant Fund,Industrial Products,4.66
+Nov 2026,Quant Fund,Automobiles,3.06
+Nov 2026,Retirement Fund,Banks,9.68
+Nov 2026,Retirement Fund,IT - Software,3.52
+Nov 2026,Retirement Fund,Pharmaceuticals & Biotechnology,2.37
+Nov 2026,Retirement Fund,Petroleum Products,2.15
+Nov 2026,Retirement Fund,Construction,1.86
+Nov 2026,Retirement Fund,Diversified FMCG,1.67
+Nov 2026,Retirement Fund,Finance,1.59
+Nov 2026,Retirement Fund,Telecom - Services,1.57
+Nov 2026,Retirement Fund,Automobiles,1.52
+Nov 2026,Retirement Fund,Power,1.46
+Nov 2026,Small Cap Fund,Pharmaceuticals & Biotechnology,10.67
+Nov 2026,Small Cap Fund,Capital Markets,7.59
+Nov 2026,Small Cap Fund,Industrial Products,6.47
+Nov 2026,Small Cap Fund,Healthcare Services,6.4
+Nov 2026,Small Cap Fund,Chemicals & Petrochemicals,5.94
+Nov 2026,Small Cap Fund,Banks,5.43
+Nov 2026,Small Cap Fund,Auto Components,5.01
+Nov 2026,Small Cap Fund,Electrical Equipment,4.64
+Nov 2026,Small Cap Fund,Finance,4.51
+Nov 2026,Small Cap Fund,Retailing,4.09
+Nov 2026,Transportation and Logistics Fund,Automobiles,48.93
+Nov 2026,Transportation and Logistics Fund,Auto Components,18.05
+Nov 2026,Transportation and Logistics Fund,Retailing,13.13
+Nov 2026,Transportation and Logistics Fund,Transport Infrastructure,6.49
+Nov 2026,Transportation and Logistics Fund,Transport Services,5.67
+Nov 2026,Transportation and Logistics Fund,"Agricultural, Commercial & Construction Vehicles",4.09
+Nov 2026,Transportation and Logistics Fund,Industrial Products,1.19
+Nov 2026,Transportation and Logistics Fund,Metals & Minerals Trading,0.35
+Nov 2026,Transportation and Logistics Fund,Commercial Services & Supplies,0.01
+Nov 2026,Value Fund,Banks,30.63
+Nov 2026,Value Fund,Automobiles,8.43
+Nov 2026,Value Fund,IT - Software,8.34
+Nov 2026,Value Fund,Pharmaceuticals & Biotechnology,5.45
+Nov 2026,Value Fund,Telecom - Services,4.91
+Nov 2026,Value Fund,Realty,4.5
+Nov 2026,Value Fund,Power,3.01
+Nov 2026,Value Fund,Retailing,2.7
+Nov 2026,Value Fund,Healthcare Services,2.56
+Nov 2026,Value Fund,Petroleum Products,2.54

@@ -517,3 +517,88 @@ Everything added by hand each week now sits on the home screen, under the two ho
 
 **Clock.** Every time shown on screen ticks in the browser each second, so it never sits at the time of the last redraw.
 The live panels refresh themselves as before, so you never need to reload (and lose a half-filled form).
+
+## Invesco Mutual Fund, the third house (22 Dec 2026)
+
+`?provider=invesco`. Same app, same engine and the same pages as ICICI Pru Life and SBI Life, on its own files:
+`invesco_data.csv` (pure equity schemes, the default) and `invesco_hybrid.csv` (adds the hybrid schemes' equity sleeves;
+the sidebar's "Include hybrid schemes" toggle switches to it, with its own cache key). Arbitrage, debt, liquid, index funds,
+ETFs and fund-of-funds are never included.
+
+Sources, all from invescomutualfund.com's public content API (`/api/default/...`), stored under `data/invesco/<YYYY-MM>/raw/`:
+* the full monthly portfolio of every scheme (every holding with ISIN and % of net assets): the holdings
+* the month's factsheet PDF: every fund manager (joint and co-managers, role, managing since), AUM, AAUM, benchmark,
+  expense ratios, riskometer, and the 3 links under "Additional Information pertaining to Portfolio of the scheme"
+
+`normalized.json` per month joins the two. `py -m providers.invesco --start 2025-04` fetches what is not on disk (files
+already there are skipped, a re-published file replaces the old one); `py -m providers.invesco_holdings` rebuilds the
+csv files plus `data/invesco/fund_factsheet.csv`, `fund_managers.csv`, `portfolio_links.csv`, `fund_benchmark.json`,
+`data_gaps.csv` (months before a scheme's launch are not gaps) and `warnings/holdings_build.log`. The Data page and the
+home screen have a "Fetch Invesco months" button that does both in the background; SBI's and Invesco's fetch jobs are separate.
+
+Known limit: Invesco's archive links equity portfolios to a month only from January 2026. The 2025 equity files exist on
+the site under undated names; they are not guessed into months. 2025 carries the hybrid schemes only.
+
+ICICI Pru Life direct fetch: iciciprulife.com and icicilife.com answer every automated request, robots.txt included,
+with HTTP 403. The dashboard does not work around that; ICICI stays on monthly workbook upload.
+
+## Every other mutual fund: one standard adapter (22 Dec 2026)
+
+SEBI makes every AMC publish a monthly portfolio of every scheme in the same layout (instrument, ISIN, industry,
+quantity, market value, % to NAV). AMFI lists each AMC's disclosure page; that list is saved in
+`data/amfi/amc_disclosure_pages.json` (59 AMCs). So one adapter, `providers/amc.py`, reads them all:
+
+1. resolve the AMC's monthly-portfolio page from AMFI's list (robots.txt read first)
+2. find the monthly workbook links on it; a link's month comes from its file name (`30-Nov-26`, `November 2026`,
+   `december-31-2023`, `31122013`). When a month has no file named as a portfolio, scheme-named workbooks
+   (`Helios-Flexi-Cap-Fund-28th-February-2026.xlsx`) are taken; performance, AUM, dashboard, voting, overlap and daily
+   files never are
+3. read every sheet: scheme name, as-on date, Indian equity rows (ISIN `IN…`), weights (fractions become %).
+   Foreign equity blocks are left out of the Indian book. `$0.00%` rows (under 0.01%, usually hedged) are left out
+4. classify: Equity | Hybrid | Passive | Arbitrage | Debt | International. A scheme named like equity whose benchmark
+   is a debt index, or that holds no equity, is Debt; a "conservative hybrid" under 35% equity is Debt
+5. store `data/<id>/<YYYY-MM>/raw/` + `normalized.json` + `warnings/`; `<id>_data.csv` (equity) and `<id>_hybrid.csv`
+   (equity + hybrid) are built by the same builder as Invesco
+
+A scheme renamed by SEBI recategorisation (Nippon "Growth Fund" became "Growth Mid Cap Fund") is found from its
+holdings: a name that stops while a new one starts the next month with at least 60% of the same weight is one fund.
+
+Fund managers are not in the portfolio workbooks, so these houses show `<fund> · manager not parsed` until each
+house's factsheet is read. Nothing is guessed.
+
+    py -m providers.amc --amc nippon --start 2025-04            # one house; files already on disk are skipped
+
+| House | Since | Notes |
+|---|---|---|
+| Nippon India MF | Apr 2025 | one workbook, one sheet per scheme |
+| DSP MF | May 2025 | zip per month; the Apr 2025 zip holds only debt and FoF files |
+| PPFAS MF | Apr 2025 | one workbook per scheme; foreign equity left out |
+| Union MF | Apr 2025 | one workbook per scheme |
+| Groww MF | Apr 2025 | |
+| Helios MF | Apr 2025 | |
+| Old Bridge MF | Apr 2025 | no portfolio published for Aug 2025 or Jun 2026 |
+| Shriram MF | Apr 2026 | the page lists only the last 8 months |
+
+Adding a house is one entry in `providers/amc_registry.py`; the registry, home page, search, fetch button and Data
+page pick it up once `<id>_data.csv` exists.
+
+Not onboarded, and why: HDFC MF, Edelweiss MF and the ICICI life site refuse automated requests (HTTP 403); Mahindra
+Manulife disallows it in robots.txt; SBI MF serves its files through an encrypted, token-gated API; Axis, Kotak,
+Mirae, ABSL, Motilal and others build their links in the browser. None of these is worked around.
+
+Checked on 22 Dec 2026 and next in line: robots.txt allows UTI, Tata, Bajaj, LIC, Sundaram, quant, Quantum,
+Baroda BNP, Capitalmind, Zerodha, NJ, Choice and Monarch, but their pages list no workbook in the HTML. UTI and LIC
+fetch the file only after a type / year / month form is filled in, so each needs its own small reader (as Invesco
+has), not the generic page scan.
+
+### Rendering, as houses are added
+
+- `webdata.link_headline` matched every headline with one regex per alias per company: thousands of patterns, past
+  Python's regex cache, so recompiled for each headline (~0.4 s each, growing with every house). It now builds an
+  alias index once per name book and checks only word starts: same rule, same results on 207 test headlines,
+  ~400x faster.
+- `aliases.canon_sector` is memoized (273k calls on a cold start, a few dozen distinct values).
+- The home page's "What was updated" reads each house's months once per file change (it read every csv on every
+  rerun), draws them as light HTML tables instead of one data grid per house, and polls a house's fetch only while
+  that fetch runs.
+- Invesco factsheets up to Sep 2026 use an older layout; its managers are now read too (they were "Not disclosed").

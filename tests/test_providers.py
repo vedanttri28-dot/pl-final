@@ -319,3 +319,37 @@ class UrlKeepsProvider(unittest.TestCase):
         src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py"),
                    encoding="utf-8").read()
         self.assertEqual(re.findall(r'"provider":\s*"(?:icici|sbi)"', src), [])
+
+
+class CapDonut(unittest.TestCase):
+    """The shared cap donut: same order, colours and geometry whatever order or gaps the data arrives with."""
+
+    def _pie(self, mix):
+        from ui import theme as T
+        return T.cap_donut(mix).data[0]
+
+    def test_shuffled_input_draws_identically(self):
+        a = self._pie({"Large": 60, "Mid": 25, "Small": 10, "Unlisted / Other": 5})
+        b = self._pie({"Small": 10, "Unlisted / Other": 5, "Mid": 25, "Large": 60})
+        for p in (a, b):
+            self.assertEqual(list(p.labels), ["Large", "Mid", "Small", "Unlisted / Other"])
+            self.assertEqual((p.rotation, p.direction, p.sort), (0, "clockwise", False))
+        self.assertEqual(list(a.values), list(b.values))
+        self.assertEqual(list(a.marker.colors), list(b.marker.colors))
+
+    def test_missing_bucket_is_zero_and_keeps_its_place(self):
+        from ui import theme as T
+        p = self._pie({"Mid": 30, "Large": 70})
+        self.assertEqual(list(p.labels), ["Large", "Mid", "Small", "Unlisted / Other"])
+        self.assertEqual(list(p.values), [70.0, 30.0, 0.0, 0.0])
+        self.assertEqual(list(p.marker.colors), [T.CAP_COLORS[c] for c in T.CAP_BUCKETS])
+
+    def test_extra_buckets_go_last_in_fixed_order(self):
+        p = self._pie({"Debt": 2, "Cash": 3, "Large": 95})
+        self.assertEqual(list(p.labels), ["Large", "Mid", "Small", "Unlisted / Other", "Cash", "Debt"])
+
+    def test_no_transition_between_renders(self):
+        from ui import theme as T
+        f = T.cap_donut({"Large": 1})
+        self.assertEqual(f.layout.transition.duration, 0)
+        self.assertEqual(f.layout.uirevision, "cap-donut")

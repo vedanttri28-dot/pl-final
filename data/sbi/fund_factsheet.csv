@@ -1,220 +1,321 @@
-Month,Fund,FM,SFIN,AUM_mn,Equity_pct,Debt_pct,Benchmark_name,Equity_pct_prev,Debt_pct_prev,Prev_month
-Apr 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,764017.1,99.66,0.34,Nifty 50,,,
-Apr 2025,Equity Pension Fund,Raghavan MJ & Divesh Kumar,ULIF006150107PEEQITYFND111,82793.6,98.57,1.43,Nifty 50,,,
-Apr 2025,Equity Optimiser Fund,Raghavan MJ & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25136.8,82.12,17.88,Nifty 50 (80%) LiquiFEX (20%),,,
-Apr 2025,Equity Optimiser Pension Fund,Raghavan MJ & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,7545.7,83.97,16.03,Nifty 50 (80%) LiquiFEX (20%),,,
-Apr 2025,Equity Elite Fund,Raghavan MJ & Vineet Lakhotia,ULIF012250208EQTYELTFND111,136.6,83.85,16.15,Nifty 50 (80%) LiquiFEX (20%),,,
-Apr 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,364242.0,96.15,3.85,NIFTY Free Float Midcap 100,,,
-Apr 2025,Index Pension Fund,Raghavan MJ & Devesh R Dokwal,ULIF017180110PEINDEXFND111,339.6,98.91,1.09,Nifty 50,,,
-Apr 2025,Top 300 Fund,Raghavan MJ & Gopal Nawandhar,ULIF016070110TOP300-FND111,18475.6,81.47,18.53,Nifty 50 (80%) LiquiFEX (20%),,,
-Apr 2025,Top 300 Pension Fund,Raghavan MJ & Divesh Kumar,ULIF018180110PETP300FND111,5988.4,79.59,20.41,Nifty 50 (80%) LiquiFEX (20%,,,
-Apr 2025,Equity Pension Fund II,Raghavan MJ,ULIF027300513PEEQIT2FND111,117106.2,97.76,2.24,Nifty 50,,,
-Apr 2025,Pure Fund,Raghavan MJ & Devesh R Dokwal,ULIF030290915PUREULPFND111,11000.2,96.42,3.58,NA,,,
-Apr 2025,Bluechip Fund,Vineet Lakhotia,ULIF034250824BLUECHPFND111,15561.1,97.14,2.86,Nifty 100,,,
-May 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,782775.1,98.14,1.86,Nifty 50,99.66,0.34,Apr 2025
-May 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,86802.6,97.91,2.09,Nifty 50,98.57,1.43,Apr 2025
-May 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,7897.2,82.58,17.42,Nifty 50 (80%) LiquiFEX (20%),83.97,16.03,Apr 2025
-May 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,138.8,84.94,15.06,Nifty 50 (80%) LiquiFEX (20%),83.85,16.15,Apr 2025
-May 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1200.1,99.36,0.64,Nifty 50,,,
-May 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,338.6,99.4,0.6,Nifty 50,98.91,1.09,Apr 2025
-May 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18940.6,80.36,19.64,Nifty 50 (80%) LiquiFEX (20%),81.47,18.53,Apr 2025
-May 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6137.6,80.18,19.82,Nifty 50 (80%) LiquiFEX (20%),79.59,20.41,Apr 2025
-May 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,119412.1,98.42,1.58,Nifty 50,97.76,2.24,Apr 2025
-May 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11513.8,98.02,1.98,NA,96.42,3.58,Apr 2025
-May 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,390220.7,97.22,2.78,NIFTY Free Float Midcap 100,96.15,3.85,Apr 2025
-May 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,16583.0,98.89,1.11,Nifty 100,97.14,2.86,Apr 2025
-Jun 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,811138.1,98.55,1.45,Nifty 50,98.14,1.86,May 2025
-Jun 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,92429.4,97.77,2.24,Nifty 50,97.91,2.09,May 2025
-Jun 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26573.9,82.56,17.44,Nifty 50 (80%) LiquiFEX (20%),82.12,17.88,Apr 2025
-Jun 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8301.5,84.77,15.23,Nifty 50 (80%) LiquiFEX (20%),82.58,17.42,May 2025
-Jun 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,142.6,87.06,12.94,Nifty 50 (80%) LiquiFEX (20%),84.94,15.06,May 2025
-Jun 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1227.5,99.54,0.46,Nifty 50,99.36,0.64,May 2025
-Jun 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,337.0,99.4,0.6,Nifty 50,99.4,0.6,May 2025
-Jun 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19457.7,82.0,18.0,Nifty 50 (80%) LiquiFEX (20%),80.36,19.64,May 2025
-Jun 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6288.8,81.11,18.89,Nifty 50 (80%) LiquiFEX (20%),80.18,19.82,May 2025
-Jun 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11937.1,96.43,3.57,NA,98.02,1.98,May 2025
-Jun 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,420097.4,97.03,2.97,NIFTY Free Float Midcap 100,97.22,2.78,May 2025
-Jun 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18007.2,99.19,0.81,Nifty 100,98.89,1.11,May 2025
-Jul 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,785582.7,98.36,1.64,Nifty 50,98.55,1.45,Jun 2025
-Jul 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,92817.6,97.43,2.58,Nifty 50,97.77,2.24,Jun 2025
-Jul 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25980.4,82.85,17.15,Nifty 50 (80%) LiquiFEX (20%),82.56,17.44,Jun 2025
-Jul 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8315.8,84.72,15.28,Nifty 50 (80%) LiquiFEX (20%),84.77,15.23,Jun 2025
-Jul 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,125.2,97.28,2.72,Nifty 50 (80%) LiquiFEX (20%),87.06,12.94,Jun 2025
-Jul 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1162.3,99.53,0.47,Nifty 50,99.54,0.46,Jun 2025
-Jul 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,310.0,100.14,-0.14,Nifty 50,99.4,0.6,Jun 2025
-Jul 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6185.9,80.46,19.54,Nifty 50 (80%) LiquiFEX (20%),81.11,18.89,Jun 2025
-Jul 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19052.7,82.35,17.65,Nifty 50 (80%) LiquiFEX (20%),82.0,18.0,Jun 2025
-Jul 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127594.1,97.82,2.18,Nifty 50,98.42,1.58,May 2025
-Jul 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11768.6,98.42,1.58,NA,96.43,3.57,Jun 2025
-Jul 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,421225.3,97.49,2.51,NIFTY Free Float Midcap 100,97.03,2.97,Jun 2025
-Jul 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18358.7,98.51,1.49,Nifty 100,99.19,0.81,Jun 2025
-Aug 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18865.5,83.04,16.96,Nifty 50 (80%) LiquiFEX (20%),82.35,17.65,Jul 2025
-Aug 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,775774.8,99.71,0.28,Nifty 50,98.36,1.64,Jul 2025
-Aug 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,93882.6,98.9,1.09,Nifty 50,97.43,2.58,Jul 2025
-Aug 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25700.1,84.52,15.48,Nifty 50 (80%) LiquiFEX (20%),82.85,17.15,Jul 2025
-Aug 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8343.0,86.63,13.37,Nifty 50 (80%) LiquiFEX (20%),84.72,15.28,Jul 2025
-Aug 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,123.5,91.06,8.94,Nifty 50 (80%) LiquiFEX (20%),97.28,2.72,Jul 2025
-Aug 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1129.3,99.19,0.81,Nifty 50,99.53,0.47,Jul 2025
-Aug 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,288.8,98.04,1.96,Nifty 50,100.14,-0.14,Jul 2025
-Aug 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6127.4,80.44,19.56,Nifty 50 (80%) LiquiFEX (20%),80.46,19.54,Jul 2025
-Aug 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,125529.1,99.22,0.78,Nifty 50,97.82,2.18,Jul 2025
-Aug 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11797.9,99.49,0.51,NA,98.42,1.58,Jul 2025
-Aug 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,422986.5,98.81,1.19,NIFTY Free Float Midcap 100,97.49,2.51,Jul 2025
-Aug 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18880.9,98.81,1.19,Nifty 100,98.51,1.49,Jul 2025
-Sep 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,783686.6,99.24,0.76,Nifty 50,99.71,0.28,Aug 2025
-Sep 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,98223.0,97.94,2.07,Nifty 50,98.9,1.09,Aug 2025
-Sep 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25866.6,86.33,13.67,Nifty 50 (80%) LiquiFEX (20%),84.52,15.48,Aug 2025
-Sep 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8673.5,86.09,13.91,Nifty 50 (80%) LiquiFEX (20%),86.63,13.37,Aug 2025
-Sep 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,124.4,89.86,10.14,Nifty 50 (80%) LiquiFEX (20%),91.06,8.94,Aug 2025
-Sep 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1108.9,99.66,0.34,Nifty 50,99.19,0.81,Aug 2025
-Sep 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,282.5,99.51,0.49,Nifty 50,98.04,1.96,Aug 2025
-Sep 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6281.3,81.35,18.65,Nifty 50 (80%) LiquiFEX (20%),80.44,19.56,Aug 2025
-Sep 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19009.2,84.29,15.71,Nifty 50 (80%) LiquiFEX (20%),83.04,16.96,Aug 2025
-Sep 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,122776.2,99.19,0.81,Nifty 50,99.22,0.78,Aug 2025
-Sep 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11823.7,99.23,0.77,NA,99.49,0.51,Aug 2025
-Sep 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,442627.9,98.11,1.9,NIFTY Free Float Midcap 100,98.81,1.19,Aug 2025
-Sep 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,21759.3,97.92,2.08,Nifty 100,98.81,1.19,Aug 2025
-Oct 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,817692.2,99.19,0.81,Nifty 50,99.24,0.76,Sep 2025
-Oct 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,105284.6,98.21,1.79,Nifty 50,97.94,2.07,Sep 2025
-Oct 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26770.4,85.35,14.64,Nifty 50 (80%) LiquiFEX (20%),86.33,13.67,Sep 2025
-Oct 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9116.3,88.54,11.46,Nifty 50 (80%) LiquiFEX (20%),86.09,13.91,Sep 2025
-Oct 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,130.1,89.19,10.81,Nifty 50 (80%) LiquiFEX (20%),89.86,10.14,Sep 2025
-Oct 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1144.2,99.81,0.19,Nifty 50,99.66,0.34,Sep 2025
-Oct 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,292.4,98.47,1.53,Nifty 50,99.51,0.49,Sep 2025
-Oct 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6604.8,80.57,19.43,Nifty 50 (80%) LiquiFEX (20%),81.35,18.65,Sep 2025
-Oct 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19756.3,85.13,14.87,Nifty 50 (80%) LiquiFEX (20%),84.29,15.71,Sep 2025
-Oct 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127704.9,99.88,0.12,Nifty 50,99.19,0.81,Sep 2025
-Oct 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12019.9,98.73,1.27,NA,99.23,0.77,Sep 2025
-Oct 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,474043.1,98.55,1.45,NIFTY Free Float Midcap 100,98.11,1.9,Sep 2025
-Oct 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,24624.9,98.4,1.6,Nifty 100,97.92,2.08,Sep 2025
-Nov 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,829958.1,99.48,0.52,Nifty 50,99.19,0.81,Oct 2025
-Nov 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,110495.2,98.11,1.89,Nifty 50,98.21,1.79,Oct 2025
-Nov 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9469.6,87.1,12.9,Nifty 50 (80%) LiquiFEX (20%),88.54,11.46,Oct 2025
-Nov 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,132.0,88.03,11.97,Nifty 50 (80%) LiquiFEX (20%),89.19,10.81,Oct 2025
-Nov 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1147.2,99.59,0.41,Nifty 50,99.81,0.19,Oct 2025
-Nov 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,297.4,97.68,2.32,Nifty 50,98.47,1.53,Oct 2025
-Nov 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6820.4,79.38,20.62,Nifty 50 (80%) LiquiFEX (20%),80.57,19.43,Oct 2025
-Nov 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,20058.4,85.03,14.97,Nifty 50 (80%) LiquiFEX (20%),85.13,14.87,Oct 2025
-Nov 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,128927.7,99.62,0.38,Nifty 50,99.88,0.12,Oct 2025
-Nov 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11819.2,96.57,3.43,NA,98.73,1.27,Oct 2025
-Nov 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,494199.8,98.42,1.57,NIFTY Free Float Midcap 100,98.55,1.45,Oct 2025
-Nov 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,26554.5,99.17,0.83,Nifty 100,98.4,1.6,Oct 2025
-Dec 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,839748.9,98.68,1.32,Nifty 50,99.48,0.52,Nov 2025
-Dec 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,118227.9,96.67,3.32,Nifty 50,98.11,1.89,Nov 2025
-Dec 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,27283.7,81.64,18.36,Nifty 50 (80%) LiquiFEX (20%),85.35,14.64,Oct 2025
-Dec 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9892.1,82.74,17.26,Nifty 50 (80%) LiquiFEX (20%),87.1,12.9,Nov 2025
-Dec 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,130.5,87.59,12.41,Nifty 50 (80%) LiquiFEX (20%),88.03,11.97,Nov 2025
-Dec 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1119.0,99.5,0.5,Nifty 50,99.59,0.41,Nov 2025
-Dec 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,295.1,97.66,2.34,Nifty 50,97.68,2.32,Nov 2025
-Dec 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7160.0,76.54,23.46,Nifty 50 (80%) LiquiFEX (20%),79.38,20.62,Nov 2025
-Dec 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,20250.7,82.66,17.34,Nifty 50 (80%) LiquiFEX (20%),85.03,14.97,Nov 2025
-Dec 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127630.8,98.41,1.59,Nifty 50,99.62,0.38,Nov 2025
-Dec 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11920.5,94.7,5.3,NA,96.57,3.43,Nov 2025
-Dec 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,529945.3,95.74,4.26,NIFTY Free Float Midcap 100,98.42,1.57,Nov 2025
-Dec 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,30140.1,98.45,1.55,Nifty 100,99.17,0.83,Nov 2025
-Feb 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,810249.7,98.75,1.25,Nifty 50,98.68,1.32,Dec 2025
-Feb 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,118420.6,97.35,2.66,Nifty 50,96.67,3.32,Dec 2025
-Feb 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26215.3,80.72,19.28,Nifty 50 (80%) LiquiFEX (20%),81.64,18.36,Dec 2025
-Feb 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9756.6,80.93,19.07,Nifty 50 (80%) LiquiFEX (20%),82.74,17.26,Dec 2025
-Feb 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,125.9,84.16,15.84,Nifty 50 (80%) LiquiFEX (20%),87.59,12.41,Dec 2025
-Feb 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,272.0,99.01,0.99,Nifty 50,97.66,2.34,Dec 2025
-Feb 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1017.0,99.72,0.28,Nifty 50,99.5,0.5,Dec 2025
-Feb 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7102.4,78.01,21.99,Nifty 50 (80%) LiquiFEX (20%),76.54,23.46,Dec 2025
-Feb 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19806.9,78.7,21.3,Nifty 50 (80%) LiquiFEX (20%),82.66,17.34,Dec 2025
-Feb 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,121413.1,99.43,0.57,Nifty 50,98.41,1.59,Dec 2025
-Feb 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11498.6,93.1,6.9,NA,94.7,5.3,Dec 2025
-Feb 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,550347.4,96.51,3.49,NIFTY Free Float Midcap 100,95.74,4.26,Dec 2025
-Feb 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,31726.8,99.27,0.73,Nifty 100,98.45,1.55,Dec 2025
-Mar 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,718769.1,99.09,0.91,Nifty 50,98.75,1.25,Feb 2026
-Mar 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,109591.8,95.94,4.06,Nifty 50,97.35,2.66,Feb 2026
-Mar 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,23650.2,80.88,19.12,Nifty 50 (80%) LiquiFEX (20%),80.72,19.28,Feb 2026
-Mar 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9099.2,81.33,18.67,Nifty 50 (80%) LiquiFEX (20%),80.93,19.07,Feb 2026
-Mar 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,113.7,81.47,18.53,Nifty 50 (80%) LiquiFEX (20%),84.16,15.84,Feb 2026
-Mar 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,862.6,101.8,-1.8,Nifty 50,99.72,0.28,Feb 2026
-Mar 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,239.2,99.39,0.61,Nifty 50,99.01,0.99,Feb 2026
-Mar 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6680.8,75.1,24.9,Nifty 50 (80%) LiquiFEX (20%),78.01,21.99,Feb 2026
-Mar 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18047.3,76.86,23.14,Nifty 50 (80%) LiquiFEX (20%),78.7,21.3,Feb 2026
-Mar 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,105090.3,98.46,1.54,Nifty 50,99.43,0.57,Feb 2026
-Mar 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,10762.1,96.09,3.91,NA,93.1,6.9,Feb 2026
-Mar 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,498768.9,97.04,2.96,NIFTY Free Float Midcap 100,96.51,3.49,Feb 2026
-Mar 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,29334.5,97.47,2.53,Nifty 100,99.27,0.73,Feb 2026
-Apr 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,776981.0,98.94,1.06,Nifty 50,99.09,0.91,Mar 2026
-Apr 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,119741.5,98.83,1.18,Nifty 50,95.94,4.06,Mar 2026
-Apr 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25130.9,83.65,16.35,Nifty 50 (80%) LiquiFEX (20%),80.88,19.12,Mar 2026
-Apr 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9746.3,85.25,14.75,Nifty 50 (80%) LiquiFEX (20%),81.33,18.67,Mar 2026
-Apr 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,120.9,83.55,16.45,Nifty 50 (80%) LiquiFEX (20%),81.47,18.53,Mar 2026
-Apr 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,919.7,98.54,1.46,Nifty 50,101.8,-1.8,Mar 2026
-Apr 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,254.0,99.38,0.62,Nifty 50,99.39,0.61,Mar 2026
-Apr 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7120.5,79.52,20.48,Nifty 50 (80%) LiquiFEX (20%),75.1,24.9,Mar 2026
-Apr 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19175.4,77.7,22.3,Nifty 50 (80%) LiquiFEX (20%),76.86,23.14,Mar 2026
-Apr 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,112110.2,99.27,0.73,Nifty 50,98.46,1.54,Mar 2026
-Apr 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11790.1,98.28,1.72,NA,96.09,3.91,Mar 2026
-Apr 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,570399.6,98.26,1.74,NIFTY Free Float Midcap 100,97.04,2.96,Mar 2026
-Apr 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,32498.2,99.73,0.27,Nifty 100,97.47,2.53,Mar 2026
-Jun 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,793173.2,98.49,1.51,Nifty 50,98.94,1.06,Apr 2026
-Jun 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,127118.3,98.1,1.9,Nifty 50,98.83,1.18,Apr 2026
-Jun 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25557.9,83.59,16.41,Nifty 50 (80%) LiquiFEX (20%),83.65,16.35,Apr 2026
-Jun 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,10200.3,82.73,17.27,Nifty 50 (80%) LiquiFEX (20%),85.25,14.75,Apr 2026
-Jun 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,118.0,84.32,15.68,Nifty 50 (80%) LiquiFEX (20%),83.55,16.45,Apr 2026
-Jun 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,897.0,98.66,1.34,Nifty 50,98.54,1.46,Apr 2026
-Jun 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,245.3,99.26,0.74,Nifty 50,99.38,0.62,Apr 2026
-Jun 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7369.3,79.45,20.55,Nifty 50 (80%) LiquiFEX (20%),79.52,20.48,Apr 2026
-Jun 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19342.3,79.91,20.09,Nifty 50 (80%) LiquiFEX (20%),77.7,22.3,Apr 2026
-Jun 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,113677.1,98.39,1.61,Nifty 50,99.27,0.73,Apr 2026
-Jun 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12124.7,96.1,3.9,NA,98.28,1.72,Apr 2026
-Jun 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,613007.3,98.95,1.05,NIFTY Free Float Midcap 100,98.26,1.74,Apr 2026
-Jun 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,34341.2,98.99,1.01,Nifty 100,99.73,0.27,Apr 2026
-Jul 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,816257.5,98.27,1.73,Nifty 50,98.49,1.51,Jun 2026
-Jul 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,133201.7,98.22,1.78,Nifty 50,98.1,1.9,Jun 2026
-Jul 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,26063.7,84.51,15.49,Nifty 50 (80%) LiquiFEX (20%),83.59,16.41,Jun 2026
-Jul 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,10627.3,84.7,15.3,Nifty 50 (80%) LiquiFEX (20%),82.73,17.27,Jun 2026
-Jul 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,120.5,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),84.32,15.68,Jun 2026
-Jul 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,900.1,99.43,0.57,Nifty 50,98.66,1.34,Jun 2026
-Jul 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,242.7,98.85,1.15,Nifty 50,99.26,0.74,Jun 2026
-Jul 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7579.6,79.26,20.74,Nifty 50 (80%) LiquiFEX (20%),79.45,20.55,Jun 2026
-Jul 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19772.8,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),79.91,20.09,Jun 2026
-Jul 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,115252.1,99.72,0.28,Nifty 50,98.39,1.61,Jun 2026
-Jul 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12260.6,93.26,6.74,NA,96.1,3.9,Jun 2026
-Jul 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,645614.5,98.97,1.04,NIFTY Free Float Midcap 100,98.95,1.05,Jun 2026
-Jul 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,35882.8,98.72,1.28,Nifty 100,98.99,1.01,Jun 2026
-Aug 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,817457.9,98.07,1.93,Nifty 50,98.27,1.73,Jul 2026
-Aug 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,137583.6,98.23,1.77,Nifty 50,98.22,1.78,Jul 2026
-Aug 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,26060.1,85.22,14.78,Nifty 50 (80%) LiquiFEX (20%),84.51,15.49,Jul 2026
-Aug 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,11046.4,85.1,14.9,Nifty 50 (80%) LiquiFEX (20%),84.7,15.3,Jul 2026
-Aug 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,119.2,80.37,19.63,Nifty 50 (80%) LiquiFEX (20%),81.2,18.8,Jul 2026
-Aug 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,874.0,100.34,-0.34,Nifty 50,99.43,0.57,Jul 2026
-Aug 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,235.6,100.53,-0.53,Nifty 50,98.85,1.15,Jul 2026
-Aug 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7720.5,78.3,21.7,Nifty 50 (80%) LiquiFEX (20%),79.26,20.74,Jul 2026
-Aug 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19720.3,81.03,18.97,Nifty 50 (80%) LiquiFEX (20%),81.2,18.8,Jul 2026
-Aug 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,113775.2,99.86,0.14,Nifty 50,99.72,0.28,Jul 2026
-Aug 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,12509.2,95.9,4.1,NA,93.26,6.74,Jul 2026
-Aug 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,676967.5,98.64,1.35,NIFTY Free Float Midcap 100,98.97,1.04,Jul 2026
-Aug 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,36707.9,98.03,1.97,Nifty 100,98.72,1.28,Jul 2026
-Oct 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,784228.7,98.78,1.22,Nifty 50,98.07,1.93,Aug 2026
-Oct 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,136366.8,97.77,2.24,Nifty 50,98.23,1.77,Aug 2026
-Oct 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,24821.3,84.49,15.52,Nifty 50 (80%) LiquiFEX (20%),85.22,14.78,Aug 2026
-Oct 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,11095.8,79.97,20.04,Nifty 50 (80%) LiquiFEX (20%),85.1,14.9,Aug 2026
-Oct 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,113.7,81.39,18.61,Nifty 50 (80%) LiquiFEX (20%),80.37,19.63,Aug 2026
-Oct 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,825.2,99.65,0.35,Nifty 50,100.34,-0.34,Aug 2026
-Oct 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,223.9,98.82,1.18,Nifty 50,100.53,-0.53,Aug 2026
-Oct 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7667.7,76.88,23.12,Nifty 50 (80%) LiquiFEX (20%),78.3,21.7,Aug 2026
-Oct 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18872.3,82.09,17.91,Nifty 50 (80%) LiquiFEX (20%),81.03,18.97,Aug 2026
-Oct 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,104639.2,97.74,2.26,Nifty 50,99.86,0.14,Aug 2026
-Oct 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,0.3,97.33,2.67,NA,95.9,4.1,Aug 2026
-Oct 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,638521.3,97.52,2.48,NIFTY Free Float Midcap 100,98.64,1.35,Aug 2026
-Oct 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,38429.2,96.47,3.53,Nifty 100,98.03,1.97,Aug 2026
-Nov 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,885424.1,98.05,1.95,Nifty 50,98.78,1.22,Oct 2026
-Nov 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,157408.0,98.8,1.2,Nifty 50,97.77,2.24,Oct 2026
-Nov 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,27180.9,85.85,14.14,Nifty 50 (80%) LiquiFEX (20%),84.49,15.52,Oct 2026
-Nov 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,12545.2,83.06,16.94,Nifty 50 (80%) LiquiFEX (20%),79.97,20.04,Oct 2026
-Nov 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,126.5,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),81.39,18.61,Oct 2026
-Nov 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,922.6,99.05,0.95,Nifty 50,99.65,0.35,Oct 2026
-Nov 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,249.1,98.8,1.2,Nifty 50,98.82,1.18,Oct 2026
-Nov 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,8646.7,79.61,20.39,Nifty 50 (80%) LiquiFEX (20%),76.88,23.12,Oct 2026
-Nov 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,21021.8,82.89,17.11,Nifty 50 (80%) LiquiFEX (20%),82.09,17.91,Oct 2026
-Nov 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,117105.1,99.47,0.53,Nifty 50,97.74,2.26,Oct 2026
-Nov 2026,Large Cap Fund,Gopikrishna Shenoy,ULIF036231026LARGCAPFND111,643.7,84.76,15.24,Nifty 50,,,
-Nov 2026,Flexicap Fund,Gopikrishna Shenoy,ULIF035231026FLXICAPFND111,1678.1,77.22,22.78,Nifty 500,,,
-Nov 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,12757.9,98.1,1.9,NA,97.33,2.67,Oct 2026
-Nov 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,715298.8,97.75,2.24,NIFTY Free Float Midcap 100,97.52,2.48,Oct 2026
-Nov 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,44420.4,98.95,1.05,Nifty 100,96.47,3.53,Oct 2026
+Month,Fund,FM,SFIN,AUM_mn,Equity_pct,Debt_pct,Benchmark_name,Classification,Equity_pct_prev,Debt_pct_prev,Prev_month
+Apr 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,764017.1,99.66,0.34,Nifty 50,Pure Equity,,,
+Apr 2025,Growth Fund,Raghavan MJ & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29386.5,72.05,27.94,Nifty 50 (70%) CompBex (30%),Hybrid,,,
+Apr 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,229305.5,50.79,49.21,Nifty 50 (50%) CompBex (50%),Hybrid,,,
+Apr 2025,Equity Pension Fund,Raghavan MJ & Divesh Kumar,ULIF006150107PEEQITYFND111,82793.6,98.57,1.43,Nifty 50,Pure Equity,,,
+Apr 2025,Growth Pension Fund,Raghavan MJ & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5107.7,69.96,30.03,Nifty 50 (70%) CompBex (30%),Hybrid,,,
+Apr 2025,Balanced Pension Fund,Raghavan MJ & Devesh R Dokwal,ULIF009210207PEBALANFND111,6621.5,51.64,48.36,Nifty 50 (50%) CompBex (50%),Hybrid,,,
+Apr 2025,Equity Optimiser Fund,Raghavan MJ & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25136.8,82.12,17.88,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,,,
+Apr 2025,Equity Optimiser Pension Fund,Raghavan MJ & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,7545.7,83.97,16.03,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,,,
+Apr 2025,Equity Elite Fund,Raghavan MJ & Vineet Lakhotia,ULIF012250208EQTYELTFND111,136.6,83.85,16.15,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,,,
+Apr 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,364242.0,96.15,3.85,NIFTY Free Float Midcap 100,Pure Equity,,,
+Apr 2025,Index Pension Fund,Raghavan MJ & Devesh R Dokwal,ULIF017180110PEINDEXFND111,339.6,98.91,1.09,Nifty 50,Pure Equity,,,
+Apr 2025,Top 300 Fund,Raghavan MJ & Gopal Nawandhar,ULIF016070110TOP300-FND111,18475.6,81.47,18.53,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,,,
+Apr 2025,Top 300 Pension Fund,Raghavan MJ & Divesh Kumar,ULIF018180110PETP300FND111,5988.4,79.59,20.41,Nifty 50 (80%) LiquiFEX (20%,Pure Equity,,,
+Apr 2025,P/E Managed Fund,Raghavan MJ & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2407.6,75.33,24.67,NA,Hybrid,,,
+Apr 2025,Equity Pension Fund II,Raghavan MJ,ULIF027300513PEEQIT2FND111,117106.2,97.76,2.24,Nifty 50,Pure Equity,,,
+Apr 2025,Pure Fund,Raghavan MJ & Devesh R Dokwal,ULIF030290915PUREULPFND111,11000.2,96.42,3.58,NA,Pure Equity,,,
+Apr 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32002.6,18.33,81.67,Nifty50 (20%) CompBEX(80%),Hybrid,,,
+Apr 2025,Bluechip Fund,Vineet Lakhotia,ULIF034250824BLUECHPFND111,15561.1,97.14,2.86,Nifty 100,Pure Equity,,,
+May 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,782775.1,98.14,1.86,Nifty 50,Pure Equity,99.66,0.34,Apr 2025
+May 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,30031.5,72.24,27.76,Nifty 50 (70%) CompBex (30%),Hybrid,72.05,27.94,Apr 2025
+May 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,86802.6,97.91,2.09,Nifty 50,Pure Equity,98.57,1.43,Apr 2025
+May 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5309.0,69.49,30.51,Nifty 50 (70%) CompBex (30%),Hybrid,69.96,30.03,Apr 2025
+May 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,6848.1,51.07,48.93,Nifty 50 (50%) CompBex (50%),Hybrid,51.64,48.36,Apr 2025
+May 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,7897.2,82.58,17.42,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.97,16.03,Apr 2025
+May 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,138.8,84.94,15.06,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.85,16.15,Apr 2025
+May 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1200.1,99.36,0.64,Nifty 50,Pure Equity,,,
+May 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,338.6,99.4,0.6,Nifty 50,Pure Equity,98.91,1.09,Apr 2025
+May 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18940.6,80.36,19.64,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.47,18.53,Apr 2025
+May 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6137.6,80.18,19.82,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.59,20.41,Apr 2025
+May 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2432.8,47.99,52.01,NA,Hybrid,75.33,24.67,Apr 2025
+May 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,119412.1,98.42,1.58,Nifty 50,Pure Equity,97.76,2.24,Apr 2025
+May 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11513.8,98.02,1.98,NA,Pure Equity,96.42,3.58,Apr 2025
+May 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,390220.7,97.22,2.78,NIFTY Free Float Midcap 100,Pure Equity,96.15,3.85,Apr 2025
+May 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32421.4,18.65,81.35,Nifty50 (20%) CompBEX(80%),Hybrid,18.33,81.67,Apr 2025
+May 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,16583.0,98.89,1.11,Nifty 100,Pure Equity,97.14,2.86,Apr 2025
+Jun 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,811138.1,98.55,1.45,Nifty 50,Pure Equity,98.14,1.86,May 2025
+Jun 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,30468.1,73.08,26.92,Nifty 50 (70%) CompBex (30%),Hybrid,72.24,27.76,May 2025
+Jun 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,231730.9,52.74,47.26,Nifty 50 (50%) CompBex (50%),Hybrid,50.79,49.21,Apr 2025
+Jun 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,92429.4,97.77,2.24,Nifty 50,Pure Equity,97.91,2.09,May 2025
+Jun 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7009.7,51.59,48.41,Nifty 50 (50%) CompBex (50%),Hybrid,51.07,48.93,May 2025
+Jun 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5488.5,69.59,30.42,Nifty 50 (70%) CompBex (30%),Hybrid,69.49,30.51,May 2025
+Jun 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26573.9,82.56,17.44,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.12,17.88,Apr 2025
+Jun 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8301.5,84.77,15.23,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.58,17.42,May 2025
+Jun 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,142.6,87.06,12.94,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.94,15.06,May 2025
+Jun 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1227.5,99.54,0.46,Nifty 50,Pure Equity,99.36,0.64,May 2025
+Jun 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,337.0,99.4,0.6,Nifty 50,Pure Equity,99.4,0.6,May 2025
+Jun 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19457.7,82.0,18.0,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.36,19.64,May 2025
+Jun 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6288.8,81.11,18.89,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.18,19.82,May 2025
+Jun 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2466.7,48.43,51.57,NA,Hybrid,47.99,52.01,May 2025
+Jun 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11937.1,96.43,3.57,NA,Pure Equity,98.02,1.98,May 2025
+Jun 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,420097.4,97.03,2.97,NIFTY Free Float Midcap 100,Pure Equity,97.22,2.78,May 2025
+Jun 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32535.7,19.15,80.84,Nifty50 (20%) CompBEX(80%),Hybrid,18.65,81.35,May 2025
+Jun 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18007.2,99.19,0.81,Nifty 100,Pure Equity,98.89,1.11,May 2025
+Jul 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,785582.7,98.36,1.64,Nifty 50,Pure Equity,98.55,1.45,Jun 2025
+Jul 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29800.7,73.78,26.21,Nifty 50 (70%) CompBex (30%),Hybrid,73.08,26.92,Jun 2025
+Jul 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,226088.4,51.88,48.11,Nifty 50 (50%) CompBex (50%),Hybrid,52.74,47.26,Jun 2025
+Jul 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,92817.6,97.43,2.58,Nifty 50,Pure Equity,97.77,2.24,Jun 2025
+Jul 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5447.7,69.27,30.72,Nifty 50 (70%) CompBex (30%),Hybrid,69.59,30.42,Jun 2025
+Jul 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7003.6,52.09,47.91,Nifty 50 (50%) CompBex (50%),Hybrid,51.59,48.41,Jun 2025
+Jul 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25980.4,82.85,17.15,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.56,17.44,Jun 2025
+Jul 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8315.8,84.72,15.28,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.77,15.23,Jun 2025
+Jul 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,125.2,97.28,2.72,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,87.06,12.94,Jun 2025
+Jul 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1162.3,99.53,0.47,Nifty 50,Pure Equity,99.54,0.46,Jun 2025
+Jul 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,310.0,100.14,-0.14,Nifty 50,Pure Equity,99.4,0.6,Jun 2025
+Jul 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6185.9,80.46,19.54,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.11,18.89,Jun 2025
+Jul 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2424.8,48.49,51.51,NA,Hybrid,48.43,51.57,Jun 2025
+Jul 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19052.7,82.35,17.65,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.0,18.0,Jun 2025
+Jul 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127594.1,97.82,2.18,Nifty 50,Pure Equity,98.42,1.58,May 2025
+Jul 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11768.6,98.42,1.58,NA,Pure Equity,96.43,3.57,Jun 2025
+Jul 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,421225.3,97.49,2.51,NIFTY Free Float Midcap 100,Pure Equity,97.03,2.97,Jun 2025
+Jul 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32590.6,18.69,81.3,Nifty50 (20%) CompBEX(80%),Hybrid,19.15,80.84,Jun 2025
+Jul 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18358.7,98.51,1.49,Nifty 100,Pure Equity,99.19,0.81,Jun 2025
+Aug 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18865.5,83.04,16.96,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.35,17.65,Jul 2025
+Aug 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,775774.8,99.71,0.28,Nifty 50,Pure Equity,98.36,1.64,Jul 2025
+Aug 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29355.6,75.11,24.89,Nifty 50 (70%) CompBex (30%),Hybrid,73.78,26.21,Jul 2025
+Aug 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,221320.3,52.04,47.96,Nifty 50 (50%) CompBex (50%),Hybrid,51.88,48.11,Jul 2025
+Aug 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,93882.6,98.9,1.09,Nifty 50,Pure Equity,97.43,2.58,Jul 2025
+Aug 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5446.2,69.7,30.3,Nifty 50 (70%) CompBex (30%),Hybrid,69.27,30.72,Jul 2025
+Aug 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,6998.4,54.11,45.89,Nifty 50 (50%) CompBex (50%),Hybrid,52.09,47.91,Jul 2025
+Aug 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25700.1,84.52,15.48,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.85,17.15,Jul 2025
+Aug 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8343.0,86.63,13.37,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.72,15.28,Jul 2025
+Aug 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,123.5,91.06,8.94,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,97.28,2.72,Jul 2025
+Aug 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1129.3,99.19,0.81,Nifty 50,Pure Equity,99.53,0.47,Jul 2025
+Aug 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,288.8,98.04,1.96,Nifty 50,Pure Equity,100.14,-0.14,Jul 2025
+Aug 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6127.4,80.44,19.56,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.46,19.54,Jul 2025
+Aug 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2388.2,48.32,51.68,NA,Hybrid,48.49,51.51,Jul 2025
+Aug 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,125529.1,99.22,0.78,Nifty 50,Pure Equity,97.82,2.18,Jul 2025
+Aug 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11797.9,99.49,0.51,NA,Pure Equity,98.42,1.58,Jul 2025
+Aug 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,422986.5,98.81,1.19,NIFTY Free Float Midcap 100,Pure Equity,97.49,2.51,Jul 2025
+Aug 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32186.6,18.48,81.52,Nifty50 (20%) CompBEX(80%),Hybrid,18.69,81.3,Jul 2025
+Aug 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,18880.9,98.81,1.19,Nifty 100,Pure Equity,98.51,1.49,Jul 2025
+Sep 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,783686.6,99.24,0.76,Nifty 50,Pure Equity,99.71,0.28,Aug 2025
+Sep 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29622.0,75.24,24.75,Nifty 50 (70%) CompBex (30%),Hybrid,75.11,24.89,Aug 2025
+Sep 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,221109.0,52.15,47.85,Nifty 50 (50%) CompBex (50%),Hybrid,52.04,47.96,Aug 2025
+Sep 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,98223.0,97.94,2.07,Nifty 50,Pure Equity,98.9,1.09,Aug 2025
+Sep 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5647.2,68.39,31.6,Nifty 50 (70%) CompBex (30%),Hybrid,69.7,30.3,Aug 2025
+Sep 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7226.7,53.4,46.6,Nifty 50 (50%) CompBex (50%),Hybrid,54.11,45.89,Aug 2025
+Sep 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25866.6,86.33,13.67,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.52,15.48,Aug 2025
+Sep 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,8673.5,86.09,13.91,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,86.63,13.37,Aug 2025
+Sep 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,124.4,89.86,10.14,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,91.06,8.94,Aug 2025
+Sep 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1108.9,99.66,0.34,Nifty 50,Pure Equity,99.19,0.81,Aug 2025
+Sep 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,282.5,99.51,0.49,Nifty 50,Pure Equity,98.04,1.96,Aug 2025
+Sep 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6281.3,81.35,18.65,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.44,19.56,Aug 2025
+Sep 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2384.0,48.27,51.73,NA,Hybrid,48.32,51.68,Aug 2025
+Sep 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19009.2,84.29,15.71,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.04,16.96,Aug 2025
+Sep 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,122776.2,99.19,0.81,Nifty 50,Pure Equity,99.22,0.78,Aug 2025
+Sep 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11823.7,99.23,0.77,NA,Pure Equity,99.49,0.51,Aug 2025
+Sep 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,442627.9,98.11,1.9,NIFTY Free Float Midcap 100,Pure Equity,98.81,1.19,Aug 2025
+Sep 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32416.8,18.59,81.41,Nifty50 (20%) CompBEX(80%),Hybrid,18.48,81.52,Aug 2025
+Sep 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,21759.3,97.92,2.08,Nifty 100,Pure Equity,98.81,1.19,Aug 2025
+Oct 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,817692.2,99.19,0.81,Nifty 50,Pure Equity,99.24,0.76,Sep 2025
+Oct 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,30522.4,76.75,23.25,Nifty 50 (70%) CompBex (30%),Hybrid,75.24,24.75,Sep 2025
+Oct 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,224571.2,53.48,46.52,Nifty 50 (50%) CompBex (50%),Hybrid,52.15,47.85,Sep 2025
+Oct 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,105284.6,98.21,1.79,Nifty 50,Pure Equity,97.94,2.07,Sep 2025
+Oct 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5923.9,69.98,30.02,Nifty 50 (70%) CompBex (30%),Hybrid,68.39,31.6,Sep 2025
+Oct 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7515.8,53.89,46.11,Nifty 50 (50%) CompBex (50%),Hybrid,53.4,46.6,Sep 2025
+Oct 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26770.4,85.35,14.64,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,86.33,13.67,Sep 2025
+Oct 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9116.3,88.54,11.46,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,86.09,13.91,Sep 2025
+Oct 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,130.1,89.19,10.81,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,89.86,10.14,Sep 2025
+Oct 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1144.2,99.81,0.19,Nifty 50,Pure Equity,99.66,0.34,Sep 2025
+Oct 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,292.4,98.47,1.53,Nifty 50,Pure Equity,99.51,0.49,Sep 2025
+Oct 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6604.8,80.57,19.43,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.35,18.65,Sep 2025
+Oct 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2395.1,47.65,52.35,NA,Hybrid,48.27,51.73,Sep 2025
+Oct 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19756.3,85.13,14.87,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.29,15.71,Sep 2025
+Oct 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127704.9,99.88,0.12,Nifty 50,Pure Equity,99.19,0.81,Sep 2025
+Oct 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12019.9,98.73,1.27,NA,Pure Equity,99.23,0.77,Sep 2025
+Oct 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,474043.1,98.55,1.45,NIFTY Free Float Midcap 100,Pure Equity,98.11,1.9,Sep 2025
+Oct 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32804.2,19.24,80.76,Nifty50 (20%) CompBEX(80%),Hybrid,18.59,81.41,Sep 2025
+Oct 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,24624.9,98.4,1.6,Nifty 100,Pure Equity,97.92,2.08,Sep 2025
+Nov 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,829958.1,99.48,0.52,Nifty 50,Pure Equity,99.19,0.81,Oct 2025
+Nov 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,30644.1,76.16,23.83,Nifty 50 (70%) CompBex (30%),Hybrid,76.75,23.25,Oct 2025
+Nov 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,224392.5,54.05,45.95,Nifty 50 (50%) CompBex (50%),Hybrid,53.48,46.52,Oct 2025
+Nov 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,110495.2,98.11,1.89,Nifty 50,Pure Equity,98.21,1.79,Oct 2025
+Nov 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6079.3,68.81,31.19,Nifty 50 (70%) CompBex (30%),Hybrid,69.98,30.02,Oct 2025
+Nov 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7722.9,53.74,46.26,Nifty 50 (50%) CompBex (50%),Hybrid,53.89,46.11,Oct 2025
+Nov 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9469.6,87.1,12.9,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,88.54,11.46,Oct 2025
+Nov 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,132.0,88.03,11.97,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,89.19,10.81,Oct 2025
+Nov 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1147.2,99.59,0.41,Nifty 50,Pure Equity,99.81,0.19,Oct 2025
+Nov 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,297.4,97.68,2.32,Nifty 50,Pure Equity,98.47,1.53,Oct 2025
+Nov 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6820.4,79.38,20.62,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.57,19.43,Oct 2025
+Nov 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2376.9,48.17,51.83,NA,Hybrid,47.65,52.35,Oct 2025
+Nov 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,20058.4,85.03,14.97,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.13,14.87,Oct 2025
+Nov 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,128927.7,99.62,0.38,Nifty 50,Pure Equity,99.88,0.12,Oct 2025
+Nov 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11819.2,96.57,3.43,NA,Pure Equity,98.73,1.27,Oct 2025
+Nov 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,494199.8,98.42,1.57,NIFTY Free Float Midcap 100,Pure Equity,98.55,1.45,Oct 2025
+Nov 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32860.8,19.59,80.41,Nifty50 (20%) CompBEX(80%),Hybrid,19.24,80.76,Oct 2025
+Nov 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,26554.5,99.17,0.83,Nifty 100,Pure Equity,98.4,1.6,Oct 2025
+Dec 2025,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,839748.9,98.68,1.32,Nifty 50,Pure Equity,99.48,0.52,Nov 2025
+Dec 2025,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,30396.4,75.63,24.37,Nifty 50 (70%) CompBex (30%),Hybrid,76.16,23.83,Nov 2025
+Dec 2025,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,220844.8,54.83,45.17,Nifty 50 (50%) CompBex (50%),Hybrid,54.05,45.95,Nov 2025
+Dec 2025,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,118227.9,96.67,3.32,Nifty 50,Pure Equity,98.11,1.89,Nov 2025
+Dec 2025,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6342.0,65.63,34.36,Nifty 50 (70%) CompBex (30%),Hybrid,68.81,31.19,Nov 2025
+Dec 2025,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,8074.1,50.3,49.7,Nifty 50 (50%) CompBex (50%),Hybrid,53.74,46.26,Nov 2025
+Dec 2025,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,27283.7,81.64,18.36,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.35,14.64,Oct 2025
+Dec 2025,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9892.1,82.74,17.26,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,87.1,12.9,Nov 2025
+Dec 2025,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,130.5,87.59,12.41,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,88.03,11.97,Nov 2025
+Dec 2025,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1119.0,99.5,0.5,Nifty 50,Pure Equity,99.59,0.41,Nov 2025
+Dec 2025,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,295.1,97.66,2.34,Nifty 50,Pure Equity,97.68,2.32,Nov 2025
+Dec 2025,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7160.0,76.54,23.46,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.38,20.62,Nov 2025
+Dec 2025,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2306.6,45.58,54.42,NA,Hybrid,48.17,51.83,Nov 2025
+Dec 2025,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,20250.7,82.66,17.34,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.03,14.97,Nov 2025
+Dec 2025,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,127630.8,98.41,1.59,Nifty 50,Pure Equity,99.62,0.38,Nov 2025
+Dec 2025,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11920.5,94.7,5.3,NA,Pure Equity,96.57,3.43,Nov 2025
+Dec 2025,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,529945.3,95.74,4.26,NIFTY Free Float Midcap 100,Pure Equity,98.42,1.57,Nov 2025
+Dec 2025,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32852.2,19.48,80.52,Nifty50 (20%) CompBEX(80%),Hybrid,19.59,80.41,Nov 2025
+Dec 2025,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,30140.1,98.45,1.55,Nifty 100,Pure Equity,99.17,0.83,Nov 2025
+Feb 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,810249.7,98.75,1.25,Nifty 50,Pure Equity,98.68,1.32,Dec 2025
+Feb 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29129.3,73.81,26.19,Nifty 50 (70%) CompBex (30%),Hybrid,75.63,24.37,Dec 2025
+Feb 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,211596.1,53.25,46.75,Nifty 50 (50%) CompBex (50%),Hybrid,54.83,45.17,Dec 2025
+Feb 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,118420.6,97.35,2.66,Nifty 50,Pure Equity,96.67,3.32,Dec 2025
+Feb 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6320.6,67.27,32.74,Nifty 50 (70%) CompBex (30%),Hybrid,65.63,34.36,Dec 2025
+Feb 2026,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,8051.8,48.16,51.84,Nifty 50 (50%) CompBex (50%),Hybrid,50.3,49.7,Dec 2025
+Feb 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,26215.3,80.72,19.28,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.64,18.36,Dec 2025
+Feb 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9756.6,80.93,19.07,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.74,17.26,Dec 2025
+Feb 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,125.9,84.16,15.84,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,87.59,12.41,Dec 2025
+Feb 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,272.0,99.01,0.99,Nifty 50,Pure Equity,97.66,2.34,Dec 2025
+Feb 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,1017.0,99.72,0.28,Nifty 50,Pure Equity,99.5,0.5,Dec 2025
+Feb 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7102.4,78.01,21.99,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,76.54,23.46,Dec 2025
+Feb 2026,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2151.9,42.71,57.29,NA,Hybrid,45.58,54.42,Dec 2025
+Feb 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19806.9,78.7,21.3,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.66,17.34,Dec 2025
+Feb 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,121413.1,99.43,0.57,Nifty 50,Pure Equity,98.41,1.59,Dec 2025
+Feb 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11498.6,93.1,6.9,NA,Pure Equity,94.7,5.3,Dec 2025
+Feb 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,550347.4,96.51,3.49,NIFTY Free Float Midcap 100,Pure Equity,95.74,4.26,Dec 2025
+Feb 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32376.8,18.86,81.13,Nifty50 (20%) CompBEX(80%),Hybrid,19.48,80.52,Dec 2025
+Feb 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,31726.8,99.27,0.73,Nifty 100,Pure Equity,98.45,1.55,Dec 2025
+Mar 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,718769.1,99.09,0.91,Nifty 50,Pure Equity,98.75,1.25,Feb 2026
+Mar 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,26567.2,71.47,28.53,Nifty 50 (70%) CompBex (30%),Hybrid,73.81,26.19,Feb 2026
+Mar 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,195253.9,49.31,50.69,Nifty 50 (50%) CompBex (50%),Hybrid,53.25,46.75,Feb 2026
+Mar 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,109591.8,95.94,4.06,Nifty 50,Pure Equity,97.35,2.66,Feb 2026
+Mar 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,5972.1,63.38,36.62,Nifty 50 (70%) CompBex (30%),Hybrid,67.27,32.74,Feb 2026
+Mar 2026,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,7731.3,47.92,52.09,Nifty 50 (50%) CompBex (50%),Hybrid,48.16,51.84,Feb 2026
+Mar 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,23650.2,80.88,19.12,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.72,19.28,Feb 2026
+Mar 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9099.2,81.33,18.67,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.93,19.07,Feb 2026
+Mar 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,113.7,81.47,18.53,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.16,15.84,Feb 2026
+Mar 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,862.6,101.8,-1.8,Nifty 50,Pure Equity,99.72,0.28,Feb 2026
+Mar 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,239.2,99.39,0.61,Nifty 50,Pure Equity,99.01,0.99,Feb 2026
+Mar 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,6680.8,75.1,24.9,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,78.01,21.99,Feb 2026
+Mar 2026,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,1941.0,80.29,19.71,NA,Hybrid,42.71,57.29,Feb 2026
+Mar 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18047.3,76.86,23.14,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,78.7,21.3,Feb 2026
+Mar 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,105090.3,98.46,1.54,Nifty 50,Pure Equity,99.43,0.57,Feb 2026
+Mar 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,10762.1,96.09,3.91,NA,Pure Equity,93.1,6.9,Feb 2026
+Mar 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,498768.9,97.04,2.96,NIFTY Free Float Midcap 100,Pure Equity,96.51,3.49,Feb 2026
+Mar 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32145.4,17.03,82.97,Nifty50 (20%) CompBEX(80%),Hybrid,18.86,81.13,Feb 2026
+Mar 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,29334.5,97.47,2.53,Nifty 100,Pure Equity,99.27,0.73,Feb 2026
+Apr 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,776981.0,98.94,1.06,Nifty 50,Pure Equity,99.09,0.91,Mar 2026
+Apr 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,28075.4,71.14,28.86,Nifty 50 (70%) CompBex (30%),Hybrid,71.47,28.53,Mar 2026
+Apr 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,201705.5,50.69,49.31,Nifty 50 (50%) CompBex (50%),Hybrid,49.31,50.69,Mar 2026
+Apr 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,119741.5,98.83,1.18,Nifty 50,Pure Equity,95.94,4.06,Mar 2026
+Apr 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6312.7,64.95,35.05,Nifty 50 (70%) CompBex (30%),Hybrid,63.38,36.62,Mar 2026
+Apr 2026,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,8049.4,54.03,45.97,Nifty 50 (50%) CompBex (50%),Hybrid,47.92,52.09,Mar 2026
+Apr 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25130.9,83.65,16.35,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.88,19.12,Mar 2026
+Apr 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,9746.3,85.25,14.75,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.33,18.67,Mar 2026
+Apr 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,120.9,83.55,16.45,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.47,18.53,Mar 2026
+Apr 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,919.7,98.54,1.46,Nifty 50,Pure Equity,101.8,-1.8,Mar 2026
+Apr 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,254.0,99.38,0.62,Nifty 50,Pure Equity,99.39,0.61,Mar 2026
+Apr 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7120.5,79.52,20.48,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,75.1,24.9,Mar 2026
+Apr 2026,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2016.5,77.86,22.14,NA,Hybrid,80.29,19.71,Mar 2026
+Apr 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19175.4,77.7,22.3,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,76.86,23.14,Mar 2026
+Apr 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,112110.2,99.27,0.73,Nifty 50,Pure Equity,98.46,1.54,Mar 2026
+Apr 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,11790.1,98.28,1.72,NA,Pure Equity,96.09,3.91,Mar 2026
+Apr 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,570399.6,98.26,1.74,NIFTY Free Float Midcap 100,Pure Equity,97.04,2.96,Mar 2026
+Apr 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32310.5,18.6,81.4,Nifty50 (20%) CompBEX(80%),Hybrid,17.03,82.97,Mar 2026
+Apr 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,32498.2,99.73,0.27,Nifty 100,Pure Equity,97.47,2.53,Mar 2026
+Jun 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,793173.2,98.49,1.51,Nifty 50,Pure Equity,98.94,1.06,Apr 2026
+Jun 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,28340.1,71.86,28.15,Nifty 50 (70%) CompBex (30%),Hybrid,71.14,28.86,Apr 2026
+Jun 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,201113.3,51.01,49.0,Nifty 50 (50%) CompBex (50%),Hybrid,50.69,49.31,Apr 2026
+Jun 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,127118.3,98.1,1.9,Nifty 50,Pure Equity,98.83,1.18,Apr 2026
+Jun 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6591.5,68.7,31.3,Nifty 50 (70%) CompBex (30%),Hybrid,64.95,35.05,Apr 2026
+Jun 2026,Balanced Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF009210207PEBALANFND111,8360.5,53.95,46.05,Nifty 50 (50%) CompBex (50%),Hybrid,54.03,45.97,Apr 2026
+Jun 2026,Equity Optimiser Fund,Dharmesh Gandhi & Devesh R Dokwal,ULIF010210108EQTYOPTFND111,25557.9,83.59,16.41,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.65,16.35,Apr 2026
+Jun 2026,Equity Optimiser Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF011210108PEEQOPTFND111,10200.3,82.73,17.27,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.25,14.75,Apr 2026
+Jun 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,118.0,84.32,15.68,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.55,16.45,Apr 2026
+Jun 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,897.0,98.66,1.34,Nifty 50,Pure Equity,98.54,1.46,Apr 2026
+Jun 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,245.3,99.26,0.74,Nifty 50,Pure Equity,99.38,0.62,Apr 2026
+Jun 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7369.3,79.45,20.55,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.52,20.48,Apr 2026
+Jun 2026,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,2000.0,74.4,25.6,NA,Hybrid,77.86,22.14,Apr 2026
+Jun 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19342.3,79.91,20.09,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,77.7,22.3,Apr 2026
+Jun 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,113677.1,98.39,1.61,Nifty 50,Pure Equity,99.27,0.73,Apr 2026
+Jun 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12124.7,96.1,3.9,NA,Pure Equity,98.28,1.72,Apr 2026
+Jun 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,613007.3,98.95,1.05,NIFTY Free Float Midcap 100,Pure Equity,98.26,1.74,Apr 2026
+Jun 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32637.0,19.26,80.74,Nifty50 (20%) CompBEX(80%),Hybrid,18.6,81.4,Apr 2026
+Jun 2026,Bluechip Fund,Devesh R Dokwal,ULIF034250824BLUECHPFND111,34341.2,98.99,1.01,Nifty 100,Pure Equity,99.73,0.27,Apr 2026
+Jul 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,816257.5,98.27,1.73,Nifty 50,Pure Equity,98.49,1.51,Jun 2026
+Jul 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,28681.0,72.29,27.71,Nifty 50 (70%) CompBex (30%),Hybrid,71.86,28.15,Jun 2026
+Jul 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,200742.5,52.61,47.39,Nifty 50 (50%) CompBex (50%),Hybrid,51.01,49.0,Jun 2026
+Jul 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,133201.7,98.22,1.78,Nifty 50,Pure Equity,98.1,1.9,Jun 2026
+Jul 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6803.5,70.02,29.98,Nifty 50 (70%) CompBex (30%),Hybrid,68.7,31.3,Jun 2026
+Jul 2026,Balanced Pension Fund,Raghavan Mj & Revant Shah,ULIF009210207PEBALANFND111,8570.9,55.19,44.81,Nifty 50 (50%) CompBex (50%),Hybrid,53.95,46.05,Jun 2026
+Jul 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,26063.7,84.51,15.49,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,83.59,16.41,Jun 2026
+Jul 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,10627.3,84.7,15.3,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.73,17.27,Jun 2026
+Jul 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,120.5,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.32,15.68,Jun 2026
+Jul 2026,Index Fund,Raghavan Mj & Devesh R Dokwal,ULIF015070110INDEXULFND111,900.1,99.43,0.57,Nifty 50,Pure Equity,98.66,1.34,Jun 2026
+Jul 2026,Index Pension Fund,Raghavan Mj & Devesh R Dokwal,ULIF017180110PEINDEXFND111,242.7,98.85,1.15,Nifty 50,Pure Equity,99.26,0.74,Jun 2026
+Jul 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7579.6,79.26,20.74,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.45,20.55,Jun 2026
+Jul 2026,P/E Managed Fund,Raghavan Mj & Devesh R Dokwal,ULIF021080910P/EMNGDFND111,1981.8,73.51,26.49,NA,Hybrid,74.4,25.6,Jun 2026
+Jul 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19772.8,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.91,20.09,Jun 2026
+Jul 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,115252.1,99.72,0.28,Nifty 50,Pure Equity,98.39,1.61,Jun 2026
+Jul 2026,Pure Fund,Raghavan Mj & Devesh R Dokwal,ULIF030290915PUREULPFND111,12260.6,93.26,6.74,NA,Pure Equity,96.1,3.9,Jun 2026
+Jul 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,645614.5,98.97,1.04,NIFTY Free Float Midcap 100,Pure Equity,98.95,1.05,Jun 2026
+Jul 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32367.4,20.06,79.94,Nifty50 (20%) CompBEX(80%),Hybrid,19.26,80.74,Jun 2026
+Jul 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,35882.8,98.72,1.28,Nifty 100,Pure Equity,98.99,1.01,Jun 2026
+Aug 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,817457.9,98.07,1.93,Nifty 50,Pure Equity,98.27,1.73,Jul 2026
+Aug 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,28373.9,73.49,26.51,Nifty 50 (70%) CompBex (30%),Hybrid,72.29,27.71,Jul 2026
+Aug 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,197256.7,52.97,47.03,Nifty 50 (50%) CompBex (50%),Hybrid,52.61,47.39,Jul 2026
+Aug 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,137583.6,98.23,1.77,Nifty 50,Pure Equity,98.22,1.78,Jul 2026
+Aug 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6921.4,68.92,31.08,Nifty 50 (70%) CompBex (30%),Hybrid,70.02,29.98,Jul 2026
+Aug 2026,Balanced Pension Fund,Raghavan Mj & Revant Shah,ULIF009210207PEBALANFND111,8667.5,55.84,44.16,Nifty 50 (50%) CompBex (50%),Hybrid,55.19,44.81,Jul 2026
+Aug 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,26060.1,85.22,14.78,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.51,15.49,Jul 2026
+Aug 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,11046.4,85.1,14.9,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.7,15.3,Jul 2026
+Aug 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,119.2,80.37,19.63,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.2,18.8,Jul 2026
+Aug 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,874.0,100.34,-0.34,Nifty 50,Pure Equity,99.43,0.57,Jul 2026
+Aug 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,235.6,100.53,-0.53,Nifty 50,Pure Equity,98.85,1.15,Jul 2026
+Aug 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7720.5,78.3,21.7,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.26,20.74,Jul 2026
+Aug 2026,P/E Managed Fund,Raghavan Mj & Revant Shah,ULIF021080910P/EMNGDFND111,1951.1,76.48,23.52,NA,Hybrid,73.51,26.49,Jul 2026
+Aug 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,19720.3,81.03,18.97,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.2,18.8,Jul 2026
+Aug 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,113775.2,99.86,0.14,Nifty 50,Pure Equity,99.72,0.28,Jul 2026
+Aug 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,12509.2,95.9,4.1,NA,Pure Equity,93.26,6.74,Jul 2026
+Aug 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,676967.5,98.64,1.35,NIFTY Free Float Midcap 100,Pure Equity,98.97,1.04,Jul 2026
+Aug 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,32138.3,20.39,79.6,Nifty50 (20%) CompBEX(80%),Hybrid,20.06,79.94,Jul 2026
+Aug 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,36707.9,98.03,1.97,Nifty 100,Pure Equity,98.72,1.28,Jul 2026
+Oct 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,784228.7,98.78,1.22,Nifty 50,Pure Equity,98.07,1.93,Aug 2026
+Oct 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,26751.0,72.88,27.11,Nifty 50 (70%) CompBex (30%),Hybrid,73.49,26.51,Aug 2026
+Oct 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,186579.9,53.33,46.67,Nifty 50 (50%) CompBex (50%),Hybrid,52.97,47.03,Aug 2026
+Oct 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,136366.8,97.77,2.24,Nifty 50,Pure Equity,98.23,1.77,Aug 2026
+Oct 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,6874.1,67.39,32.61,Nifty 50 (70%) CompBex (30%),Hybrid,68.92,31.08,Aug 2026
+Oct 2026,Balanced Pension Fund,Raghavan Mj & Revant Shah,ULIF009210207PEBALANFND111,8759.3,55.63,44.37,Nifty 50 (50%) CompBex (50%),Hybrid,55.84,44.16,Aug 2026
+Oct 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,24821.3,84.49,15.52,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.22,14.78,Aug 2026
+Oct 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,11095.8,79.97,20.04,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,85.1,14.9,Aug 2026
+Oct 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,113.7,81.39,18.61,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,80.37,19.63,Aug 2026
+Oct 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,825.2,99.65,0.35,Nifty 50,Pure Equity,100.34,-0.34,Aug 2026
+Oct 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,223.9,98.82,1.18,Nifty 50,Pure Equity,100.53,-0.53,Aug 2026
+Oct 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,7667.7,76.88,23.12,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,78.3,21.7,Aug 2026
+Oct 2026,P/E Managed Fund,Raghavan Mj & Revant Shah,ULIF021080910P/EMNGDFND111,1842.5,78.87,21.13,NA,Hybrid,76.48,23.52,Aug 2026
+Oct 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,18872.3,82.09,17.91,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.03,18.97,Aug 2026
+Oct 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,104639.2,97.74,2.26,Nifty 50,Pure Equity,99.86,0.14,Aug 2026
+Oct 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,0.3,97.33,2.67,NA,Pure Equity,95.9,4.1,Aug 2026
+Oct 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,638521.3,97.52,2.48,NIFTY Free Float Midcap 100,Pure Equity,98.64,1.35,Aug 2026
+Oct 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,31189.4,19.82,80.18,Nifty50 (20%) CompBEX(80%),Hybrid,20.39,79.6,Aug 2026
+Oct 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,38429.2,96.47,3.53,Nifty 100,Pure Equity,98.03,1.97,Aug 2026
+Nov 2026,Equity Fund,Gopikrishna Shenoy & Dharmesh Gandhi,ULIF001100105EQUITY-FND111,885424.1,98.05,1.95,Nifty 50,Pure Equity,98.78,1.22,Oct 2026
+Nov 2026,Growth Fund,Raghavan Mj & Gopal Nawandhar,ULIF003241105GROWTH-FND111,29152.8,75.76,24.25,Nifty 50 (70%) CompBex (30%),Hybrid,72.88,27.11,Oct 2026
+Nov 2026,Balanced Fund,Tarang Hora & Vineet Lakhotia,ULIF004051205BALANCDFND111,197849.9,55.24,44.76,Nifty 50 (50%) CompBex (50%),Hybrid,53.33,46.67,Oct 2026
+Nov 2026,Equity Pension Fund,Raghavan Mj & Divesh Kumar,ULIF006150107PEEQITYFND111,157408.0,98.8,1.2,Nifty 50,Pure Equity,97.77,2.24,Oct 2026
+Nov 2026,Growth Pension Fund,Raghavan Mj & Gopal Nawandhar,ULIF008150207PEGRWTHFND111,7596.3,69.55,30.45,Nifty 50 (70%) CompBex (30%),Hybrid,67.39,32.61,Oct 2026
+Nov 2026,Balanced Pension Fund,Raghavan Mj & Revant Shah,ULIF009210207PEBALANFND111,9561.7,58.06,41.94,Nifty 50 (50%) CompBex (50%),Hybrid,55.63,44.37,Oct 2026
+Nov 2026,Equity Optimiser Fund,Dharmesh Gandhi & Gopal Nawandhar,ULIF010210108EQTYOPTFND111,27180.9,85.85,14.14,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,84.49,15.52,Oct 2026
+Nov 2026,Equity Optimiser Pension Fund,Raghavan Mj & Naresh Suthar,ULIF011210108PEEQOPTFND111,12545.2,83.06,16.94,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,79.97,20.04,Oct 2026
+Nov 2026,Equity Elite Fund,Raghavan Mj & Vineet Lakhotia,ULIF012250208EQTYELTFND111,126.5,81.2,18.8,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,81.39,18.61,Oct 2026
+Nov 2026,Index Fund,Raghavan Mj & Revant Shah,ULIF015070110INDEXULFND111,922.6,99.05,0.95,Nifty 50,Pure Equity,99.65,0.35,Oct 2026
+Nov 2026,Index Pension Fund,Raghavan Mj & Revant Shah,ULIF017180110PEINDEXFND111,249.1,98.8,1.2,Nifty 50,Pure Equity,98.82,1.18,Oct 2026
+Nov 2026,Top 300 Pension Fund,Raghavan Mj & Divesh Kumar,ULIF018180110PETP300FND111,8646.7,79.61,20.39,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,76.88,23.12,Oct 2026
+Nov 2026,P/E Managed Fund,Raghavan Mj & Revant Shah,ULIF021080910P/EMNGDFND111,1987.1,49.81,50.19,NA,Hybrid,78.87,21.13,Oct 2026
+Nov 2026,Top 300 Fund,Raghavan Mj & Gopal Nawandhar,ULIF016070110TOP300-FND111,21021.8,82.89,17.11,Nifty 50 (80%) LiquiFEX (20%),Pure Equity,82.09,17.91,Oct 2026
+Nov 2026,Equity Pension Fund II,Raghavan Mj & Vineet Lakhotia,ULIF027300513PEEQIT2FND111,117105.1,99.47,0.53,Nifty 50,Pure Equity,97.74,2.26,Oct 2026
+Nov 2026,Large Cap Fund,Gopikrishna Shenoy,ULIF036231026LARGCAPFND111,643.7,84.76,15.24,Nifty 50,Pure Equity,,,
+Nov 2026,Flexicap Fund,Gopikrishna Shenoy,ULIF035231026FLXICAPFND111,1678.1,77.22,22.78,Nifty 500,Pure Equity,,,
+Nov 2026,Pure Fund,Raghavan Mj & Revant Shah,ULIF030290915PUREULPFND111,12757.9,98.1,1.9,NA,Pure Equity,97.33,2.67,Oct 2026
+Nov 2026,Midcap Fund,Tarang Hora & Vishal Modi,ULIF031290915MIDCAPFUND111,715298.8,97.75,2.24,NIFTY Free Float Midcap 100,Pure Equity,97.52,2.48,Oct 2026
+Nov 2026,Bond Optimiser Fund,Tarang Hora & Divesh Kumar,ULIF032290618BONDOPTFND111,31898.2,21.88,78.11,Nifty50 (20%) CompBEX(80%),Hybrid,19.82,80.18,Oct 2026
+Nov 2026,Bluechip Fund,Divesh Kumar,ULIF034250824BLUECHPFND111,44420.4,98.95,1.05,Nifty 100,Pure Equity,96.47,3.53,Oct 2026

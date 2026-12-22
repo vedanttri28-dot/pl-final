@@ -7,6 +7,7 @@ Every live call goes through webdata, which never raises; a failed feed shows a 
 """
 from __future__ import annotations
 
+import functools
 import os
 
 import pandas as pd
@@ -17,8 +18,28 @@ import provider_ctx as PC
 import webdata as W
 
 ss = st.session_state
-ACCENT = {"icici": ("#B02A2F", "#004A80", "#E06336"), "sbi": ("#003DA5", "#CC0000", "#6FA8FF")}
-TAG = {"icici": "ICICI Prudential Life Insurance", "sbi": "SBI Life Insurance"}
+ACCENT = {"icici": ("#B02A2F", "#004A80", "#E06336"), "sbi": ("#003DA5", "#CC0000", "#6FA8FF"),
+          "invesco": ("#000AD2", "#000078", "#5B2C83")}
+TAG = {"icici": "ICICI Prudential Life · insurer", "sbi": "SBI Life Insurance · insurer",
+       "invesco": "Invesco Mutual Fund · AMC"}
+WHAT = {"icici": "Equity ULIP funds", "sbi": "Equity ULIP funds", "invesco": "Equity schemes"}
+from providers.amc_registry import AMCS as _AMCS  # noqa: E402  AMCs onboarded through the standard adapter
+for _id, _c in _AMCS.items():
+    ACCENT.setdefault(_id, (_c["accent"][0], _c["accent"][1], _c["accent"][1]))
+    TAG.setdefault(_id, f"{_c['house']} · AMC")
+    WHAT.setdefault(_id, "Equity schemes")
+
+
+def _house_css():
+    """Open / fetch buttons in each house's own colour, for every house, so a new house needs no CSS of its own."""
+    out = []
+    for k, (c1, c2, _) in ACCENT.items():
+        out.append(f'.stApp div.st-key-lp_go_{k} .stButton button[data-testid="stBaseButton-primary"] '
+                   f'{{ background:linear-gradient(90deg,{c1},{c2}) !important; border-color:{c1} !important; }}'
+                   f'.stApp div.st-key-dk_{k}_fetch button, .stApp div.st-key-dk_{k}_add button {{ height:42px; '
+                   f'border-radius:10px !important; font-weight:700 !important; color:#fff !important; '
+                   f'background:{c1} !important; border-color:{c1} !important; }}')
+    return "<style>" + "".join(out) + "</style>"
 
 
 def html(s):
@@ -26,6 +47,7 @@ def html(s):
 
 
 @st.cache_data(show_spinner=False)
+@functools.lru_cache(maxsize=128)   # keyed on the file mtime: a rebuilt house is re-read, a rerun is not
 def house_stats(key, mtime):
     """Equity funds, managers, months and AUM for one house, read from its own files. Nothing estimated."""
     info = PC.PROVIDERS[key]
@@ -35,12 +57,15 @@ def house_stats(key, mtime):
         df = df[df["Date"] != "Date"]
         df["Fund"], df["FM"] = df["Fund"].str.strip(), df["FM"].str.strip()
         df = df[(df["Fund"] != df["FM"]) & df["Fund"].notna()]   # index rows carry FM == Fund
+        import aliases
+        df["FM"] = aliases.canon_fm(df["FM"])
         from engine import FUND_SPELLINGS
         df["Fund"] = df["Fund"].replace(FUND_SPELLINGS)
         d = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
         # as the app counts them: each fund's latest manager line, a co-managed pair being one desk
         mgr = set(df.assign(d=d).sort_values("d").drop_duplicates("Fund", keep="last")["FM"].dropna())
-        out.update(funds=df["Fund"].nunique(), managers=len(mgr), months=d.dt.to_period("M").nunique(),
+        mgr = {m for m in mgr if not m.endswith(" · manager not parsed")}   # a fund whose managers are not read yet
+        out.update(funds=df["Fund"].nunique(), managers=len(mgr) or None, months=d.dt.to_period("M").nunique(),
                    first=d.min(), last=d.max())
     except Exception:
         pass
@@ -53,6 +78,18 @@ def house_stats(key, mtime):
     except Exception:
         pass
     return out
+
+
+# Houses that open the home page, in this order; the rest follow by size
+HOME_ORDER = ("bandhan", "baroda", "icici", "invesco", "mahindra", "nippon", "pgim", "ppfas", "uti", "boi", "iti", "icicipension")
+
+
+def by_size():
+    """HOME_ORDER first, then every other house biggest equity book first (the AUM on each card,
+    latest month); a house with no AUM read goes last. A house with no data yet has no card."""
+    aum = {k: house_stats(k, _mtime(k))["aum_cr"] or 0 for k in PC.PROVIDERS}
+    first = [k for k in HOME_ORDER if k in PC.PROVIDERS]
+    return first + sorted((k for k in PC.PROVIDERS if k not in first), key=lambda k: -aum[k])
 
 
 def _open_data():
@@ -101,19 +138,24 @@ CSS = """<style>
       box-shadow: 0 18px 40px -18px var(--c1); }
 .hc::after { content:""; position:absolute; right:-60px; bottom:-90px; width:260px; height:260px; border-radius:50%;
              border:38px solid rgba(255,255,255,.07); }
-.hc .k { font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; opacity:.8; }
+.hc .k { font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; opacity:.8;
+         white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* every card the same height whatever its text: fixed line counts, footer pinned to the bottom */
+.hc { display:flex; flex-direction:column; box-sizing:border-box; height:410px; margin-bottom:14px; }   /* a clear gap above the Open button */
+.hc .hn { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hc .t, .hc .w { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.hc .t { min-height:2.9em; line-height:1.45; }
+.hc .w { min-height:2.8em; line-height:1.4; margin-top:auto !important; }
 .hc .hn { font-family:'Fraunces',Georgia,serif; font-size:40px; margin:4px 0 4px; color:#fff !important; line-height:1.05; font-weight:600; }
 .hc .t { font-size:13.5px; opacity:.85; }
-.hc .g { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:22px; position:relative; z-index:1; }
+.hc .g { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:22px; position:relative; z-index:1; }
 .hc .g > div { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:10px 12px; }
 .hc .g b { display:block; font-size:22px; font-variant-numeric:tabular-nums; font-weight:700; }
 .hc .g span { font-size:11.5px; opacity:.8; }
 .hc .w { margin-top:14px; font-size:12px; opacity:.75; position:relative; z-index:1; }
-div.st-key-lp_go_icici button, div.st-key-lp_go_sbi button { height:48px; border-radius:12px !important; font-weight:700 !important;
-      font-size:15px !important; color:#fff !important; margin-top:10px; }
-.stApp div.st-key-lp_go_icici .stButton button[data-testid="stBaseButton-primary"] { background:linear-gradient(90deg,#B02A2F,#8E1F24) !important; border-color:#B02A2F !important; }
-.stApp div.st-key-lp_go_sbi .stButton button[data-testid="stBaseButton-primary"] { background:linear-gradient(90deg,#003DA5,#002A73) !important; border-color:#003DA5 !important; }
-div.st-key-lp_go_icici button:hover, div.st-key-lp_go_sbi button:hover { filter:brightness(1.08); }
+div[class*="st-key-lp_go_"] button { height:48px; margin:0 !important; border-radius:12px !important;
+      font-weight:700 !important; font-size:15px !important; color:#fff !important; }   /* one size and gap for every house */
+div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
 .lp-sec { display:flex; align-items:center; gap:10px; margin:34px 0 12px; }
 .lp-sec h3 { font-family:'Fraunces',Georgia,serif; font-size:22px; margin:0; color:#1F1B16; }
 .lp-sec .m { font-size:12.5px; color:#8A8172; }
@@ -155,12 +197,12 @@ def _house_card(key):
     aum_note = f"equity fund AUM, {s['aum_month']:%b %Y}" if s["aum_month"] is not None and pd.notna(s["aum_month"]) else "equity fund AUM"
     html(f'<div class="hc" style="--c1:{c1};--c2:{c2};--c3:{c3}">'
          f'<div class="k">{TAG[key]}</div><div class="hn">{PC.PROVIDERS[key]["name"]}</div>'
-         f'<div class="t">Equity ULIP funds · holdings month by month · {span}</div>'
-         f'<div class="g"><div><b>{v(s["funds"])}</b><span>equity funds</span></div>'
-         f'<div><b>{v(s["managers"])}</b><span>fund managers</span></div>'
+         f'<div class="t">{WHAT[key]} · holdings month by month · {span}</div>'
+         f'<div class="g"><div><b>{v(s["funds"])}</b><span>equity {PC.PROVIDERS[key]["unit"]}s</span></div>'
+         f'<div><b>{v(s["managers"])}</b><span>{"fund managers" if s["managers"] else "fund managers · not read yet"}</span></div>'
          f'<div><b>{v(s["months"])}</b><span>months on file</span></div>'
          f'<div><b>{aum}</b><span>{aum_note}</span></div></div>'
-         f'<div class="w">Same pages for both houses: Command · Call Sheet · Explorer · X-Ray · Deep-Dive · Valuation · Compare · Data</div>'
+         f'<div class="w">Command · Call Sheet · Explorer · X-Ray · Deep-Dive · Valuation · Compare · Data</div>'
          '</div>')
     st.button(f"Open {PC.PROVIDERS[key]['name']}  →", key=f"lp_go_{key}", type="primary", width="stretch",
               on_click=_open, args=(key,))
@@ -265,6 +307,12 @@ POOLED = {"Bank": "Financials", "Finance": "Financials", "Insurance": "Financial
 PT = {"go": ("#067647", "✓ Pitch today"), "caution": ("#8A6100", "◆ With care"), "wait": ("#B42318", "✕ Hold off today"),
       "none": ("#8A8172", "—")}
 DESK_CSS = """<style>
+table.dk-ms { width:100%; border-collapse:collapse; font-size:12.5px; margin:2px 0 10px; table-layout:fixed; }
+table.dk-ms th { text-align:left; font-weight:600; color:#5B6475; background:#F6F7FA; padding:0 8px; height:30px;
+  border-bottom:1px solid #E3E6EC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+table.dk-ms td { padding:0 8px; height:28px; border-bottom:1px solid #EEF0F4; white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+table.dk-ms tr.pad td { border-bottom-color:transparent; }
 .dk-card { background:#fff; border:1px solid rgba(31,27,22,.09); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
 .dk-row { display:grid; grid-template-columns: 92px 1.4fr 110px 90px 1.6fr; gap:10px; align-items:start; padding:9px 2px;
           border-bottom:1px solid rgba(31,27,22,.07); font-size:13.5px; }
@@ -275,6 +323,16 @@ DESK_CSS = """<style>
 .dk-log b { font-weight:600; } .dk-log .w { color:#8A8172; font-size:12px; margin-right:8px; font-variant-numeric:tabular-nums; }
 .dk-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; margin-right:6px; }
 .dk-tag.icici { background:#FBE9EA; color:#B02A2F; } .dk-tag.sbi { background:#E6EEFB; color:#003DA5; }
+.dk-st { min-height:42px; font-size:12.5px; line-height:1.35; padding:5px 9px; border-radius:8px; margin-bottom:8px;
+         display:flex; align-items:center; box-sizing:border-box; }
+.dk-st.ok { background:#EEF4EE; color:#2E5E3A; }
+.dk-st.warn { background:#FBF1E3; color:#7A4B10; }
+.stApp div[class*="st-key-dk_icici_add"] button, .stApp div.st-key-dk_sbi_fetch button, .stApp div.st-key-dk_invesco_fetch button {
+  height:42px; border-radius:10px !important; font-weight:700 !important; color:#fff !important; }
+.stApp div[class*="st-key-dk_icici_add"] button { background:#B02A2F !important; border-color:#B02A2F !important; }
+.stApp div.st-key-dk_sbi_fetch button { background:#003DA5 !important; border-color:#003DA5 !important; }
+.stApp div.st-key-dk_invesco_fetch button { background:#000AD2 !important; border-color:#000AD2 !important; }
+.dk-tag.invesco { background:#ECE6F5; color:#5B2C83; }
 .dk-tag.pl { background:#F2EDE4; color:#5A4A2A; }
 .dk-warn { background:#FFF6E0; border:1px solid #F0D58A; color:#6B4E00; border-radius:12px; padding:10px 14px; font-size:13.5px; margin:6px 0; }
 </style>"""
@@ -284,7 +342,7 @@ DESK_CSS = """<style>
 def company_book(mt_i, mt_s):
     """{company: (bb, sector)} from both houses' holdings, plus PL coverage names no fund holds."""
     out = {}
-    for key in ("icici", "sbi"):
+    for key in PC.PROVIDERS:
         try:
             df = pd.read_csv(PC.PROVIDERS[key]["data"], encoding="utf-8-sig", usecols=["Company", "Sector", "BB code"],
                              dtype=str).dropna(subset=["Company"])
@@ -307,7 +365,7 @@ def company_book(mt_i, mt_s):
 
 def _book():
     m = lambda k: os.path.getmtime(PC.PROVIDERS[k]["data"]) if os.path.exists(PC.PROVIDERS[k]["data"]) else 0
-    return company_book(m("icici"), m("sbi"))
+    return company_book(tuple(m(k) for k in PC.PROVIDERS), 0)
 
 
 def _headlines(names):
@@ -320,36 +378,51 @@ def _headlines(names):
 
 
 def calls_panel():
-    book = _book()
-    html('<div class="lp-sec"><h3>PL calls this week</h3><span class="m">add each Buy / Accumulate / Hold / Reduce / '
-         'Sell as it comes · used on every page of both houses · the same call twice is kept once</span></div>')
-    with st.expander("＋ Add a call", expanded=False):
-        with st.form("dk_call", border=False, clear_on_submit=True):
-            a, b = st.columns([3, 2])
-            co = a.selectbox("Company", sorted(book, key=str.lower), index=None, placeholder="Type to search")
-            rating = b.segmented_control("PL call", DK.RATINGS, default=None)
-            c1, c2, c3 = st.columns(3)
-            tp = c1.number_input("Target price ₹", min_value=0.0, step=1.0)
-            cmp_ = c2.number_input("CMP in the note ₹ (optional)", min_value=0.0, step=1.0)
-            date = c3.date_input("Date of the call", value=DK.now_ist().date())
-            note = st.text_input("One line on why (optional)", placeholder="e.g. Upgrade on margin recovery")
-            if st.form_submit_button("Save call", type="primary"):
-                if not co or not rating:
-                    st.error("Pick the company and the call.")
-                else:
-                    ok, msg = DK.add_call(dict(date=str(date), company=co, bb=book.get(co, ("", None))[0], rating=rating,
-                                               tp=f"{tp:g}" if tp else "", cmp=f"{cmp_:g}" if cmp_ else "", note=note.strip(),
-                                               added=DK.now_ist().strftime("%Y-%m-%d %H:%M")))
-                    (st.toast if ok else st.warning)(msg)
-                    st.cache_data.clear()
+    html('<div class="lp-sec"><h3>PL ratings and calls</h3><span class="m">upload the PL valuation workbook every few '
+         'weeks · every rating and target price updates at once, on every page of every house · what changed goes to '
+         'the logbook</span></div>')
+    log = DK.load_rating_log()
+    cov = pd.read_csv(DK.COVERAGE, dtype=str) if os.path.exists(DK.COVERAGE) else pd.DataFrame()
+    last = log.iloc[-1] if len(log) else None
+    mix = " · ".join(f"{k} {v}" for k, v in cov["rating"].value_counts().items()) if len(cov) else ""
+    src = (f"from <b>{_esc(last['file'].rsplit(' [', 1)[0])}</b>, uploaded {_esc(last['uploaded'])}" if last is not None
+           else "from the valuation sheet loaded before the logbook started")
+    html(f'<div class="dk-st ok">{len(cov)} stocks rated {src}. {_esc(mix)}</div>')
+    up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
+    up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
+    if go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None):
+        ok, msg, ch = DK.import_valuation(up.getvalue(), up.name)
+        (st.success if ok else st.warning)(msg)
+        if ok:
+            st.cache_data.clear()
+            if len(ch):
+                st.dataframe(ch, hide_index=True, width="stretch", height=min(420, 38 + 35 * len(ch)))
     calls_table()
+    with st.expander(f"Rating logbook ({len(log)} entries)"):
+        if log.empty:
+            html('<p class="mu">Empty until the first upload. Each upload adds one line per change: upgrade, '
+                 'downgrade, TP raised or cut, newly covered, dropped.</p>')
+        else:
+            show = log.iloc[::-1]
+            st.dataframe(show, hide_index=True, width="stretch", height=360)
+            st.download_button("Download the logbook (CSV)", show.to_csv(index=False).encode(), "pl_rating_log.csv",
+                               key="dk_log_dl")
+    with st.expander(f"All PL ratings now ({len(cov)})"):
+        if len(cov):
+            t = cov[["company", "ticker", "pl_sector", "rating", "cmp", "tp", "upside"]].copy()
+            for c in ("cmp", "tp", "upside"):
+                t[c] = pd.to_numeric(t[c], errors="coerce").round(1)
+            st.dataframe(t.rename(columns={"company": "Company", "ticker": "BB code", "pl_sector": "PL sector",
+                                           "rating": "Rating", "cmp": "CMP ₹", "tp": "TP ₹", "upside": "Upside %"}),
+                         hide_index=True, width="stretch", height=420)
 
 
 @st.fragment(run_every="60s")
 def calls_table():
     calls = DK.load_calls()
     if calls.empty:
-        html('<p class="mu" style="font-size:14px">No calls yet. Add the first one above.</p>')
+        html('<p class="mu" style="font-size:14px">No calls yet: the next valuation workbook uploaded above lists '
+             'its rating and TP changes here as calls.</p>')
         return
     calls = calls.assign(_d=pd.to_datetime(calls["date"], errors="coerce")).sort_values(["_d", "added"], ascending=False)
     weeks = st.segmented_control("Show", ["This week", "Last 4 weeks", "All"], default="This week", key="dk_weeks")
@@ -365,6 +438,7 @@ def calls_table():
             '<div>Why (live, re-checked every minute)</div></div>']
     for r in calls.itertuples(index=False):
         bb, sec = book.get(r.company, ("", None))
+        bb = bb or r.bb                       # a company no house holds still has PL's BB code from the workbook
         lvl, why = DK.live_pitch(r.rating, W.symbol_for(bb), sec, DK._num(r.tp), r.company, items)
         col, word = PT[lvl]
         rows.append(f'<div class="dk-row"><div>{pd.Timestamp(r.date):%d %b}</div><div><b>{_esc(r.company)}</b>'
@@ -379,6 +453,25 @@ def calls_table():
     note = "\n".join(f"{r.date}  {r.company}: {r.rating}" + (f", TP ₹{r.tp}" if r.tp else "") + (f". {r.note}" if r.note else "")
                      for r in calls.itertuples(index=False))
     st.download_button("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
+    delete_calls_box()
+
+
+def delete_calls_box():
+    """Delete any calls on file, not only the ones in the window shown."""
+    allc = DK.load_calls()
+    if allc.empty:
+        return
+    with st.expander(f"Delete calls ({len(allc)} on file)"):
+        opts = {f"{r.date} · {r.company} · {r.rating}" + (f" · TP ₹{r.tp}" if r.tp else ""): (r.company, r.date)
+                for r in allc.sort_values("date", ascending=False).itertuples(index=False)}
+        pick = st.multiselect("Calls to delete", list(opts), key="dk_call_del", placeholder="Pick one or more")
+        sure = st.checkbox("Yes, delete these for everyone", key="dk_call_del_ok", disabled=not pick)
+        if st.button("Delete", key="dk_call_del_go", disabled=not (pick and sure)):
+            n = DK.delete_calls([opts[p] for p in pick])
+            for k in ("dk_call_del", "dk_call_del_ok"):
+                st.session_state.pop(k, None)
+            st.toast(f"Deleted {n} call" + ("s" if n != 1 else ""))
+            st.rerun()
 
 
 def reports_panel():
@@ -434,6 +527,18 @@ def reports_panel():
             if c[1].button("Delete this report", key=f"del_{rep['sha'][:10]}"):
                 DK.delete_report(rep["sha"])
                 st.rerun()
+    if len(reps) > 12:
+        html(f'<p class="mu" style="font-size:13px">Showing the newest 12 of {len(reps)}. Older ones can be deleted below.</p>')
+    with st.expander(f"Delete reports ({len(reps)} on file)"):
+        opts = {f"{r['added']} · {r.get('company') or '—'} · {r['file']}": r["sha"] for r in reps}
+        pick = st.multiselect("Reports to delete", list(opts), key="dk_rep_del", placeholder="Pick one or more")
+        sure = st.checkbox("Yes, delete these and their PDFs for everyone", key="dk_rep_del_ok", disabled=not pick)
+        if st.button("Delete", key="dk_rep_del_go", disabled=not (pick and sure)):
+            n = DK.delete_reports([opts[p] for p in pick])
+            for k in ("dk_rep_del", "dk_rep_del_ok"):
+                st.session_state.pop(k, None)
+            st.toast(f"Deleted {n} report" + ("s" if n != 1 else ""))
+            st.rerun()
 
 
 def _house_status(key):
@@ -447,29 +552,52 @@ def _house_status(key):
     due = (DK.now_ist().tz_localize(None).to_period("M") - latest.to_period("M")).n
     if due >= 2:   # e.g. on 22 Dec the Nov month should be in
         nxt = (latest + pd.offsets.MonthBegin(1)).strftime("%b %Y")
-        how = "fetch it below" if key == "sbi" else "upload the workbook on the ICICI Data page"
-        html(f'<div class="dk-warn">{nxt} is due and not on file yet: {how}.</div>')
-    st.dataframe(ms.head(6), hide_index=True, width="stretch", height=250)
+        how = "fetch it below" if key in DK.FETCHED else "upload the workbook on the ICICI Data page"
+        html(f'<div class="dk-st warn">{nxt} is due, not on file yet: {how}.</div>')
+    else:
+        html(f'<div class="dk-st ok">Up to date: {ms["Month"].iloc[0]} is the latest month.</div>')
+    t = ms.head(6)
+    if not t["How"].astype(bool).any():
+        t = t.drop(columns="How")
+    # plain HTML, not st.dataframe: a data grid per house is a canvas widget each, and the page draws one per house.
+    # Always 6 rows tall (blank rows pad a house with fewer months) so the houses in a row line up.
+    head = "".join(f"<th>{_esc(c)}</th>" for c in t.columns)
+    body = "".join("<tr>" + "".join(f"<td>{_esc(v)}</td>" for v in r) + "</tr>" for r in t.astype(str).values)
+    body += ("<tr class='pad'>" + "<td>&nbsp;</td>" * len(t.columns) + "</tr>") * (6 - len(t))
+    html(f'<table class="dk-ms"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
+
+
+PER_ROW = 3
+
+
+def _rows(items, n=PER_ROW):
+    return [items[i:i + n] for i in range(0, len(items), n)]
 
 
 def updates_panel():
     html('<div class="lp-sec"><h3>What was updated</h3><span class="m">months of holdings per house, and every call, '
          'report and month added, newest first</span></div>')
     if DK.result_season():
-        html('<div class="dk-warn"><b>Result season.</b> SBI Life: fetch below; SBI files its quarter-end portfolios now. '
+        html('<div class="dk-warn"><b>Result season.</b> SBI Life and Invesco: fetch below; quarter-end portfolios are filed now. '
              'ICICI Pru Life: iciciprulife.com refuses automated downloads (HTTP 403), so the quarter-end workbook is '
              'uploaded on the ICICI Data page.</div>')
-    a, b, c = st.columns([1, 1, 1.1], gap="large")
-    with a:
-        _house_status("icici")
-        st.button("Add an ICICI month →", key="dk_icici_add", width="stretch", on_click=_open_data)
-    with b:
-        _house_status("sbi")
-        job = DK.sbi_job()
-        if st.button("Fetch SBI Life months now", key="dk_sbi_fetch", type="primary", width="stretch",
-                     disabled=job["running"]):
-            DK.sbi_fetch()
-        sbi_status()
+    houses = list(PC.PROVIDERS)
+    for row in _rows(houses):                      # three houses a row; a fourth starts the next row
+        for col, house in zip(st.columns(PER_ROW, gap="medium"), row):
+            with col:
+                _house_status(house)
+                name = PC.PROVIDERS[house]["name"]
+                if house in DK.FETCHED:
+                    if st.button(f"Fetch {name} months now", key=f"dk_{house}_fetch", type="primary", width="stretch",
+                                 disabled=DK.job(house)["running"]):
+                        DK.fetch(house)
+                    if DK.job(house)["running"] or DK.job(house)["done"]:
+                        fetch_status(house)     # a 3s poller only while this house is fetching, not one per house always
+                else:   # iciciprulife.com answers automated requests with HTTP 403: this house's months are uploaded
+                    st.button(f"Update {name} months", key=f"dk_{house}_add", type="primary", width="stretch",
+                              on_click=_open_data, help="Opens the Data page. The site refuses automated "
+                                                        "downloads, so the month's workbook is added there.")
+    c = st.container()
     with c:
         lg = DK.load_log()
         html('<div style="font-weight:700;margin:4px 0 6px">Activity</div>')
@@ -483,8 +611,8 @@ def updates_panel():
 
 
 @st.fragment(run_every="3s")
-def sbi_status():
-    job = DK.sbi_job()
+def fetch_status(house):
+    job = DK.job(house)
     if job["running"]:
         html(f'<p class="mu" style="font-size:12.5px">Fetching… {_esc(job["log"][-1] if job["log"] else "starting")}</p>')
     elif job["done"]:
@@ -499,23 +627,48 @@ def desk():
     updates_panel()
 
 
+def waiting_houses():
+    """Houses whose site will not hand its files to a script: where to download them and which folder takes them."""
+    from providers import amc as A
+    from providers.amc_registry import AMCS
+    wait = [(k, c) for k, c in AMCS.items() if c.get("inbox_only") and k not in PC.PROVIDERS]
+    if not wait:
+        return
+    _waiting_table(wait)
+
+
+def _waiting_table(wait):
+    from providers import amc as A
+    with st.expander(f"Waiting for files: {len(wait)} houses whose sites block automatic download"):
+        st.caption("Open the page, download the monthly portfolio workbook(s) (.xlsx or .zip), put them in the folder shown, "
+                   "then run the build for that house. Any file name works; the month is read from inside the workbook.")
+        st.dataframe(pd.DataFrame([dict(House=c["name"], Download_from=c.get("page", ""),
+                                        Put_files_in=os.path.join("inbox", k), Files_there=sum(len(v) for v in A.inbox(k).values()))
+                                   for k, c in wait]),
+                     hide_index=True, use_container_width=True,
+                     column_config={"Download_from": st.column_config.LinkColumn("Download from")})
+
+
 def render():
     html(CSS)
+    html(_house_css())
     now = pd.Timestamp.now(tz="Asia/Kolkata")
     html(f'<div class="lp-top"><div class="lp-brand">PL Capital <span>/ Institutional Sales</span></div>'
          f'<div class="lp-clock"><span class="pl-date">{now:%A, %d %B %Y}</span> · <span class="pl-clock">{now:%H:%M}</span> IST</div></div>')
     html('<div class="lp-h">Which fund house today?</div>'
-         '<div class="lp-s">Every manager, fund, sector and stock against PL coverage. Same dashboard for both houses; '
+         '<div class="lp-s">Every manager, fund, sector and stock against PL coverage. Same dashboard for every house; '
          'only the data changes.</div>')
+    import search as SR
+    SR.box("lp_search")
     try:
         W.prewarm(W.load_feeds())     # quotes and headlines start downloading before the cards draw
     except Exception:
         pass
-    a, b = st.columns(2, gap="large")
-    with a:
-        _house_card("icici")
-    with b:
-        _house_card("sbi")
+    for row in _rows(by_size()):                    # three cards a row, never squeezed into one line
+        for col, key in zip(st.columns(PER_ROW, gap="medium"), row):
+            with col:
+                _house_card(key)
+    waiting_houses()
     desk()
     market_board()
     macro_news()

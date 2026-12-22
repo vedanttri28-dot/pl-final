@@ -1,0 +1,122 @@
+{
+ "Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: CRISIL Hybrid 35+65 - Aggressive Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Banking & Financial Services Fund": {
+  "index": "Nifty Financial Services",
+  "printed": "Riskometer: Nifty Financial Services TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Business Cycle Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Dynamic Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: CRISIL Hybrid 50+50 - Moderate Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "ELSS Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "Riskometer: NIFTY Large Midcap 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: NIFTY Equity Savings Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Focused Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Healthcare Fund": {
+  "index": "NIFTY PHARMA",
+  "printed": "Riskometer: BSE HEALTHCARE",
+  "classification": "Equity",
+  "note": null
+ },
+ "India T.I.G.E.R. Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: BSE India Infrastructure TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Mid Cap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "Riskometer: Nifty Midcap 150 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: 40% NIFTY500 TRI + 20% NIFTY Composite Debt Index + 15% Domestic Price of Gold + 5% iCOMDEX Composite Index + 20% MSCI World Index",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Multicap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 Multicap 50:25:25 TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Natural Resources & New Energy Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: 35% BSE Oil & Gas Index + 30% BSE Metal Index + 35% MSCI World Energy 30% Buffer 10/40 Net Total Return",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Quant Fund": {
+  "index": "S&P Bse 200",
+  "printed": "Riskometer: BSE 200 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 Multicap 50:25:25 TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "Riskometer: BSE 250 Small Cap Index TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "NIFTY 100",
+  "printed": "Riskometer: Nifty 100 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Value Fund": {
+  "index": "NIFTY 500",
+  "printed": "Riskometer: Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ }
+}

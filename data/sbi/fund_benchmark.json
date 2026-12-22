@@ -4,6 +4,16 @@
   "printed": "Nifty 50",
   "note": null
  },
+ "Growth Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (70%) CompBex (30%)",
+  "note": null
+ },
+ "Balanced Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (50%) CompBex (50%)",
+  "note": null
+ },
  "Equity Optimiser Fund": {
   "index": "NIFTY 50",
   "printed": "Nifty 50 (80%) LiquiFEX (20%)",
@@ -19,6 +29,11 @@
   "printed": "Nifty 50 (80%) LiquiFEX (20%)",
   "note": null
  },
+ "P/E Managed Fund": {
+  "index": "NIFTY 50",
+  "printed": "NA",
+  "note": "no equity index in the printed benchmark; NIFTY 50 used"
+ },
  "Equity Elite Fund": {
   "index": "NIFTY 50",
   "printed": "Nifty 50 (80%) LiquiFEX (20%)",
@@ -32,6 +47,16 @@
  "Equity Pension Fund": {
   "index": "NIFTY 50",
   "printed": "Nifty 50",
+  "note": null
+ },
+ "Growth Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (70%) CompBex (30%)",
+  "note": null
+ },
+ "Balanced Pension Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 (50%) CompBex (50%)",
   "note": null
  },
  "Equity Optimiser Pension Fund": {
@@ -62,6 +87,11 @@
  "Midcap Fund": {
   "index": "Nifty Midcap 100",
   "printed": "NIFTY Free Float Midcap 100",
+  "note": null
+ },
+ "Bond Optimiser Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty50 (20%) CompBEX(80%)",
   "note": null
  },
  "Bluechip Fund": {

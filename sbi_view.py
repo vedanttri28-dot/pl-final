@@ -47,7 +47,8 @@ def html(s):
 
 # Page tint per house, light enough that charts and tables keep their own colours
 TINT = {"icici": ("#FCE3D2", "#FFF6EF"),   # orange -> white
-        "sbi": ("#E7DDF7", "#F7F3FD")}     # purple -> white
+        "sbi": ("#E7DDF7", "#F7F3FD"),     # purple -> white
+        "invesco": ("#ECE6F5", "#FFFFFF")}  # soft purple -> white
 
 
 def accent_css(provider):
@@ -79,9 +80,49 @@ def accent_css(provider):
     div.st-key-land_sbi .stButton button, div.st-key-land_sbi button[kind] {{ background:{SBI_BLUE} !important; border-color:{SBI_BLUE} !important; color:#fff !important; }}
     .defn {{ font-size:12.5px; color:#5A6270; margin:2px 0 10px; }}
     html body .stApp, html body [data-testid="stAppViewContainer"] {{
-        background: linear-gradient(180deg, {TINT[provider][0]} 0%, {TINT[provider][1]} 38%, #FFFFFF 100%) fixed !important; }}
+        background: linear-gradient(180deg, {TINT.get(provider, ("#F1F3F8", "#FFFFFF"))[0]} 0%, {TINT.get(provider, ("#F1F3F8", "#FFFFFF"))[1]} 38%, #FFFFFF 100%) fixed !important; }}
     html body [data-testid="stSidebar"] {{
-        background: linear-gradient(180deg, {TINT[provider][0]} 0%, #FFFFFF 70%) !important; }}
+        background: linear-gradient(180deg, {TINT.get(provider, ("#F1F3F8", "#FFFFFF"))[0]} 0%, #FFFFFF 70%) !important; }}
+    </style>""")
+    house_band_css(provider)
+
+
+def _mix(hex_, w):
+    """hex_ mixed with white: w=0 white, w=1 the colour."""
+    h = hex_.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#" + "".join(f"{round(255 - (255 - c) * w):02X}" for c in (r, g, b))
+
+
+def house_band_css(provider):
+    """Inside a house, the same colours as its card on the home page: the header band in the card's gradient
+    (white tabs and brand on it), primary buttons and the page tint from the same accent."""
+    try:
+        from landing import ACCENT
+        c1, c2, _ = ACCENT[provider]
+    except Exception:
+        return
+    html(f"""<style>
+    html body div.st-key-pl_head {{ background: linear-gradient(100deg, {c1} 0%, {c2} 100%) !important; border-bottom: 0 !important;
+                       box-shadow: 0 6px 18px -10px {c1}; }}
+    html body .st-key-pl_head .pl-brand, html body .st-key-pl_head .pl-brand .sub, .st-key-pl_head .pl-brand .sep,
+    .st-key-pl_head .pl-brand span {{ color: #FFFFFF !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button p {{ color: rgba(255,255,255,.80) !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button:hover p, html body div.st-key-pl_head div.st-key-pl_nav button[data-testid="stBaseButton-primary"] p {{ color: #FFFFFF !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button {{ background: transparent !important; border-bottom: 3px solid transparent !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button:hover {{ border-bottom-color: rgba(255,255,255,.45) !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button[data-testid="stBaseButton-primary"] {{ border-bottom-color: #FFFFFF !important; }}
+    html body div.st-key-pl_head div.st-key-pl_nav button[data-testid="stBaseButton-primary"] p {{ font-weight: 700 !important; }}
+    [data-testid="stMain"] .stButton button[data-testid="stBaseButton-primary"]:not(.st-key-pl_nav button) {{
+        background: linear-gradient(90deg, {c1}, {c2}) !important; border-color: {c1} !important; color: #fff !important; }}
+    [data-testid="stMain"] .stButton button[data-testid="stBaseButton-primary"] p {{ color: #fff !important; }}
+    .st-key-pl_nav .stButton button[data-testid="stBaseButton-primary"] {{ background: transparent !important; }}
+    [data-baseweb="tab-highlight"] {{ background-color: {c1} !important; }}
+    [data-baseweb="tab"][aria-selected="true"] p {{ color: {c1} !important; }}
+    .pv-bar {{ background: linear-gradient(90deg, {c1}, {c2}) !important; }}
+    html body .stApp, html body [data-testid="stAppViewContainer"] {{
+        background: linear-gradient(180deg, {_mix(c1, .13)} 0%, {_mix(c1, .05)} 36%, #FFFFFF 100%) fixed !important; }}
+    html body [data-testid="stSidebar"] {{ background: linear-gradient(180deg, {_mix(c1, .16)} 0%, #FFFFFF 72%) !important; }}
     </style>""")
 
 

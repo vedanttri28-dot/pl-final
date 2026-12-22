@@ -1,0 +1,250 @@
+"""Build invesco_data.csv: Invesco Mutual Fund's equity schemes in exactly the layout of icici_data.csv, so the
+same engine and the same app run on it (the SBI Life pattern, providers/sbi_holdings.py).
+
+Sources, all Invesco's own public documents, read by providers/invesco.py into data/invesco/<YYYY-MM>/normalized.json:
+  * holdings  full monthly portfolio per scheme (every stock, ISIN, % of net assets)
+  * managers, AUM, AAUM, benchmark, expense ratio, riskometer, the 3 portfolio links: the month's factsheet
+Index constituent rows (NIFTY 50 ... BSE 500) are copied from icici_data.csv: they are index data, not ICICI's,
+and the engine prices every stock and judges every benchmark from them.
+
+Rules:
+  * Pure equity schemes in invesco_data.csv (the default view); equity + hybrid in invesco_hybrid.csv (the toggle).
+    Arbitrage, debt, liquid, index funds, ETFs and fund-of-funds are never included.
+  * rows = the Equity section of the full portfolio (ETFs held in it included: the engine looks through them)
+  * one snapshot per month on the date the index rows use, and only months that have index rows
+  * company names, sectors and BB codes follow icici_data.csv, matched by ISIN -> NSE symbol -> BB code, then by
+    name; otherwise Invesco's own name, its AMFI industry mapped to the same taxonomy by majority, and no code (logged)
+  * a scheme's months before its launch are not gaps: data_gaps.csv lists only holes between its first and last month
+
+    py -m providers.invesco_holdings
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from collections import Counter
+
+import pandas as pd
+
+from providers import invesco as I
+from providers.sbi_holdings import key, _is_index
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICICI_CSV = os.path.join(HERE, "icici_data.csv")
+OUT_CSV = os.path.join(HERE, "invesco_data.csv")
+OUT_HYBRID = os.path.join(HERE, "invesco_hybrid.csv")
+FACTSHEET = os.path.join(I.ROOT, "fund_factsheet.csv")
+TOP_SECTORS = os.path.join(I.ROOT, "fund_top_sectors.csv")
+BENCH_MAP = os.path.join(I.ROOT, "fund_benchmark.json")
+MANAGERS = os.path.join(I.ROOT, "fund_managers.csv")
+LINKS = os.path.join(I.ROOT, "portfolio_links.csv")
+GAPS = os.path.join(I.ROOT, "data_gaps.csv")
+LOG = os.path.join(I.ROOT, "warnings", "holdings_build.log")
+COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector", "BB code", "Date", "Weight"]
+
+# The index each Invesco benchmark names -> that index's name in the holdings file. A benchmark with no index on
+# file (BSE PSU, BSE India Infrastructure, Nifty India Manufacturing) is judged against NIFTY 500 and says so.
+BENCH_INDEX = [(r"largemidcap\s*250|large\s*midcap\s*250", "NIFTY LargeMidcap 250"),
+               (r"150\s*midcap|midcap\s*150", "S&P BSE 150 MidCap"), (r"250\s*small\s*cap|smallcap\s*250", "S&P BSE 250 SmallCap"),
+               (r"financial services", "Nifty Financial Services"), (r"india consumption", "Nifty India Consumption"),
+               (r"100\s*esg", "NIFTY100 ESG"), (r"nifty\s*it\b|bse\s*teck", "NIFTY IT"),
+               (r"healthcare|pharma", "NIFTY PHARMA"), (r"nifty\s*100\b", "NIFTY 100"), (r"bse\s*500|s&p\s*bse\s*500", "S&P Bse 500"),
+               (r"nifty\s*500(?!\s*multicap)", "NIFTY 500"), (r"nifty\s*200|bse\s*200", "S&P Bse 200"),
+               (r"bse\s*100\b", "S&P Bse 100"), (r"nifty\s*50\b", "NIFTY 50")]
+
+
+def _bench(text):
+    t = str(text or "").lower()
+    return next((idx for pat, idx in BENCH_INDEX if re.search(pat, t)), None)
+
+
+def _isin_map(names_by_bb):
+    """{ISIN: (Company, Sector, BB)} through NSE's ISIN list and the dashboard's BB -> NSE symbol map."""
+    try:
+        u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["symbol", "isin"], dtype=str)
+        s = pd.read_csv(os.path.join(HERE, "assets", "nse_symbols.csv"), usecols=["BB code", "symbol"], dtype=str)
+    except (OSError, ValueError):
+        return {}
+    sym_bb = {str(r["symbol"]).replace(".NS", "").strip().upper(): r["BB code"] for _, r in s.dropna().iterrows()}
+    out = {}
+    for _, r in u.dropna().iterrows():
+        bb = sym_bb.get(str(r["symbol"]).strip().upper())
+        if bb and bb in names_by_bb:
+            out[r["isin"].strip()] = names_by_bb[bb]
+    return out
+
+
+def _nse_names():
+    """{ISIN: NSE's company name} from assets/universe.csv: one spelling for a stock no ICICI fund holds."""
+    try:
+        u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["company", "isin"], dtype=str).dropna()
+    except (OSError, ValueError):
+        return {}
+    return {i.strip(): c.strip() for i, c in zip(u["isin"], u["company"])}
+
+
+def paths(root, house_id):
+    """Every file one house's build writes: <id>_data.csv / <id>_hybrid.csv at the top, the rest under data/<id>/."""
+    j = lambda *p: os.path.join(root, *p)
+    return dict(out_csv=os.path.join(HERE, f"{house_id}_data.csv"), out_hybrid=os.path.join(HERE, f"{house_id}_hybrid.csv"),
+                factsheet=j("fund_factsheet.csv"), top_sectors=j("fund_top_sectors.csv"), bench_map=j("fund_benchmark.json"),
+                managers=j("fund_managers.csv"), links=j("portfolio_links.csv"), gaps=j("data_gaps.csv"),
+                log=j("warnings", "holdings_build.log"))
+
+
+def build(log=print, src=None):
+    """src: anything with months_on_disk(), load_month(m), short_name(s), ROOT and id (providers.amc.Source).
+    None = Invesco, the house this was written for."""
+    if src is None:
+        src = I
+        P = dict(out_csv=OUT_CSV, out_hybrid=OUT_HYBRID, factsheet=FACTSHEET, top_sectors=TOP_SECTORS, bench_map=BENCH_MAP,
+                 managers=MANAGERS, links=LINKS, gaps=GAPS, log=LOG)
+        label = "invesco"
+    else:
+        P, label = paths(src.ROOT, src.id), src.id
+    icici = pd.read_csv(ICICI_CSV, encoding="utf-8-sig", dtype=str)
+    icici = icici[icici["Date"] != "Date"]
+    icici["Fund"], icici["FM"] = icici["Fund"].str.strip(), icici["FM"].str.strip()
+    icici["_d"] = pd.to_datetime(icici["Date"], format="mixed", dayfirst=True, errors="coerce")
+    idx_rows = icici[icici["Fund"].map(_is_index)]
+    snap = {d.strftime("%Y-%m"): d for d in sorted(idx_rows["_d"].dropna().unique())}
+    names, by_bb = {}, {}
+    for _, r in pd.concat([idx_rows, icici[~icici["Fund"].map(_is_index)]]).iterrows():
+        hit = (r["Company"], r["Sector"], r["BB code"])
+        for n in (r["Company"], r.get("Company_icici format")):
+            if isinstance(n, str) and n.strip():
+                names[key(n)] = hit
+        if isinstance(r["BB code"], str) and r["BB code"].strip():
+            by_bb[r["BB code"].strip()] = hit
+    by_isin = _isin_map(by_bb)
+    nse_name = _nse_names()
+
+    rows, fact, top, mgrs, links, problems, gaps = [], [], [], [], [], [], []
+    teams = None
+    try:
+        from providers import amfi_ssd
+        legal = src.cfg["amfi"] if hasattr(src, "cfg") else "Invesco Asset Management (India) Private Limited"
+        teams = amfi_ssd.Teams(legal, src.short_name, log=log)
+    except Exception as e:
+        log(f"AMFI SSD managers unavailable: {e!r}")
+    unmatched, votes, bmap = Counter(), {}, {}
+    for month in src.months_on_disk():
+        doc = src.load_month(month)
+        for scheme, s in sorted(doc["schemes"].items()):
+            cls = s.get("classification")
+            if cls not in ("Equity", "Hybrid"):
+                continue
+            fund = s.get("fund") or src.short_name(scheme)
+            ms, msrc = s.get("managers") or [], "factsheet"
+            if not ms and teams is not None:        # AMFI's Scheme Summary Document: the AMC's own filing
+                ms, msrc = teams.team(fund, month), "AMFI scheme summary document"
+            fm = " & ".join(m["name"] for m in ms) or f"{fund} · manager not parsed"   # never one shared 'Not disclosed'
+            #                                                                         manager across funds
+            for m in ms:
+                mgrs.append(dict(Month=month, Fund=fund, Manager=m["name"], Role=m.get("role"),
+                                 Managing_since=m.get("since"), Joint=len(ms) > 1, Source=msrc,
+                                 Source_url=m.get("source")))
+            for l in s.get("portfolio_links") or []:
+                links.append(dict(Month=month, Fund=fund, Label=l["label"], URL=l.get("url"), Kind=l.get("kind")))
+            problems += [f"{month} {fund}: {p}" for p in s.get("problems") or []]
+            bench_printed = s.get("benchmark") or s.get("benchmark_holdings")
+            b = _bench(bench_printed)
+            bmap[fund] = dict(index=b or "NIFTY 500", printed=bench_printed, classification=cls,
+                              note=None if b else "no index on file for the printed benchmark; NIFTY 500 used")
+            eq = sum(h["weight"] for h in s.get("holdings") or [])
+            fact.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund, FM=fm, SFIN=None,
+                             Scheme=scheme, Classification=cls,
+                             AUM_mn=round(s["aum_cr"] * 10, 1) if s.get("aum_cr") else None,
+                             AAUM_cr=s.get("aaum_cr"), Equity_pct=round(eq, 2) if s.get("holdings") else None,
+                             Debt_pct=round(100 - eq, 2) if s.get("holdings") else None, Benchmark_name=bench_printed,
+                             Expense_regular=s.get("expense_regular"), Expense_direct=s.get("expense_direct"),
+                             Riskometer=s.get("riskometer"), Allotment=s.get("allotment"),
+                             NAV_regular_growth=next((v for k, v in (s.get("nav") or {}).items()
+                                                      if re.search(r"regular.*growth", k, re.I)), None),
+                             Disclosure="full portfolio", AUM_source=s.get("aum_source", "factsheet"), _month=month))
+            if month not in snap:
+                continue                     # no index snapshot that month: nothing to judge it against
+            date = snap[month].strftime("%d-%m-%Y")
+            ind = Counter()
+            for h in s.get("holdings") or []:
+                hit = by_isin.get(h["isin"]) or names.get(key(h["name"]))
+                etf = h["isin"].startswith("INF")
+                if hit:
+                    company, sector, bb = hit
+                    if h["industry"]:
+                        votes.setdefault(h["industry"], Counter())[sector] += 1
+                else:
+                    # not in ICICI's book, so no BB code; NSE's name for the ISIN, so every house spells it alike
+                    company, sector, bb = nse_name.get(h["isin"], h["name"]), None, ""
+                    unmatched[h["name"]] += 1
+                ind[h["industry"] or "Other"] += h["weight"]
+                rows.append(dict(Fund=fund, FM=fm, **{"Company_icici format": h["name"]}, Company=company, Sector=sector,
+                                 _ind=h["industry"], **{"BB code": bb}, Date=date, Weight=h["weight"], _etf=etf,
+                                 _cls=cls, _isin=h["isin"]))
+            for sec, w in ind.most_common(10):
+                top.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund, Sector_NIC=sec,
+                                Pct=round(w, 2), _month=month))
+    if not rows:
+        raise RuntimeError(f"no {label} months on disk with index snapshots: fetch its months first")
+
+    group = {g: c.most_common(1)[0][0] for g, c in votes.items()}
+    df = pd.DataFrame(rows)
+    miss = df["Sector"].isna()
+    df.loc[miss, "Sector"] = df.loc[miss, "_ind"].map(group)
+    df.loc[df["_etf"] & df["Sector"].isna(), "Sector"] = "ETF"
+    df["Sector"] = df["Sector"].fillna("Others")
+    df["BB code"] = df["BB code"].fillna("")
+    # one row per (fund, month, company): two lines for one company (two ISINs, a partly paid line) are one position
+    keys = ["Fund", "Date", "Company"]
+    df = (df.sort_values(["BB code", "Weight"], ascending=False).groupby(keys, sort=False, dropna=False)
+            .agg(**{"FM": ("FM", "first"), "_cls": ("_cls", "first"), "BB code": ("BB code", "first"),
+                    "Company_icici format": ("Company_icici format", lambda x: " + ".join(dict.fromkeys(x))),
+                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum")}).reset_index())
+    assert not df.duplicated(["Fund", "Date", "Company"]).any(), f"duplicate {label} position"
+    df["Weight"] = df["Weight"].map(lambda v: f"{round(v, 4):g}%")
+    months_used = set(pd.to_datetime(df["Date"], dayfirst=True).dt.strftime("%Y-%m"))
+    idx = idx_rows[idx_rows["_d"].dt.strftime("%Y-%m").isin(months_used)][COLS]
+    for path, keep in ((P["out_csv"], {"Equity"}), (P["out_hybrid"], {"Equity", "Hybrid"})):
+        out = pd.concat([df[df["_cls"].isin(keep)][COLS], idx], ignore_index=True)
+        out.to_csv(path + ".tmp", index=False, encoding="utf-8-sig")
+        os.replace(path + ".tmp", path)
+
+    fs = pd.DataFrame(fact).sort_values("_month")
+    prev = fs.groupby("Fund")[["Equity_pct", "Debt_pct", "Month"]].shift(1)
+    fs["Equity_pct_prev"], fs["Debt_pct_prev"], fs["Prev_month"] = prev["Equity_pct"], prev["Debt_pct"], prev["Month"]
+    fs.drop(columns="_month").to_csv(P["factsheet"], index=False)
+    pd.DataFrame(top).drop(columns="_month").to_csv(P["top_sectors"], index=False)
+    pd.DataFrame(mgrs, columns=["Month", "Fund", "Manager", "Role", "Managing_since", "Joint", "Source", "Source_url"]
+                 ).to_csv(P["managers"], index=False)
+    pd.DataFrame(links).to_csv(P["links"], index=False)
+    json.dump(bmap, open(P["bench_map"], "w", encoding="utf-8"), indent=1)
+
+    have = df.assign(m=pd.to_datetime(df["Date"], dayfirst=True).dt.strftime("%Y-%m"))
+    for fund, g in have.groupby("Fund"):
+        got = set(g["m"])
+        for m in sorted(x for x in snap if min(got) <= x <= max(got) and x not in got):   # pre-launch is not a gap
+            gaps.append(dict(Month=m, Fund=fund, Missing_pct=None, Issue="no portfolio for this month in the house's archive"))
+    pd.DataFrame(gaps, columns=["Month", "Fund", "Missing_pct", "Issue"]).to_csv(P["gaps"], index=False)
+
+    os.makedirs(os.path.dirname(P["log"]), exist_ok=True)
+    with open(P["log"], "w", encoding="utf-8") as f:
+        f.write(f"{len(df)} fund rows, {df['Fund'].nunique()} schemes, {df['Date'].nunique()} month-ends, {len(idx)} index rows\n")
+        f.write(f"AMFI industries mapped: {json.dumps(group, indent=0)}\n")
+        f.write(f"names with no match ({len(unmatched)}): no BB code (not in ICICI's book); named from NSE's list by ISIN where listed\n")
+        for n, c in unmatched.most_common():
+            f.write(f"  {n} ({c} rows)\n")
+        for p in problems:
+            f.write(p + "\n")
+        if teams is not None and teams.missing:
+            f.write(f"no AMFI scheme summary document matched (managers unknown): {sorted(teams.missing)}\n")
+    fm_rows = df[df["Fund"] != df["FM"]]
+    unread = fm_rows.loc[fm_rows["FM"].str.endswith(" · manager not parsed"), "Fund"].nunique()
+    log(f"{os.path.basename(P['out_csv'])}: {len(df)} rows, {df['Fund'].nunique()} schemes (equity + hybrid), "
+        f"{df['Date'].nunique()} month-ends; {len(unmatched)} unmatched names; {len(problems)} problems; "
+        f"managers: {fm_rows['Fund'].nunique() - unread} funds named, {unread} with a month unnamed")
+    return df
+
+
+if __name__ == "__main__":
+    build()

@@ -193,6 +193,9 @@ def load_holdings(path=None):
     df = df[df["Date"] != "Date"]  # header rows repeated inside the file by earlier appends
     for c in ("Fund", "FM"):
         df[c] = df[c].astype("string").str.strip()
+    import aliases
+    idx = df["FM"] == df["Fund"]
+    df.loc[~idx, "FM"] = aliases.canon_fm(df.loc[~idx, "FM"])   # one spelling per manager, no 'Not Applicable'
 
     df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df = df.dropna(subset=["Date", "Company"])

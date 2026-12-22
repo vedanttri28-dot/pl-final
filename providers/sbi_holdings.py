@@ -35,6 +35,7 @@ from providers import sbi_portfolio as P
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICICI_CSV = os.path.join(HERE, "icici_data.csv")
 OUT_CSV = os.path.join(HERE, "sbi_data.csv")
+OUT_HYBRID = os.path.join(HERE, "sbi_hybrid.csv")   # pure equity + hybrid funds (the hybrid toggle)
 FACTSHEET = os.path.join(S.ROOT, "fund_factsheet.csv")
 TOP_SECTORS = os.path.join(S.ROOT, "fund_top_sectors.csv")
 BENCH_MAP = os.path.join(S.ROOT, "fund_benchmark.json")
@@ -123,8 +124,9 @@ def build(log=print):
                 continue
             done.add((month, sfin))
             nl = news.get(month, {}).get(sfin) or latest_news.get(sfin)
-            if not nl or nl.get("classification") != "Pure Equity":
-                continue
+            if not nl or nl.get("classification") not in ("Pure Equity", "Hybrid"):
+                continue                 # hybrids go only to sbi_hybrid.csv (the hybrid toggle)
+            cls = nl["classification"]
             if month not in snap:
                 continue  # no index snapshot that month: ICICI's file has none either
             date = snap[month].strftime("%d-%m-%Y")
@@ -149,14 +151,14 @@ def build(log=print):
                     etf = True
                 if hit:
                     company, sector, bb = hit
-                    if r["sector"] and r["sector"] not in NOT_EQUITY_GROUPS:
+                    if r["sector"] and r["sector"] not in NOT_EQUITY_GROUPS and cls == "Pure Equity":
                         sector_votes.setdefault(r["sector"], Counter())[sector] += 1
                 else:
                     company, sector, bb = r["name"], None, ""
                     unmatched[r["name"]] += 1
                 rows.append(dict(Fund=fund, FM=fm, **{"Company_icici format": r["name"]}, Company=company,
                                  Sector=sector, _sbi_sector=r["sector"], **{"BB code": bb}, Date=date,
-                                 Weight=r["weight"], _etf=etf))
+                                 Weight=r["weight"], _etf=etf, _cls=cls))
             if nl:
                 mix = {a["asset"].lower(): a.get("actual") for a in nl.get("asset_mix") or []}
                 eq = next((v for k, v in mix.items() if k.startswith("equity")), None)
@@ -164,7 +166,7 @@ def build(log=print):
                 factsheet.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund, FM=fm,
                                       SFIN=sfin, AUM_mn=round(d["aum_cr"] * 10, 1) if d["aum_cr"] else None,
                                       Equity_pct=eq, Debt_pct=round(debt, 2) if eq is not None else None,
-                                      Benchmark_name=nl.get("benchmark"), _month=month))
+                                      Benchmark_name=nl.get("benchmark"), Classification=cls, _month=month))
                 for s in nl.get("sectors") or []:
                     top.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund,
                                     Sector_NIC=s["sector"], Pct=s["weight"], _month=month))
@@ -182,15 +184,20 @@ def build(log=print):
     df["BB code"] = df["BB code"].fillna("")
     df = (df.sort_values("Weight", ascending=False).groupby(keys, sort=False, dropna=False)
             .agg(**{"Company_icici format": ("Company_icici format", lambda x: " + ".join(dict.fromkeys(x))),
-                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum")}).reset_index())
+                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum"), "_cls": ("_cls", "first")}).reset_index())
     df["Weight"] = df["Weight"].map(lambda v: f"{round(v, 4):g}%")
-    fund_rows = df[COLS]
+    fund_rows = df[df["_cls"] == "Pure Equity"][COLS]
+    all_rows = df[COLS]
 
     idx = idx_rows[idx_rows["_d"].dt.strftime("%Y-%m").isin(set(pd.to_datetime(
         fund_rows["Date"], dayfirst=True).dt.strftime("%Y-%m")))][COLS]
     out = pd.concat([fund_rows, idx], ignore_index=True)
     out.to_csv(OUT_CSV + ".tmp", index=False, encoding="utf-8-sig")
     os.replace(OUT_CSV + ".tmp", OUT_CSV)
+    idx_h = idx_rows[idx_rows["_d"].dt.strftime("%Y-%m").isin(set(pd.to_datetime(
+        all_rows["Date"], dayfirst=True).dt.strftime("%Y-%m")))][COLS]
+    pd.concat([all_rows, idx_h], ignore_index=True).to_csv(OUT_HYBRID + ".tmp", index=False, encoding="utf-8-sig")
+    os.replace(OUT_HYBRID + ".tmp", OUT_HYBRID)
 
     fs = pd.DataFrame(factsheet).sort_values("_month")
     if len(fs):
@@ -202,7 +209,7 @@ def build(log=print):
         ts.drop(columns="_month").to_csv(TOP_SECTORS, index=False)
     bmap = {}
     for sfin, f in latest_news.items():
-        if f.get("classification") == "Pure Equity":
+        if f.get("classification") in ("Pure Equity", "Hybrid"):
             b = _bench(f.get("benchmark"))
             bmap[f["fund_name"]] = dict(index=b or "NIFTY 50", printed=f.get("benchmark"),
                                         note=None if b else "no equity index in the printed benchmark; NIFTY 50 used")

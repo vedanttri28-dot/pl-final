@@ -1,0 +1,269 @@
+"""Collect monthly portfolio files from houses whose public download pages only work in a browser, then import them.
+
+A visible Chrome window (not headless) opens each house's official disclosure page, clicks the same tabs and download
+links a person would, waits 2-5 s between clicks, and saves the files to inbox/<house>/. robots.txt is read first: a
+page it disallows is not automated but listed (and opened in your own browser with --open-manual) for a manual click.
+A captcha or login is never solved: the house is reported as manual.
+
+Afterwards every house that received files is imported with the normal pipeline (providers.amc refresh + build), so
+its dashboard card is the same full card as Nippon or UTI. Each download is logged to logs/collect.jsonl.
+
+    py scripts/collect_blocked.py                       # all houses, latest 6 months
+    py scripts/collect_blocked.py --house bandhan --months 12
+    py scripts/collect_blocked.py --watch               # import whatever lands in inbox/ from now on (Ctrl+C stops)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import re
+import sys
+import time
+import webbrowser
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+from providers import amc as A                       # noqa: E402
+from providers.amfi_ssd import NOT_EQUITY             # noqa: E402
+
+INBOX, LOG = os.path.join(HERE, "inbox"), os.path.join(HERE, "logs", "collect.jsonl")
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December"]
+
+
+def pause():
+    time.sleep(random.uniform(2, 5))
+
+
+def log(**kw):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    kw["at"] = dt.datetime.now().isoformat(timespec="seconds")
+    open(LOG, "a", encoding="utf-8").write(json.dumps(kw) + "\n")
+    print("  " + " · ".join(f"{k}={v}" for k, v in kw.items() if k != "at"))
+
+
+def last_months(n):
+    d = dt.date.today().replace(day=1)
+    out = []
+    for _ in range(n):
+        d = (d - dt.timedelta(days=1)).replace(day=1)
+        out.append((d.year, d.month))
+    return out                                       # newest first, excluding the current (unpublished) month
+
+
+def target(house, year, month, label):
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")[:60]
+    d = os.path.join(INBOX, house)
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, f"{house}_portfolio_{MONTH_NAMES[month - 1][:3]}-{year}_{slug}.xlsx")
+
+
+def save_click(page, el, path, house, source):
+    """Click a link/row that starts a download; save it to path. Returns True if a file arrived."""
+    if os.path.exists(path):
+        return False
+    try:
+        with page.expect_download(timeout=30000) as dl:
+            el.click()
+        dl.value.save_as(path)
+        log(house=house, file=os.path.basename(path), source=source, status="downloaded")
+        return True
+    except Exception as e:
+        log(house=house, file=os.path.basename(path), source=source, status=f"failed: {type(e).__name__}")
+        return False
+    finally:
+        pause()
+
+
+def vis_text(page, text, exact=True):
+    loc = page.get_by_text(text, exact=exact)
+    return [loc.nth(i) for i in range(loc.count()) if loc.nth(i).is_visible()]
+
+
+def choose(page, current, wanted):
+    """Open a dropdown button showing `current` and pick `wanted` (the site's own custom dropdowns)."""
+    if current == wanted:
+        return True
+    btn = page.get_by_role("button", name=current, exact=True)
+    if not btn.count():
+        return False
+    btn.first.click()
+    time.sleep(1.2)
+    opts = vis_text(page, wanted)
+    if not opts:
+        page.keyboard.press("Escape")
+        return False
+    opts[-1].click()
+    time.sleep(2.5)
+    return True
+
+
+# ── one function per house: (page, months) -> number of new files ───────────────
+def boi(page, months):
+    url = "https://www.boimf.in/investor-corner#t2"
+    page.goto(url, wait_until="domcontentloaded")
+    time.sleep(6)
+    vis_text(page, re.compile(r"^\s*monthly portfolio\s*$", re.I), exact=False)[0].click()
+    time.sleep(4)
+    got = 0
+    for y, m in months:
+        mon = MONTH_NAMES[m - 1].upper()
+        links = page.locator("a[href*='monthly-portfolio']")
+        hit = [links.nth(i) for i in range(links.count())
+               if re.search(rf"\b({mon}|{mon[:3]})\b.*{y}", links.nth(i).inner_text().upper())]
+        if not hit:
+            log(house="boi", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        href = hit[0].get_attribute("href")
+        path = target("boi", y, m, "all_schemes")
+        if os.path.exists(path):
+            continue
+        r = page.request.get(href if href.startswith("http") else "https://www.boimf.in" + href)  # same browser session
+        if r.ok:
+            open(path, "wb").write(r.body())
+            log(house="boi", file=os.path.basename(path), source=href, status="downloaded")
+            got += 1
+        else:
+            log(house="boi", month=f"{y}-{m:02d}", source=href, status=f"HTTP {r.status}")
+        pause()
+    return got
+
+
+def iti(page, months):
+    url = "https://www.itiamc.com/statuory-disclosure?type=Portfolio%20Disclosures"
+    page.goto(url, wait_until="domcontentloaded")
+    time.sleep(7)
+    got = 0
+    for y, m in months:
+        label = f"Monthly Portfolio - {MONTH_NAMES[m - 1]} {y}"
+        dl = page.get_by_label(f"Download {label}", exact=True)
+        rows = [dl.nth(i) for i in range(dl.count()) if dl.nth(i).is_visible()]
+        if not rows:
+            log(house="iti", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_click(page, rows[0], target("iti", y, m, "all_schemes"), "iti", url)
+    return got
+
+
+def bandhan(page, months):
+    """Bandhan: Statutory Disclosures > Detailed Scheme Portfolios > Monthly and Half Yearly; one file per scheme."""
+    url = "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/fortnightly"
+    page.goto(url, wait_until="domcontentloaded")
+    sw = page.locator("button", has_text=re.compile(r"^\s*Monthly and Half Yearly\s*$"))
+    page.wait_for_timeout(8000)                             # the page builds its controls late
+    vis = [sw.nth(i) for i in range(sw.count()) if sw.nth(i).is_visible()]
+    if not vis:
+        raise RuntimeError("the 'Monthly and Half Yearly' switch did not appear")
+    vis[0].click()
+    time.sleep(6)
+    sb = lambda: page.locator("button").filter(has_text=re.compile(r"^Bandhan ")).first
+    sb().click()
+    time.sleep(2)
+    names = [t.strip() for t in page.locator("li, [role=option], div, span, p").filter(
+        has_text=re.compile(r"^Bandhan .+(Fund|FOF|Plan)")).all_inner_texts()]
+    page.keyboard.press("Escape")
+    schemes = sorted({n for n in names if "\n" not in n and not NOT_EQUITY.search(n)
+                      and not re.search(r"Fixed (Term|Maturity)|Silver|Gold|Overnight|Liquid", n)})
+    print(f"  bandhan: {len(schemes)} equity/hybrid schemes in the picker")
+    got = 0
+    for y, m in months:
+        cur = lambda: [b.strip() for b in page.locator("button").all_inner_texts()]
+        ylab = next((b for b in cur() if re.fullmatch(r"20\d\d", b)), None)
+        mlab = next((b for b in cur() if b in MONTH_NAMES), None)
+        if not (ylab and mlab and choose(page, ylab, str(y)) and choose(page, mlab, MONTH_NAMES[m - 1])):
+            log(house="bandhan", month=f"{y}-{m:02d}", source=url, status="month not selectable")
+            continue
+        for s in schemes:
+            path = target("bandhan", y, m, s)
+            if os.path.exists(path):
+                continue
+            cur_s = sb().inner_text().strip()
+            if not choose(page, cur_s, s):
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="scheme not selectable")
+                continue
+            rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
+            if not rows:
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month")
+                continue
+            got += save_click(page, rows[0], path, "bandhan", url)
+    return got
+
+
+COLLECTORS = {"bandhan": bandhan, "iti": iti, "boi": boi}
+# robots.txt forbids scripts on these pages: never automated, listed for one click each
+MANUAL = {
+    "mahindra": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
+    "bandhanlife": "https://www.bandhanlife.com/fund-performance",
+}
+
+
+def import_house(h):
+    try:
+        A.refresh(h, log=print)
+        A.build(h, log=print)
+        log(house=h, status="imported")
+    except Exception as e:
+        log(house=h, status=f"import failed: {e!r}"[:300])
+
+
+def collect(houses, n, headless=False):
+    from playwright.sync_api import sync_playwright
+    months, changed = last_months(n), []
+    with sync_playwright() as p:
+        try:
+            b = p.chromium.launch(channel="chrome", headless=headless)
+        except Exception:
+            b = p.chromium.launch(channel="msedge", headless=headless)
+        ctx = b.new_context(accept_downloads=True, viewport={"width": 1400, "height": 900})
+        page = ctx.new_page()
+        for h in houses:
+            print(f"{h}:")
+            try:
+                if A.allowed(A.page_url(h)) is False:
+                    log(house=h, status="robots.txt disallows the page: manual")
+                    continue
+                if COLLECTORS[h](page, months):
+                    changed.append(h)
+            except Exception as e:
+                log(house=h, status=f"collector failed: {type(e).__name__}: {str(e)[:160]}")
+        b.close()
+    for h in houses:                                   # import even with no new files: a file may have been dropped by hand
+        import_house(h)
+    return changed
+
+
+def watch(every=60):
+    """Import a house whenever its inbox/<house>/ folder changes."""
+    seen = {}
+    while True:
+        for h in sorted(os.listdir(INBOX)) if os.path.isdir(INBOX) else []:
+            d = os.path.join(INBOX, h)
+            if h not in A.AMCS or not os.path.isdir(d):
+                continue
+            sig = sorted((f, os.path.getmtime(os.path.join(d, f))) for f in os.listdir(d))
+            if seen.get(h) is not None and seen[h] != sig and sig:
+                print(f"{h}: inbox changed, importing")
+                import_house(h)
+            seen[h] = sig
+        time.sleep(every)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--house", action="append", choices=sorted(COLLECTORS))
+    ap.add_argument("--months", type=int, default=6)
+    ap.add_argument("--watch", action="store_true")
+    ap.add_argument("--open-manual", action="store_true", help="open the robots-disallowed pages in your browser")
+    a = ap.parse_args()
+    if a.watch:
+        watch()
+    else:
+        collect(a.house or sorted(COLLECTORS), a.months)
+        print("\nManual (robots.txt forbids automation):")
+        for h, u in MANUAL.items():
+            print(f"  {h}: {u}  -> save into inbox/{h}/")
+            if a.open_manual:
+                webbrowser.open(u)

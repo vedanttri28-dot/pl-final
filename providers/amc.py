@@ -1,0 +1,557 @@
+"""One adapter for every mutual fund house (AMC), driven by config, not code per house.
+
+SEBI makes every AMC publish a monthly portfolio of every scheme, with ISINs, in the same layout (Name of the
+Instrument | ISIN | Industry | Quantity | Market value | % to NAV). AMFI lists each AMC's disclosure page
+(data/amfi/amc_disclosure_pages.json, read from amfiindia.com/online-center/portfolio-disclosure). So the same
+five steps work for each house:
+
+  1. resolve  the AMC's monthly-portfolio page from AMFI's list (or a page set in AMCS)
+  2. fetch    the monthly portfolio workbook links on it (robots.txt is read first; a disallowed page is not fetched)
+  3. parse    every sheet: scheme name, as-on date, equity rows (ISIN, industry, % to NAV)
+  4. classify each scheme from its name and SEBI description: Equity | Hybrid | Passive | Arbitrage | Debt | Other
+  5. store    data/<id>/<YYYY-MM>/raw/ + normalized.json (re-running skips files already on disk)
+
+then providers/invesco_holdings.build(src=Source(id)) turns the months into <id>_data.csv (equity) and
+<id>_hybrid.csv (equity + hybrid) in the dashboard's layout.
+
+Onboarding another AMC is one entry in AMCS. A house whose site refuses automated requests, renders its links only
+in a browser, or gates them behind an encrypted API is reported as such and skipped; nothing is worked around.
+
+    py -m providers.amc --amc nippon --start 2025-04
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import re
+import ssl
+import urllib.request
+import urllib.robotparser
+import zipfile
+from datetime import datetime
+from urllib.parse import unquote, urljoin, urlparse
+
+import openpyxl  # noqa: F401,E402  imported once here: threads importing it at the same moment raced, and a
+#                                  half-imported openpyxl made every DSP workbook "unreadable"
+
+from providers import invesco as I
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AMFI = os.path.join(HERE, "data", "amfi", "amc_disclosure_pages.json")
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+
+from providers.amc_registry import AMCS  # noqa: E402  (one entry per onboarded AMC)
+
+NOT_PORTFOLIO = re.compile(r"^ir_|daily|weekly|performance|asset[s_ -]*under|aaum|\baum\b|dashboard|proxy|voting|recommendation|"
+                           r"disclosure|overlap|expense|ter\b|riskometer|factsheet|commission|brokerage|unclaimed", re.I)
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+SKIP_LINK = re.compile(r"overlap|fortnight|fornight|debt|risk|half[-_ ]?year|annual|weblink|factsheet|ter|riskometer|"
+                       r"potential|scheme[-_ ]?summary|nav|dividend|idcw|sip|stress|liquidity", re.I)
+
+
+# ── fetching, politely ───────────────────────────────────────────────────────
+def http_get(url, timeout=120):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as r:
+        return r.read()
+
+
+def allowed(url):
+    """robots.txt says this url may be fetched (True), may not (False), or there is no readable robots.txt (None)."""
+    p = urlparse(url)
+    try:
+        rp = urllib.robotparser.RobotFileParser()
+        rp.parse(http_get(f"{p.scheme}://{p.netloc}/robots.txt", 20).decode("utf-8", "ignore").splitlines())
+        return rp.can_fetch("*", url)
+    except Exception:
+        return None
+
+
+def page_url(amc_id):
+    cfg = AMCS[amc_id]
+    if cfg.get("page"):
+        return cfg["page"]
+    return json.load(open(AMFI, encoding="utf-8")).get(cfg["amfi"], {}).get("monthly") or None
+
+
+# ── which link is which month ────────────────────────────────────────────────
+MON = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+DATE_PATTERNS = [   # (regex, groups -> (year, month)); every match is a candidate, the first plausible one wins
+    (MON + r"[-_. ]?(\d{1,2})(?:st|nd|rd|th)?[-_., ]+(20\d{2})(?!\d)", lambda g: (g[2], MONTHS[g[0][:3]])),   # december-31-2023
+    (r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[-_. ]?" + MON + r"[-_., ]*(\d{4}|\d{2})(?!\d)",
+     lambda g: (g[2], MONTHS[g[1][:3]])),                                                                     # 30-Nov-26
+    (MON + r"[-_., ]*(\d{4}|\d{2})(?!\d)", lambda g: (g[1], MONTHS[g[0][:3]])),                              # November-2026
+    (r"(?<!\d)(\d{2})[-_.]?(\d{2})[-_.]?(20\d{2})(?!\d)",
+     lambda g: (g[2], int(g[1])) if 28 <= int(g[0]) <= 31 and 1 <= int(g[1]) <= 12 else None),              # 31122013
+]
+
+
+def month_from(text):
+    """'NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls' / 'Portfolio November 2026' / 'Monthly_31122014' -> 'YYYY-MM'.
+    A hash or version number that looks like a date ('5feb59') is skipped: the year must be plausible."""
+    t = unquote(str(text)).lower()
+    found = []
+    for rank, (pat, conv) in enumerate(DATE_PATTERNS):
+        for m in re.finditer(pat, t):
+            ym = conv(m.groups())
+            if not ym:
+                continue
+            y = int(ym[0]) + (2000 if len(str(ym[0])) == 2 else 0)
+            if 2005 <= y <= datetime.now().year + 1:
+                found.append((rank, m.start(), f"{y:04d}-{ym[1]:02d}"))
+    return min(found)[2] if found else None
+
+
+INBOX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "inbox")
+
+
+def _sniff_month(path):
+    """YYYY-MM from the workbook's own 'as on' line, for a dropped file whose name carries no date."""
+    try:
+        for _, rows in _books(open(path, "rb").read(), path):
+            for r in rows[:30]:
+                for v in r:
+                    t = _txt(v)
+                    if re.search(r"as (on|at|of)\b|period ended", t, re.I) and _as_of(t):
+                        return _as_of(t)[:7]
+    except Exception:
+        return None
+    return None
+
+
+def inbox(amc_id):
+    """{month: [file:// uri]} for the monthly portfolio files put in inbox/<house>/ by hand: the way in for a house
+    whose site will not serve its files to a script (they are public in a browser)."""
+    d = os.path.join(INBOX, amc_id)
+    out = {}
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        p = os.path.join(d, fn)
+        if not fn.lower().endswith((".xlsx", ".xls", ".xlsm", ".zip")) or SKIP_LINK.search(fn) and not re.search(r"portfolio", fn, re.I):
+            continue
+        m = month_from(fn) or _sniff_month(p)
+        if m:
+            out.setdefault(m, []).append("file:///" + p.replace(os.sep, "/"))
+    return out
+
+
+def discover(amc_id, log=print):
+    """{month: [workbook url, ...]} from the AMC's disclosure page plus inbox/<house>/, or raises with the reason."""
+    dropped = inbox(amc_id)
+    if AMCS[amc_id].get("inbox_only"):
+        if not dropped:
+            raise RuntimeError(f"no files in inbox/{amc_id}/ yet: download the monthly portfolio from "
+                               f"{AMCS[amc_id].get('page') or page_url(amc_id)} and put it there")
+        return dict(sorted(dropped.items()))
+    found = _discover_web(amc_id, log)
+    for m, v in dropped.items():                         # a file put in by hand also counts
+        found[m] = sorted(set(found.get(m, [])) | set(v))
+    return dict(sorted(found.items()))
+
+
+def _discover_web(amc_id, log=print):
+    url = page_url(amc_id)
+    if not url:
+        raise RuntimeError("AMFI lists no monthly-portfolio page for this AMC")
+    if AMCS[amc_id].get("lister"):
+        return _discover_listed(amc_id, url)
+    ok = allowed(url)
+    if ok is False:
+        raise RuntimeError(f"robots.txt disallows {url}")
+    html = http_get(url, AMCS[amc_id].get("timeout", 60)).decode("utf-8", "ignore")   # HSBC's page is 4.6 MB and slow
+    out, loose = {}, {}
+    for href in set(re.findall(r'''["']([^"'\s<>]+\.(?:xlsx|xls|zip)(?:\?[^"'\s<>]*)?)["']''', html, re.I)):
+        name = os.path.basename(urlparse(href).path)
+        m = month_from(name)
+        if not m or SKIP_LINK.search(name):
+            continue
+        full = urljoin(url, href.replace("&amp;", "&"))
+        if re.search(r"portfolio|portfolo|holding", name, re.I):
+            out.setdefault(m, set()).add(full)
+        elif re.search(r"fund", name, re.I) and not NOT_PORTFOLIO.search(name):
+            loose.setdefault(m, set()).add(full)        # 'Helios-Flexi-Cap-Fund-28th-February-2026.xlsx'
+    for m, v in loose.items():                          # only for a month with no file named as a portfolio
+        out.setdefault(m, v)
+    if not out:
+        raise RuntimeError(f"no monthly portfolio workbook links in the page's HTML ({url}); "
+                           "the site may build its links in the browser")
+    return {m: sorted(v) for m, v in sorted(out.items())}
+
+
+# a title that names a debt, passive or fund-of-fund scheme: not downloaded (the classifier would drop it anyway)
+TITLE_SKIP = re.compile(r"\b(etf|fof|fund of funds?|index fund|liquid|overnight|money market|gilt|bond|duration|credit risk|"
+                        r"banking (?:&|and) psu|corporate debt|floater|floating|dynamic debt|income fund|savings fund|"
+                        r"fixed maturity|fmp|interval|arbitrage|target maturity|sdl|g-sec|gold|silver|half[- ]year|"
+                        r"fortnight)\b", re.I)
+
+
+def _discover_listed(amc_id, page):
+    from providers.amc_listers import LISTERS
+    if allowed(page) is False:
+        raise RuntimeError(f"robots.txt disallows {page}")
+    out = {}
+    for title, href in LISTERS[AMCS[amc_id]["lister"]]():
+        m = month_from(title) or month_from(os.path.basename(urlparse(href).path))
+        if not m or TITLE_SKIP.search(title) or not re.search(r"\.(xlsx|xls|zip)(\?|$)", href, re.I):
+            continue
+        out.setdefault(m, set()).add(href)
+    if not out:
+        raise RuntimeError(f"the {amc_id} file list returned no monthly portfolio workbooks")
+    return {m: sorted(v) for m, v in sorted(out.items())}
+
+
+# ── reading the SEBI monthly portfolio ───────────────────────────────────────
+def _txt(v):
+    return re.sub(r"\s+", " ", str(v)).strip() if v is not None and not (isinstance(v, float) and v != v) else ""
+
+
+def _as_of(t):
+    import pandas as pd
+    m = re.search(r"as (?:on|at|of)\s*:?\s*(.+)$", t, re.I)
+    if not m:
+        return None
+    s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", m[1]).replace(",", ", ")
+    d = pd.to_datetime(s.split("(")[0].strip(), errors="coerce", dayfirst=True)
+    return d.strftime("%Y-%m-%d") if pd.notna(d) else None
+
+
+def scheme_name(t, prefix=""):
+    """The scheme's name if this cell names one, else None. Handles 'Nippon India Growth Mid Cap Fund (An open
+    ended ...)', 'MONTHLY PORTFOLIO STATEMENT OF UNION ACTIVE MOMENTUM FUND FOR THE PERIOD ENDED ...' and
+    'IB02-Groww Liquid Fund'. Never the house's own line ('Union Mutual Fund - Registration No. ...')."""
+    if len(t) < 8 or re.search(r"registration|registered office|toll free|name of the instrument|sponsor|trustee|"
+                               r"investment manager|asset management|fund management|^name of the|^mutual fund|mutual fund\s*(\(.*\))?\s*$|mutual fund\s*[-–:]",
+                               t, re.I):
+        return None
+    t = re.sub(r"^.*?portfolio statement (?:of|for)\s+(?:the\s+)?", "", t, flags=re.I)
+    t = re.sub(r"^scheme\s*:\s*", "", t, flags=re.I)                     # UTI: 'SCHEME: UTI - Large Cap Fund'
+    if prefix:
+        t = re.sub(rf"^({re.escape(prefix)})\s*-\s*", r"\1 ", t, flags=re.I)
+    t = re.sub(r"\s+(?:for the (?:period|month|half year) ended|as (?:on|at)\b).*$", "", t, flags=re.I)
+    t = re.sub(r"^[A-Z]{1,4}\d{1,4}\s*[-:]\s*", "", t)                     # sheet code: 'IB02-'
+    if re.search(r"portfolio statement|^portfolio\b", t, re.I) or not re.search(r"\b(fund|scheme|plan|etf|fof)\b", t, re.I):
+        return None
+    if prefix and not t.lower().startswith(prefix.lower().split()[0]):
+        return None
+    name = re.split(r"\s*\(", t, maxsplit=1)[0].strip(" -:.")
+    return name if len(name) > 8 else None
+
+
+def parse_sheet(cells, prefix=""):
+    """One scheme's sheet (list of rows). Returns dict(scheme, description, as_of, benchmark, equity_total,
+    rows [dict(name, isin, industry, quantity, value_lakh, weight)], problems []) or None if it is not a portfolio."""
+    out = dict(scheme=None, description="", as_of=None, benchmark=None, equity_total=None, rows=[], problems=[])
+    hdr = None
+    for i, r in enumerate(cells[:30]):
+        lab = [_txt(v) for v in r if _txt(v)]
+        if len(lab) >= 2 and re.fullmatch(r"(?i)name of the scheme", lab[0]) and not out["scheme"]:
+            out["scheme"] = lab[1]                          # NPS: 'Name of the scheme | Scheme E- Tier I'
+        if len(lab) >= 2 and re.search(r"(?i)as (on|at|of)\s*:?$", lab[0]) and not out["as_of"]:
+            out["as_of"] = _as_of(f"as on {lab[1].split(' ')[0]}")   # NPS: 'Portfolio Statement as on | 2026-11-30'
+        for v in r:
+            t = _txt(v)
+            if not t:
+                continue
+            if not out["as_of"] and re.search(r"as (on|at|of)\b|period ended", t, re.I):
+                out["as_of"] = _as_of(t)
+            if out["scheme"] and not out["description"] and t.startswith("(") and re.search(r"scheme", t, re.I):
+                out["description"] = t.strip("() ")        # the SEBI description, on the row under the name
+            name = scheme_name(t, prefix)
+            if not out["scheme"] and name:
+                out["scheme"] = name
+                g = re.search(r"\((.+)\)", t)
+                out["description"] = g[1] if g else ""
+        if hdr is None and any(re.fullmatch(r"ISIN( NO\.?)?", _txt(v).upper()) for v in r):
+            hdr = i
+            cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
+    if hdr is None or not out["scheme"]:
+        return None
+    pick = lambda *keys: next((j for k, j in cols.items() if any(x in k for x in keys)), None)
+    c_name, c_isin = pick("instrument", "name of", "security", "issuer", "company", "particulars"), pick("isin")
+    c_ind, c_qty = pick("industry", "sector", "rating"), pick("quantity")
+    c_val, c_pct = pick("market", "value"), pick("% to nav", "% to net", "net assets", "% of nav", "% to aum", "% of portfolio", "%")
+    if c_name is None or c_pct is None:
+        out["problems"].append("header row without an instrument or % column")
+        return out
+    num = I._num
+    section = None
+    for r in cells[hdr + 1:]:
+        g = lambda j: r[j] if j is not None and j < len(r) else None
+        name = _txt(g(c_name))
+        low = name.lower()
+        if re.match(r"^equity (&|and) equity|^equity shares|^equity instruments$", low):
+            # foreign equity (PPFAS, DSP) carries non-Indian ISINs: not part of the Indian equity book
+            section = "other" if re.search(r"foreign|overseas|international", low) else "equity"
+            continue
+        if section == "equity" and re.match(r"^(sub-?\s?)?total\b", low):
+            t = num(g(c_pct))
+            out["equity_total"] = t if out["equity_total"] is None or t is None else out["equity_total"] + t
+            section = "done"
+            continue
+        if re.match(r"^(debt instruments|money market|treps|tri-party|reverse repo|mutual fund units|derivatives|"
+                    r"futures|options|others|net receivables|net current|cash|government securities|"
+                    r"certificate of deposit|commercial paper|units of|reits|invits)", low):
+            section = "other" if section != "done" else "done"
+        isin = _txt(g(c_isin)) if c_isin is not None else ""
+        if section == "equity" and re.fullmatch(r"IN[A-Z0-9]{10}", isin):
+            w = num(g(c_pct))
+            if w is None:
+                if re.search(r"0\.00", _txt(g(c_pct))):   # '$0.00%': printed as under 0.01% of NAV (often hedged)
+                    out.setdefault("tiny", []).append(name)
+                else:
+                    out["problems"].append(f"no weight for {name}")
+                continue
+            out["rows"].append(dict(name=name, isin=isin, industry=_txt(g(c_ind)), quantity=num(g(c_qty)),
+                                    value_lakh=num(g(c_val)), weight=w))
+        for v in r:
+            t = _txt(v)
+            if re.match(r"^benchmark\b", t, re.I) and not out["benchmark"]:
+                out["benchmark"] = re.sub(r"^benchmark( name| index)?\s*[-:]*\s*", "", t, flags=re.I).strip() or None
+    s = sum(x["weight"] for x in out["rows"])
+    tot = out["equity_total"]
+    if out["rows"] and (s <= 1.5 if tot is None else tot <= 1.5):       # weights printed as fractions of 1
+        for x in out["rows"]:
+            x["weight"] = round(x["weight"] * 100, 6)
+        out["equity_total"] = None if tot is None else round(tot * 100, 4)
+        s *= 100
+    if out["equity_total"] is not None and abs(s - out["equity_total"]) > 0.15:
+        out["problems"].append(f"equity rows add to {s:.2f}%, the sheet's equity total says {out['equity_total']}%")
+    return out
+
+
+def _books(data, name):
+    """(sheet-name, rows) for every sheet of an xls/xlsx, or of every workbook inside a zip."""
+    import pandas as pd
+    if name.lower().endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for n in z.namelist():
+                if n.lower().endswith((".xls", ".xlsx")):
+                    yield from _books(z.read(n), n)
+        return
+    xl = pd.ExcelFile(io.BytesIO(data))
+    for s in xl.sheet_names:
+        df = pd.read_excel(xl, sheet_name=s, header=None, dtype=object)
+        rows = df.values.tolist()
+        # UTI stacks every scheme in one sheet, each block opening with a 'SCHEME CODE<code>STARTS' row
+        cuts = [i for i, r in enumerate(rows) if r and re.match(r"SCHEME CODE\s*\w+\s*STARTS", _txt(r[0]), re.I)]
+        if len(cuts) > 1:
+            for a, b in zip(cuts, cuts[1:] + [len(rows)]):
+                yield f"{s}#{_txt(rows[a][0])[11:-6]}", rows[a:b]
+        else:
+            yield s, rows
+
+
+DEBT_BENCH = re.compile(r"debt|bond|duration|gilt|g-sec|liquid|money market|treasury|t-bill|overnight|credit|"
+                        r"composite|floating|sdl|psu|banking & psu", re.I)
+
+
+def classify(scheme, description="", benchmark=None, equity_total=None, n_rows=None):
+    """From the name and SEBI description first, then checked against the benchmark and the equity actually held:
+    a scheme named like equity whose benchmark is a debt index, or that holds no equity, is not equity."""
+    c = _classify_name(scheme, description)
+    b = str(benchmark or "")
+    if c == "Equity" and (n_rows == 0 or (DEBT_BENCH.search(b) and not re.search(r"\b(tri|equity|nifty \d|bse \d)", b, re.I))):
+        return "Debt"
+    if c == "Equity" and re.search(r"hybrid", b, re.I):
+        return "Hybrid"
+    if c == "Hybrid" and equity_total is not None and equity_total < 35:
+        return "Debt"                              # conservative hybrid: mostly debt, not an equity view
+    return c
+
+
+def _classify_name(scheme, description=""):
+    n = scheme
+    if re.search(r"\b(gold|silver|commodit)", n, re.I):
+        return "Passive"
+    if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe)", n, re.I):
+        return "International"
+    if re.search(r"fixed horizon|capital protection|retirement fund\s*-?\s*income", n, re.I):
+        return "Debt"
+    c = I.classify(n, description)
+    return "Unclassified" if c == "Other" else c
+
+
+# ── one month ────────────────────────────────────────────────────────────────
+class Source:
+    """What providers/invesco_holdings.build needs from a house: where its months are and how to read them."""
+
+    def __init__(self, amc_id):
+        self.id, self.cfg = amc_id, AMCS[amc_id]
+        self.ROOT = os.path.join(HERE, "data", amc_id)
+
+    def months_on_disk(self):
+        return sorted(m for m in os.listdir(self.ROOT) if re.fullmatch(r"\d{4}-\d{2}", m)
+                      and os.path.exists(os.path.join(self.ROOT, m, "normalized.json"))) if os.path.isdir(self.ROOT) else []
+
+    def load_month(self, month):
+        doc = json.load(open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8"))
+        ren = self.renames()
+        for v in doc["schemes"].values():
+            f = self.short_name(v["scheme"])
+            v["fund"] = ren.get(f, f)
+            if v["fund"] != f:
+                v.setdefault("problems", []).append(f"renamed: '{f}' is now '{v['fund']}' (same holdings)")
+        return doc
+
+    def renames(self):
+        """{old fund name: newest name}. A scheme that stops one month while a new name starts the next month,
+        holding mostly the same stocks (>= 60% of weight in common), is the same scheme renamed (SEBI
+        recategorisation, a merger of names). Found from the holdings, never from a hand-kept list."""
+        if getattr(self, "_ren", None) is not None:
+            return self._ren
+        months = self.months_on_disk()
+        book = {}
+        for m in months:
+            d = json.load(open(os.path.join(self.ROOT, m, "normalized.json"), encoding="utf-8"))
+            book[m] = {self.short_name(v["scheme"]): {h["isin"]: h["weight"] for h in v["holdings"]}
+                       for v in d["schemes"].values()}
+        ren = {}
+        for a, b in zip(months, months[1:]):
+            gone, new = set(book[a]) - set(book[b]), set(book[b]) - set(book[a])
+            for g in gone:
+                best = max(new, key=lambda n: _overlap(book[a][g], book[b][n]), default=None)
+                if best and _overlap(book[a][g], book[b][best]) >= 60:
+                    ren[g] = best
+                    new.discard(best)
+        for k in list(ren):                     # chains: A -> B -> C all become C
+            while ren[k] in ren:
+                ren[k] = ren[ren[k]]
+        self._ren = ren
+        return ren
+
+    def short_name(self, scheme):
+        """'NIPPON INDIA LARGE CAP FUND' and 'Nippon India Large Cap Fund' are one fund: 'Large Cap Fund'."""
+        s = re.sub(rf"^{re.escape(self.cfg['prefix'])}\s+", "", scheme.strip(), flags=re.I).strip()
+        if s.isupper():
+            keep = {"ELSS", "MNC", "PSU", "ESG", "US", "ETF", "FOF", "IT", "II", "III", "IV", "TRI", "&"}
+            s = " ".join(w if w in keep else w.capitalize() for w in s.split())
+        return s
+
+
+def _overlap(a, b):
+    """% of weight two portfolios hold in common (sum of the smaller weight per ISIN, over the smaller total)."""
+    if not a or not b:
+        return 0.0
+    common = sum(min(w, b[i]) for i, w in a.items() if i in b)
+    return 100 * common / min(sum(a.values()), sum(b.values()))
+
+
+def public_link(u, cfg):
+    """The link to store and show. A signed S3 link dies in minutes and carries a key id; a file dropped in inbox/ has a
+    path on this computer: both give way to the house's own disclosure page."""
+    return cfg.get("page") or u.split("?")[0] if "X-Amz-" in u or u.startswith("file:") else u
+
+
+def process_month(amc_id, month, urls, log=print):
+    src = Source(amc_id)
+    raw = os.path.join(src.ROOT, month, "raw")
+    man_p = os.path.join(raw, "manifest.json")
+    manifest = json.load(open(man_p, encoding="utf-8")) if os.path.exists(man_p) else {}
+    schemes, warnings, files = {}, [], {"new": 0, "on disk": 0}
+    for u in urls:
+        fn = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(urlparse(u).path))
+        path = os.path.join(raw, fn)
+        res = _download(u, path, manifest)
+        if res in ("ok", "skip"):
+            files["new" if res == "ok" else "on disk"] += 1
+        else:
+            warnings.append(res)
+            continue
+        try:
+            sheets = list(_books(open(path, "rb").read(), fn))
+        except Exception as e:
+            warnings.append(f"{fn}: unreadable ({e!r})")
+            continue
+        for sname, cells in sheets:
+            p = parse_sheet(cells, src.cfg["prefix"])
+            if not p or not p["scheme"]:
+                continue
+            if p["as_of"] and p["as_of"][:7] != month:
+                warnings.append(f"{p['scheme']}: sheet is as on {p['as_of']}, filed under {month}; kept under {month}")
+            cls = classify(p["scheme"], p["description"], p["benchmark"], p["equity_total"], len(p["rows"]))
+            if cls == "Unclassified" and src.cfg.get("classify_by_equity"):   # NPS 'Scheme E': the name says no asset class
+                et = p["equity_total"] or 0
+                cls = "Equity" if et >= 65 else "Hybrid" if et >= 10 else "Debt"
+            if p["scheme"] in schemes:
+                continue                                   # the same scheme twice in one month's files: first kept
+            vals = [r["value_lakh"] / r["weight"] * 100 for r in p["rows"] if r["value_lakh"] and r["weight"]]
+            aum_cr = round(sorted(vals)[len(vals) // 2] / 100 / src.cfg.get("value_per_lakh", 1), 2) if vals else None   # net assets, from value / weight
+            isins = [r["isin"] for r in p["rows"]]
+            if len(isins) != len(set(isins)):
+                p["problems"].append("an ISIN appears twice in the equity section")
+            schemes[p["scheme"]] = dict(
+                scheme=p["scheme"], fund=src.short_name(p["scheme"]), classification=cls,
+                description=p["description"], as_of=p["as_of"], benchmark=p["benchmark"],
+                equity_total=p["equity_total"], holdings=p["rows"], aum_cr=aum_cr, aum_source="derived: value / % to NAV",
+                managers=[], portfolio_links=[dict(label="Monthly portfolio", url=public_link(u, src.cfg), kind="workbook")],
+                holdings_disclosure="full", problems=p["problems"], sheet=f"{fn}:{sname}")
+            if cls == "Unclassified":
+                warnings.append(f"{p['scheme']}: Unclassified, review (description: {p['description'][:120]!r})")
+    os.makedirs(raw, exist_ok=True)
+    json.dump(manifest, open(man_p, "w", encoding="utf-8"), indent=1)
+    kept = {k: v for k, v in schemes.items() if v["classification"] in ("Equity", "Hybrid")}
+    old_p = os.path.join(src.ROOT, month, "normalized.json")
+    if not schemes and os.path.exists(old_p):
+        old = json.load(open(old_p, encoding="utf-8"))
+        if old.get("schemes"):                      # every file failed this run: keep the month that was read
+            log(f"{amc_id} {month}: nothing readable this run ({'; '.join(warnings)[:200]}); kept the month on disk")
+            return old
+    doc = dict(provider=amc_id, house=src.cfg["house"], month=month, retrieved=datetime.now().isoformat(timespec="seconds"),
+               source_page=page_url(amc_id), files=[public_link(u, src.cfg) for u in urls], schemes=kept,
+               excluded={k: v["classification"] for k, v in schemes.items() if k not in kept},
+               warnings=warnings + ["fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"])
+    json.dump(doc, open(os.path.join(src.ROOT, month, "normalized.json"), "w", encoding="utf-8"), indent=1)
+    wdir = os.path.join(src.ROOT, "warnings")
+    os.makedirs(wdir, exist_ok=True)
+    open(os.path.join(wdir, f"{month}.log"), "w", encoding="utf-8").write("\n".join(doc["warnings"]) + "\n")
+    log(f"{amc_id} {month}: {len(kept)} equity/hybrid schemes kept of {len(schemes)} · files {files['new']} new, "
+        f"{files['on disk']} on disk · {len(warnings)} warnings")
+    return doc
+
+
+def _download(url, path, manifest):
+    rel = os.path.basename(path)
+    if os.path.exists(path) and manifest.get(rel) == url and not url.startswith("file:"):
+        return "skip"
+    try:
+        if url.startswith("file:"):                     # dropped in inbox/<house>/ by hand
+            b = open(urlparse(url).path.lstrip("/") if os.name == "nt" else urlparse(url).path, "rb").read()
+        else:
+            b = http_get(url, 180)
+    except Exception as e:
+        return f"failed {rel}: {e}"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "wb") as fh:
+        fh.write(b)
+    os.replace(path + ".tmp", path)
+    manifest[rel] = url.split("?")[0] if "X-Amz-" in url else url
+    return "ok"
+
+
+def refresh(amc_id, start=None, end=None, log=print):
+    found = discover(amc_id, log)
+    done = []
+    for m, urls in found.items():
+        if (start and m < start) or (end and m > end):
+            continue
+        process_month(amc_id, m, urls, log)
+        done.append(m)
+    if not done:
+        log(f"{amc_id}: no monthly portfolio between {start} and {end} on the page (it lists {min(found)}..{max(found)})")
+    return done
+
+
+def build(amc_id, log=print):
+    from providers import invesco_holdings as H
+    return H.build(log=log, src=Source(amc_id))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--amc", required=True, choices=sorted(AMCS))
+    ap.add_argument("--start")
+    ap.add_argument("--end")
+    a = ap.parse_args()
+    refresh(a.amc, a.start, a.end)
+    build(a.amc)

@@ -1,0 +1,257 @@
+"""Fund managers (and SEBI category, benchmark, ISINs) from AMFI's Scheme Summary Documents.
+
+AMFI publishes one Scheme Summary Document (SSD) per scheme, filed by the AMC:
+    https://portal.amfiindia.com/spages/SSD_<scheme_id>.xml
+The scheme ids of a fund house come from AMFI's own scheme-details page API:
+    https://www.amfiindia.com/api/populate-scheme?MF_ID=<mf_id>
+and each fund house's mf_id is in that page, next to the AMC's legal name (the same name providers/amc_registry.py
+uses). This is the first source for managers: the AMC's own filing, through AMFI. Factsheet PDFs come after.
+
+An SSD names today's team only. For an earlier month a manager counts only from his 'since' month on; a month
+before every listed 'since' gets no manager (said so), never today's names backdated.
+
+Cached under data/amfi/: mf_ids.json, schemes/<mf_id>.json, ssd/<scheme_id>.xml (re-read after 7 days).
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import time
+
+from providers.amc import http_get
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(HERE, "data", "amfi")
+PAGE = "https://www.amfiindia.com/otherdata/scheme-details"
+SCHEMES = "https://www.amfiindia.com/api/populate-scheme?MF_ID={}"
+SSD = "https://portal.amfiindia.com/spages/SSD_{}.xml"
+MAX_AGE = 7 * 86400
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def _cached(path, url, max_age=MAX_AGE, timeout=60):
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age:
+        return open(path, "rb").read()
+    try:
+        b = http_get(url, timeout)
+    except Exception:
+        if os.path.exists(path):                 # offline: the last copy is still the AMC's filing
+            return open(path, "rb").read()
+        raise
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "wb") as fh:
+        fh.write(b)
+    os.replace(path + ".tmp", path)
+    return b
+
+
+def mf_ids():
+    """{AMC legal name: mf_id} and {fund house name: mf_id}, from the scheme-details page."""
+    b = _cached(os.path.join(ROOT, "scheme_details_page.html"), PAGE, 30 * 86400).decode("utf-8", "ignore")
+    out = {}
+    for mid, mf, amc in re.findall(r'\\"mf_id\\":\\"(\d+)\\",\\"mf_name\\":\\"([^"\\]+)\\",\\"amc_name\\":\\"([^"\\]+)\\"', b):
+        out[html.unescape(amc).strip()] = mid
+        out[html.unescape(mf).strip()] = mid
+    return out
+
+
+def schemes(mf_id):
+    """[{scheme_id, scheme_name}] for one fund house (every scheme AMFI has, old ones too)."""
+    b = _cached(os.path.join(ROOT, "schemes", f"{mf_id}.json"), SCHEMES.format(mf_id))
+    return json.loads(b)
+
+
+def _since(t):
+    """'Since Jan 2017' / 'Since 01-Jan-2017' / '01-01-2017' -> '2017-01' (month precision), else None."""
+    t = str(t).lower()
+    m = re.search(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-/ ,.]*(?:\d{1,2}(?:st|nd|rd|th)?[-/ ,.]+)?(\d{4})", t)
+    if m:
+        return f"{m[2]}-{MONTHS[m[1]]:02d}"
+    m = re.search(r"\b\d{1,2}[-/.](\d{1,2})[-/.](\d{4})\b", t)
+    if m and 1 <= int(m[1]) <= 12:
+        return f"{m[2]}-{int(m[1]):02d}"
+    return None
+
+
+ROLE = r"(assistant fund manager|co[- ]?fund manager|fund manager|dedicated fund manager[^)]*|overseas[^)]*|primary)"
+
+
+def _split_fm(text):
+    """One SSD field, as AMCs file it, -> ordered list of entries. Seen: 'Bhavik Dave FM 1, Sushil Budhia FM 2',
+    'FM 1 Rupesh Patel , FM 2 Ritesh Rathod', 'FM -1 A, FM -2 B (Assistant Fund Manager)', 'FM 1 - A, FM 2 - B',
+    'A, B', 'A & B', 'A and B'."""
+    text = re.sub(r"\s+", " ", html.unescape(str(text or ""))).strip()
+    if not text or text.upper() in ("NA", "N.A.", "-"):
+        return []
+    text = re.sub(r"\bFM\s*-?\s*\d+\s*[-:)]?", ",", text, flags=re.I)       # the 'FM n' tags only separate
+    text = re.sub(r"^.*?\bmanaged by\b", "", text, flags=re.I)              # 'the scheme shall be managed by Mr. A'
+    text = re.sub(r"\s+(?=(?:Mr|Ms|Mrs|Dr)\.?\s)", ",", text)               # 'Viraj Kulkarni Mr. Gautam Kaul': two people
+    parts = [p.strip(" -:./") for p in re.split(r"\s*(?:,|;|&|\band\b|\n)\s*", text)]
+    return [p for p in parts if p and not re.fullmatch(r"(?i)foreign( securities| investments?)?|overseas.*", p)]
+
+
+def _person(entry):
+    """'Yatin Matta (Assistant Fund Manager)' -> ('Yatin Matta', 'Assistant Fund Manager')."""
+    role = re.search(r"\(([^)]*)\)", entry)
+    name = re.sub(r"\([^)]*\)", "", entry)
+    name = re.sub(r"^(Mr|Ms|Mrs|Dr|Shri|Smt)(\.\s*|\s+)", "", name.strip(), flags=re.I)
+    name = re.sub(rf"\s*-?\s*{ROLE}\s*$", "", name, flags=re.I).strip(" -")
+    return name, (role[1].strip() if role else None)
+
+
+def _norm(label):
+    return re.sub(r"[^a-z0-9]", "", str(label).lower())
+
+
+def _sheet_fields(t):
+    """{normalised label: value} from an SSD filed as a SpreadsheetML workbook; {} for the tagged layout."""
+    if "<Fund_Manager_Name>" in t or "Row" not in t:
+        return {}
+    out = {}
+    for row in re.split(r"<(?:ss:)?Row\b", t)[1:]:     # split, not a lazy (.*?)</Row> match: that goes quadratic on <Row/>
+        row = re.split(r"</(?:ss:)?Row>", row, maxsplit=1)[0]
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c.split(">", 1)[-1])).strip()
+                 for c in re.split(r"<(?:ss:)?Cell\b", row)[1:]]
+        cells = [c for c in cells if c and not re.fullmatch(r"\d+(\.\d+)?", c)]   # drop the row number
+        if len(cells) >= 2:
+            out.setdefault(_norm(cells[0]), cells[1])
+    return out
+
+
+def parse(xml, scheme_id=None):
+    """dict(name, category, benchmark, allotment, isins, managers=[{name, role, since, source}])."""
+    t = xml.decode("utf-8", "ignore") if isinstance(xml, bytes) else xml
+    rows = _sheet_fields(t)            # some AMCs file the SSD as an Excel 2003 XML sheet: number | label | value
+
+    def g(tag):
+        m = re.search(rf"<{tag}>(.*?)</{tag}>", t, re.S)
+        if m:
+            return html.unescape(re.sub(r"\s+", " ", m[1])).strip()
+        k = _norm(tag)
+        v = rows.get(k) or next((v for lk, v in rows.items() if lk.startswith(k[:24]) or k.startswith(lk[:24])), "")
+        return re.sub(r"[ \t]+", " ", v).strip()
+    if rows and not rows.get("fundmanagername"):   # 'Fund Manager 1 Name', 'Fund Manager 2 Name', ...
+        # 'Fund Manager 1 Name' or, at ABSL, 'Fund Manager I Name' / 'Fund Manager II Name'
+        roman = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8}
+        order = lambda n: int(n) if n.isdigit() else roman.get(n, 99)
+        nums = sorted({m[1] for k in rows for m in [re.match(r"fundmanager(\d+|[iv]+)name$", k)] if m}, key=order)
+        pick = lambda suf: "; ".join(rows.get(f"fundmanager{n}{suf}", "") for n in nums if rows.get(f"fundmanager{n}{suf}"))
+        raw_names, raw_roles, raw_since = pick("name"), pick("typeprimarycomanagedescription"), pick("fromdate")
+        names, roles, since = [], [], []
+        for n in nums:                          # each slot keeps its own role and date ('November 3, 2023')
+            ppl = _split_fm(rows.get(f"fundmanager{n}name", ""))
+            names += ppl
+            roles += [rows.get(f"fundmanager{n}typeprimarycomanagedescription", "")] * len(ppl)
+            since += [rows.get(f"fundmanager{n}fromdate", "") if len(ppl) == 1 else ""] * len(ppl)
+    else:
+        raw_names, raw_roles, raw_since = (g(x) for x in ("Fund_Manager_Name", "Fund_Manager_Type_PrimaryComanageDescription",
+                                                           "Fund_Manager_From_Date"))
+        names, roles, since = _split_fm(raw_names), _split_fm(raw_roles), _split_fm(raw_since)
+    src = SSD.format(scheme_id) if scheme_id else None
+    mgrs, seen = [], set()
+    for i, entry in enumerate(names):
+        name, own_role = _person(entry)
+        name = re.sub(r"\s*FM\s*-?\s*\d+\s*$", "", name, flags=re.I).strip()      # 'Not ApplicableFM 2'
+        if (not name or not re.search(r"[A-Za-z]{2}", name) or name.casefold() in seen
+                or re.fullmatch(r"(not applicable|n\.?a\.?|nil|none|-+)", name, re.I)          # an empty FM slot
+                or re.search(r"\b(january|february|march|april|may|june|july|august|september|october|november|"
+                             r"december)\b|\d", name, re.I)                                # a date, not a person
+                or re.search(r"\b(dealer|analyst|equity|debt|research|head|cio|officer|trader)\b", name, re.I)):  # a title
+            continue
+            continue
+        seen.add(name.casefold())
+        role = own_role or (roles[i] if i < len(roles) else roles[0] if len(roles) == 1 else "") or "Fund Manager"
+        role = ("Assistant Fund Manager" if re.search(r"assist", role, re.I) else
+                "Co-Fund Manager" if re.search(r"\bco", role, re.I) else
+                "Fund Manager" if re.search(r"primary|fund manager", role, re.I) else role)
+        at = raw_since.find(name)                # 'managed by A with effect from <date> and B with effect from <date>'
+        when = (raw_since[at + len(name):at + len(name) + 60] if at >= 0 else
+                since[i] if i < len(since) else since[0] if len(since) == 1 else "")
+        mgrs.append(dict(name=name, role=role, since=_since(when), source=src))
+    return dict(name=g("Fund_Name") or None, category=g("Category_as_Per_SEBI_Categorization_Circular") or None,
+                benchmark=g("Benchmark_Tier_1") or None, allotment=g("Allotment_Date") or None,
+                isins=re.findall(r"IN[FE][A-Z0-9]{9}", g("ISINs")), managers=mgrs)
+
+
+def ssd(scheme_id):
+    return parse(_cached(os.path.join(ROOT, "ssd", f"{scheme_id}.xml"), SSD.format(scheme_id)), scheme_id)
+
+
+def _key(s):
+    s = re.sub(r"\([^)]*\)", " ", str(s))                    # '(Existing Number of Segregated Portfolios - 2)'
+    s = re.sub(r"\b(fund|scheme|plan)\b", " ", str(s).lower().replace("&", " and "))
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+class Teams:
+    """Managers for one fund house's funds, by the fund's short name, from AMFI's SSDs. Reads an SSD only for a
+    fund it is asked about, once per run."""
+
+    def __init__(self, amc_legal_name, short_name, log=print):
+        self.short, self.log, self._got, self.missing = short_name, log, {}, set()
+        try:
+            mid = mf_ids().get(amc_legal_name)
+            self.index = {}
+            for s in schemes(mid) if mid else []:
+                self.index.setdefault(_key(short_name(s["scheme_name"])), s["scheme_id"])
+            if not mid:
+                log(f"AMFI SSD: no mf_id for {amc_legal_name!r}")
+        except Exception as e:
+            log(f"AMFI SSD: scheme list unreadable ({e!r})")
+            self.index = {}
+
+    def team(self, fund, month):
+        """[managers on this fund in month 'YYYY-MM'] per the SSD; [] if AMFI has no SSD for it or nobody listed
+        had started by then."""
+        sid = self.index.get(_key(fund))
+        if not sid:
+            self.missing.add(fund)
+            return []
+        if sid not in self._got:
+            try:
+                self._got[sid] = ssd(sid)["managers"]
+            except Exception as e:
+                self.log(f"AMFI SSD {sid} ({fund}): unreadable ({e!r})")
+                self._got[sid] = []
+        return [dict(m, joint=None) for m in self._got[sid] if not m["since"] or m["since"] <= month]
+
+
+NOT_EQUITY = re.compile(r"liquid|overnight|money market|gilt|bond|duration|credit risk|corporate debt|banking (and|&) psu|"
+                        r"floater|fixed (term|maturity)|\bFMP\b|interval|ultra short|low duration|\bETF\b|index fund|"
+                        r"fund of funds?|\bFOF\b|arbitrage|gold|silver|nifty|sensex|\bseries\b|capital protection|"
+                        r"dynamic bond|income fund|savings fund|segregated|\bCRISIL\b|target maturity|psu bond|\bSDL\b|"
+                        r"dynamic term|medium (to long )?term|short term|government securities|floating|"
+                        r"\blong term fund\b|\bcash\b", re.I)
+
+
+def roster(amc_legal_name, log=print):
+    """[{Fund, Managers, Since}] for every open equity / hybrid scheme AMFI lists for a fund house: who runs what,
+    straight from the scheme summary documents, for a house whose portfolio files are not in yet."""
+    from concurrent.futures import ThreadPoolExecutor
+    ids = mf_ids()
+    if amc_legal_name not in ids:
+        raise KeyError(f"AMFI has no fund house named {amc_legal_name!r}")
+    sc = schemes(ids[amc_legal_name])
+    sc = sc if isinstance(sc, list) else sc.get("data", [])
+    sc = [x for x in sc if not NOT_EQUITY.search(x.get("scheme_name") or "")]
+
+    def one(x):
+        try:
+            return ssd(x.get("scheme_id"))
+        except Exception as e:
+            log(f"{x.get('scheme_name')}: scheme summary unreadable ({e})")
+            return None
+
+    out, seen = [], set()
+    with ThreadPoolExecutor(8) as ex:
+        for x, r in zip(sc, ex.map(one, sc)):
+            name = re.sub(r"\s+", " ", html.unescape((r or {}).get("name") or x.get("scheme_name") or "")).strip()
+            if not r or not r["managers"] or name.casefold() in seen or NOT_EQUITY.search(name):
+                continue
+            seen.add(name.casefold())
+            out.append(dict(Fund=name, Managers=" & ".join(m["name"] for m in r["managers"]),
+                            Since="; ".join(f"{m['name']}: {m['since']}" for m in r["managers"] if m.get("since"))))
+    return sorted(out, key=lambda d: d["Fund"])
+

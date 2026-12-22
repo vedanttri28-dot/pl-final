@@ -115,15 +115,16 @@ def _warm_core():
 
 PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
 
+PC.register_amcs()                      # a house onboarded while the server runs is known to every module at once
 _qp = st.query_params.get("provider")
-if _qp in ("icici", "sbi"):
+if _qp in PC.PROVIDERS:
     st.session_state["provider"] = _qp
 elif _qp == "home":
     st.session_state.pop("provider", None)
 PROVIDER = st.session_state.get("provider")
 if PROVIDER is None and st.query_params.get("page"):   # an old ICICI deep link without provider=
     PROVIDER = st.session_state["provider"] = "icici"
-if PROVIDER not in ("icici", "sbi"):
+if PROVIDER not in PC.PROVIDERS:
     import landing
     landing.render()
     st.stop()
@@ -135,6 +136,8 @@ if PROVIDER == "sbi" and st.query_params.get("page") == "archive":   # SBI's new
     PV.render()
     st.stop()
 HOUSE, HS = PC.info()["name"], PC.label()   # "ICICI Pru Life" / "ICICI", "SBI Life" / "SBI"
+if st.session_state.pop(f"_hyb_set_{PROVIDER}", False):   # a manager page asked for his hybrid funds: before the data loads
+    st.session_state[PC.hybrid_key()] = True
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Data
@@ -156,7 +159,9 @@ def _all_bb(provider, n, last, _core):
 BB = _all_bb(PROVIDER, len(core["funds"]), str(DATES[-1]) if DATES else "", core)   # fund rows first, then index rows
 VAL_BY_BB = val.drop_duplicates("BB code").set_index("BB code") if not val.empty else pd.DataFrame()
 SECTOR_MED = D.sector_median_pe(val)
-MANAGERS = sorted(set(core["fund_fm"].values()))
+_TEAMS = set(core["fund_fm"].values())
+# every team as filed and every person in one: a co-manager has a page of his own with every fund he runs
+MANAGERS = sorted(_TEAMS | {p.strip() for t in _TEAMS if " · " not in t for p in t.split("&") if p.strip()})
 FUNDS = sorted(core["fund_fm"])
 
 
@@ -656,6 +661,10 @@ def _search_index(key="v1"):
     """(options, labels) for the global search: every sector, every company the funds / indices know,
     every other NSE-listed company."""
     opts, lab = [], {}
+    import search as SR
+    for i, r in enumerate(SR.entries()):      # fund houses (with nicknames), managers, funds: every house
+        opts.append(f"SR::{i}")
+        lab[f"SR::{i}"] = r[0]
     for sname in ALL_SECTORS:
         k = f"SEC::{sname}"
         n = int((UNIV["sector"] == sname).sum()) if len(UNIV) else 0
@@ -756,6 +765,17 @@ def _on_gsearch(wkey):
     ss[wkey] = None
     if not v:
         return
+    if v.startswith("SR::"):
+        import search as SR
+        _, kind, house, ent, ident = SR.entries()[int(v[4:])]
+        if kind == "pending":
+            st.toast(f"{ident} is not on the dashboard yet.")
+        elif house == PROVIDER and ent:
+            go("Manager X-Ray", ent, ident)
+        elif house:
+            ss["provider"] = house
+            st.query_params.from_dict(SR.link(house, ent, ident))
+        return
     if v.startswith("SEC::"):
         go("Deep-Dive", "sector", v[5:])
     else:
@@ -766,7 +786,7 @@ def search_box(wkey, label="Search any stock or sector", help_=None):
     """One searchable box over all sectors and all ~2,600 listed companies; picking one opens it."""
     opts, labels = _search_index()      # once per run: a cached call per option unpickled the index 2,700 times
     st.selectbox(label, opts, index=None, key=wkey, format_func=lambda x: labels.get(x, x),
-                 on_change=_on_gsearch, args=(wkey,), placeholder="🔍  Search",
+                 on_change=_on_gsearch, args=(wkey,), placeholder="🔍  Stock, sector, manager, fund, house…",
                  label_visibility="collapsed", help=help_)
 
 
@@ -854,6 +874,17 @@ with st.sidebar:
                 '<p class="rail-sub">Who to call · what to pitch</p>', unsafe_allow_html=True)
     PV.accent_css(PROVIDER)
     PV.switch_button(st)
+    _u = PC.info().get("unit", "fund")
+    st.toggle(f"Equity {_u}s", value=True, disabled=True, key=f"{PROVIDER}_equity_on",
+              help=f"Pure equity {_u}s are always in. Debt, liquid, money market, arbitrage, index funds, ETFs and "
+                   "fund-of-funds are never included.")
+    if "data_hybrid" in PC.PROVIDERS[PROVIDER]:
+        st.toggle("Include hybrids", key=PC.hybrid_key(),
+                  help=f"Adds the house's hybrid {_u}s (balanced, aggressive hybrid, equity savings, multi asset): "
+                       "their equity sleeve only. Off = equity only.")
+    else:
+        st.toggle("Include hybrids", value=False, disabled=True, key=f"{PROVIDER}_hybrid_na",
+                  help="The monthly workbook for this house has no hybrid funds in it, so there is nothing to add.")
     if PROVIDER == "sbi":
         st.button("SBI newsletter archive · 2010 →", key="sb_archive", width="stretch",
                   on_click=lambda: st.query_params.__setitem__("page", "archive"),
@@ -2208,7 +2239,7 @@ def masthead():
          f'<div class="mast-sub">Holdings as of {C.mon(end)} · PL sheet of {SHEET_DATE:%d %b %Y} · PL model of '
          f'{C.esc(MODEL_ASOF)} · {len(D.active_funds(core, end))} funds · {len(MANAGERS)} managers · vs {BENCH_LABEL}</div></div>'
          f'<div class="mast-r"><span class="mh-st {st_cls}"><span class="live-dot"></span>{C.esc(st_txt)}</span>'
-         f'<span class="mh-time"><span class="pl-clock">{now:%H:%M}</span> IST</span>{health}</div></div>')
+         f'<span class="mh-time"><span class="pl-clock">{now:%H:%M}</span><span style="margin-left:.3em">IST</span></span>{health}</div></div>')
 
 
 URGENCY_PARTS = [("gross_pp", S.W_FLOW, "Traded", "how much they bought + sold, bps of the fund"),
@@ -3415,7 +3446,8 @@ def page_explorer():
 #  MANAGER X-RAY — why to call, what to pitch, did it work
 # ═════════════════════════════════════════════════════════════════════════════
 def _funds_of(fm):
-    return sorted(f for f, m in core["fund_fm"].items() if m == fm and D.fund_date_at(core, f, end) is not None)
+    return sorted(f for f, m in core["fund_fm"].items()
+                  if (m == fm or fm in (x.strip() for x in m.split("&"))) and D.fund_date_at(core, f, end) is not None)
 
 
 def _default_fund(fm):
@@ -4147,7 +4179,39 @@ def _history_every(fm, funds):
               key="hist_every_sec")
 
 
+@st.cache_data(show_spinner=False, max_entries=64)
+def _hybrid_funds_by_manager(path, mtime):
+    """{manager: {funds}} from a house's equity + hybrid file, names in the dashboard's spelling."""
+    import aliases
+    d = pd.read_csv(path, encoding="utf-8-sig", dtype=str, usecols=["Fund", "FM"]).dropna()
+    d = d[d["Fund"] != d["FM"]].drop_duplicates()
+    out = {}
+    for fund, team in zip(d["Fund"], aliases.canon_fm(d["FM"])):
+        for p in str(team).split("&"):
+            out.setdefault(p.strip(), set()).add(fund)
+    return out
+
+
+def _include_managers_hybrids(fm):
+    """Opening a manager who also runs hybrid funds turns on this house's hybrid view, once per manager, so every
+    fund he runs (and how it did) is on his page. Turning the toggle off afterwards is respected."""
+    if not fm or PC.hybrid_on():
+        return
+    path = PC.PROVIDERS[PC.current()].get("data_hybrid")
+    if not path or not os.path.exists(path):
+        return
+    done = ss.setdefault("_hyb_auto", set())
+    if (PC.current(), fm) in done:
+        return
+    done.add((PC.current(), fm))
+    if _hybrid_funds_by_manager(path, os.path.getmtime(path)).get(fm, set()) - set(_funds_of(fm)):
+        ss[f"_hyb_set_{PC.current()}"] = True          # applied before the toggle draws on the next run
+        st.toast(f"Including {fm.split()[0]}'s hybrid funds too", icon="➕")
+        st.rerun()
+
+
 def page_manager():
+    _include_managers_hybrids(ss.get("fm"))
     if ss.fm not in MANAGERS:
         ss.fm = CALLS["FM"].iloc[0] if not CALLS.empty else MANAGERS[0]
     if ss.fund not in _funds_of(ss.fm):
@@ -4251,15 +4315,13 @@ def page_manager():
         mix = D.cap_mix(core, fund, asof)  # always Large, Mid, Small, Unlisted in that order; empty buckets are 0
         d = cs["down_pp"] if cs else 0
         badge = "↓ ROTATING DOWN THE CAP CURVE" if d > 1 else "↑ ROTATING UP THE CAP CURVE" if d < -1 else "STABLE CAP MIX"
-        fig = pgo.Figure(pgo.Pie(labels=mix.index, values=mix.values, hole=.72, sort=False, textinfo="none",
-                               marker=dict(colors=[T.CAP_COLORS[c] for c in mix.index], line=dict(color="#FFFFFF", width=3)),
-                               hovertemplate="%{label}: %{value:.1f}%<extra></extra>"))
+        fig = T.cap_donut(mix)                       # shared: fixed order, colours by bucket, no rotation
         fig.add_annotation(text=f"<span style='font-family:Playfair Display;font-size:28px'>{C.pp(d, 1)}</span>"
                                 f"<br><span style='font-size:9px;letter-spacing:2px;color:{GOLD}'>{badge}</span>"
                                 f"<br><span style='font-size:10px;color:{MUTED}'>Mid + Small since {C.mon(cs['then']) if cs else '—'}</span>",
                            showarrow=False, font=dict(color=INK))
         T.polish(fig, height=360, title="Small vs large cap")
-        fig.update_layout(legend=dict(orientation="h", y=-0.05, x=0.5, xanchor="center"))
+        fig.update_layout(legend=dict(orientation="h", y=-0.05, x=0.5, xanchor="center", traceorder="normal"))
         chart(fig)
 
     # Did it work
@@ -5270,31 +5332,42 @@ def method_section():
                  + '</table>')
 
 
-def sbi_fetch_panel():
-    """SBI Life months are fetched, never uploaded: SBI publishes every fund's portfolio as a PDF."""
-    html(C.section("Fetch SBI Life months", "downloads SBI Life's own per-fund portfolio PDFs not yet on disk, "
-                                            "reads them and rebuilds sbi_data.csv · ICICI is never touched"))
-    job = DK.sbi_job()
-    rs = " It is result season (quarterly results month): SBI files the quarter-end portfolio now." if DK.result_season() else ""
+FETCH_TXT = {
+    "sbi": ("Fetch SBI Life months", "downloads SBI Life's own per-fund portfolio PDFs not yet on disk, reads them and "
+            "rebuilds sbi_data.csv", "Fetch latest from sbilife.co.in"),
+    "invesco": ("Fetch Invesco months", "reads Invesco's content API for the latest factsheet and every scheme's full "
+                "monthly portfolio, downloads what is not on disk, and rebuilds invesco_data.csv",
+                "Fetch latest from invescomutualfund.com")}
+
+
+def fetch_panel(house):
+    """Houses whose months are fetched, never uploaded."""
+    name = PC.PROVIDERS[house]["name"]
+    title, what, label = FETCH_TXT.get(house, (
+        f"Fetch {name} months", f"reads the AMC's monthly portfolio page (found through AMFI's list), downloads each "
+        f"month's SEBI portfolio workbook not yet on disk and rebuilds {house}_data.csv", f"Fetch latest {name} months"))
+    html(C.section(title, what + " · the other houses are never touched"))
+    job = DK.job(house)
+    rs = " Result season (quarterly results month): quarter-end portfolios are being filed now." if DK.result_season() else ""
     c = st.columns([2, 5], vertical_alignment="center")
-    if c[0].button("Fetch latest from sbilife.co.in", type="primary", disabled=job["running"], width="stretch"):
-        DK.sbi_fetch()
+    if c[0].button(label, type="primary", disabled=job["running"], width="stretch", key=f"fetch_{house}"):
+        DK.fetch(house)
         st.rerun()
-    c[1].markdown(f'<p class="note">Already-downloaded months are skipped; a month SBI re-publishes replaces the old '
-                  f'one when you fetch again.{rs}</p>', unsafe_allow_html=True)
-    sbi_fetch_status()
+    c[1].markdown(f'<p class="note">Files already on disk are skipped; a month re-published at a new link replaces '
+                  f'the old one.{rs}</p>', unsafe_allow_html=True)
+    fetch_status(house)
 
 
 @st.fragment(run_every="3s")
-def sbi_fetch_status():
-    job = DK.sbi_job()
+def fetch_status(house):
+    job = DK.job(house)
     if not job["log"]:
         return
     if job["running"]:
         st.info("Fetching… you can keep using the dashboard; this box updates by itself.")
     elif job["done"] == "ok":
         st.success("Done. The new months are in.")
-        if st.button("Show the new data", key="sbi_reload"):
+        if st.button("Show the new data", key=f"reload_{house}"):
             st.cache_data.clear()
             st.rerun(scope="app")
     elif job["done"] == "failed":
@@ -5391,8 +5464,8 @@ def page_data():
                                             "last added · the other house is never shown or touched here"))
     st.dataframe(DK.months_status(PROVIDER, DS.data_file()), hide_index=True, width="stretch", height=260)
 
-    if PROVIDER == "sbi":
-        sbi_fetch_panel()
+    if PROVIDER in DK.FETCHED:
+        fetch_panel(PROVIDER)
     else:
         add_month_panel(raw_df)
 

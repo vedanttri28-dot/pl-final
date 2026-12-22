@@ -721,16 +721,55 @@ def macro_alerts(items, hours=18):
     return out
 
 
+_NAME_IDX = {}
+
+
+def _name_index(names):
+    """{alias: companies}, the alias lengths, and each company's order, built once per name book. Matching a
+    headline was one regex per alias per company (thousands, beyond re's cache, so recompiled every headline):
+    it grew with every house added and cost ~0.4 s a headline."""
+    key = hash(tuple((co, tuple(al)) for co, al in names.items()))
+    idx = _NAME_IDX.get(key)
+    if idx is None:
+        by, order = {}, {}
+        for i, (co, al) in enumerate(names.items()):
+            order[co] = i
+            for a in al:
+                if a and len(a) >= 3:
+                    by.setdefault(a.lower(), []).append(co)
+        idx = (by, sorted({len(a) for a in by}), order)
+        if len(_NAME_IDX) > 8:
+            _NAME_IDX.clear()
+        _NAME_IDX[key] = idx
+    return idx
+
+
+def _alnum(c):
+    return ("a" <= c <= "z") or ("0" <= c <= "9")
+
+
+def _companies_in(t, names):
+    """Companies whose alias stands alone in t (no letter or digit either side): the same rule as before."""
+    by, lens, order = _name_index(names)
+    found = set()
+    for i in range(1, len(t)):
+        if _alnum(t[i - 1]):
+            continue
+        for n in lens:
+            j = i + n
+            if j > len(t):
+                break
+            cos = by.get(t[i:j])
+            if cos and (j == len(t) or not _alnum(t[j])):
+                found.update(cos)
+    return sorted(found, key=order.get)
+
+
 def link_headline(title, names, sectors=()):
     """What a headline touches. names: {company: [names to look for]}.
     Returns dict(companies=[...], themes=[...], sectors=[...])."""
     t = " " + title.lower() + " "
-    cos = []
-    for co, al in names.items():
-        for a in al:
-            if a and len(a) >= 3 and re.search(r"(?<![a-z0-9])" + re.escape(a.lower()) + r"(?![a-z0-9])", t):
-                cos.append(co)
-                break
+    cos = _companies_in(t, names) if names else []
     themes, secs = [], []
     for pat, name, ss in THEMES:
         if re.search(pat, t):

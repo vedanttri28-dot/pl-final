@@ -18,6 +18,8 @@ import threading
 import inspect
 import os
 
+import sys
+
 import streamlit as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,8 +36,47 @@ PROVIDERS = {
                 top_sectors=os.path.join(HERE, "data", "sbi", "fund_top_sectors.csv"),
                 benchmarks=os.path.join(HERE, "data", "sbi", "fund_benchmark.json"),
                 radar="SBI Life Radar", promoter=("SBI ", "STATE BANK OF INDIA"),
-                gaps=os.path.join(HERE, "data", "sbi", "data_gaps.csv")),
+                gaps=os.path.join(HERE, "data", "sbi", "data_gaps.csv"),
+                data_hybrid=os.path.join(HERE, "sbi_hybrid.csv")),
+    "invesco": dict(name="Invesco MF", short="Invesco", house="Invesco Mutual Fund", kind="AMC", unit="scheme",
+                    data=os.path.join(HERE, "invesco_data.csv"),
+                    data_hybrid=os.path.join(HERE, "invesco_hybrid.csv"),
+                    factsheet=os.path.join(HERE, "data", "invesco", "fund_factsheet.csv"),
+                    top_sectors=os.path.join(HERE, "data", "invesco", "fund_top_sectors.csv"),
+                    benchmarks=os.path.join(HERE, "data", "invesco", "fund_benchmark.json"),
+                    radar="Invesco MF Radar", promoter=(), gaps=os.path.join(HERE, "data", "invesco", "data_gaps.csv")),
 }
+# AMCs onboarded through the standard adapter (providers/amc.py): on the dashboard once their holdings file exists
+def register_amcs():
+    """Add every registry AMC whose holdings file exists. Safe to call again: a house onboarded while the server runs
+    is picked up on first use instead of being unknown to one module and known to another."""
+    import importlib
+    amcs = importlib.import_module("providers.amc_registry").AMCS
+    for _id, _c in amcs.items():
+        _f = os.path.join(HERE, f"{_id}_data.csv")
+        if _id in PROVIDERS or not os.path.exists(_f):
+            continue
+        _d = os.path.join(HERE, "data", _id)
+        PROVIDERS[_id] = dict(name=_c["name"], short=_c["short"], house=_c["house"], kind="AMC", unit="scheme", data=_f,
+                              data_hybrid=os.path.join(HERE, f"{_id}_hybrid.csv"),
+                              factsheet=os.path.join(_d, "fund_factsheet.csv"),
+                              top_sectors=os.path.join(_d, "fund_top_sectors.csv"),
+                              benchmarks=os.path.join(_d, "fund_benchmark.json"), radar=f"{_c['short']} Radar",
+                              promoter=(), gaps=os.path.join(_d, "data_gaps.csv"))
+
+
+register_amcs()
+
+for _k, _v in PROVIDERS.items():          # life insurers unless stated: ICICI Pru Life and SBI Life are ULIP books
+    _v.setdefault("kind", "Life insurer")
+    _v.setdefault("unit", "fund")
+
+HYBRID_KEY = "invesco_hybrid"             # Invesco's flag (kept for old links); every house has its own
+
+
+def hybrid_key(provider=None) -> str:
+    """Session flag for one house's 'Include hybrid funds' toggle. Per house, so SBI's switch never moves Invesco's."""
+    return f"{provider or current()}_hybrid"
 
 
 _FORCED = contextvars.ContextVar("pl_provider", default=None)   # set by the start-up warm-up thread
@@ -48,11 +89,34 @@ def current() -> str:
         p = st.session_state.get("provider")
     except Exception:  # outside a script run (imports, plain unit tests)
         p = None
-    return p if p in PROVIDERS else "icici"
+    if p is None:
+        return "icici"                      # no house chosen (imports, plain unit tests): the original book
+    if p not in PROVIDERS:
+        register_amcs()
+    if p not in PROVIDERS:
+        # never fall back to another house's data: that put ICICI Pru Life's managers under Mirae's name
+        raise KeyError(f"fund house {p!r} is not registered; refusing to show another house's data in its place")
+    return p
+
+
+def hybrid_on(provider=None) -> bool:
+    p = provider or current()
+    if "data_hybrid" not in PROVIDERS[p]:
+        return False
+    try:
+        return bool(st.session_state.get(hybrid_key(p))) and os.path.exists(PROVIDERS[p]["data_hybrid"])
+    except Exception:
+        return False
+
+
+def scope() -> str:
+    """The cache key: the house, plus '+hybrid' when its hybrid toggle is on, so the two views never share a result."""
+    return current() + ("+hybrid" if hybrid_on() else "")
 
 
 def info(provider=None) -> dict:
-    return PROVIDERS[provider or current()]
+    d = PROVIDERS[provider or current()]
+    return dict(d, data=d["data_hybrid"]) if hybrid_on(provider) else d
 
 
 def label(provider=None) -> str:
@@ -74,11 +138,14 @@ def _wrap(func, kw):
         inspect.Parameter("provider_key", inspect.Parameter.POSITIONAL_OR_KEYWORD), *sig.parameters.values()])
     inner.__module__, inner.__name__ = func.__module__, func.__name__
     inner.__qualname__ = func.__qualname__ + "[provider]"
+    kw.setdefault("max_entries", 512)   # every house and hybrid view keeps its own entries: never unbounded
     cached = _orig(**kw)(inner)
 
     @functools.wraps(func)
     def outer(*a, **k):
-        return cached(current(), *a, **k)
+        # the live module's scope(), never the one bound when this function was decorated: after a hot reload the old
+        # copy did not know newly added houses and keyed them all as 'icici', so houses read each other's cache
+        return cached(sys.modules[__name__].scope(), *a, **k)
 
     outer.clear = cached.clear
     return outer
@@ -100,6 +167,9 @@ class _ProviderCache:
         return getattr(_orig, name)
 
 
+WARM = ("icici", "sbi", "invesco")
+
+
 def warm(loaders):
     """Once per server process: fill the heavy caches for every house in a background thread, so the
     first broker to open either house does not wait for holdings, look-through and pricing to compute."""
@@ -108,7 +178,9 @@ def warm(loaders):
     st._pl_warm_started = True
 
     def run():
-        for key in PROVIDERS:
+        # the established houses only: warming every AMC on the adapter would keep the CPU busy for minutes after
+        # each start, slowing the pages people open meanwhile; those compute on first open instead
+        for key in [k for k in PROVIDERS if k in WARM]:
             tok = _FORCED.set(key)
             try:
                 for fn in loaders:

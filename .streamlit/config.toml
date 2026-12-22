@@ -21,6 +21,10 @@ borderColor               = "#e2dccf"
 
 [server]
 headless = true
+# No hot reload: a code change under a running server reloaded some modules and not others, and houses added
+# meanwhile were unknown to the stale copies, so one house showed another's managers. Restart to pick up code.
+fileWatcherType = "none"
+runOnSave = false
 
 [browser]
 gatherUsageStats = false

@@ -15,3 +15,16 @@ skills-lock.json
 parse_coverage.txt
 *.xlsx
 *.xls
+logs/
+# raw downloads and drop folders: rebuilt by the fetchers
+inbox/
+data/*/*/raw/
+data/amfi/ssd/
+data/**/page.html
+*.zip
+*.log
+# client contacts are private: never published
+assets/client_contacts_check.csv
+# the builders' intermediate files; the app reads the CSVs
+data/*/*/normalized.json
+scripts/check_contacts.py

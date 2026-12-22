@@ -53,6 +53,26 @@ TOPBAR_H = 56
 # Distinct series for multi-line charts (navy, bronze, teal, rust, violet, rose, olive, slate)
 SERIES = [NAVY, GOLD_FILL, "#0E9384", "#C2652B", "#6E4BC2", "#C2416F", "#6B7A2A", "#5B6577"]
 CAP_COLORS = {"Large": NAVY, "Mid": GOLD_FILL, "Small": "#9C5B2E", "Unlisted / Other": "#C9C1B4"}
+CAP_BUCKETS = ("Large", "Mid", "Small", "Unlisted / Other")      # the only order the cap donut is ever drawn in
+
+
+def cap_donut(mix):
+    """The cap-mix donut for every house and page. Buckets always Large -> Mid -> Small -> Unlisted / Other with
+    missing ones as 0 (a zero slice keeps its place, so the others never shift), colour by bucket name not
+    position, Large starting at 12 o'clock going clockwise, and no transition between months or houses."""
+    import pandas as pd
+    import plotly.graph_objects as pgo
+    m = pd.Series(mix, dtype=float).groupby(level=0).sum()
+    extra = sorted(k for k in m.index if k not in CAP_BUCKETS)       # Cash, Debt... appended in a fixed order
+    m = m.reindex(list(CAP_BUCKETS) + extra).fillna(0.0)
+    fig = pgo.Figure(pgo.Pie(labels=list(m.index), values=list(m.values), hole=.72, sort=False, direction="clockwise",
+                             rotation=0, textinfo="none", ids=list(m.index),
+                             marker=dict(colors=[CAP_COLORS.get(c, "#9AA3B2") for c in m.index],
+                                         line=dict(color="#FFFFFF", width=3)),
+                             hovertemplate="%{label}: %{value:.1f}%<extra></extra>"))
+    fig.update_layout(transition=dict(duration=0), uirevision="cap-donut",
+                      legend=dict(traceorder="normal", orientation="h", y=-0.05, x=0.5, xanchor="center"))
+    return fig
 
 SERIF = "'Fraunces', Georgia, serif"
 SANS = "'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif"
@@ -129,6 +149,13 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
   justify-content: space-between !important; flex-wrap: wrap; gap: 8px 24px !important;
 }}
 .st-key-pl_head > div {{ width: auto !important; }}
+/* Streamlit pins block width to 100%, which undid the -32px bleed on the right: min-width wins over width */
+.st-key-pl_head {{ min-width: calc(100% + 64px) !important; max-width: none !important; box-sizing: border-box !important; }}
+/* the brand's wrapper was 9px tall, so the text hung below the tab labels' centre line */
+.st-key-pl_head [data-testid="stElementContainer"] {{ height: auto !important; display: flex; align-items: center; }}
+.st-key-pl_head [data-testid="stMarkdownContainer"] {{ margin-bottom: 0 !important; }}
+.st-key-pl_head [data-testid="stMarkdown"], .st-key-pl_head [data-testid="stMarkdown"] > div {{ height: auto !important; min-height: 0 !important; }}
+.st-key-pl_head [data-testid="stMarkdownContainer"] p.pl-brand {{ margin: 0 !important; line-height: 1.2; }}
 .pl-brand {{ font-family: var(--serif); color: var(--ink); font-size: 1.05rem; white-space: nowrap; margin: 0; }}
 .pl-brand .sep {{ color: var(--dim); margin: 0 12px; }}
 .pl-brand .sub {{ font-family: var(--sans); font-size: .8rem; color: var(--muted); }}
@@ -204,7 +231,7 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .kicker {{ font-size: .8rem; color: var(--muted); margin-bottom: 8px; }}
 .mast-h {{ font-family: var(--serif) !important; font-size: 3.4rem !important; line-height: 1.04 !important;
   margin: 0 !important; padding: 0 !important; letter-spacing: -.03em; }}
-.mast-h em {{ font-style: italic; }}
+.mast-h em {{ font-style: italic; padding-right: .14em; }}  /* the italic overhang ate the space before the year */
 .mast-sub {{ color: var(--muted); font-size: .87rem; margin-top: 12px; }}
 .mast-r {{ display:flex; flex-direction: column; align-items: flex-end; gap: 8px; font-size: .8rem; }}
 .mh-st {{ display:flex; align-items:center; gap: 8px; color: var(--muted); }}

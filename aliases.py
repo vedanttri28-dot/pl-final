@@ -49,6 +49,11 @@ def canon_sector(name):
     """The primary sector name for any alias; unknown names pass through."""
     if not isinstance(name, str):
         return name
+    return _canon_sector(name)
+
+
+@lru_cache(maxsize=8192)   # a few dozen distinct sector strings, asked for ~270k times on a cold start
+def _canon_sector(name):
     clean = " ".join(name.split())                  # "Diamond  &  Jewellery" -> "Diamond & Jewellery"
     if clean.upper() == "OTHERS":                    # "OTHERS" and "Others" were two sectors
         clean = "Others"
@@ -121,3 +126,78 @@ def resolve(index, text):
         if bare != str(text).strip():
             hit = index["lookup"].get(norm(bare))
     return hit
+
+
+# ── fund manager names: one spelling per person ─────────────────────────────
+_FM_JUNK = re.compile(r"^(not applicable|n\.?a\.?|nil|none|-+)$|\d|\b(january|february|march|april|june|july|august|"
+                      r"september|october|november|december)\b"
+                      r"|\b(dealer|analyst|equity|debt|research|head|cio|officer|trader|foreign|overseas)\b", re.I)   # a job title, not a person
+
+
+def _fm_person(p):
+    p = re.sub(r"\s+", " ", str(p)).strip(" ,;()[]-./*\"'")
+    p = re.sub(r"^(equity|debt|fixed income|overseas|foreign|commodit(y|ies)|gold)\s*(portion|investments?)?\s*[-:–]\s*",
+               "", p, flags=re.I)                                        # 'Equity - Mr. Sachin Trivedi': the role, then him
+    p = re.sub(r"^(Mr|Ms|Mrs|Dr|Shri|Smt)(\.\s*|\s+)", "", p, flags=re.I)
+    return "" if not p or _FM_JUNK.search(p) else p
+
+
+def _fm_key(p):
+    t = [w for w in re.sub(r"[^a-z ]", " ", p.lower()).split() if len(w) > 1 or w == p.lower()]
+    return (t[0], t[-1]) if len(t) >= 2 else tuple(t)
+
+
+def _near(a, b):
+    """Surnames one letter apart (dropped, added or changed), both 6+ letters: a typo, not two people."""
+    if min(len(a), len(b)) < 6 or abs(len(a) - len(b)) > 1 or a == b:
+        return a == b
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    s, l = sorted((a, b), key=len)
+    return any(l[:i] + l[i + 1:] == s for i in range(len(l)))
+
+
+def _longer(ps, qs):
+    """Every word of one spelling is in the other ('Renjith Sivaram' in 'Renjith Sivaram Radhakrishnan')."""
+    w = lambda x: set(re.sub(r"[^a-z ]", " ", x.lower()).split())
+    return any(len(w(a)) >= 2 and len(w(b)) >= 2 and (w(a) <= w(b) or w(b) <= w(a)) for a in ps for b in qs)
+
+
+def canon_fm(series):
+    """A FM column with one spelling per person: 'Sachin Dinesh Trivedi' and 'Sachin Trivedi', 'Dipan S. Parikh' and
+    'Dipan Parikh', 'Raghavan Mj' and 'Raghavan MJ' are one person each (same first and last name). The shortest
+    form wins, then the most used. Empty slots ('Not Applicable') and dates are dropped; a placeholder
+    ('<fund> · manager not parsed') and an index row (FM == Fund) pass through unchanged."""
+    import collections
+    import pandas as pd
+    s = pd.Series(series, dtype="string")
+    split = lambda v: [x for x in (_fm_person(q) for q in re.split(r"\s*&\s*|\s*,\s*|\s+and\s+", v)) if x]
+    uniq = s.dropna().unique()
+    count = collections.Counter()
+    for v in uniq:
+        if " · " not in v:
+            count.update(split(v))
+    groups = collections.defaultdict(list)
+    for p in count:
+        groups[_fm_key(p)].append(p)
+    # same first name and a surname that is one typo away ('Kulkari' / 'Kulkarni') or a longer form of the same name
+    # ('Renjith Sivaram Radhakrishnan' / 'Renjith Sivaram'): one person
+    keys = sorted(groups, key=lambda k: -sum(count[p] for p in groups[k]))
+    for i, k in enumerate(keys):
+        if k not in groups or len(k) != 2:
+            continue
+        for k2 in keys[i + 1:]:
+            if k2 in groups and len(k2) == 2 and k2[0] == k[0] and (_near(k[1], k2[1]) or _longer(groups[k], groups[k2])):
+                groups[k] += groups.pop(k2)
+    best = {}
+    for ps in groups.values():
+        win = min(ps, key=lambda x: (len(x.split()), -count[x], -sum(c.isupper() for c in x)))
+        best.update({p: win for p in ps})
+    out = {}
+    for v in uniq:
+        if " · " in v:
+            out[v] = v
+            continue
+        team = list(dict.fromkeys(best.get(p, p) for p in split(v)))
+        out[v] = " & ".join(team) if team else v
+    return s.map(lambda v: out.get(v, v) if isinstance(v, str) else v)
