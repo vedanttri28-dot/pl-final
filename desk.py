@@ -375,7 +375,7 @@ def live_pitch(rating, symbol, sector, tp, company, items, hours=24):
 
 # ── fetched houses: one independent background job each ─────────────────────
 from providers.amc_registry import AMCS as _AMCS  # noqa: E402
-FETCHED = ("sbi", "invesco") + tuple(_AMCS)       # houses whose months are fetched, never uploaded
+FETCHED = ("icici", "sbi", "invesco") + tuple(_AMCS)       # every house: fetch, or add the file by hand
 _JOBS = {h: {"running": False, "log": [], "done": None} for h in FETCHED}
 
 
@@ -388,7 +388,28 @@ def fetch(house, **kw):
     """Start one house's fetch. A running or failing job never touches another house's job or files."""
     if house in _AMCS:
         return amc_fetch(house, **kw)
-    return {"sbi": sbi_fetch, "invesco": invesco_fetch}[house](**kw)
+    return {"icici": icici_fetch, "sbi": sbi_fetch, "invesco": invesco_fetch}[house](**kw)
+
+
+def icici_fetch(start=None, end=None):
+    """Asks ICICI Pru Life's site. It answers scripts with HTTP 403 today, and that is what gets reported, never worked around."""
+    J = _JOBS["icici"]
+    if J["running"]:
+        return False
+    J.update(running=True, log=["asking iciciprulife.com"], done=None)
+
+    def run():
+        from providers.amc import OWN
+        from providers.sbi_life import http_get
+        try:
+            http_get(OWN["icici"]["page"], timeout=30)
+            J["log"].append("iciciprulife.com opens now, but publishes no holdings workbook there: use Add Excel for the month's file")
+        except Exception as e:
+            J["log"].append(f"iciciprulife.com refuses automated downloads ({e}). Use Add Excel for the month's file")
+        J.update(running=False, done="failed")
+
+    threading.Thread(target=run, name="icici-fetch", daemon=True).start()
+    return True
 
 
 def amc_fetch(house, start=None, end=None):
@@ -405,8 +426,14 @@ def amc_fetch(house, start=None, end=None):
     def run():
         try:
             from providers import amc as A
+            if _AMCS[house].get("inbox_only"):
+                _by_browser(house, log)
             done = A.refresh(house, start or (now_ist() - pd.DateOffset(months=3)).strftime("%Y-%m"), end, log=log)
+            late = yardsticks(done, log)
             A.build(house, log=log)
+            prices(log)
+            if late:
+                log(f"{', '.join(map(mon_name, late))} {NO_YARD}")
             log_update(house, "month", ", ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in done) or "checked, nothing new",
                        f"fetched from {A.page_url(house)}")
             J["done"] = "ok"
@@ -418,6 +445,110 @@ def amc_fetch(house, start=None, end=None):
 
     threading.Thread(target=run, name=f"{house}-fetch", daemon=True).start()
     return True
+
+
+_YARD = threading.Lock()
+
+
+def yardsticks(months, log):
+    """A month is shown only beside its indices' weights for that month, and those come out of the index funds in the same
+    batch of files. Reads them in for any month not on file; returns the months that still have none."""
+    import benchmarks as B
+    lack = lambda: [m for m in months if m not in B.month_dates({})]
+    if lack():
+        log("reading the indices' weights for the new month")
+        with _YARD:
+            if lack():
+                _script("index_weights.py", "--scan")
+    return lack()
+
+
+def _script(name, *args):
+    import subprocess
+    import sys
+    return subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "scripts", name), *args], cwd=HERE, capture_output=True, timeout=1800).returncode
+
+
+def prices(log):
+    """Month-end closes for months or companies the price file lacks (returns are worked out from them)."""
+    log("getting closing prices")
+    with _YARD:
+        if _script("month_prices.py"):
+            log("closing prices could not be fetched now: returns for the new month stay blank until the next fetch")
+
+
+NO_YARD = "is saved but not shown yet: no index fund has published that month's weights, so over and under cannot be worked out"
+mon_name = lambda m: pd.Timestamp(m + "-01").strftime("%b %Y")
+
+
+def _by_browser(house, log):
+    """A house whose download page only works in a browser: a Chrome window opens on this computer and clicks through it."""
+    import subprocess
+    import sys
+    sys.path.append(os.path.join(HERE, "scripts"))        # last: scripts/mandates.py must not hide mandates.py
+    import collect_blocked as CB
+    c = _AMCS[house]
+    if house not in CB.COLLECTORS:
+        raise RuntimeError(f"cannot be fetched: {c.get('why') or 'its site does not give its files to a script'}. Use Add Excel")
+    log("a Chrome window is downloading the files")
+    r = subprocess.run([sys.executable, "-W", "ignore", os.path.join(HERE, "scripts", "collect_blocked.py"), "--house", house, "--months", "3"],
+                       cwd=HERE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
+    if r.returncode:
+        raise RuntimeError("the browser download needs the desktop copy of this dashboard. Use Add Excel here")
+
+
+def _merge_own(house, before):
+    """Put data/<house>/added/ into the house's own file: a month already on file is replaced only by different numbers, and
+    data/<house>/added/kept*.csv remembers the rows, because the next fetch rebuilds the file."""
+    import benchmarks as B
+    import engine as E
+    done = 0
+    for kind in ("data", "hybrid"):
+        path, new = os.path.join(HERE, f"{house}_{kind}.csv"), os.path.join(HERE, "data", house, "added", f"{kind}.csv")
+        if not os.path.exists(path) or not os.path.exists(new):
+            continue
+        old, add = (pd.read_csv(p, encoding="utf-8-sig", dtype=str) for p in (path, new))
+        old = old[old["Date"] != "Date"]
+        add = add[add["Fund"] != add["FM"]]                                # the house's file already has its index rows
+        name = {B.key(f): f for f in old["Fund"].dropna().unique()}
+        fm = old.drop_duplicates("Fund", keep="last").set_index("Fund")["FM"]
+        add["Fund"] = [name.get(B.key(f), f) for f in add["Fund"]]
+        add["FM"] = [fm.get(f, m) if str(m).endswith("manager not parsed") else m for f, m in zip(add["Fund"], add["FM"])]
+        done += _merge_rows(house, kind, old, add, before)
+    return done
+
+
+def _merge_rows(house, kind, old, add, before):
+    import engine as E
+    clean, _ = E.ingest_month(add, existing=old)
+    if clean.empty:
+        return 0
+    rows, gone = E.to_csv_rows(clean), set(clean.attrs.get("replace", []))
+    rows = rows.where(rows.notna(), "").astype(str).replace({"None": "", "nan": ""})
+    month = pd.to_datetime(old["Date"], format="mixed", dayfirst=True, errors="coerce").dt.strftime("%Y-%m")
+    keep = [(f, m) not in gone for f, m in zip(old["Fund"], month)]
+    path, kept = os.path.join(HERE, f"{house}_{kind}.csv"), os.path.join(HERE, "data", house, "added", f"kept_{kind}.csv")
+    before.setdefault(kept, open(kept, "rb").read() if os.path.exists(kept) else None)
+    os.makedirs(os.path.dirname(kept), exist_ok=True)
+    past = [pd.read_csv(kept, dtype=str)] if os.path.exists(kept) else []
+    pd.concat([*past, rows]).drop_duplicates(["Fund", "Date", "Company"], keep="last").to_csv(kept, index=False)
+    pd.concat([old[keep], rows], ignore_index=True).to_csv(path + ".tmp", index=False, encoding="utf-8-sig")
+    os.replace(path + ".tmp", path)
+    return len(rows)
+
+
+def keep_added(house):
+    """After a fetch rebuilt the house's file: hand-added fund-months the house has not published itself go back in."""
+    for kind in ("data", "hybrid"):
+        path, kept = os.path.join(HERE, f"{house}_{kind}.csv"), os.path.join(HERE, "data", house, "added", f"kept_{kind}.csv")
+        if not os.path.exists(path) or not os.path.exists(kept):
+            continue
+        old, add = pd.read_csv(path, encoding="utf-8-sig", dtype=str), pd.read_csv(kept, dtype=str)
+        at = lambda d: list(zip(d["Fund"], pd.to_datetime(d["Date"], format="mixed", dayfirst=True).dt.strftime("%Y-%m")))
+        have = set(at(old))
+        add = add[[k not in have for k in at(add)]]
+        if len(add):
+            pd.concat([old, add], ignore_index=True).to_csv(path, index=False, encoding="utf-8-sig")
 
 
 def add_sheets(house, files):
@@ -434,26 +565,46 @@ def add_sheets(house, files):
         from providers import upload as U
         undo, before = [], {p: open(p, "rb").read() if os.path.exists(p) else None for p in out}
         try:
-            months = {}
+            months, own = {}, house in A.OWN
             for name, data in files:
+                flat = _flat_book(data, name) if own else None
+                if flat is not None:                       # the house's own holdings workbook, with its index rows
+                    old = pd.read_csv(out[0], encoding="utf-8-sig", dtype=str)
+                    if not _merge_rows(house, "data", old[old["Date"] != "Date"], flat, before):
+                        raise U.Refused("Every month in it is already on file with the same numbers.")
+                    if os.path.exists(out[1]):
+                        old = pd.read_csv(out[1], encoding="utf-8-sig", dtype=str)
+                        _merge_rows(house, "hybrid", old[old["Date"] != "Date"], flat, before)
+                    for d, g in flat.groupby(pd.to_datetime(flat["Date"], format="mixed", dayfirst=True, errors="coerce").dt.strftime("%Y-%m")):
+                        months.setdefault(d, set()).update(g["Fund"].dropna().astype(str).str.strip().unique())
+                    continue
                 got, back = U.add(house, name, data)
                 undo.append(back)
                 for m, s in got.items():
                     months.setdefault(m, set()).update(s)
             J["log"].append("importing")
-            for m in months:
-                p = os.path.join(HERE, "data", house, m, "normalized.json")
+            root, note = A.Source(house).ROOT, []
+            todo = [m for m in months if undo and m in A.inbox(house)]
+            for m in todo:
+                p = os.path.join(root, m, "normalized.json")
                 before[p] = open(p, "rb").read() if os.path.exists(p) else None
                 A.process_month(house, m, A.inbox(house)[m], log=lambda t: None)
-            note = []
-            A.build(house, log=note.append)
+            late = yardsticks(todo, J["log"].append)
+            if late and len(late) == len(months):
+                raise U.Refused(f"{', '.join(map(mon_name, late))} cannot be used yet: no index fund has published that month's weights, so "
+                                "over and under cannot be worked out. Add it again once they are out (about the 10th).")
+            if todo:
+                A.build(house, log=note.append)
+                if own and not _merge_own(house, before):
+                    raise U.Refused("Every month in it is already on file with the same numbers.")
             path = os.path.join(HERE, f"{house}_data.csv")
             if not os.path.exists(path):
                 raise U.Refused("No equity scheme was found in it (debt and hybrid funds alone do not open a house).")
-            when = ", ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in sorted(months))
+            prices(J["log"].append)
+            when = ", ".join(mon_name(m) for m in sorted(months) if m not in late)
             pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=when,
                                                       detail="added by hand on the home page")])]).to_csv(LOG, index=False)   # not log_update: that can commit
-            J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added")
+            J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added" + (f". {', '.join(map(mon_name, late))} {NO_YARD}" if late else ""))
             J["done"] = "ok"
         except Exception as e:
             for back in reversed(undo):
@@ -471,6 +622,16 @@ def add_sheets(house, files):
 
     threading.Thread(target=run, name=f"{house}-upload", daemon=True).start()
     return True
+
+
+def _flat_book(data, name):
+    """The holdings workbook a house's desk keeps (fund, company, sector, Bloomberg code, date, weight), or None if it is another kind."""
+    import engine as E
+    try:
+        d, _ = E.read_monthly_file(data, name)
+    except Exception:
+        return None
+    return d if d is not None and d["BB code"].notna().any() else None
 
 
 def data_stamp(path):
@@ -534,7 +695,12 @@ def invesco_fetch(start=None, end=None):
             from providers import invesco as I, invesco_holdings as H
             before = set(months_status("invesco", H.OUT_CSV)["Month"]) if os.path.exists(H.OUT_CSV) else set()
             done = I.refresh(start, end, log=log)
+            late = yardsticks(done, log)
             H.build(log=log)
+            keep_added("invesco")
+            prices(log)
+            if late:
+                log(f"{', '.join(map(mon_name, late))} {NO_YARD}")
             added = sorted(set(months_status("invesco", H.OUT_CSV)["Month"]) - before, key=lambda m: pd.Timestamp("01 " + m))
             _commit(["invesco_data.csv", "invesco_hybrid.csv", "data/invesco/fund_factsheet.csv",
                      "data/invesco/fund_top_sectors.csv", "data/invesco/fund_benchmark.json",
@@ -569,7 +735,7 @@ def sbi_fetch(start=None, end=None):
     def run():
         try:
             import sys
-            sys.path.insert(0, os.path.join(HERE, "scripts"))
+            sys.path.append(os.path.join(HERE, "scripts"))        # last: scripts/mandates.py must not hide mandates.py
             from providers import sbi_life as S, sbi_holdings as H
             import sbi_portfolios as SP
             mon = lambda: set(months_status("sbi", H.OUT_CSV)["Month"])
@@ -593,6 +759,8 @@ def sbi_fetch(start=None, end=None):
             log(f"portfolio PDFs: {n['ok']} new, {n['skip']} already on disk, {n['problem']} problems "
                 f"(listing goes up to {last or 'nothing'})")
             out = H.build(log=log)
+            keep_added("sbi")
+            prices(log)
             added = sorted(mon() - before, key=lambda m: pd.Timestamp("01 " + m))
             log(f"sbi_data.csv rebuilt: {len(out):,} rows" + (f", new months: {', '.join(added)}" if added else ""))
             if n["ok"] or added:

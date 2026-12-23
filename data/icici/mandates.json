@@ -37,8 +37,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Dynamic P/E Fund": {
   "schemeId": "icici:Dynamic P/E Fund",
@@ -63,7 +62,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "75% NIFTY 50 & 25% MIBEX",
+  "benchmark": "75% NIFTY 50 / 25% MIBEX",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -74,8 +73,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Flexi Growth Fund": {
   "schemeId": "icici:Flexi Growth Fund",
@@ -111,8 +109,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Flexi Growth Fund II": {
   "schemeId": "icici:Flexi Growth Fund II",
@@ -148,8 +145,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Flexi Growth Fund IV": {
   "schemeId": "icici:Flexi Growth Fund IV",
@@ -185,8 +181,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Focus 50 Fund": {
   "schemeId": "icici:Focus 50 Fund",
@@ -222,8 +217,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "India Growth Fund": {
   "schemeId": "icici:India Growth Fund",
@@ -259,8 +253,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Life Growth Fund": {
   "schemeId": "icici:Life Growth Fund",
@@ -285,7 +278,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -296,8 +289,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Maximise India Fund": {
   "schemeId": "icici:Maximise India Fund",
@@ -322,7 +314,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "67% NIFTY 50 Index and 33% NIFTY NEXT 50 Index",
+  "benchmark": "67% NIFTY 50 / 33% NIFTY NEXT 50",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -333,8 +325,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Maximiser Fund": {
   "schemeId": "icici:Maximiser Fund",
@@ -359,7 +350,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -370,8 +361,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Maximiser Fund II": {
   "schemeId": "icici:Maximiser Fund II",
@@ -396,7 +386,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -407,8 +397,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Maximiser Fund V": {
   "schemeId": "icici:Maximiser Fund V",
@@ -433,7 +422,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -444,8 +433,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "icici:Mid Cap Fund",
@@ -474,7 +462,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "Nifty Midcap 100 index",
+  "benchmark": "Nifty Midcap 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -485,8 +473,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi Cap Growth Fund": {
   "schemeId": "icici:Multi Cap Growth Fund",
@@ -526,8 +513,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Opportunities Fund": {
   "schemeId": "icici:Opportunities Fund",
@@ -565,8 +551,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension Flexi Growth Fund": {
   "schemeId": "icici:Pension Flexi Growth Fund",
@@ -602,8 +587,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension Flexi Growth Fund II": {
   "schemeId": "icici:Pension Flexi Growth Fund II",
@@ -639,8 +623,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension Maximiser Fund": {
   "schemeId": "icici:Pension Maximiser Fund",
@@ -665,7 +648,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -676,8 +659,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension Maximiser Fund II": {
   "schemeId": "icici:Pension Maximiser Fund II",
@@ -702,7 +684,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "S&P BSE 100",
+  "benchmark": "BSE 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -713,8 +695,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension Multi Cap Growth Fund": {
   "schemeId": "icici:Pension Multi Cap Growth Fund",
@@ -754,8 +735,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pension RICH Fund": {
   "schemeId": "icici:Pension RICH Fund",
@@ -791,8 +771,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "RICH Fund II": {
   "schemeId": "icici:RICH Fund II",
@@ -828,8 +807,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Sustainable Equity Fund": {
   "schemeId": "icici:Sustainable Equity Fund",
@@ -856,7 +834,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "Nifty 100 ESG index",
+  "benchmark": "Nifty 100 ESG",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -867,8 +845,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Value Enhancer Fund": {
   "schemeId": "icici:Value Enhancer Fund",
@@ -893,7 +870,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years (ULIP)",
-  "benchmark": "Nifty Next 50 index",
+  "benchmark": "Nifty Next 50",
   "riskProfile": null,
   "styleTags": [
    "Value"
@@ -906,7 +883,6 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  }
 }

@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "canara:Balanced Advantage Fund",
@@ -59,7 +58,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 50+50 – Moderate Index",
+  "benchmark": "CRISIL Hybrid 50+50 - Moderate Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -70,8 +69,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Banking And Financial Services Fund": {
   "schemeId": "canara:Banking And Financial Services Fund",
@@ -101,7 +99,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services Index TRI",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -112,8 +110,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Consumption Fund": {
   "schemeId": "canara:Consumption Fund",
@@ -158,7 +155,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption Index TRI",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -169,8 +166,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "ELSS - Tax Saver Fund": {
   "schemeId": "canara:ELSS - Tax Saver Fund",
@@ -195,7 +191,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -206,8 +202,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Flexicap Fund": {
   "schemeId": "canara:Flexicap Fund",
@@ -232,7 +227,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -243,8 +238,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "canara:Focused Fund",
@@ -269,7 +263,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -280,8 +274,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Infrastructure Fund": {
   "schemeId": "canara:Infrastructure Fund",
@@ -325,7 +318,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE India Infrastructure TRI",
+  "benchmark": "BSE India Infrastructure",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -336,8 +329,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large And Mid Cap Fund": {
   "schemeId": "canara:Large And Mid Cap Fund",
@@ -368,7 +360,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY Large Midcap 250 TRI",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -379,8 +371,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "canara:Large Cap Fund",
@@ -409,7 +400,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 TRI",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -420,8 +411,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Manufacturing Fund": {
   "schemeId": "canara:Manufacturing Fund",
@@ -469,7 +459,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Manufacturing TRI",
+  "benchmark": "Nifty India Manufacturing",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -480,8 +470,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "canara:Mid Cap Fund",
@@ -510,7 +499,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 150 Mid Cap TRI",
+  "benchmark": "BSE Midcap 150",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -521,8 +510,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "canara:Multi Asset Allocation Fund",
@@ -558,8 +546,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "canara:Multi Cap Fund",
@@ -588,7 +575,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 Multicap 50:25:25 Index TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -599,8 +586,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "canara:Small Cap Fund",
@@ -629,7 +615,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Smallcap 250 Index TRI",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -640,8 +626,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "canara:Value Fund",
@@ -666,7 +651,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Value"
@@ -679,7 +664,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  }
 }

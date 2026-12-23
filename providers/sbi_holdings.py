@@ -86,6 +86,8 @@ def build(log=print):
     icici["_d"] = pd.to_datetime(icici["Date"], format="mixed", dayfirst=True, errors="coerce")
     idx_rows = icici[icici["Fund"].map(_is_index)]
     snap = {d.strftime("%Y-%m"): d for d in sorted(idx_rows["_d"].dropna().unique())}
+    import benchmarks
+    snap = benchmarks.month_dates(snap)
 
     # name -> (Company, Sector, BB code): fund rows (ICICI's labels) win over index rows
     names = {}

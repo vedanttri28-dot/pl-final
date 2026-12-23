@@ -27,7 +27,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Bankex Index TRI",
+  "benchmark": "BSE BANKEX",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -38,8 +38,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Elss Tax Saver Fund": {
   "schemeId": "taurus:Elss Tax Saver Fund",
@@ -64,7 +63,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -75,8 +74,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Ethical Fund": {
   "schemeId": "taurus:Ethical Fund",
@@ -107,7 +105,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 Shariah TRI",
+  "benchmark": "BSE 500 Shariah",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -118,8 +116,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Flexi Cap Fund": {
   "schemeId": "taurus:Flexi Cap Fund",
@@ -144,7 +141,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -155,8 +152,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Infrastructure Fund": {
   "schemeId": "taurus:Infrastructure Fund",
@@ -200,7 +196,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Infrastructure Index TRI",
+  "benchmark": "Nifty Infrastructure",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -211,8 +207,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "taurus:Large Cap Fund",
@@ -241,7 +236,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 TRI",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -252,8 +247,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "taurus:Mid Cap Fund",
@@ -282,7 +276,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Midcap 150 TRI",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -293,7 +287,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  }
 }

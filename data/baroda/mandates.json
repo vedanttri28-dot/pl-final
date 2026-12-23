@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35+65-Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "baroda:Balanced Advantage Fund",
@@ -70,8 +69,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Banking & Financial Services Fund": {
   "schemeId": "baroda:Banking & Financial Services Fund",
@@ -101,7 +99,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial services Index TRI",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -112,8 +110,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Business Conglomerates Fund": {
   "schemeId": "baroda:Business Conglomerates Fund",
@@ -151,8 +148,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Business Cycle Fund": {
   "schemeId": "baroda:Business Cycle Fund",
@@ -179,7 +175,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -190,8 +186,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Childrens Fund": {
   "schemeId": "baroda:Childrens Fund",
@@ -216,7 +211,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very high",
   "styleTags": [],
   "psuFlag": false,
@@ -227,8 +222,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Dividend Yield Fund": {
   "schemeId": "baroda:Dividend Yield Fund",
@@ -253,7 +247,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Dividend Yield"
@@ -266,8 +260,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Dynamic Term Fund": {
   "schemeId": "baroda:Dynamic Term Fund",
@@ -303,8 +296,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "baroda:ELSS Tax Saver Fund",
@@ -329,7 +321,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "Nifty 500 Total Return Index (TRI)",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -340,8 +332,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "ESG Best-in-Class Strategy Fund": {
   "schemeId": "baroda:ESG Best-in-Class Strategy Fund",
@@ -368,7 +359,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 100 ESG TRI",
+  "benchmark": "Nifty 100 ESG",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -379,8 +370,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY100 ESG"
+  "sleeve": "equity"
  },
  "Energy Opportunities Fund": {
   "schemeId": "baroda:Energy Opportunities Fund",
@@ -421,7 +411,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Energy TRI",
+  "benchmark": "Nifty Energy",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -432,8 +422,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Savings Fund": {
   "schemeId": "baroda:Equity Savings Fund",
@@ -458,7 +447,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Equity Savings Index TRI",
+  "benchmark": "Nifty Equity Savings",
   "riskProfile": "Moderate",
   "styleTags": [],
   "psuFlag": false,
@@ -469,8 +458,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Flexi Cap Fund": {
   "schemeId": "baroda:Flexi Cap Fund",
@@ -495,7 +483,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Total Return Index",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -506,8 +494,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "baroda:Focused Fund",
@@ -532,7 +519,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "Nifty 500 Total Return Index (TRI)",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -543,8 +530,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Health and Wellness Fund": {
   "schemeId": "baroda:Health and Wellness Fund",
@@ -573,7 +559,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Healthcare Total Return Index",
+  "benchmark": "BSE Healthcare",
   "riskProfile": "Very high",
   "styleTags": [],
   "psuFlag": false,
@@ -584,8 +570,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY PHARMA"
+  "sleeve": "equity"
  },
  "India Consumption Fund": {
   "schemeId": "baroda:India Consumption Fund",
@@ -630,7 +615,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption Total Return Index (TRI)",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -641,8 +626,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "Innovation Fund": {
   "schemeId": "baroda:Innovation Fund",
@@ -669,7 +653,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -680,8 +664,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large & Mid Cap Fund": {
   "schemeId": "baroda:Large & Mid Cap Fund",
@@ -712,7 +695,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 250 Large & Midcap TRI",
+  "benchmark": "BSE 250 Large MidCap",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -723,8 +706,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "baroda:Large Cap Fund",
@@ -753,7 +735,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 100 TRI",
+  "benchmark": "Nifty 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -764,8 +746,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 100"
+  "sleeve": "equity"
  },
  "Manufacturing Fund": {
   "schemeId": "baroda:Manufacturing Fund",
@@ -813,7 +794,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Manufacturing Index",
+  "benchmark": "Nifty India Manufacturing",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -824,8 +805,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "baroda:Mid Cap Fund",
@@ -854,7 +834,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Midcap 150 TRI",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -865,8 +845,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "baroda:Multi Asset Allocation Fund",
@@ -902,8 +881,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "baroda:Multi Cap Fund",
@@ -932,7 +910,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Multicap 50:25:25 TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -943,8 +921,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Retirement Fund": {
   "schemeId": "baroda:Retirement Fund",
@@ -969,7 +946,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "CRISIL Hybrid 35+65-Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -980,8 +957,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Services Fund": {
   "schemeId": "baroda:Services Fund",
@@ -1025,7 +1001,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Services Sector TRI",
+  "benchmark": "Nifty Services Sector",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -1036,8 +1012,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "baroda:Small Cap Fund",
@@ -1066,7 +1041,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Small Cap 250 TRI",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -1077,8 +1052,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "baroda:Value Fund",
@@ -1103,7 +1077,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Value"
@@ -1116,7 +1090,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  }
 }

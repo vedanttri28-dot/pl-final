@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "bandhan:Balanced Advantage Fund",
@@ -59,7 +58,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 50 Hybrid Composite debt 50:50 Index",
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -70,8 +69,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Business Cycle Fund": {
   "schemeId": "bandhan:Business Cycle Fund",
@@ -98,7 +96,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -109,8 +107,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Contra Fund": {
   "schemeId": "bandhan:Contra Fund",
@@ -135,7 +132,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": null,
   "styleTags": [
    "Contra"
@@ -148,8 +145,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "ELSS - Tax Saver Fund": {
   "schemeId": "bandhan:ELSS - Tax Saver Fund",
@@ -174,7 +170,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -185,8 +181,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Financial Services Fund": {
   "schemeId": "bandhan:Financial Services Fund",
@@ -216,7 +211,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services TRI Index",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -227,8 +222,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Flexi Cap Fund": {
   "schemeId": "bandhan:Flexi Cap Fund",
@@ -253,7 +247,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -264,8 +258,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "bandhan:Focused Fund",
@@ -290,7 +283,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -301,8 +294,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Healthcare Fund": {
   "schemeId": "bandhan:Healthcare Fund",
@@ -331,7 +323,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Healthcare TRI",
+  "benchmark": "BSE Healthcare",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -342,8 +334,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY PHARMA"
+  "sleeve": "equity"
  },
  "Infrastructure Fund": {
   "schemeId": "bandhan:Infrastructure Fund",
@@ -387,7 +378,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE India Infrastructure TRI",
+  "benchmark": "BSE India Infrastructure",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -398,8 +389,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Innovation Fund": {
   "schemeId": "bandhan:Innovation Fund",
@@ -426,7 +416,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -437,8 +427,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large & Mid Cap Fund": {
   "schemeId": "bandhan:Large & Mid Cap Fund",
@@ -469,7 +458,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY LargeMidcap 250 TRI",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -480,8 +469,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "bandhan:Large Cap Fund",
@@ -510,7 +498,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 TRI",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -521,8 +509,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "bandhan:Mid Cap Fund",
@@ -551,7 +538,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 150 Midcap Index",
+  "benchmark": "BSE Midcap 150",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -562,8 +549,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "bandhan:Multi Asset Allocation Fund",
@@ -599,8 +585,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "bandhan:Multi Cap Fund",
@@ -629,7 +614,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -640,8 +625,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi-Factor Fund": {
   "schemeId": "bandhan:Multi-Factor Fund",
@@ -666,7 +650,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 200 TRI",
+  "benchmark": "BSE 200",
   "riskProfile": "Very High",
   "styleTags": [
    "Quant / Factor"
@@ -679,8 +663,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "equity"
  },
  "Retirement Fund": {
   "schemeId": "bandhan:Retirement Fund",
@@ -716,8 +699,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "bandhan:Small Cap Fund",
@@ -746,7 +728,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 250 SmallCap TRI",
+  "benchmark": "BSE 250 Smallcap",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -757,8 +739,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Transportation and Logistics Fund": {
   "schemeId": "bandhan:Transportation and Logistics Fund",
@@ -791,7 +772,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Transportation & Logistics Index",
+  "benchmark": "Nifty Transportation & Logistics",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -802,8 +783,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "bandhan:Value Fund",
@@ -828,7 +808,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Value"
@@ -841,7 +821,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  }
 }

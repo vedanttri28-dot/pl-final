@@ -144,15 +144,6 @@ class Rules(unittest.TestCase):
             self.assertEqual((got["status"], got["checks"]), (want["status"], want["checks"]))
 
 
-class Yardstick(unittest.TestCase):
-    def test_theme_fund_is_not_rated_against_the_whole_market(self):
-        p = lambda n, b: M.profile("x", n, category="Sectoral/Thematic", benchmark=b, kind="AMC")
-        self.assertTrue(M.stand_in(p("A Transportation and Logistics Fund", "Nifty Transportation &amp; Logistics Index"), "NIFTY 500"))
-        self.assertFalse(M.stand_in(p("A Technology Fund", "BSE Teck Index"), "NIFTY IT"))
-        self.assertFalse(M.stand_in(p("A Business Cycle Fund", "Nifty 500 TRI"), "NIFTY 500"))
-        self.assertFalse(M.stand_in(fund("A Flexi Cap Fund"), "NIFTY 500"))
-
-
 class Managers(unittest.TestCase):
     def test_three_mandates_three_groups(self):
         P = {f: fund(f) for f in ("A Midcap Fund", "A Transportation and Logistics Fund", "A Flexi Cap Fund")}
@@ -187,6 +178,8 @@ class Asks(unittest.TestCase):
         self.D.mandates, self.D.tag_of = self.keep
 
     def test_large_it_name_goes_to_the_flexicap_only(self):
+        self.assertEqual(self.S.ask_in({}, "X", "BUY", {"Flexi": (9.9, 13.0)})["ask"], "HOLD")            # 10% in one stock is the most it may hold
+        self.assertIn("up to 10%", self.S.ask_in({}, "X", "BUY", {"Flexi": (6.0, 13.0)})["pos"])
         x = self.S.ask_in({}, "X", "BUY", {"Mid": (4.0, 0.0), "Flexi": (1.0, 3.0), "Move": (2.0, 0.0)})
         self.assertEqual(x["fits"], ["Flexi"])
         self.assertEqual((x["fw"], x["bw"]), (1.0, 3.0))               # the midcap fund's 4% never enters the average

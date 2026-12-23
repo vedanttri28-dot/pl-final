@@ -1,0 +1,290 @@
+{
+ "Housing Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Housing Index",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "PSU Equity Fund": {
+  "index": "NIFTY 500",
+  "printed": "BSE PSU TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Balanced Advantage Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Hybrid 50+50 - Moderate Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Banking & Financial Services Fund": {
+  "index": "Nifty Financial Services",
+  "printed": "Nifty Financial Services TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Bharat Consumption Fund": {
+  "index": "Nifty India Consumption",
+  "printed": "Nifty India Consumption TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "NIFTY 100",
+  "printed": "Nifty 100 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Business Cycle Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Child Care Fund": {
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 Hybrid Composite Debt 65:35 Index",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Dividend Yield Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "ELSS \u2013 Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "ESG Exclusionary Strategy Fund": {
+  "index": "NIFTY100 ESG",
+  "printed": "NIFTY 100 ESG TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Energy Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Energy TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Equity Minimum Variance Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Equity Savings TRI",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Exports and Services Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "FMCG Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty FMCG TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Flexi Cap Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Focused Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "India Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Infrastructure Fund": {
+  "index": "NIFTY 500",
+  "printed": "BSE India Infrastructure TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Innovation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "Nifty LargeMidcap 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Long Term Wealth Enhancement Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "MNC Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty MNC TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Manufacturing Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty India Manufacturing TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Mid Cap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "Nifty Midcap 150 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Asset Allocation Fund": {
+  "index": "S&P Bse 200",
+  "printed": "Nifty 200 TRI (65%) + Nifty Composite Debt Index (25%) + Domestic Price of Gold (6%) + Domestic Price of Silver (1%) + iCOMDEX Composite Index (3%)",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 Multicap 50:25:25 TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Quant Fund": {
+  "index": "S&P Bse 200",
+  "printed": "BSE 200 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Conservative Hybrid Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 Hybrid Composite Debt 15:85 Conservative Index",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Retirement Fund - Hybrid Aggressive Plan": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Hybrid Conservative Plan": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 Hybrid Composite Debt 15:85 Conservative Index",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Retirement Fund - Pure Equity Plan": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Rural Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Rural TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "Nifty Smallcap 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Technology Fund": {
+  "index": "NIFTY IT",
+  "printed": "BSE Teck TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Transportation and Logistics Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty Transportation & Logistics TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Value Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Quality Fund": {
+  "index": "S&P Bse 200",
+  "printed": "Nifty 200 Quality 30 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Active Momentum Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Conglomerate Fund": {
+  "index": "NIFTY 500",
+  "printed": "BSE Select Business Groups Index",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Balanced Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Hybrid 50+50 - Moderate Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Healthcare Fund": {
+  "index": "NIFTY PHARMA",
+  "printed": "BSE Healthcare TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Life Cycle Fund 2031": {
+  "index": "S&P Bse 200",
+  "printed": "50% Nifty 200 TRI + 45% Nifty Composite Debt Index + 3% Domestic Price of Gold + 2% Domestic Price of Silver",
+  "classification": "Equity",
+  "note": null
+ },
+ "Life Cycle Fund 2036": {
+  "index": "S&P Bse 200",
+  "printed": "65% Nifty 200 TRI + 30% Nifty Composite Debt Index + 3% Domestic Price of Gold + 2% Domestic Price of Silver",
+  "classification": "Equity",
+  "note": null
+ },
+ "Life Cycle Fund 2041": {
+  "index": "S&P Bse 200",
+  "printed": "65% Nifty 200 TRI + 30% Nifty Composite Debt Index + 3% Domestic Price of Gold + 2% Domestic Price of Silver",
+  "classification": "Equity",
+  "note": null
+ },
+ "Contra Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI",
+  "classification": "Equity",
+  "note": null
+ }
+}

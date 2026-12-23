@@ -1,0 +1,54 @@
+Index,First,Last,Months,Stocks,Method,Source
+BSE 1000,2025-07,2026-11,17,873,tracked,holdings of Motilal Oswal BSE 1000 Index Fund
+BSE 250 LargeMidCap,2025-04,2026-11,19,250,built,"the 250 largest of the BSE 500, at their BSE 500 weights"
+BSE Healthcare,2025-07,2026-11,17,137,tracked,holdings of Motilal Oswal BSE Healthcare ETF
+BSE Housing,2025-04,2026-11,16,25,tracked,holdings of UTI BSE Housing Index Fund
+BSE India Infrastructure,2025-04,2026-11,20,30,tracked,"holdings of ADITYA BIRLA SUN LIFE BSE INDIA INFRASTRUCTURE INDEX FUND, Motilal Oswal BSE India Infrastructure ETF"
+BSE PSU,2025-04,2026-11,19,61,built,"government-owned companies in the BSE 500, at their BSE 500 weights"
+BSE Quality,2025-06,2026-11,18,30,tracked,"holdings of Motilal Oswal BSE Quality ETF, Motilal Oswal BSE Quality Index Fund, TATA BSE QUALITY INDEX FUND"
+BSE Select Business Groups,2025-06,2026-11,18,30,tracked,holdings of TATA BSE SELECT BUSINESS GROUPS INDEX FUND
+BSE Teck,2025-04,2026-11,19,38,built,"IT, telecom and media companies in the BSE 500, at their BSE 500 weights"
+NIFTY 100,2025-04,2026-11,20,100,tracked,"holdings of Axis Nifty 100 Index Fund, ICICI Prudential Nifty 100 ETF, Motilal Oswal Nifty 100 ETF, Nippon India ETF Nifty 100"
+NIFTY 200,2025-04,2026-11,20,200,tracked,holdings of GROWW NIFTY 200 ETF
+NIFTY 50,2025-04,2026-11,20,50,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY 50 ETF, ADITYA BIRLA SUN LIFE NIFTY 50 INDEX FUND, Axis NIFTY 50 ETF, Axis Nifty 50 Index Fund"
+NIFTY 500,2025-04,2026-11,20,500,tracked,"holdings of Axis Nifty 500 Index Fund, DSP Nifty 500 Index Fund, ICICI Prudential Nifty 500 Index Fund, Motilal Oswal Nifty 500 ETF"
+NIFTY AUTO,2025-04,2026-11,20,15,tracked,"holdings of ICICI Prudential Nifty Auto ETF, ICICI Prudential Nifty Auto Index Fund, Nippon India Nifty Auto ETF, Nippon India Nifty Auto Index Fund"
+NIFTY BANK,2025-04,2026-11,20,14,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY BANK ETF, Axis NIFTY Bank ETF, Axis Nifty Bank Index Fund, Bajaj Finserv Nifty Bank ETF"
+NIFTY ENERGY,2025-10,2026-11,14,40,tracked,"holdings of Axis Nifty Energy ETF, Axis Nifty Energy Index Fund, Motilal Oswal Nifty Energy ETF"
+NIFTY FMCG,2025-04,2026-11,20,15,tracked,"holdings of DSP NIFTY FMCG ETF, ICICI Prudential Nifty FMCG ETF"
+NIFTY IT,2025-04,2026-11,20,10,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY IT ETF, Axis NIFTY IT ETF, Axis Nifty IT Index Fund, DSP NIFTY IT ETF"
+NIFTY LargeMidcap 250,2025-04,2026-11,20,249,tracked,holdings of ICICI Prudential Nifty LargeMidcap 250 Index Fund
+NIFTY METAL,2025-04,2026-11,20,15,tracked,"holdings of Groww Nifty Metal ETF, ICICI Prudential Nifty Metal ETF, Motilal Oswal Nifty Metal ETF"
+NIFTY MIDCAP 50,2025-04,2026-11,20,50,tracked,holdings of AXIS NIFTY MIDCAP 50 INDEX FUND
+NIFTY NEXT 50,2025-04,2026-11,20,50,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY NEXT 50 ETF, ADITYA BIRLA SUN LIFE NIFTY NEXT 50 INDEX FUND, Axis Nifty Next 50 Index Fund, Bajaj Finserv Nifty Next 50 Index Fund"
+NIFTY PHARMA,2025-04,2026-11,20,20,tracked,"holdings of ICICI Prudential Nifty Pharma ETF, ICICI Prudential Nifty Pharma Index Fund, Nippon India Nifty Pharma ETF"
+NIFTY REALTY,2025-04,2026-11,20,10,tracked,"holdings of Groww Nifty Realty ETF, Motilal Oswal Nifty Realty ETF, TATA NIFTY REALTY INDEX FUND"
+NIFTY SMALLCAP 50,2025-04,2026-11,20,50,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY SMALLCAP 50 INDEX FUND, AXIS NIFTY SMALLCAP 50 INDEX FUND"
+NIFTY500 Value 50,2025-04,2026-11,20,50,tracked,"holdings of Axis Nifty500 Value 50 ETF, Axis Nifty500 Value 50 Index Fund, UTI Nifty 500 Value 50 Index Fund"
+Nifty 200 Quality 30,2025-04,2026-11,20,30,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY 200 QUALITY 30 ETF, ICICI Prudential Nifty 200 Quality 30 ETF, ICICI Prudential Nifty200 Quality 30 Index Fund, SBI NIFTY 200 Quality 30 ETF"
+Nifty 500 Multicap 50:25:25,2025-04,2026-11,20,501,built,"50% Nifty 100 + 25% Nifty Midcap 150 + 25% Nifty Smallcap 250, NSE's own recipe"
+Nifty 500 Shariah,2026-02,2026-11,10,204,tracked,holdings of UTI Nifty500 Shariah Index Fund
+Nifty Capital Markets,2025-06,2026-11,18,17,tracked,"holdings of Axis Nifty Capital Markets Index Fund, Groww Nifty Capital Markets ETF, TATA NIFTY CAPITAL MARKETS INDEX FUND"
+Nifty Commodities,2025-04,2026-11,19,30,tracked,holdings of ICICI Prudential Nifty Commodities ETF
+Nifty Dividend Opportunities 50,2025-04,2026-11,20,50,tracked,holdings of NIPPON INDIA ETF NIFTY DIVIDEND OPPORTUNITIES 50
+Nifty Financial Services,2025-06,2026-11,18,20,tracked,holdings of TATA NIFTY FINANCIAL SERVICES INDEX FUND
+Nifty Healthcare,2025-04,2026-11,20,20,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY HEALTHCARE ETF, Axis NIFTY Healthcare ETF, DSP Nifty Healthcare ETF, DSP Nifty Healthcare Index Fund"
+Nifty India Consumption,2025-04,2026-11,20,30,tracked,"holdings of Axis NIFTY India Consumption ETF, ICICI Prudential Nifty India Consumption ETF, NIPPON INDIA ETF NIFTY INDIA CONSUMPTION, SBI Nifty Consumption ETF"
+Nifty India Defence,2025-04,2026-11,20,22,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY INDIA DEFENCE INDEX FUND, Axis Nifty India Defence Index Fund, Groww Nifty India Defence ETF, Motilal Oswal Nifty India Defence ETF"
+Nifty India Manufacturing,2025-04,2026-11,19,77,tracked,"holdings of Motilal Oswal Nifty India Manufacturing ETF, Nippon India Nifty India Manufacturing ETF, Nippon India Nifty India Manufacturing Index Fund, UTI Nifty India Manufacturing Index Fund"
+Nifty Infrastructure,2025-04,2026-11,20,30,tracked,"holdings of ICICI Prudential Nifty Infrastructure ETF, NIPPON INDIA ETF NIFTY INFRASTRUCTURE BEES"
+Nifty MNC,2025-12,2026-11,12,30,tracked,holdings of Motilal Oswal Nifty MNC ETF
+Nifty MidSmallcap 400,2025-04,2026-11,20,400,built,Nifty 500 less the Nifty 100
+Nifty Midcap 100,2025-07,2026-11,17,100,tracked,holdings of Motilal Oswal Nifty Midcap 100 ETF
+Nifty Midcap 150,2025-04,2026-11,20,150,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY MIDCAP 150 INDEX FUND, Baroda BNP Paribas NIFTY Midcap 150 Index Fund, DSP Nifty Midcap 150 ETF, DSP Nifty Midcap 150 Index Fund"
+Nifty PSE,2025-04,2026-11,20,20,tracked,"holdings of ADITYA BIRLA SUN LIFE NIFTY PSE ETF, Groww Nifty PSE ETF, Motilal Oswal Nifty PSE ETF"
+Nifty PSU Bank,2025-04,2026-11,20,12,tracked,"holdings of DSP NIFTY PSU BANK ETF, Groww Nifty PSU Bank ETF, ICICI Prudential Nifty PSU Bank ETF, Motilal Oswal Nifty PSU Bank ETF"
+Nifty Private Bank,2025-04,2026-11,20,10,tracked,"holdings of DSP Nifty Private Bank ETF, DSP Nifty Private Bank Index Fund, Groww Nifty Private Bank ETF, ICICI Prudential Nifty Private Bank ETF"
+Nifty Services Sector,2025-11,2026-11,13,30,tracked,holdings of Motilal Oswal Nifty Services Sector ETF
+Nifty Smallcap 250,2025-04,2026-11,20,251,tracked,"holdings of DSP Nifty Smallcap 250 ETF, DSP Nifty Smallcap 250 Index Fund, Groww Nifty Smallcap 250 ETF, ICICI Prudential Nifty Smallcap 250 ETF"
+Nifty Total Market,2025-04,2026-11,20,753,tracked,holdings of Groww Nifty Total Market Index Fund
+S&P BSE 150 MidCap,2025-04,2026-11,19,150,built,"BSE 500 weights over the index's own members (the PL workbook's list, latest month)"
+S&P BSE 250 SmallCap,2025-04,2026-11,19,248,built,"BSE 500 weights over the index's own members (the PL workbook's list, latest month)"
+S&P Bse 100,2025-06,2026-11,18,100,tracked,holdings of SBI BSE 100 ETF
+S&P Bse 500,2025-04,2026-11,19,501,tracked,holdings of ICICI Prudential BSE 500 ETF
+S&P Bse Sensex,2025-04,2026-11,20,30,tracked,"holdings of ADITYA BIRLA SUN LIFE BSE SENSEX ETF, Axis BSE Sensex ETF, Axis BSE Sensex Index Fund, DSP BSE SENSEX ETF"

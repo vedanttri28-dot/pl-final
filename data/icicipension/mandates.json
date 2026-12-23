@@ -33,8 +33,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Icici Nps Growth Advantage Fund": {
   "schemeId": "icicipension:Icici Nps Growth Advantage Fund",
@@ -70,8 +69,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Icici Pf Nps Swasthya Equity Plus": {
   "schemeId": "icicipension:Icici Pf Nps Swasthya Equity Plus",
@@ -107,8 +105,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Scheme E - Tier II": {
   "schemeId": "icicipension:Scheme E - Tier II",
@@ -144,8 +141,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Scheme E- Tier I": {
   "schemeId": "icicipension:Scheme E- Tier I",
@@ -181,8 +177,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Scheme NPS Vatsalya": {
   "schemeId": "icicipension:Scheme NPS Vatsalya",
@@ -218,8 +213,7 @@
   "basis": "scheme name",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Tax Saver Scheme - Tier II": {
   "schemeId": "icicipension:Tax Saver Scheme - Tier II",
@@ -255,7 +249,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "Pension fund (NPS)",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  }
 }

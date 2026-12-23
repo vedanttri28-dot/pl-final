@@ -33,8 +33,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Banking & Financial Services Fund": {
   "schemeId": "groww:Banking & Financial Services Fund",
@@ -64,7 +63,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services - Total Return Index",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -75,8 +74,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "groww:ELSS Tax Saver Fund",
@@ -101,7 +99,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "Nifty 500 - TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -112,8 +110,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "groww:Large Cap Fund",
@@ -142,7 +139,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 100-TRI",
+  "benchmark": "Nifty 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -153,8 +150,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "groww:Multi Asset Allocation Fund",
@@ -179,7 +175,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI (60%) CRISIL Composite Bond Fund Index (30%) Domestic Gold Prices (5%) Domestic Silver Prices (5%)",
+  "benchmark": "60% Nifty 500 TRI + 30% CRISIL Composite Bond Fund Index + 5% Domestic Gold Prices + 5% Domestic Silver Prices",
   "riskProfile": "Very high Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -190,8 +186,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "hybrid"
  },
  "Multicap Fund": {
   "schemeId": "groww:Multicap Fund",
@@ -220,7 +215,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Multicap 50:25:25 Index - Total Return Index",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -231,8 +226,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "groww:Small Cap Fund",
@@ -261,7 +255,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Smallcap 250 Index",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Low to Moderate",
   "styleTags": [],
   "psuFlag": false,
@@ -272,8 +266,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "groww:Value Fund",
@@ -311,7 +304,6 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  }
 }

@@ -31,7 +31,7 @@
 #   Risk-free rate (91-day T-bill, ~5.5% avg over the window)
 #                              RBI auction results, rbi.org.in
 #   NAV / AUM levels           PolicyBazaar, Morningstar India
-#   Holdings and index weights icici_data.csv (client export)
+#   Holdings and index weights icici_data.csv (monthly holdings export)
 #
 # CAVEAT WORTH KNOWING
 #   Returns here are derived, not measured off a price feed. They are accurate
@@ -123,6 +123,29 @@ DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _STOPW = {"ltd", "limited", "the", "and", "of", "co", "company", "corporation", "corp", "india", "inc", "plc"}
 
 
+def company_names():
+    """{spelling: (one name, BB code)} from assets/company_names.csv (scripts/company_names.py), {} when it is not there."""
+    try:
+        d = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "company_names.csv"), dtype=str).fillna("")
+    except OSError:
+        return {}
+    return dict(zip(d["spelling"], zip(d["Company"], d["BB code"])))
+
+
+def one_name(df):
+    """Every spelling of a company becomes one name, and a missing BB code is filled from the same table. Two spellings of one
+    company in one book are two lines of it (a partly paid share, a second ISIN): their weights add up."""
+    names = company_names()
+    hit = df["Company"].map(names)
+    ok = hit.notna()
+    df["_src"] = df["Company"]
+    df.loc[ok, "Company"] = hit[ok].str[0]
+    if "BB code" in df.columns:
+        blank = ok & (df["BB code"].isna() | df["BB code"].astype(str).str.strip().isin(["", "-", "nan"]))
+        df.loc[blank, "BB code"] = hit[blank].str[1]
+    return df
+
+
 def _same_company(a, b):
     """Two spellings of one company: the first word agrees and most words
     overlap, or assets/aliases.csv lists one as an alias of the other."""
@@ -186,9 +209,11 @@ DEMERGED = {"itc hotels limited": ("ITC Hotels Ltd.", "ITCHOTEL IN"),
 
 def load_holdings(path=None):
     """Read and clean the holdings export. Returns a tidy long DataFrame."""
+    built = False
     if path is None:
         import provider_ctx as PC  # the session's fund house; ICICI outside a session
-        path = DATA_PATH if PC.current() == "icici" else PC.info()["data"]
+        built = PC.current() != "icici"
+        path = PC.info()["data"] if built else DATA_PATH
     df = pd.read_csv(path, encoding="utf-8-sig")
     df = df[df["Date"] != "Date"]  # header rows repeated inside the file by earlier appends
     for c in ("Fund", "FM"):
@@ -207,6 +232,8 @@ def load_holdings(path=None):
         for src, (name, bb) in DEMERGED.items():
             hit = df["Company_icici format"].astype(str).str.strip().str.lower() == src
             df.loc[hit, "Company"], df.loc[hit, "BB code"] = name, bb
+
+    df = one_name(df)
 
     # Months are appended to the bottom of this file as they arrive, so the
     # rows are not in date order. Every calculation downstream reads one
@@ -255,12 +282,16 @@ def load_holdings(path=None):
     df["Fund"] = df["Fund"].replace(FUND_SPELLINGS)
 
     df = _unstack_double_books(df)
+    df = df.drop_duplicates(["Fund", "Date", "_src"])
+    df["Weight"] = df.groupby(["Fund", "Date", "Company"])["Weight"].transform("sum")
     df = df.drop_duplicates(["Fund", "Date", "Company"])
 
-    # Keep real month-end snapshots. The export tails off into stray daily
-    # rows where only one or two funds report; those get dropped here.
-    per_date = df.groupby("Date")["Fund"].nunique()
-    df = df[df["Date"].isin(per_date[per_date >= 5].index)]
+    # Keep real month-end snapshots. ICICI's export tails off into stray daily
+    # rows where only one or two funds report; those get dropped here. The other
+    # houses' files are built one date a month, and a house may have two funds.
+    if not built:
+        per_date = df.groupby("Date")["Fund"].nunique()
+        df = df[df["Date"].isin(per_date[per_date >= 5].index)]
 
     # A row is an index constituent when the "fund manager" is the index itself
     df["is_index"] = df["FM"] == df["Fund"]
@@ -408,7 +439,8 @@ def _unstack_double_books(df, over=110.0, eps=0.3):
 
 ETF_UNDERLYING = [
     # (match these words in the holding name, index that it tracks)
-    (("private", "bank"), "NIFTY BANK"),      # no private-bank index in file
+    (("private", "bank"), "Nifty Private Bank"),
+    (("psu", "bank"), "Nifty PSU Bank"),
     (("top", "10", "banks"), "NIFTY BANK"),   # BSE Top 10 Banks ≈ bank index
     (("bank",), "NIFTY BANK"),
     (("banking",), "NIFTY BANK"),

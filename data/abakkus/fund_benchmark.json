@@ -10,5 +10,11 @@
   "printed": "NIFTY SmallCap 250 TRI",
   "classification": "Equity",
   "note": null
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "Nifty LargeMidcap 250",
+  "classification": "Equity",
+  "note": null
  }
 }

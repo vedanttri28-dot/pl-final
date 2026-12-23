@@ -285,19 +285,6 @@ def profile(house, fund, category=None, benchmark=None, description=None, risk=N
                 kind=kind, limited=limited, sleeve="hybrid" if typ == "Hybrid" else "passive" if typ == "Index / Passive" else "equity")
 
 
-BROAD = {"NIFTY 500", "S&P BSE 500", "NIFTY 50", "NIFTY 100", "NIFTY 200", "BSE 200", "S&P BSE 200"}
-
-
-def stand_in(p, index):
-    """True when the index we hold is not a fair yardstick: a theme fund set against the whole market because its own index
-    is not on file. Beating the NIFTY 500 with a transport fund says transport rose, not that the manager chose well."""
-    if p["mandateType"] != "Thematic" or str(index).upper() not in BROAD:
-        return False
-    if p["sectorThemeRules"]["themes"] == ["Sector-agnostic"]:
-        return False
-    return not re.search(r"\b(nifty|bse)\s*-?\s*(50|100|200|500)\b(?!\s*(shariah|equal|value|momentum|quality))", str(p["benchmark"] or ""), re.I)
-
-
 def label(p):
     """The mandate group shown on screen: 'Mid Cap', 'Thematic · Technology'. Ratings never mix two of these."""
     th = p["sectorThemeRules"]["themes"]
@@ -324,6 +311,15 @@ def profiles(house, funds, kind="AMC"):
 
 
 # ── do they fit ─────────────────────────────────────────────────────────────────────────────────────────────────────
+MAX_STOCK = 10.0
+
+
+def limit(p):
+    """The most a fund may hold in one company, % of net assets: 10 for a diversified scheme, None for a sector, thematic or index
+    fund. In the houses' own files no diversified fund buys past it (a few drift to 10.5% on price), and sector funds do."""
+    return None if p["sleeve"] == "passive" or p["sectorThemeRules"]["themes"] else MAX_STOCK
+
+
 def fit(p, t, known=True):
     """(ok, reason). known: the stock is already in the fund or its benchmark (matters for themes we cannot test)."""
     if t["related"] and p["kind"] == "Life insurer":

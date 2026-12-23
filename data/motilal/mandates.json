@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TOTAL RETURN INDEX",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [
    "Quant / Factor"
@@ -35,8 +35,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Balanced Advantage Fund": {
   "schemeId": "motilal:Balanced Advantage Fund",
@@ -72,8 +71,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Business Cycle Fund": {
   "schemeId": "motilal:Business Cycle Fund",
@@ -100,7 +98,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -111,8 +109,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Consumption Fund": {
   "schemeId": "motilal:Consumption Fund",
@@ -157,7 +154,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY INDIA CONSUMPTION TRI",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -168,8 +165,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Contra Fund": {
   "schemeId": "motilal:Contra Fund",
@@ -194,7 +190,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TOTAL RETURN INDEX",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [
    "Contra"
@@ -207,8 +203,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Digital India Fund": {
   "schemeId": "motilal:Digital India Fund",
@@ -242,7 +237,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE TECK TRI",
+  "benchmark": "BSE Teck",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -253,8 +248,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "motilal:ELSS Tax Saver Fund",
@@ -279,7 +273,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "NIFTY 500 - TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -290,8 +284,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Financial Services Fund": {
   "schemeId": "motilal:Financial Services Fund",
@@ -321,7 +314,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY FINANCIAL SERVICES TOTAL RETURN INDEX",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -332,8 +325,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Flexicap Fund": {
   "schemeId": "motilal:Flexicap Fund",
@@ -358,7 +350,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 - TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -369,8 +361,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "motilal:Focused Fund",
@@ -395,7 +386,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "NIFTY 500 - TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -406,8 +397,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Infrastructure Fund": {
   "schemeId": "motilal:Infrastructure Fund",
@@ -451,7 +441,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY INFRASTRUCTURE TOTAL RETURN INDEX",
+  "benchmark": "Nifty Infrastructure",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -462,8 +452,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Innovation Opportunities Fund": {
   "schemeId": "motilal:Innovation Opportunities Fund",
@@ -490,7 +479,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TOTAL RETURN INDEX",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -501,8 +490,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "motilal:Large Cap Fund",
@@ -531,7 +519,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 100 TRI INDEX",
+  "benchmark": "Nifty 100",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -542,8 +530,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large and Midcap Fund": {
   "schemeId": "motilal:Large and Midcap Fund",
@@ -574,7 +561,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY LARGEMIDCAP 250 INDEX - TRI",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -585,8 +572,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Manufacturing Fund": {
   "schemeId": "motilal:Manufacturing Fund",
@@ -634,7 +620,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY INDIA MANUFACTURING TOTAL RETURN INDEX",
+  "benchmark": "Nifty India Manufacturing",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -645,8 +631,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Midcap Fund": {
   "schemeId": "motilal:Midcap Fund",
@@ -675,7 +660,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY MIDCAP 150 INDEX - TRI",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -686,8 +671,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi Cap Fund": {
   "schemeId": "motilal:Multi Cap Fund",
@@ -716,7 +700,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 MULTICAP 50:25:25 INDEX TR",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -727,8 +711,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Quality Fund": {
   "schemeId": "motilal:Quality Fund",
@@ -755,7 +738,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TOTAL RETURN INDEX",
+  "benchmark": "Nifty 200 Quality 30",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -766,8 +749,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Quant Fund": {
   "schemeId": "motilal:Quant Fund",
@@ -792,7 +774,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 200 INDEX TR",
+  "benchmark": "Nifty 200",
   "riskProfile": null,
   "styleTags": [
    "Quant / Factor"
@@ -805,8 +787,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Services Fund": {
   "schemeId": "motilal:Services Fund",
@@ -850,7 +831,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY SERVICES SECTOR TOTAL RETURN INDEX",
+  "benchmark": "Nifty Services Sector",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -861,8 +842,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "motilal:Small Cap Fund",
@@ -891,7 +871,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY SMALLCAP 250 TRI",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -902,8 +882,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Special Opportunities Fund": {
   "schemeId": "motilal:Special Opportunities Fund",
@@ -930,7 +909,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TOTAL RETURN INDEX",
+  "benchmark": "Nifty 500",
   "riskProfile": null,
   "styleTags": [],
   "psuFlag": false,
@@ -941,7 +920,6 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  }
 }

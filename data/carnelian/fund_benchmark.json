@@ -1,7 +1,7 @@
 {
  "Small Cap Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-o-meter is very high",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  }

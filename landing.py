@@ -1,14 +1,14 @@
-"""Page 1 of the PL Capital Dashboard: pick a fund house, with the market live underneath.
+"""The home page: every fund house, and what they are doing together.
 
-Both houses get equal billing at the top: real figures from each house's own files (equity funds,
-managers, months on file, equity AUM). Below them, the live board: Indian indices, NSE sector moves,
-macro (rupee, crude, gold, US yields), overnight markets, and macro headlines from the last 18 hours.
+Views, on a bar that stays on screen: the fund houses (with a stock or sector lookup across all of them), who to call, managers
+and funds against their benchmarks, what changed last month, the live market board with macro news, and PL's own desk.
 Every live call goes through webdata, which never raises; a failed feed shows a dash, never a crash.
 """
 from __future__ import annotations
 
 import functools
 import os
+import re
 
 import pandas as pd
 import streamlit as st
@@ -35,10 +35,7 @@ def _house_css():
     out = []
     for k, (c1, c2, _) in ACCENT.items():
         out.append(f'.stApp div.st-key-lp_go_{k} .stButton button[data-testid="stBaseButton-primary"] '
-                   f'{{ background:linear-gradient(90deg,{c1},{c2}) !important; border-color:{c1} !important; }}'
-                   f'.stApp div.st-key-dk_{k}_fetch button, .stApp div.st-key-dk_{k}_add button, .stApp div.st-key-up_{k} button[data-testid="stPopoverButton"] {{ height:42px; '
-                   f'border-radius:10px !important; font-weight:700 !important; color:#fff !important; '
-                   f'background:{c1} !important; border-color:{c1} !important; }}')
+                   f'{{ background:linear-gradient(90deg,{c1},{c2}) !important; border-color:{c1} !important; }}')
     return "<style>" + "".join(out) + "</style>"
 
 
@@ -92,11 +89,6 @@ def by_size():
     return first + sorted((k for k in PC.PROVIDERS if k not in first), key=lambda k: -aum[k])
 
 
-def _open_data():
-    _open("icici")
-    st.query_params["page"] = "data"
-
-
 def _mtime(key):
     try:
         return os.path.getmtime(PC.PROVIDERS[key]["data"])
@@ -126,12 +118,12 @@ CSS = """<style>
 /* only while the landing page is live: a faded copy left behind during a switch must not hide the app's sidebar */
 .stApp:has([data-stale="false"] .lp-top) [data-testid="stSidebar"],
 .stApp:has([data-stale="false"] .lp-top) [data-testid="collapsedControl"] { display: none; }
-.lp-top { display:flex; align-items:baseline; justify-content:space-between; margin: 4px 0 18px; }
-.lp-brand { font-family:'Fraunces',Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#1F1B16; font-weight:600; }
-.lp-brand span { color:#8A8172; font-weight:400; }
+.lp-top { margin: 0 0 6px; }
+.stApp:has(.lp-top) .st-key-pl_head .pl-fold-all { color: var(--muted) !important; }
+.wh-n { font-size:13px; margin:6px 0 0; }
+.wh { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin-top:14px; }
 .lp-clock { font-size:12.5px; color:#8A8172; font-variant-numeric:tabular-nums; }
-.lp-h { font-weight:600; font-family:'Fraunces',Georgia,serif; font-size:44px; line-height:1.05; color:#1F1B16; margin:0 0 6px; letter-spacing:-.01em; }
-.lp-s { color:#5A6270; font-size:15px; margin:0 0 22px; }
+.lp-h { font-weight:600; font-family:'Fraunces',Georgia,serif; font-size:44px; line-height:1.05; color:#1F1B16; margin:22px 0 10px; letter-spacing:-.01em; }
 .hc { position:relative; overflow:hidden; border-radius:20px; padding:26px 28px 22px; color:#fff; min-height:250px;
       background: radial-gradient(120% 140% at 100% 0%, var(--c3) 0%, transparent 46%),
                   linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
@@ -185,6 +177,15 @@ div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
 .nw .w { font-size:12px; color:#8A8172; margin-left:6px; }
 @media (max-width: 900px) { .ix { grid-template-columns:repeat(2,1fr); } .hm { grid-template-columns:repeat(4,1fr); }
   .mc, .gl { grid-template-columns:repeat(3,1fr); } .hc .g { grid-template-columns:repeat(2,1fr); } .lp-h { font-size:32px; } }
+@media (max-width: 768px) {                     /* phone: a card and its three buttons fit in half a screen, every house the same */
+  .hc { height:232px; min-height:0; padding:16px 18px 12px; margin-bottom:8px; border-radius:16px; }
+  .hc .hn { font-size:26px; margin:2px 0 0; } .hc .t { min-height:0; -webkit-line-clamp:1; font-size:12.5px; }
+  .hc .g { margin-top:10px; gap:8px; } .hc .g > div { padding:6px 10px; min-width:0; } .hc .g b { font-size:17px; line-height:1.2; }
+  .hc .g span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; }
+  .hc .w { min-height:0; -webkit-line-clamp:1; }
+  .stApp:has(.lp-top) [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; }
+  .stApp:has(.lp-top) [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width:0 !important; flex:1 1 0 !important; }
+}
 </style>"""
 
 
@@ -206,9 +207,32 @@ def _house_card(key):
           [(v(s["funds"]), f"equity {PC.PROVIDERS[key]['unit']}s"),
            (v(s["managers"]), "fund managers" if s["managers"] else "fund managers · not read yet"),
            (v(s["months"]), "months on file"), (aum, aum_note)],
-          "Command · Call Sheet · Explorer · X-Ray · Deep-Dive · Valuation · Compare · Data")
+          _due(s["last"]))
     st.button(f"Open {PC.PROVIDERS[key]['name']}  →", key=f"lp_go_{key}", type="primary", width="stretch",
               on_click=_open, args=(key,))
+    month_buttons(key)
+
+
+def _due(last):
+    """Is the newest month in? A month's portfolios are out by about the 10th of the next one."""
+    if last is None or pd.isna(last):
+        return "No month on file yet"
+    due = (DK.now_ist().tz_localize(None) - pd.Timedelta(days=12)).to_period("M") - 1
+    have = pd.Timestamp(last).to_period("M")
+    return f"Up to date: {have.strftime('%b %Y')} is the latest month" if have >= due else f"{(have + 1).strftime('%b %Y')} is out and not on file yet: fetch it or add the Excel"
+
+
+def month_buttons(key):
+    """Fetch, or add the file yourself: the same pair under every house."""
+    a, b = st.columns(2, gap="small")
+    if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
+                help="Downloads the newest months from the house's own site and rebuilds its pages"):
+        ss.pop(f"up_seen_{key}", None)
+        DK.fetch(key)
+    if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
+        add_sheet(key)
+    if DK.job(key)["running"] or DK.job(key)["done"]:
+        job_status(key)
 
 
 def _heat(pct):
@@ -310,12 +334,6 @@ POOLED = {"Bank": "Financials", "Finance": "Financials", "Insurance": "Financial
 PT = {"go": ("#067647", "✓ Pitch today"), "caution": ("#8A6100", "◆ With care"), "wait": ("#B42318", "✕ Hold off today"),
       "none": ("#8A8172", "—")}
 DESK_CSS = """<style>
-table.dk-ms { width:100%; border-collapse:collapse; font-size:12.5px; margin:2px 0 10px; table-layout:fixed; }
-table.dk-ms th { text-align:left; font-weight:600; color:#5B6475; background:#F6F7FA; padding:0 8px; height:30px;
-  border-bottom:1px solid #E3E6EC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-table.dk-ms td { padding:0 8px; height:28px; border-bottom:1px solid #EEF0F4; white-space:nowrap; overflow:hidden;
-  text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
-table.dk-ms tr.pad td { border-bottom-color:transparent; }
 .dk-card { background:#fff; border:1px solid rgba(31,27,22,.09); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
 .dk-row { display:grid; grid-template-columns: 92px 1.4fr 110px 90px 1.6fr; gap:10px; align-items:start; padding:9px 2px;
           border-bottom:1px solid rgba(31,27,22,.07); font-size:13.5px; }
@@ -544,32 +562,6 @@ def reports_panel():
             st.rerun()
 
 
-def _house_status(key):
-    info = PC.PROVIDERS[key]
-    ms = DK.months_status(key, info["data"])
-    html(f'<div style="font-weight:700;margin:4px 0 6px">{info["name"]}</div>')
-    if ms.empty:
-        html('<p class="mu">No months on file.</p>')
-        return
-    latest = pd.Timestamp("01 " + ms["Month"].iloc[0])
-    due = (DK.now_ist().tz_localize(None).to_period("M") - latest.to_period("M")).n
-    if due >= 2:   # e.g. on 22 Dec the Nov month should be in
-        nxt = (latest + pd.offsets.MonthBegin(1)).strftime("%b %Y")
-        how = "fetch it below" if key in DK.FETCHED else "upload the workbook on the ICICI Data page"
-        html(f'<div class="dk-st warn">{nxt} is due, not on file yet: {how}.</div>')
-    else:
-        html(f'<div class="dk-st ok">Up to date: {ms["Month"].iloc[0]} is the latest month.</div>')
-    t = ms.head(6)
-    if not t["How"].astype(bool).any():
-        t = t.drop(columns="How")
-    # plain HTML, not st.dataframe: a data grid per house is a canvas widget each, and the page draws one per house.
-    # Always 6 rows tall (blank rows pad a house with fewer months) so the houses in a row line up.
-    head = "".join(f"<th>{_esc(c)}</th>" for c in t.columns)
-    body = "".join("<tr>" + "".join(f"<td>{_esc(v)}</td>" for v in r) + "</tr>" for r in t.astype(str).values)
-    body += ("<tr class='pad'>" + "<td>&nbsp;</td>" * len(t.columns) + "</tr>") * (6 - len(t))
-    html(f'<table class="dk-ms"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
-
-
 PER_ROW = 3
 
 
@@ -578,49 +570,18 @@ def _rows(items, n=PER_ROW):
 
 
 def updates_panel():
-    html('<div class="lp-sec"><h3>What was updated</h3><span class="m">months of holdings per house, and every call, '
-         'report and month added, newest first</span></div>')
-    if DK.result_season():
-        html('<div class="dk-warn"><b>Result season.</b> SBI Life and Invesco: fetch below; quarter-end portfolios are filed now. '
-             'ICICI Pru Life: iciciprulife.com refuses automated downloads (HTTP 403), so the quarter-end workbook is '
-             'uploaded on the ICICI Data page.</div>')
-    houses = list(PC.PROVIDERS)
-    for row in _rows(houses):                      # three houses a row; a fourth starts the next row
-        for col, house in zip(st.columns(PER_ROW, gap="medium"), row):
-            with col:
-                _house_status(house)
-                name = PC.PROVIDERS[house]["name"]
-                if house in DK.FETCHED:
-                    if st.button(f"Fetch {name} months now", key=f"dk_{house}_fetch", type="primary", width="stretch",
-                                 disabled=DK.job(house)["running"]):
-                        DK.fetch(house)
-                    if DK.job(house)["running"] or DK.job(house)["done"]:
-                        fetch_status(house)     # a 3s poller only while this house is fetching, not one per house always
-                else:   # iciciprulife.com answers automated requests with HTTP 403: this house's months are uploaded
-                    st.button(f"Update {name} months", key=f"dk_{house}_add", type="primary", width="stretch",
-                              on_click=_open_data, help="Opens the Data page. The site refuses automated "
-                                                        "downloads, so the month's workbook is added there.")
-    c = st.container()
-    with c:
-        lg = DK.load_log()
-        html('<div style="font-weight:700;margin:4px 0 6px">Activity</div>')
-        if lg.empty:
-            html('<p class="mu" style="font-size:13px">Nothing logged yet. Every month, call and report added from now on '
-                 'shows here with its time.</p>')
-        for r in lg.iloc[::-1].head(14).itertuples(index=False):
-            html(f'<div class="dk-log"><span class="w">{_esc(r.when)}</span><span class="dk-tag {r.house}">'
-                 f'{"PL" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
-                 f'<b>{_esc(r.kind)}</b> {_esc(r.what)} <span class="mu">{_esc(r.detail)}</span></div>')
-
-
-@st.fragment(run_every="3s")
-def fetch_status(house):
-    job = DK.job(house)
-    if job["running"]:
-        html(f'<p class="mu" style="font-size:12.5px">Fetching… {_esc(job["log"][-1] if job["log"] else "starting")}</p>')
-    elif job["done"]:
-        html(f'<p class="mu" style="font-size:12.5px">{"Done" if job["done"] == "ok" else "Stopped"}: '
-             f'{_esc(job["log"][-1] if job["log"] else "")}</p>')
+    html('<div class="lp-sec"><h3>What was updated</h3><span class="m">every call, report and month added, newest first</span></div>')
+    lg = DK.load_log()
+    if lg.empty:
+        html('<p class="mu" style="font-size:13px">Nothing logged yet. Every month, call and report added from now on shows here with its time.</p>')
+    for r in lg.iloc[::-1].head(14).itertuples(index=False):
+        html(f'<div class="dk-log"><span class="w">{_esc(r.when)}</span><span class="dk-tag {r.house}">'
+             f'{"PL" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
+             f'<b>{_esc(r.kind)}</b> {_esc(r.what)} <span class="mu">{_esc(r.detail)}</span></div>')
+    with st.expander("Months on file, every house"):
+        t = [(PC.PROVIDERS[k]["name"], s["last"], s["months"], s["funds"], _due(s["last"])) for k in by_size() for s in [house_stats(k, _mtime(k))]]
+        st.dataframe(pd.DataFrame(t, columns=["House", "Latest month", "Months", "Funds", "Status"]), hide_index=True, width="stretch",
+                     column_config={"Latest month": st.column_config.DateColumn(format="MMM YYYY")})
 
 
 def desk():
@@ -644,35 +605,36 @@ def _roster(key, _mtime):
     return len(r) or None, len({p.strip() for t in r["Managers"] for p in t.split("&") if p.strip()}) or None
 
 
-def add_sheet(key, label="＋ Add Excel sheet"):
-    """Pick files, import them, see why not. The house opens like any other as soon as one month is in."""
+@st.dialog("Add Excel")
+def add_sheet(key):
+    """Pick files, import them, see why not. One dialog for every house; a new house opens as soon as one month is in."""
     from providers import upload as U
-    from providers.amc_registry import AMCS
-    c, job = AMCS[key], DK.job(key)
-    with st.container(key=f"up_{key}"), st.popover(label, width="stretch"):
-        ups = st.file_uploader(f"{c['name']} holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
-                               help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
-        if st.button("Import", key=f"up_go_{key}", type="primary", width="stretch", disabled=not ups or job["running"]):
-            DK.add_sheets(key, [(f.name, f.getvalue()) for f in ups])
-            st.rerun()
-        st.download_button("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
-        st.caption("One row per holding: fund, month, company, weight. Files stay on this computer."
-                   + (f" [Open its page]({c['page']})" if c.get("page") else ""))
-    if job["running"] or job["done"]:
-        upload_status(key)
+    from providers.amc import conf, page_url
+    c, job = conf(key), DK.job(key)
+    st.markdown(f"**{c['name']}**")
+    ups = st.file_uploader("Monthly holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
+                           help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
+    if st.button("Import", key=f"up_go_{key}", type="primary", width="stretch", disabled=not ups or job["running"]):
+        ss.pop(f"up_seen_{key}", None)
+        DK.add_sheets(key, [(f.name, f.getvalue()) for f in ups])
+        st.rerun()
+    st.download_button("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
+    page = page_url(key)
+    st.caption("One row per holding: fund, month, company, weight. The file is checked first; if anything is unclear it is refused with the "
+               "reason, and nothing changes." + (f" [Open its page]({page})" if page else ""))
 
 
 @st.fragment(run_every="2s")
-def upload_status(key):
+def job_status(key):
     job = DK.job(key)
-    last = job["log"][-1] if job["log"] else ""
+    last = re.sub(r"^\d\d:\d\d:\d\d ", "", job["log"][-1]) if job["log"] else "starting"
     if job["running"]:
-        html(f'<div class="dk-st warn">Importing: {_esc(last)}…</div>')
+        html(f'<div class="dk-st warn">{_esc(last)}…</div>')
     elif job["done"] == "failed":
-        html(f'<div class="dk-st warn">Not added. {_esc(last)}</div>')
+        html(f'<div class="dk-st warn">{_esc(re.sub(r"^FAILED [A-Za-z]*Error.|.$", "", last) if last.startswith("FAILED") else last)}</div>')
     elif job["done"]:
-        html(f'<div class="dk-st ok">{_esc(last)}</div>')
-        if ss.get(f"up_seen_{key}") != last:                # draw the house among the others, once
+        html(f'<div class="dk-st ok">Done. {_esc(last)}</div>')
+        if ss.get(f"up_seen_{key}") != last:                # draw the card again with the new month, once
             ss[f"up_seen_{key}"] = last
             PC.register_amcs()
             st.cache_data.clear()
@@ -703,35 +665,56 @@ def waiting_houses():
                 _card(k, c["name"], f"No holdings on file: {c.get('why', 'its site blocks automatic download')}",
                       [(funds or "—", "equity and hybrid schemes"), (mgrs or "—", "fund managers"), (0, "months on file"), ("—", "equity fund AUM")],
                       "Opens with every page once a month of holdings is added")
-                add_sheet(k)
-    mine = [k for k, c in AMCS.items() if c.get("inbox_only") and k in PC.PROVIDERS]
-    with st.expander("Add a month to a house already on the dashboard"):
-        k = st.selectbox("Fund house", sorted(mine, key=lambda k: AMCS[k]["name"].lower()), index=None, key="lp_more", format_func=lambda k: AMCS[k]["name"],
-                         placeholder="Houses whose months are added by hand")
-        if k:
-            add_sheet(k)
+                st.button(f"Open {c['name']}  →", key=f"lp_go_{k}", type="primary", width="stretch", disabled=True, help="Opens once one month is in")
+                month_buttons(k)
+
+
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
+
+
+def _view(v):
+    st.query_params.from_dict({"provider": "home", "view": v})
 
 
 def render():
+    import who
+    from ui import theme as T
+    v = st.query_params.get("view")
+    v = v if v in VIEWS else "houses"
     html(CSS)
     html(_house_css())
     now = pd.Timestamp.now(tz="Asia/Kolkata")
-    html(f'<div class="lp-top"><div class="lp-brand">PL Capital <span>/ Institutional Sales</span></div>'
-         f'<div class="lp-clock"><span class="pl-date">{now:%A, %d %B %Y}</span> · <span class="pl-clock">{now:%H:%M}</span> IST</div></div>')
-    html('<div class="lp-h">Which fund house today?</div>'
-         '<div class="lp-s">Every manager, fund, sector and stock against PL coverage. Same dashboard for every house; '
-         'only the data changes.</div>')
-    import search as SR
-    SR.box("lp_search")
+    html(f'<div class="lp-top"><div class="lp-clock"><span class="pl-date">{now:%A, %d %B %Y}</span> · <span class="pl-clock">{now:%H:%M}</span> IST</div></div>')
+    with st.container(key="pl_head", horizontal=True):              # the same bar as inside a house: it stays on screen while the page scrolls
+        with st.container(key="pl_nav", horizontal=True, gap=None):
+            for k, t in VIEWS.items():
+                st.button(t, key=f"lpv_{k}", type="primary" if k == v else "secondary", on_click=_view, args=(k,))
+        html('<span class="pl-fold-all">Minimise all</span>')
+        html(T.BRAND)
     try:
-        W.prewarm(W.load_feeds())     # quotes and headlines start downloading before the cards draw
+        W.prewarm(W.load_feeds())     # quotes and headlines start downloading before they are asked for
     except Exception:
         pass
-    for row in _rows(by_size()):                    # three cards a row, never squeezed into one line
-        for col, key in zip(st.columns(PER_ROW, gap="medium"), row):
-            with col:
-                _house_card(key)
-    waiting_houses()
-    desk()
-    market_board()
-    macro_news()
+    if v == "houses":
+        html('<div class="lp-h">Who do you want to reach today?</div>')
+        import search as SR
+        SR.box("lp_search")
+        if who.lookup("home"):
+            return
+        for row in _rows(by_size()):                    # three cards a row, never squeezed into one line
+            for col, key in zip(st.columns(PER_ROW, gap="medium"), row):
+                with col:
+                    _house_card(key)
+        waiting_houses()
+    elif v == "call":
+        if not who.lookup("call"):
+            who.best_today()
+    elif v == "managers":
+        who.managers()
+    elif v == "changes":
+        who.changes()
+    elif v == "markets":
+        market_board()
+        macro_news()
+    else:
+        desk()

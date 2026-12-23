@@ -305,6 +305,19 @@ def navi():
     return _each(one, _months())
 
 
-LISTERS = {"icicipension": icicipension, "baroda": baroda, "mirae": mirae, "absl": absl, "motilal": motilal, "uti": uti, "pgim": pgim,
+def abakkus():
+    """Abakkus: file names drop the year or misspell the word ('Final Monthly_Portolio_Sep30 2026'), so the page's own titles
+    are read. A month's portfolio is titled 'October 31, 2026'; the same title on 'Oct_30_2026.xls' is that day's AUM, and
+    fortnightly debt portfolios are titled '31st October 2026'."""
+    base = "https://www.abakkusmf.com"
+    req = urllib.request.Request(base + "/statutory-disclosures.html", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        h = r.read().decode("utf-8", "ignore").replace('\\"', '"')
+    found = re.findall(r'"title":"([^"]*)","downloadUrl":[^,]*,"downloadMedia":\{"id":\d+,"name":"([^"]+)"(?:(?!"title":).)*?"url":"([^"]+)"', h, re.S)
+    return sorted({(t, base + u) for t, n, u in found
+                   if re.fullmatch(r"[A-Z][a-z]+ (28|29|30|31), ?20\d\d", t.strip()) and not re.fullmatch(r"[A-Z][a-z]{2}_\d+_\d{4}\.xlsx?", n)})
+
+
+LISTERS = {"abakkus": abakkus, "icicipension": icicipension, "baroda": baroda, "mirae": mirae, "absl": absl, "motilal": motilal, "uti": uti, "pgim": pgim,
            "quantum": quantum, "360one": three60, "wealthco": wealthco, "njmf": njmf, "licmf": licmf,
            "canara": canara, "taurus": taurus, "quantmf": quantmf, "franklin": franklin, "whiteoak": whiteoak, "sundaram": sundaram, "navi": navi}

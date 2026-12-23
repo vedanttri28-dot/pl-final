@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Quant / Factor"
@@ -35,8 +35,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Aggressive Hybrid Fund": {
   "schemeId": "nippon:Aggressive Hybrid Fund",
@@ -72,8 +71,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "nippon:Balanced Advantage Fund",
@@ -109,8 +107,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Banking & Financial Services Fund": {
   "schemeId": "nippon:Banking & Financial Services Fund",
@@ -140,7 +137,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services Index TRI",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -151,8 +148,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Consumption Fund": {
   "schemeId": "nippon:Consumption Fund",
@@ -197,7 +193,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption TRI",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -208,8 +204,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "nippon:ELSS Tax Saver Fund",
@@ -234,7 +229,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "Tier 1 Benchmark: Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -245,8 +240,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Equity Savings Fund": {
   "schemeId": "nippon:Equity Savings Fund",
@@ -271,7 +265,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY Equity Savings Index",
+  "benchmark": "Nifty Equity Savings Index",
   "riskProfile": "Moderately High",
   "styleTags": [],
   "psuFlag": false,
@@ -282,8 +276,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Flexi Cap Fund": {
   "schemeId": "nippon:Flexi Cap Fund",
@@ -308,7 +301,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -319,8 +312,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "nippon:Focused Fund",
@@ -345,7 +337,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -356,8 +348,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Growth Mid Cap Fund": {
   "schemeId": "nippon:Growth Mid Cap Fund",
@@ -386,7 +377,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Tier 1 Benchmark: NIFTY Midcap 150 TRI",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -397,8 +388,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Innovation Fund": {
   "schemeId": "nippon:Innovation Fund",
@@ -425,7 +415,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -436,8 +426,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "nippon:Large Cap Fund",
@@ -466,7 +455,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 TRI",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -477,8 +466,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "MNC Fund": {
   "schemeId": "nippon:MNC Fund",
@@ -505,7 +493,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty MNC TRI",
+  "benchmark": "Nifty MNC",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -516,8 +504,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "nippon:Multi Asset Allocation Fund",
@@ -542,7 +529,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "50% of BSE 500 TRI, 20% of MSCI World Index TRI, 15% of CRISIL Short Term Bond Index, 10% of Domestic prices of Gold & 5% of Domestic prices of Silver",
+  "benchmark": "50% OF BSE 500 TRI, 20% OF MSCI WORLD INDEX TRI, 15% OF CRISIL SHORT TERM BOND INDEX 10% OF DOMESTIC PRICES OF GOLD & 5% OF DOMESTIC PRICES OF SILVER",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -553,8 +540,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "nippon:Multi Cap Fund",
@@ -583,7 +569,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -594,8 +580,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pharma Fund": {
   "schemeId": "nippon:Pharma Fund",
@@ -624,7 +609,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Healthcare TRI",
+  "benchmark": "BSE Healthcare",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -635,8 +620,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY PHARMA"
+  "sleeve": "equity"
  },
  "Power & Infra Fund": {
   "schemeId": "nippon:Power & Infra Fund",
@@ -684,7 +668,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Infrastructure TRI",
+  "benchmark": "Nifty Infrastructure",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -695,8 +679,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Quant Fund": {
   "schemeId": "nippon:Quant Fund",
@@ -721,7 +704,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 200 TRI",
+  "benchmark": "BSE 200",
   "riskProfile": "Very High",
   "styleTags": [
    "Quant / Factor"
@@ -734,8 +717,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "equity"
  },
  "Retirement Fund - Wealth Creation Scheme": {
   "schemeId": "nippon:Retirement Fund - Wealth Creation Scheme",
@@ -760,7 +742,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Moderately High",
   "styleTags": [],
   "psuFlag": false,
@@ -771,8 +753,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "nippon:Small Cap Fund",
@@ -801,7 +782,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Smallcap 250 TRI",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -812,8 +793,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "nippon:Value Fund",
@@ -838,7 +818,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Tier 1 Benchmark: Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [
    "Value"
@@ -851,8 +831,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Vision Large & Mid Cap Fund": {
   "schemeId": "nippon:Vision Large & Mid Cap Fund",
@@ -883,7 +862,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY Large Midcap 250 TRI",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -894,7 +873,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  }
 }

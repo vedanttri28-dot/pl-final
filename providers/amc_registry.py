@@ -48,7 +48,7 @@ AMCS = {
                    aliases=["Baroda BNP MF", "BOB BNP", "Baroda BNP Paribas AMC"], accent=["#F26522", "#00915A", "#FFFFFF"]),
     "iti": dict(amfi="ITI Asset Management Limited", name="ITI MF", short="ITI MF", house="ITI Mutual Fund", prefix="ITI", inbox_only=True, page="https://www.itiamc.com/statuory-disclosure",
                 aliases=["ITI MF", "ITI AMC", "ITI Mutual Fund"], accent=["#1B3C87", "#E31E24", "#FFFFFF"]),
-    "abakkus": dict(amfi="Abakkus Investment Managers Private Limited", name="Abakkus MF", short="Abakkus MF", house="Abakkus Mutual Fund", prefix="Abakkus",
+    "abakkus": dict(amfi="Abakkus Investment Managers Private Limited", name="Abakkus MF", short="Abakkus MF", house="Abakkus Mutual Fund", prefix="Abakkus", lister="abakkus",
           aliases=['Abakkus AMC'], accent=['#7A1F2B', '#C9A227', '#FFFFFF']),
     "capitalmind": dict(amfi="Capitalmind Asset Management Private Limited", name="Capitalmind MF", short="Capitalmind MF", house="Capitalmind Mutual Fund", prefix="Capitalmind",
           aliases=['Capitalmind AMC'], accent=['#14532D', '#F59E0B', '#FFFFFF']),
@@ -202,12 +202,13 @@ for _id, _n, _s, _h, _k, _p, _w, _al, _ac in [
     AMCS[_id] = dict(name=_n, short=_s, house=_h, prefix="", inbox_only=True, classify_by_equity=True, kind=_k, page=_p, why=_w,
                      aliases=_al, accent=[*_ac, "#FFFFFF"])
 for _id, _amfi, _n, _s, _h, _p, _w, _al, _ac in [
-    ("trust", "Trust Asset Management Private Limited", "TRUST MF", "TRUST MF", "TRUST Mutual Fund", "https://www.trustmf.com", "its file list is not read yet", ["TrustMF"], ("#0B3D91", "#E4572E")),
-    ("jm", "JM Financial Asset Management Limited", "JM Financial MF", "JM MF", "JM Financial Mutual Fund", "https://www.jmfinancialmf.com", "its downloads page did not answer in time", ["JM MF"], ("#6A1B3A", "#C8963E")),
-    ("jio", "Jio BlackRock Asset Management Private Limited", "Jio BlackRock MF", "Jio BlackRock", "Jio BlackRock Mutual Fund", "https://www.jioblackrockamc.com", "its portfolio page listed no documents", ["JioBlackRock"], ("#0F3CC9", "#111111")),
+    ("trust", "Trust Asset Management Private Limited", "TRUST MF", "TRUST MF", "TRUST Mutual Fund", "https://www.trustmf.com", "its site refuses scripts (HTTP 406)", ["TrustMF"], ("#0B3D91", "#E4572E")),
+    ("jm", "JM Financial Asset Management Limited", "JM Financial MF", "JM MF", "JM Financial Mutual Fund", "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure", "its site refuses scripts (HTTP 406)", ["JM MF"], ("#6A1B3A", "#C8963E")),
+    ("jio", "Jio BlackRock Asset Management Private Limited", "Jio BlackRock MF", "Jio BlackRock", "Jio BlackRock Mutual Fund", "https://www.jioblackrockamc.com/statutory-disclosure/disclosures", "", ["JioBlackRock"], ("#0F3CC9", "#111111")),
     ("navi", "Navi AMC Limited", "Navi MF", "Navi MF", "Navi Mutual Fund", "https://navi.com/mutual-fund", "its site refuses scripts (HTTP 403)", ["Navi AMC"], ("#1F002A", "#1BB157")),
 ]:
     AMCS[_id] = dict(amfi=_amfi, name=_n, short=_s, house=_h, prefix="", inbox_only=True, page=_p, why=_w, aliases=_al, accent=[*_ac, "#FFFFFF"])
 for _id, _r in {"axismaxlife": "its ULIP factsheet of 30 Nov 2026", "pnbmetlife": "its ULIP fund update of Nov 2026",
                 "kotaklife": "its fund update of 30 Nov 2026", "hdfclife": "its annual fund factsheet of 31 Mar 2026"}.items():
     AMCS[_id]["roster_from"] = _r          # equity managers per fund, as printed
+AMCS["jio"]["prefix"] = "JioBlackRock"

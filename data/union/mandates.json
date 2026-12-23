@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Index (TRI) Benchmark Discalimer: The Product(s) are not sponsored, endorsed, sold or promoted by NSE INDICES LIMITED (formerly known as India Index Services & Products Limited (\"IISL\")). NSE INDICES LIMITED does not make any representation or warranty, express or implied, to the owners of the Product(s) or any member of the public regarding the advisability of investing in securities generally or in the Product(s) particularly or the ability of the NIFTY 500 Index to track general stock market performance in India. The relationship of NSE INDICES LIMITED to the Issuer is only in respect of the licensing of the Indices and certain trademarks and trade names associated with such Indices which is determined, composed and calculated by NSE INDICES LIMITED without regard to the Issuer or the Product(s). NSE INDICES LIMITED does not have any obligation to take the needs of the Issuer or the owners of the Product(s) into consideration in determining, composing or calculating the NIFTY 500 Index. NSE INDICES LIMITED is not responsible for or has participated in the determination of the timing of, prices at, or quantities of the Product(s) to be issued or in the determination or calculation of the equation by which the Product(s) is to be converted into cash. NSE INDICES LIMITED has no obligation or liability in connection with the administration, marketing or trading of the Product(s). NSE INDICES LIMITED do not guarantee the accuracy and/or the completeness of the NIFTY 500 Index or any data included therein and NSE INDICES LIMITED shall have not have any responsibility or liability for any errors, omissions, or interruptions therein. NSE INDICES LIMITED does not make any warranty, express or implied, as to results to be obtained by the Issuer, owners of the product(s), or any other person or entity from the use of the NIFTY 500 Index or any data included therein. NSE INDICES LIMITED makes no express or implied warranties, and expressly disclaim all warranties of merchantability or fitness for a particular purpose or use with respect to the index or any data included therein. Without limiting any of the foregoing, NSE INDICES LIMITED expressly disclaim any and all liability for any claims,damages or losses arising out of or related to the Products, including any and all direct, special, punitive, indirect, or consequential damages (including lost profits), even if notified of the possibility of such damages.",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk",
   "styleTags": [
    "Quant / Factor"
@@ -35,8 +35,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Aggressive Hybrid Fund": {
   "schemeId": "union:Aggressive Hybrid Fund",
@@ -61,7 +60,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35+65 Aggressive Index (TRI)# #CRISIL Benchmark Disclaimer: CRISIL Indices are the sole property of CRISIL Limited (CRISIL). CRISIL Indices shall not be copied, transmitted or distributed in any manner for any commercial use. CRISIL has taken due care and caution in computation of the Indices, based on the data obtained from sources, which it considers reliable. However, CRISIL does not guarantee the accuracy, adequacy or completeness of the Indices and is not responsible for any errors or for the results obtained from the use of the Indices. CRISIL especially states that it has no financial liability whatsoever to the users of CRISIL Indices.",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -72,8 +71,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "union:Balanced Advantage Fund",
@@ -98,7 +96,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index (TRI) # #Benchmark Disclaimer: The “Product” offered by “the issuer” is not sponsored, endorsed, sold or promoted by NSE Indices Limited (Formerly Indian Index Services & Products Limited) (IISL). NSE Indices Limited does not make any representation or warranty, express or implied (including warranties of merchantability or fitness for particular purpose or use) and disclaims all liability to the owners of “the Product” or any member of the public regarding the advisability of investing in securities generally or in the “the Product” linked to NIFTY 50 Hybrid Composite Debt 50:50 Index or particularly in the ability of the NIFTY 50 Hybrid Composite Debt 50:50 Index, to track general stock market performance in India. Please read the full Disclaimer in relation to the NIFTY 50 Hybrid Composite Debt 50:50 Index in the Scheme Information Document.",
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -109,8 +107,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Business Cycle Fund": {
   "schemeId": "union:Business Cycle Fund",
@@ -137,7 +134,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Index (TRI) Nifty Benchmark Disclaimer: The “Product” offered by “the issuer” is not sponsored, endorsed, sold or promoted by NSE Indices Limited (Formerly Indian Index Services & Products Limited) (IISL). NSE Indices Limited does not make any representation or warranty, express or implied (including warranties of merchantability or fitness for particular purpose or use) and disclaims all liability to the owners of “the Product” or any member of the public regarding the advisability of investing in securities generally or in the “the Product” linked to Nifty 500 Index or particularly in the ability of the Nifty 500 Index, to track general stock market performance in India. The relationship of NSE INDICES LIMITED to the Issuer is only in respect of the licensing of the Indices and certain trademarks and trade names associated with such Indices which is determined, composed and calculated by NSE INDICES LIMITED without regard to the Issuer or the Product(s). NSE INDICES LIMITED does not have any obligation to take the needs of the Issuer or the owners of the Product(s) into consideration in determining, composing or calculating the NIFTY 500 Index. NSE INDICES LIMITED is not responsible for or has participated in the determination of the timing of, prices at, or quantities of the Product(s) to be issued or in the determination or calculation of the equation by which the Product(s) is to be converted into cash. NSE INDICES LIMITED has no obligation or liability in connection with the administration, marketing or trading of the Product(s).",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -148,8 +145,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Children's Fund": {
   "schemeId": "union:Children's Fund",
@@ -174,7 +170,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -185,8 +181,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Consumption Fund": {
   "schemeId": "union:Consumption Fund",
@@ -231,7 +226,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption @@@(TRI)",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -242,8 +237,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "union:ELSS Tax Saver Fund",
@@ -268,7 +262,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -279,8 +273,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Equity Savings Fund": {
   "schemeId": "union:Equity Savings Fund",
@@ -305,7 +298,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Equity Savings Index (TRI)# #CRISIL Benchmark Disclaimer: CRISIL Indices are the sole property of CRISIL Limited (CRISIL). CRISIL Indices shall not be copied, transmitted or distributed in any manner for any commercial use. CRISIL has taken due care and caution in computation of the Indices, based on the data obtained from sources, which it considers reliable. However, CRISIL does not guarantee the accuracy, adequacy or completeness of the Indices and is not responsible for any errors or for the results obtained from the use of the Indices. CRISIL especially states that it has no financial liability whatsoever to the users of CRISIL Indices.",
+  "benchmark": "CRISIL Equity Savings Index",
   "riskProfile": "Moderately High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -316,8 +309,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Flexi Cap Fund": {
   "schemeId": "union:Flexi Cap Fund",
@@ -342,7 +334,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -353,8 +345,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "union:Focused Fund",
@@ -379,7 +370,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -390,8 +381,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Innovation & Opportunities Fund": {
   "schemeId": "union:Innovation & Opportunities Fund",
@@ -418,7 +408,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Index (TRI) Nifty Benchmark Disclaimer: The “Product” offered by “the issuer” is not sponsored, endorsed, sold or promoted by NSE Indices Limited (Formerly Indian Index Services & Products Limited) (IISL). NSE Indices Limited does not make any representation or warranty, express or implied (including warranties of merchantability or fitness for particular purpose or use) and disclaims all liability to the owners of “the Product” or any member of the public regarding the advisability of investing in securities generally or in the “the Product” linked to Nifty 500 Index or particularly in the ability of the Nifty 500 Index, to track general stock market performance in India.",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk Note: The product labelling assigned during the New Fund Offer is based on internal assessment of the Scheme Characteristics or model portfolio and the same may vary post NFO when actual investments are made.",
   "styleTags": [],
   "psuFlag": false,
@@ -429,8 +419,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large & Midcap Fund": {
   "schemeId": "union:Large & Midcap Fund",
@@ -461,7 +450,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY LargeMidcap 250 Index (TRI)",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -472,8 +461,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Largecap Fund": {
   "schemeId": "union:Largecap Fund",
@@ -502,7 +490,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 Index (TRI)",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -513,8 +501,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Midcap Fund": {
   "schemeId": "union:Midcap Fund",
@@ -543,7 +530,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 150 MidCap Index (TRI)",
+  "benchmark": "BSE Midcap 150",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -554,8 +541,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "union:Multi Asset Allocation Fund",
@@ -580,7 +566,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "65% Nifty 50 TRI + 20% Nifty Composite Debt Index + 10% Domestic Prices of Gold + 5% Domestic Prices of Silver NIFTY Benchmark Disclaimer: The Product(s) are not sponsored, endorsed, sold or promoted by NSE INDICES LIMITED (formerly known as India Index Services & Products Limited (\"IISL\")). NSE INDICES LIMITED does not make any representation or warranty, express or implied, to the owners of the Product(s) or any member of the public regarding the advisability of investing in securities generally or in the Product(s) particularly or the ability of the NIFTY 50 Index to track general stock market performance in India. The relationship of NSE INDICES LIMITED to the Issuer is only in respect of the licensing of the Indices and certain trademarks and trade names associated with such Indices which is determined, composed and calculated by NSE INDICES LIMITED without regard to the Issuer or the Product(s). NSE INDICES LIMITED does not have any obligation to take the needs of the Issuer or the owners of the Product(s) into consideration in determining, composing or calculating the NIFTY 50 Index. NSE INDICES LIMITED is not responsible for or has participated in the determination of the timing of, prices at, or quantities of the Product(s) to be issued or in the determination or calculation of the equation by which the Product(s) is to be converted into cash. NSE INDICES LIMITED has no obligation or liability in connection with the administration, marketing or trading of the Product(s). NSE INDICES LIMITED do not guarantee the accuracy and/or the completeness of the NIFTY 50 Index or any data included therein and NSE INDICES LIMITED shall have not have any responsibility or liability for any errors, omissions, or interruptions therein. NSE INDICES LIMITED does not make any warranty, express or implied, as to results to be obtained by the Issuer, owners of the product(s), or any other person or entity from the use of the NIFTY 50 Index or any data included therein. NSE INDICES LIMITED makes no express or implied warranties, and expressly disclaim all warranties of merchantability or fitness for a particular purpose or use with respect to the index or any data included therein. Without limiting any of the foregoing, NSE INDICES LIMITED expressly disclaim any and all liability for any claims ,damages or losses arising out of or related to the Products, including any and all direct, special, punitive, indirect, or consequential damages (including lost profits), even if notified of the possibility of such damages.",
+  "benchmark": "65% Nifty 50 TRI + 20% Nifty Composite Debt Index + 10% Domestic Prices of Gold + 5% Domestic Prices of Silver",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -591,8 +577,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Multicap Fund": {
   "schemeId": "union:Multicap Fund",
@@ -621,7 +606,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Multicap 50:25:25 Index (TRI)",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -632,8 +617,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Retirement Fund": {
   "schemeId": "union:Retirement Fund",
@@ -658,7 +642,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -669,8 +653,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "union:Small Cap Fund",
@@ -699,7 +682,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 250 SmallCap Index (TRI)",
+  "benchmark": "BSE 250 Smallcap",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -710,8 +693,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Value Fund": {
   "schemeId": "union:Value Fund",
@@ -736,7 +718,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 Index (TRI)",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [
    "Value"
@@ -749,7 +731,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  }
 }

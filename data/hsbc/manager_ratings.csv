@@ -1,55 +1,59 @@
 Manager,Mandate,Funds,n,Excess_12m_bps,Months,Track,Conviction_pp,Worst_compliance
-Abhishek Gupta,ELSS,ELSS Tax saver Fund,1,228.5,10,Ahead,59.27,pass
-Abhishek Gupta,Flexi Cap,Flexi Cap Fund,1,268.9,10,Ahead,57.46,pass
-Abhishek Gupta,Thematic · Exports,India Export Opportunities Fund,1,836.33,10,Ahead,77.56,warning
-Anish Goenka,Thematic · Consumption,Consumption Fund,1,,0,No matching index,4.6,pass
-Cheenu Gupta,Hybrid,Equity Savings Fund; Multi Asset Allocation Fund,2,356.59,10,Ahead,40.39,pass
-Cheenu Gupta,Large & Mid Cap,Large & Mid Cap Fund,1,445.01,10,Ahead,55.34,pass
-Cheenu Gupta,Mid Cap,Midcap Fund,1,840.33,10,Ahead,58.45,pass
-Dipan Parikh,ELSS,ELSS Tax saver Fund,1,228.5,10,Ahead,59.27,pass
-Dipan Parikh,Hybrid,Aggressive Hybrid Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,517.71,10,Ahead,27.57,pass
-Dipan Parikh,Mid Cap,Midcap Fund,1,840.33,10,Ahead,58.45,pass
-Dipan Parikh,Multi Cap,Multi Cap Fund,1,299.62,10,Ahead,58.5,pass
-Dipan Parikh,Small Cap,Small Cap Fund,1,-46.87,10,In line,67.26,pass
-Dipan Parikh,Thematic · Banking & Financial Services,Financial Services Fund,1,,0,No matching index,3.83,pass
-Dipan Parikh,Thematic · Consumption,Consumption Fund,1,,0,No matching index,4.6,pass
-Dipan Parikh,Thematic · Exports,India Export Opportunities Fund,1,836.33,10,Ahead,77.56,warning
-Dipan Parikh,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,2.66,pass
-Dipan Parikh,Thematic · Sector-agnostic,Business Cycles Fund,1,455.8,10,Ahead,66.36,pass
-Dipan Parikh,Value,Value Fund,1,788.54,10,Ahead,61.68,pass
-Gautam Bhupal,ELSS,Tax Saver Equity Fund,1,255.58,8,Ahead,58.65,pass
-Gautam Bhupal,Hybrid,Aggressive Hybrid Fund,1,839.94,10,Ahead,1.92,pass
-Gautam Bhupal,Thematic · Banking & Financial Services,Financial Services Fund,1,,0,No matching index,3.83,pass
-Gautam Bhupal,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,2.66,pass
-Gautam Bhupal,Thematic · Sector-agnostic,Business Cycles Fund,1,455.8,10,Ahead,66.36,pass
-Mahesh Chhabria,Hybrid,Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,215.83,10,Ahead,28.25,pass
-Mahesh Chhabria,Multi Cap,Multi Cap Fund,1,299.62,10,Ahead,58.5,pass
-Mayank Chaturvedi,ELSS,ELSS Tax saver Fund,1,228.5,10,Ahead,59.27,pass
-Mayank Chaturvedi,Flexi Cap,Flexi Cap Fund,1,268.9,10,Ahead,57.46,pass
-Mayank Chaturvedi,Focused,Focused Fund,1,951.47,10,Ahead,68.96,pass
-Mayank Chaturvedi,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,4,371.86,10,Ahead,21.67,pass
-Mayank Chaturvedi,Large & Mid Cap,Large & Mid Cap Fund,1,445.01,10,Ahead,55.34,pass
-Mayank Chaturvedi,Large Cap,Large Cap Fund,1,365.8,10,Ahead,32.54,pass
-Mayank Chaturvedi,Mid Cap,Midcap Fund,1,840.33,10,Ahead,58.45,pass
-Mayank Chaturvedi,Multi Cap,Multi Cap Fund,1,299.62,10,Ahead,58.5,pass
-Mayank Chaturvedi,Small Cap,Small Cap Fund,1,-46.87,10,In line,67.26,pass
-Mayank Chaturvedi,Thematic · Banking & Financial Services,Financial Services Fund,1,,0,No matching index,3.83,pass
-Mayank Chaturvedi,Thematic · Consumption,Consumption Fund,1,,0,No matching index,4.6,pass
-Mayank Chaturvedi,Thematic · Exports,India Export Opportunities Fund,1,836.33,10,Ahead,77.56,warning
-Mayank Chaturvedi,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,2.66,pass
-Mayank Chaturvedi,Thematic · Sector-agnostic,Business Cycles Fund,1,455.8,10,Ahead,66.36,pass
-Mayank Chaturvedi,Value,Value Fund,1,788.54,10,Ahead,61.68,pass
-Mohd. Asif Rizwi,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,4,371.86,10,Ahead,21.67,pass
-Neelotpal Sahai,Focused,Focused Fund,1,951.47,10,Ahead,68.96,pass
-Neelotpal Sahai,Hybrid,Balanced Advantage Fund,1,-65.7,10,In line,3.98,pass
-Neelotpal Sahai,Large Cap,Large Cap Fund,1,365.8,10,Ahead,32.54,pass
-Prakriti Banka,Hybrid,Balanced Advantage Fund,1,-65.7,10,In line,3.98,pass
-Praveen Ayathan,Hybrid,Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,215.83,10,Ahead,28.25,pass
-Shriram Ramanathan,Hybrid,Aggressive Hybrid Fund,1,839.94,10,Ahead,1.92,pass
-Siddharth Vora,Thematic · Exports,India Export Opportunities Fund,1,836.33,10,Ahead,77.56,warning
-Sonal Gupta,ELSS,Tax Saver Equity Fund,1,255.58,8,Ahead,58.65,pass
-Sonal Gupta,Focused,Focused Fund,1,951.47,10,Ahead,68.96,pass
-Venugopal Manghat,Multi Cap,Multi Cap Fund,1,299.62,10,Ahead,58.5,pass
-Venugopal Manghat,Small Cap,Small Cap Fund,1,-46.87,10,In line,67.26,pass
-Venugopal Manghat,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,2.66,pass
-Venugopal Manghat,Value,Value Fund,1,788.54,10,Ahead,61.68,pass
+Abhishek Gupta,ELSS,ELSS Tax saver Fund,1,455.59,12,Ahead,61.18,pass
+Abhishek Gupta,Flexi Cap,Flexi Cap Fund,1,606.01,12,Ahead,63.03,pass
+Abhishek Gupta,Thematic · Exports,India Export Opportunities Fund,1,1735.3,12,Ahead,79.43,warning
+Anish Goenka,Thematic · Consumption,Consumption Fund,1,706.29,12,Ahead,53.75,pass
+Cheenu Gupta,Hybrid,Equity Savings Fund; Multi Asset Allocation Fund,2,873.43,12,Ahead,57.02,pass
+Cheenu Gupta,Large & Mid Cap,Large & Mid Cap Fund,1,1054.47,12,Ahead,49.03,pass
+Cheenu Gupta,Mid Cap,Midcap Fund,1,1267.4,12,Ahead,41.78,pass
+Dipan Parikh,ELSS,ELSS Tax saver Fund,1,455.59,12,Ahead,61.18,pass
+Dipan Parikh,Flexi Cap,Flexi Cap Fund,1,606.01,12,Ahead,63.03,pass
+Dipan Parikh,Focused,Focused Fund,1,827.07,12,Ahead,74.2,pass
+Dipan Parikh,Hybrid,Aggressive Hybrid Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,875.63,12,Ahead,56.9,pass
+Dipan Parikh,Large & Mid Cap,Large & Mid Cap Fund,1,1054.47,12,Ahead,49.03,pass
+Dipan Parikh,Large Cap,Large Cap Fund,1,379.52,12,Ahead,26.82,pass
+Dipan Parikh,Mid Cap,Midcap Fund,1,1267.4,12,Ahead,41.78,pass
+Dipan Parikh,Multi Cap,Multi Cap Fund,1,551.19,12,Ahead,60.59,pass
+Dipan Parikh,Small Cap,Small Cap Fund,1,854.13,12,Ahead,46.04,pass
+Dipan Parikh,Thematic · Banking & Financial Services,Financial Services Fund,1,448.1,12,Ahead,53.35,pass
+Dipan Parikh,Thematic · Consumption,Consumption Fund,1,706.29,12,Ahead,53.75,pass
+Dipan Parikh,Thematic · Exports,India Export Opportunities Fund,1,1735.3,12,Ahead,79.43,warning
+Dipan Parikh,Thematic · Infrastructure,Infrastructure Fund,1,787.73,12,Ahead,58.98,pass
+Dipan Parikh,Thematic · Sector-agnostic,Business Cycles Fund,1,596.82,12,Ahead,67.68,pass
+Dipan Parikh,Value,Value Fund,1,223.7,12,Ahead,60.97,pass
+Gautam Bhupal,ELSS,Tax Saver Equity Fund,1,66.44,8,In line,58.9,pass
+Gautam Bhupal,Hybrid,Aggressive Hybrid Fund,1,880.03,12,Ahead,56.65,pass
+Gautam Bhupal,Thematic · Banking & Financial Services,Financial Services Fund,1,448.1,12,Ahead,53.35,pass
+Gautam Bhupal,Thematic · Infrastructure,Infrastructure Fund,1,787.73,12,Ahead,58.98,pass
+Gautam Bhupal,Thematic · Sector-agnostic,Business Cycles Fund,1,596.82,12,Ahead,67.68,pass
+Mahesh Chhabria,Hybrid,Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,723.91,12,Ahead,52.36,pass
+Mahesh Chhabria,Multi Cap,Multi Cap Fund,1,551.19,12,Ahead,60.59,pass
+Mayank Chaturvedi,ELSS,ELSS Tax saver Fund,1,455.59,12,Ahead,61.18,pass
+Mayank Chaturvedi,Flexi Cap,Flexi Cap Fund,1,606.01,12,Ahead,63.03,pass
+Mayank Chaturvedi,Focused,Focused Fund,1,827.07,12,Ahead,74.2,pass
+Mayank Chaturvedi,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,4,762.94,12,Ahead,53.43,pass
+Mayank Chaturvedi,Large & Mid Cap,Large & Mid Cap Fund,1,1054.47,12,Ahead,49.03,pass
+Mayank Chaturvedi,Large Cap,Large Cap Fund,1,379.52,12,Ahead,26.82,pass
+Mayank Chaturvedi,Mid Cap,Midcap Fund,1,1267.4,12,Ahead,41.78,pass
+Mayank Chaturvedi,Multi Cap,Multi Cap Fund,1,551.19,12,Ahead,60.59,pass
+Mayank Chaturvedi,Small Cap,Small Cap Fund,1,854.13,12,Ahead,46.04,pass
+Mayank Chaturvedi,Thematic · Banking & Financial Services,Financial Services Fund,1,448.1,12,Ahead,53.35,pass
+Mayank Chaturvedi,Thematic · Consumption,Consumption Fund,1,706.29,12,Ahead,53.75,pass
+Mayank Chaturvedi,Thematic · Exports,India Export Opportunities Fund,1,1735.3,12,Ahead,79.43,warning
+Mayank Chaturvedi,Thematic · Infrastructure,Infrastructure Fund,1,787.73,12,Ahead,58.98,pass
+Mayank Chaturvedi,Thematic · Sector-agnostic,Business Cycles Fund,1,596.82,12,Ahead,67.68,pass
+Mayank Chaturvedi,Value,Value Fund,1,223.7,12,Ahead,60.97,pass
+Mohd. Asif Rizwi,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,4,762.94,12,Ahead,53.43,pass
+Neelotpal Sahai,Focused,Focused Fund,1,827.07,12,Ahead,74.2,pass
+Neelotpal Sahai,Hybrid,Balanced Advantage Fund,1,424.87,12,Ahead,43.03,pass
+Neelotpal Sahai,Large Cap,Large Cap Fund,1,379.52,12,Ahead,26.82,pass
+Prakriti Banka,Hybrid,Balanced Advantage Fund,1,424.87,12,Ahead,43.03,pass
+Praveen Ayathan,Hybrid,Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,723.91,12,Ahead,52.36,pass
+Shriram Ramanathan,Hybrid,Aggressive Hybrid Fund,1,880.03,12,Ahead,56.65,pass
+Siddharth Vora,Thematic · Exports,India Export Opportunities Fund,1,1735.3,12,Ahead,79.43,warning
+Sonal Gupta,ELSS,Tax Saver Equity Fund,1,66.44,8,In line,58.9,pass
+Sonal Gupta,Focused,Focused Fund,1,827.07,12,Ahead,74.2,pass
+Venugopal Manghat,Multi Cap,Multi Cap Fund,1,551.19,12,Ahead,60.59,pass
+Venugopal Manghat,Small Cap,Small Cap Fund,1,854.13,12,Ahead,46.04,pass
+Venugopal Manghat,Thematic · Infrastructure,Infrastructure Fund,1,787.73,12,Ahead,58.98,pass
+Venugopal Manghat,Value,Value Fund,1,223.7,12,Ahead,60.97,pass

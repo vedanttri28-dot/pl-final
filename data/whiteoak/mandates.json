@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35+65 Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Advantage Fund": {
   "schemeId": "whiteoak:Balanced Advantage Fund",
@@ -70,8 +69,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Hybrid Fund": {
   "schemeId": "whiteoak:Balanced Hybrid Fund",
@@ -96,7 +94,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 50+50 Moderate Index",
+  "benchmark": "CRISIL Hybrid 50+50 - Moderate Index",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -107,8 +105,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Banking & Financial Services Fund": {
   "schemeId": "whiteoak:Banking & Financial Services Fund",
@@ -138,7 +135,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services TRI",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -149,8 +146,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Consumption Opportunities Fund": {
   "schemeId": "whiteoak:Consumption Opportunities Fund",
@@ -195,7 +191,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption Total Return Index (TRI)",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -206,8 +202,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "Digital Bharat Fund": {
   "schemeId": "whiteoak:Digital Bharat Fund",
@@ -241,7 +236,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Teck TRI",
+  "benchmark": "BSE Teck",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -252,8 +247,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY IT"
+  "sleeve": "equity"
  },
  "Dividend Yield Fund": {
   "schemeId": "whiteoak:Dividend Yield Fund",
@@ -278,7 +272,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Moderate Risk",
   "styleTags": [
    "Dividend Yield"
@@ -291,8 +285,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "whiteoak:ELSS Tax Saver Fund",
@@ -317,7 +310,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -328,8 +321,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "ESG Best-In-Class Strategy Fund": {
   "schemeId": "whiteoak:ESG Best-In-Class Strategy Fund",
@@ -356,7 +348,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 100 ESG TRI",
+  "benchmark": "Nifty 100 ESG",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -367,8 +359,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY100 ESG"
+  "sleeve": "equity"
  },
  "Flexi Cap Fund": {
   "schemeId": "whiteoak:Flexi Cap Fund",
@@ -393,7 +384,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -404,8 +395,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Large & Mid Cap Fund": {
   "schemeId": "whiteoak:Large & Mid Cap Fund",
@@ -436,7 +426,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 250 Large MidCap TRI",
+  "benchmark": "BSE 250 Large MidCap",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -447,8 +437,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "whiteoak:Large Cap Fund",
@@ -477,7 +466,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 100 TRI",
+  "benchmark": "BSE 100",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -488,8 +477,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "whiteoak:Mid Cap Fund",
@@ -518,7 +506,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE MidCap 150 TRI",
+  "benchmark": "BSE Midcap 150",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -529,8 +517,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "whiteoak:Multi Asset Allocation Fund",
@@ -555,7 +542,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI (30%) + CRISIL Short Term Bond Index (50%) + Domestic prices of Gold (16%) + Domestic prices of Silver (1%) + iCOMDEX Composite Index (3%)",
+  "benchmark": "30% BSE 500 TRI + 50% CRISIL Short Term Bond Index + 16% Domestic prices of Gold + 1% Domestic prices of Silver + 3% iCOMDEX",
   "riskProfile": "High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -566,8 +553,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "whiteoak:Multi Cap Fund",
@@ -596,7 +582,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -607,8 +593,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Pharma and Healthcare Fund": {
   "schemeId": "whiteoak:Pharma and Healthcare Fund",
@@ -637,7 +622,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Healthcare TRI",
+  "benchmark": "BSE Healthcare",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -648,8 +633,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY PHARMA"
+  "sleeve": "equity"
  },
  "Quality Equity Fund": {
   "schemeId": "whiteoak:Quality Equity Fund",
@@ -676,7 +660,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE Quality TRI",
+  "benchmark": "BSE Quality",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -687,8 +671,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Special Opportunities Fund": {
   "schemeId": "whiteoak:Special Opportunities Fund",
@@ -715,7 +698,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -726,7 +709,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  }
 }

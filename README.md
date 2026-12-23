@@ -1,7 +1,8 @@
 # PL Capital Dashboard
 
-Institutional sales dashboard on life-insurer ULIP funds. Opening the app shows a landing page with
-two fund houses, each with its own data, filters, caches and URL:
+Institutional sales dashboard on Indian mutual funds, life insurers and pension funds. Opening the app shows a home
+page with every fund house, each with its own data, filters, caches and URL. How benchmarks, prices and the home page
+work today is in "Benchmarks, prices, checks and the home page" at the end. The first two houses were:
 
 - **ICICI Prudential Life** (`?provider=icici`): the original radar on full holdings. Who to call,
   why, what to pitch, and how each manager is doing against their own benchmark. Unchanged.
@@ -628,3 +629,53 @@ mandate, never blended). They are reworked in the background whenever a house's 
   rerun), draws them as light HTML tables instead of one data grid per house, and polls a house's fetch only while
   that fetch runs.
 - Invesco factsheets up to Sep 2026 use an older layout; its managers are now read too (they were "Not disclosed").
+
+## Benchmarks, prices, checks and the home page (23 Dec 2026)
+
+### Which benchmark each fund is measured against
+
+`benchmarks.py` reads the official (tier 1) benchmark of every scheme from AMFI's fund performance page
+(`scripts/amfi_performance.py` saves it to `assets/amfi_performance.csv`). A sector or thematic fund is measured against its
+own sector index. Where that page has nothing, the house's own monthly file is used, then the scheme document filed with AMFI
+(`data/<house>/filed_benchmarks.json`). The page is overruled only when the other two agree with each other against it.
+Each fund is one of four kinds, shown on its X-Ray page and in Data > Benchmarks with the reason and source:
+
+| Kind | Meaning |
+|---|---|
+| exact | measured against the official index itself (a few, such as Multicap 50:25:25, put together from their published recipe) |
+| near | the official index's own weights are not on file, so its closest twin is used |
+| equity leg | a hybrid: the stock part of the official blend, scaled to its share |
+| stand-in | the official index's weights are not published anywhere we can read, so a close one is used; no call is made from it |
+
+Index weights come from index funds and ETFs, which must publish their whole portfolio every month
+(`scripts/index_weights.py`; median across the funds that track one index). `assets/index_sources.csv` lists the funds behind each.
+
+### Prices, valuations and checks
+
+- `scripts/month_prices.py`: real month-end closes, adjusted for splits and dividends. A stock that *opens* more than 25% from its
+  last close was split or demerged, and that day counts as no change (`assets/price_breaks.csv`). A crash during the day is kept.
+- `scripts/forward_valuation.py`: consensus forward P/E for every listed company that has one. PL's own estimate wins where PL covers it.
+- `scripts/verify.py`: compares a year of our index and fund returns with AMFI's official ones and checks that every book adds up.
+  Results are in `assets/verification.csv` and on the Data page.
+- The workbook reader reports an equity row it cannot identify instead of skipping it.
+- A published list that stops early (`data/<house>/data_gaps.csv`) never produces a "new" or "exit" for a stock missing from it.
+- A diversified fund is never asked to go above 10% in one stock.
+
+### Home page
+
+`landing.py` draws it, `who.py` does the cross-house arithmetic from `data/<house>/ratings_book.csv.gz` (written by
+`scripts/mandates.py`). Views: Fund houses, Who to call (a stock or a sector: who is overweight and underweight, in rupees),
+Managers, What changed, Markets, PL desk. Every house has the same two buttons: **Fetch months** and **Add Excel**.
+
+### Recalculating everything
+
+```
+py scripts/index_weights.py --scan     # index weights from the workbooks on disk
+py -m providers.amc --amc hsbc --start 2026-11     # one house: fetch, read, rebuild
+py scripts/month_prices.py             # month-end closes (--all to download every one again)
+py scripts/mandates.py                 # ratings, mandates and the cross-house books
+py scripts/verify.py                   # against AMFI; exits 1 if anything is outside tolerance
+```
+
+Houses whose site needs a real browser use `scripts/collect_blocked.py --house <id>`. A site that refuses scripts or whose
+robots.txt forbids them is never worked around: download the file yourself and use Add Excel.

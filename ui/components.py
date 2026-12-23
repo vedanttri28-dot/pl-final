@@ -30,7 +30,10 @@ def nz(x):
 
 
 def esc(s):
-    return _html.escape(str(s))
+    s = str(s)
+    if "S&P B" in s:                                 # the holdings files still use the name BSE dropped in 2024
+        s = s.replace("S&P Bse ", "BSE ").replace("S&P BSE ", "BSE ")
+    return _html.escape(s)
 
 
 def pct(x, d=2):
@@ -74,11 +77,11 @@ def _one(s):
 SEC_N = [0]          # reset at the start of every page render (app.py)
 
 
-def section(title, caption=""):
-    """A numbered section head: 01, 02 ... in mono, then the title."""
+def section(title, caption="", shut=False):
+    """A numbered section head: 01, 02 ... in mono, then the title. ui/fold.js folds what follows it; shut=True starts folded."""
     SEC_N[0] += 1
     cap = f'<span class="cap">{esc(caption)}</span>' if caption else ""
-    return f'<div class="sec"><span class="no">{SEC_N[0]:02d}</span><h2>{esc(title)}</h2>{cap}</div>'
+    return f'<div class="sec{" shut0" if shut else ""}"><span class="no">{SEC_N[0]:02d}</span><h2>{esc(title)}</h2>{cap}</div>'
 
 
 def page_header(title, accent, sub):

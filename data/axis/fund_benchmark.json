@@ -1,0 +1,152 @@
+{
+ "Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Balanced Advantage Fund": {
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "S&P Bse 100",
+  "printed": "BSE 100 - TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Business Cycles Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Children\u2019s Fund": {
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 65:35 INDEX",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Consumption Fund": {
+  "index": "Nifty India Consumption",
+  "printed": "NIFTY INDIA CONSUMPTION TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "ELSS- Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "ESG Integration Strategy Fund": {
+  "index": "NIFTY100 ESG",
+  "printed": "NIFTY 100 ESG TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY EQUITY SAVINGS INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Focused Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LARGE MIDCAP 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "India Manufacturing Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY INDIA MANUFACTURING TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Innovation Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Midcap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "BSE MIDCAP 150 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Momentum Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 TRI Index (65%) + Nifty Composite Debt Index (20%) + Domestic Price of Physical Gold (7.5%) + Domestic Price of Physical Silver (7.5%).",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Multicap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 MULTICAP 50:25:25 INDEX",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Quant Fund": {
+  "index": "S&P Bse 200",
+  "printed": "BSE 200 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Retirement Fund - Aggressive Plan": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL HYBRID 25+75 - AGGRESSIVE INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Conservative Plan": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL HYBRID 75+25 - CONSERVATIVE INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Dynamic Plan": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "NIFTY SMALLCAP 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Value Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Services Opportunities Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY SERVICES SECTOR TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

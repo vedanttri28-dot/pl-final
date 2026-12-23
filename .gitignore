@@ -144,3 +144,8 @@ assets/client_contacts.csv
 /data/whiteoakpms/fund_*
 /data/whiteoakpms/*ratings*
 /data/whiteoakpms/mandates.json
+
+# index fund workbooks as read (scripts/index_weights.py rebuilds it)
+data/index_funds/
+# sheets added by hand to ICICI, SBI and Invesco
+data/*/added/

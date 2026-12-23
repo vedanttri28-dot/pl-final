@@ -28,10 +28,21 @@ class Gate(unittest.TestCase):
     def test_landing(self):
         at = run()
         self.assertFalse(at.exception, at.exception)
-        self.assertIn("Which fund house today?", text(at))
+        self.assertIn("Who do you want to reach today?", text(at))
         keys = {b.key for b in at.button}
         self.assertLessEqual({"lp_go_icici", "lp_go_sbi"}, keys)
-        self.assertLessEqual({"dk_icici_add", "dk_sbi_fetch"}, keys)       # the desk on the home screen
+        for h in ("icici", "sbi", "nippon"):                              # every house: fetch and add a sheet
+            self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch"}, keys)
+
+    def test_every_home_view(self):
+        for view in ("call", "managers", "changes", "markets"):
+            with self.subTest(view):
+                at = run({"provider": "home", "view": view})
+                self.assertFalse(at.exception, at.exception)
+
+    def test_desk(self):
+        at = run({"provider": "home", "view": "desk"})
+        self.assertFalse(at.exception, at.exception)
         self.assertIn("PL ratings and calls", text(at))
         self.assertIn("Equity reports", text(at))
 
@@ -42,7 +53,7 @@ class Gate(unittest.TestCase):
         self.assertIn("SBI Life Radar", t)
         self.assertNotIn("ICICI Pru Radar", t)
         self.assertEqual([b.label for b in at.button if (b.key or "").startswith("nav_")],
-                         ["Command", "Call Sheet", "Explorer", "X-Ray", "Deep-Dive", "Valuation", "Compare", "Data"])
+                         ["⌂ All houses", "Command", "Call Sheet", "Explorer", "X-Ray", "Deep-Dive", "Valuation", "Compare", "Macro & News", "Data"])
         self.assertTrue(any("Data gaps in SBI Life" in e.label for e in at.expander))
 
     def test_sbi_archive_renders_and_filters(self):

@@ -290,6 +290,12 @@ def ask_in(core, co, rating, pos, bb=None):
     fw, bw = sum(pos[f][0] for f in use) / n, sum(pos[f][1] for f in use) / n
     if fits:
         ask, words = ask_for(rating, fw, bw)
+        PR = D.mandates(core)
+        room = [f for f in fits if M.limit(PR[f]) is None or pos[f][0] < M.limit(PR[f]) - .25]
+        if ask in PL_POS and not room:
+            ask, words = "HOLD", f"holds {fw:.1f}%, at the {M.MAX_STOCK:.0f}% limit for one stock"
+        elif ask in PL_POS and bw > M.MAX_STOCK and all(M.limit(PR[f]) for f in fits):
+            words += f" · may go up to {M.MAX_STOCK:.0f}%"
     else:
         ask = "RESTRICTED" if why.startswith("related party") else "DRIFT" if fw > 0.005 else "MANDATE"
         words = why

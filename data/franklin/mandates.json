@@ -41,7 +41,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE India Infrastructure Index",
+  "benchmark": "BSE India Infrastructure",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -52,8 +52,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Franklin India Aggressive Hybrid Fund": {
   "schemeId": "franklin:Franklin India Aggressive Hybrid Fund",
@@ -89,8 +88,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Franklin India Balanced Advantage Fund": {
   "schemeId": "franklin:Franklin India Balanced Advantage Fund",
@@ -126,8 +124,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Franklin India Dividend Yield Fund": {
   "schemeId": "franklin:Franklin India Dividend Yield Fund",
@@ -165,8 +162,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India ELSS Tax Saver Fund": {
   "schemeId": "franklin:Franklin India ELSS Tax Saver Fund",
@@ -191,7 +187,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "NIFTY 500",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -202,8 +198,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India Equity Savings Fund": {
   "schemeId": "franklin:Franklin India Equity Savings Fund",
@@ -239,8 +234,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Franklin India Flexi Cap Fund": {
   "schemeId": "franklin:Franklin India Flexi Cap Fund",
@@ -265,7 +259,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -276,8 +270,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India Focused Equity Fund": {
   "schemeId": "franklin:Franklin India Focused Equity Fund",
@@ -302,7 +295,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "NIFTY 500",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -313,8 +306,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India Large & Mid Cap Fund": {
   "schemeId": "franklin:Franklin India Large & Mid Cap Fund",
@@ -345,7 +337,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY LargeMidcap 250",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -356,8 +348,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Franklin India Large Cap Fund": {
   "schemeId": "franklin:Franklin India Large Cap Fund",
@@ -397,8 +388,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 100"
+  "sleeve": "equity"
  },
  "Franklin India Mid Cap Fund": {
   "schemeId": "franklin:Franklin India Mid Cap Fund",
@@ -438,8 +428,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Franklin India Multi Asset Allocation Fund": {
   "schemeId": "franklin:Franklin India Multi Asset Allocation Fund",
@@ -475,8 +464,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "hybrid"
  },
  "Franklin India Multi Cap Fund": {
   "schemeId": "franklin:Franklin India Multi Cap Fund",
@@ -505,7 +493,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Multi Cap 50:25:25 Total Returns Index",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -516,8 +504,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India Multi-Factor Fund": {
   "schemeId": "franklin:Franklin India Multi-Factor Fund",
@@ -542,7 +529,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 200 TRI",
+  "benchmark": "BSE 200",
   "riskProfile": "Very High",
   "styleTags": [
    "Quant / Factor"
@@ -555,8 +542,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "equity"
  },
  "Franklin India Opportunities Fund": {
   "schemeId": "franklin:Franklin India Opportunities Fund",
@@ -594,8 +580,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Franklin India Retirement Fund": {
   "schemeId": "franklin:Franklin India Retirement Fund",
@@ -631,8 +616,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Franklin India Small Cap Fund": {
   "schemeId": "franklin:Franklin India Small Cap Fund",
@@ -672,8 +656,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Franklin India Technology Fund": {
   "schemeId": "franklin:Franklin India Technology Fund",
@@ -718,8 +701,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY IT"
+  "sleeve": "equity"
  },
  "Templeton India Value Fund": {
   "schemeId": "franklin:Templeton India Value Fund",
@@ -757,7 +739,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  }
 }

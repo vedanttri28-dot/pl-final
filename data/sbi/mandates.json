@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Balanced Pension Fund": {
   "schemeId": "sbi:Balanced Pension Fund",
@@ -70,8 +69,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Bluechip Fund": {
   "schemeId": "sbi:Bluechip Fund",
@@ -111,8 +109,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Bond Optimiser Fund": {
   "schemeId": "sbi:Bond Optimiser Fund",
@@ -148,8 +145,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Equity Elite Fund": {
   "schemeId": "sbi:Equity Elite Fund",
@@ -185,8 +181,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Fund": {
   "schemeId": "sbi:Equity Fund",
@@ -222,8 +217,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Optimiser Fund": {
   "schemeId": "sbi:Equity Optimiser Fund",
@@ -259,8 +253,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Optimiser Pension Fund": {
   "schemeId": "sbi:Equity Optimiser Pension Fund",
@@ -296,8 +289,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Pension Fund": {
   "schemeId": "sbi:Equity Pension Fund",
@@ -333,8 +325,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Pension Fund II": {
   "schemeId": "sbi:Equity Pension Fund II",
@@ -370,8 +361,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Flexicap Fund": {
   "schemeId": "sbi:Flexicap Fund",
@@ -407,8 +397,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Growth Fund": {
   "schemeId": "sbi:Growth Fund",
@@ -444,8 +433,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Growth Pension Fund": {
   "schemeId": "sbi:Growth Pension Fund",
@@ -481,8 +469,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Index Fund": {
   "schemeId": "sbi:Index Fund",
@@ -518,8 +505,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "passive",
-  "benchIndex": null
+  "sleeve": "passive"
  },
  "Index Pension Fund": {
   "schemeId": "sbi:Index Pension Fund",
@@ -555,8 +541,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "passive",
-  "benchIndex": null
+  "sleeve": "passive"
  },
  "Large Cap Fund": {
   "schemeId": "sbi:Large Cap Fund",
@@ -596,8 +581,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Midcap Fund": {
   "schemeId": "sbi:Midcap Fund",
@@ -637,8 +621,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "P/E Managed Fund": {
   "schemeId": "sbi:P/E Managed Fund",
@@ -674,8 +657,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Pure Fund": {
   "schemeId": "sbi:Pure Fund",
@@ -717,8 +699,7 @@
   "basis": "scheme name",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Top 300 Fund": {
   "schemeId": "sbi:Top 300 Fund",
@@ -754,8 +735,7 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Top 300 Pension Fund": {
   "schemeId": "sbi:Top 300 Pension Fund",
@@ -791,7 +771,6 @@
   "basis": "no mandate wording found: treated as any-cap",
   "kind": "Life insurer",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  }
 }

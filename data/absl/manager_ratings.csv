@@ -1,34 +1,33 @@
 Manager,Mandate,Funds,n,Excess_12m_bps,Months,Track,Conviction_pp,Worst_compliance
-Abhinav Khandelwal,Multi Cap,Multi-cap Fund,1,681.94,12,Ahead,66.7,pass
-Abhinav Khandelwal,Small Cap,Small Cap Fund,1,1827.71,12,Ahead,56.56,pass
-Bhupesh Bameta,Hybrid,Multi Asset Allocation Fund,1,256.21,12,Ahead,34.82,pass
-Chanchal Khandelwal,Hybrid,Aggressive Hybrid Fund,1,470.46,12,Ahead,32.01,pass
-Chanchal Khandelwal,Thematic · Consumption,Consumption Fund; India Gennext Fund,2,-347.23,11,Behind,32.34,warning
-Chanchal Khandelwal,Thematic · MNC,MNC Fund,1,,0,No matching index,7.3,warning
-Dhaval Gala,Hybrid,Multi Asset Allocation Fund,1,256.21,12,Ahead,34.82,pass
-Dhaval Gala,Thematic · Banking & Financial Services,Banking And Financial Services Fund,1,-246.28,12,Behind,38.56,pass
-Dhaval Gala,Thematic · PSU,PSU Equity Fund,1,,0,No matching index,3.74,pass
-Dhaval Gala,Thematic · Sector-agnostic,Special Opportunities Fund,1,495.95,12,Ahead,71.51,pass
-Dhaval Joshi,Small Cap,Small Cap Fund,1,1827.71,12,Ahead,56.56,pass
-Dhaval Joshi,Thematic · Consumption,India Gennext Fund,1,,0,Too short to rate,33.0,warning
-Dhaval Joshi,Thematic · Manufacturing,Manufacturing Equity Fund,1,,0,No matching index,10.57,pass
-Dhaval Shah,ELSS,ELSS Tax Saver Fund,1,461.5,12,Ahead,61.14,pass
-Dhaval Shah,Thematic · Pharma & Healthcare,Pharma & Healthcare Fund,1,-884.45,12,Behind,46.92,pass
+Abhinav Khandelwal,Multi Cap,Multi-cap Fund,1,669.12,12,Ahead,66.97,pass
+Abhinav Khandelwal,Small Cap,Small Cap Fund,1,1352.98,12,Ahead,53.65,pass
+Bhupesh Bameta,Hybrid,Multi Asset Allocation Fund,1,475.76,12,Ahead,41.6,pass
+Chanchal Khandelwal,Hybrid,Aggressive Hybrid Fund,1,239.32,12,Ahead,40.91,pass
+Chanchal Khandelwal,Thematic · Consumption,Consumption Fund,1,-49.23,12,In line,29.87,pass
+Chanchal Khandelwal,Thematic · MNC,MNC Fund,1,-886.63,12,Behind,50.72,warning
+Dhaval Gala,Hybrid,Multi Asset Allocation Fund,1,475.76,12,Ahead,41.6,pass
+Dhaval Gala,Thematic · Banking & Financial Services,Banking And Financial Services Fund,1,-131.83,12,Behind,35.42,pass
+Dhaval Gala,Thematic · PSU,PSU Equity Fund,1,670.83,12,Ahead,21.45,pass
+Dhaval Gala,Thematic · Sector-agnostic,Special Opportunities Fund,1,913.43,12,Ahead,71.62,pass
+Dhaval Joshi,Small Cap,Small Cap Fund,1,1352.98,12,Ahead,53.65,pass
+Dhaval Joshi,Thematic · Manufacturing,Manufacturing Equity Fund,1,1285.85,12,Ahead,58.05,pass
+Dhaval Shah,ELSS,ELSS Tax Saver Fund,1,150.32,12,Ahead,61.15,pass
+Dhaval Shah,Thematic · Pharma & Healthcare,Pharma & Healthcare Fund,1,5.94,12,In line,42.71,pass
 Dhaval Shah,Thematic · Transport & Logistics,Transportation And Logistics Fund,1,,0,No matching index,2.3,pass
-Harshil Suvarnkar,Hybrid,Aggressive Hybrid Fund; Equity Savings Fund; Regular Savings Fund,3,543.79,12,Ahead,22.85,pass
-Harshil Suvarnkar,Multi Cap,Multi-cap Fund,1,681.94,12,Ahead,66.7,pass
-Harshil Suvarnkar,Retirement / Children,Retirement Fund - The 40s Plan; Retirement Fund - The 50s Plan,2,540.0,12,Ahead,26.46,pass
-Jonas Bhutta,Retirement / Children,Retirement Fund - The 30s Plan,1,960.35,12,Ahead,70.73,pass
-Jonas Bhutta,Thematic · ESG,ESG Integration Strategy Fund,1,405.66,12,Ahead,48.84,warning
-Jonas Bhutta,Thematic · Infrastructure,Infrastructure Fund,1,,0,No matching index,3.52,warning
-Kunal Sangoi,Focused,Focused Fund,1,746.33,12,Ahead,53.97,pass
-Kunal Sangoi,Thematic · Technology,Digital India Fund,1,809.84,12,Ahead,43.99,pass
-Kunal Sangoi,Value,Value Fund,1,1421.12,12,Ahead,62.86,pass
-Lovelish Solanki,Hybrid,Equity Savings Fund,1,911.35,12,Ahead,30.11,pass
-Mohit Sharma,Hybrid,Regular Savings Fund,1,249.57,12,Ahead,6.43,pass
-Mohit Sharma,Retirement / Children,Retirement Fund - The 40s Plan; Retirement Fund - The 50s Plan,2,540.0,12,Ahead,26.46,pass
-Pavas Pethia,Dividend Yield,Dividend Yield Fund,1,-235.07,12,Behind,75.39,pass
-Rohit Karan,Hybrid,Equity Savings Fund,1,911.35,12,Ahead,30.11,pass
-Sachin Wankhede,Hybrid,Multi Asset Allocation Fund,1,256.21,12,Ahead,34.82,pass
-Vishal Gajwani,Large & Mid Cap,Large & Mid Cap Fund,1,-409.24,12,Behind,45.23,pass
-Vishal Gajwani,Mid Cap,Midcap Fund,1,-688.56,12,Behind,31.46,pass
+Harshil Suvarnkar,Hybrid,Aggressive Hybrid Fund; Equity Savings Fund; Regular Savings Fund,3,297.46,12,Ahead,33.64,pass
+Harshil Suvarnkar,Multi Cap,Multi-cap Fund,1,669.12,12,Ahead,66.97,pass
+Harshil Suvarnkar,Retirement / Children,Retirement Fund - The 40s Plan; Retirement Fund - The 50s Plan,2,682.12,12,Ahead,33.18,pass
+Jonas Bhutta,Retirement / Children,Retirement Fund - The 30s Plan,1,1297.86,12,Ahead,70.49,pass
+Jonas Bhutta,Thematic · ESG,ESG Integration Strategy Fund,1,328.13,12,Ahead,48.84,warning
+Jonas Bhutta,Thematic · Infrastructure,Infrastructure Fund,1,1597.72,12,Ahead,50.14,warning
+Kunal Sangoi,Focused,Focused Fund,1,442.52,12,Ahead,53.76,pass
+Kunal Sangoi,Thematic · Technology,Digital India Fund,1,105.34,12,Ahead,37.66,pass
+Kunal Sangoi,Value,Value Fund,1,886.17,12,Ahead,62.42,pass
+Lovelish Solanki,Hybrid,Equity Savings Fund,1,381.44,12,Ahead,45.01,pass
+Mohit Sharma,Hybrid,Regular Savings Fund,1,271.62,12,Ahead,15.0,pass
+Mohit Sharma,Retirement / Children,Retirement Fund - The 40s Plan; Retirement Fund - The 50s Plan,2,682.12,12,Ahead,33.18,pass
+Pavas Pethia,Dividend Yield,Dividend Yield Fund,1,-223.48,12,Behind,75.13,pass
+Rohit Karan,Hybrid,Equity Savings Fund,1,381.44,12,Ahead,45.01,pass
+Sachin Wankhede,Hybrid,Multi Asset Allocation Fund,1,475.76,12,Ahead,41.6,pass
+Vishal Gajwani,Large & Mid Cap,Large & Mid Cap Fund,1,527.21,12,Ahead,45.26,pass
+Vishal Gajwani,Mid Cap,Midcap Fund,1,477.28,12,Ahead,30.5,pass

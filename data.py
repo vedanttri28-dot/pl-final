@@ -1,20 +1,20 @@
 """Data layer for the PL Capital ICICI Pru terminal.
 
 All numeric heavy lifting comes from engine.py (tested): cleaning, ETF
-look-through, implied stock and index returns, cap buckets. This module
+look-through, cap buckets. This module
 assembles those pieces for the UI and adds:
 
   * drift-adjusted trades (a weight change minus what the price move alone
     would have done),
   * a global time window and benchmark override that every view reads,
-  * the PRICING CHAIN.
+  * every fund's official benchmark (benchmarks.py) with real index weights,
+  * the PRICING CHAIN: month-end to month-end over the house's own dates.
 
-The pricing chain matters. Index constituent lists are missing for
-Jun-Sep 2025 and May 2026, so the engine prices those stretches as single
-multi-month periods (May->Oct 2025, Apr->Jun 2026). Compounding month by
-month over the fund dates would find no return for those months and treat
-them as flat. Every return series here compounds over the chain instead,
-which is continuous from the first month-end to the last.
+Returns come from real closing prices adjusted for dividends and splits
+(assets/month_prices.csv), not from how index weights moved: that method had
+Swiggy up 187% in a month it fell 3%, and left a fifth of small caps
+unpriced. scripts/verify.py checks the result against AMFI's official
+benchmark returns.
 
 No financial figure is invented. Missing means NaN, and the UI prints n/a.
 """
@@ -27,41 +27,25 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import benchmarks as B
 import engine as E
 import mandates as M
 import refdata as R
 import provider_ctx as PC
 
 
-def PC_mandate(indices):
-    """{fund: benchmark index}: ICICI's official mandates, or SBI's printed benchmark mapped to an index."""
-    if PC.current() == "icici":
-        return R.mandate_map(indices)
-    import json
-    try:
-        bm = json.load(open(PC.info()["benchmarks"], encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    avail = {str(b).strip().lower(): b for b in indices}
-    return {**{f: avail[v["index"].lower()] for f, v in bm.items() if v["index"].lower() in avail},
-            **filed_bench(PC.current(), indices)}
-
-
-def filed_bench(house, indices):
-    """{fund: index} from each scheme's own AMFI filing, where the portfolio workbook named no index we hold (HDFC's prints
-    'Riskometer:' there, so every HDFC fund was measured against the NIFTY 500)."""
-    import json
-    try:
-        bm = json.load(open(PC.PROVIDERS[house]["benchmarks"], encoding="utf-8"))
-    except (OSError, ValueError, KeyError):
-        return {}
-    avail = {str(b).strip().lower(): b for b in indices}
-    out = {}
-    for f, p in M.profiles(house, bm).items():
-        ix = str(p.get("benchIndex") or "").strip().lower()
-        if bm[f].get("note") and ix in avail:
-            out[f] = avail[ix]
-    return out
+def benchmarks_of(funds, have=()):
+    """{fund: benchmarks.resolve() entry}: its official benchmark, the index on file that stands for it, and how well it does."""
+    house = PC.current()
+    if house == "icici":
+        printed = {f: p["bench_name"] for f, p in R.OFFICIAL_PERF.items()}
+    else:
+        import json
+        try:
+            printed = {f: v.get("printed") for f, v in json.load(open(PC.info()["benchmarks"], encoding="utf-8")).items()}
+        except (OSError, ValueError):
+            printed = {}
+    return B.resolve(house, funds, printed, have)
 
 
 def data_gaps():
@@ -72,7 +56,16 @@ def data_gaps():
     except (OSError, ValueError):
         return pd.DataFrame()
 
+
+def cut_off():
+    """{(fund, 'YYYY-MM')} whose published stock list stops early (SBI Life, May to Oct 2026): a stock absent there is unknown, not sold."""
+    g = data_gaps()
+    g = g[g["Missing_pct"].fillna(0) >= .5] if len(g) else g
+    return set(zip(g["Fund"], g["Month"])) if len(g) else set()
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
+PRICES = os.path.join(HERE, "assets", "month_prices.csv")
 VALUATION_FILE = os.path.join(HERE, "valuation_data.csv")
 
 MANDATE = "Each fund's mandate"
@@ -106,21 +99,15 @@ SECTOR_INDICES = {"NIFTY BANK", "Nifty Financial Services", "NIFTY IT",
 @st.cache_data(show_spinner="Loading holdings, looking through ETFs, pricing…", max_entries=8)   # one per house (and hybrid view): ~100 MB each, so not all houses at once
 def load_core():
     raw = E.load_holdings()
+    fund_names = sorted(raw[~raw["is_index"]]["Fund"].unique())
+    bench = benchmarks_of(fund_names, raw[raw["is_index"]]["Fund"].unique())
+    raw = B.with_weights(raw, {i for b in bench.values() for i, _ in b["legs"]} | set(SECTOR_BENCH.values()) | {i for _, i in E.ETF_UNDERLYING})
     etf_map, etf_unmapped = E.etf_mapping(raw)
-    idx_rets = E.index_returns(raw)
-    stk_rets = E.stock_returns(raw, idx_rets)
-    # Months with no index snapshot (Nov 2026 so far) have no implied stock returns, so
-    # every price move would read as a trade. assets/price_returns.csv fills those
-    # periods from Yahoo adjusted closes; an index-implied return always wins.
-    try:
-        px = pd.read_csv(os.path.join(os.path.dirname(__file__), "assets", "price_returns.csv"),
-                         parse_dates=["d0", "d1"])
-        px = px.merge(stk_rets[["Company", "d0", "d1"]], how="left", indicator=True)
-        px = px[px["_merge"] == "left_only"].drop(columns=["_merge", "source"]).assign(n_sources=1, extreme=False)
-        stk_rets = pd.concat([stk_rets, px], ignore_index=True)
-    except FileNotFoundError:
-        pass
+    dates = sorted(raw[~raw["is_index"]]["Date"].unique())
+    chain = list(zip(dates, dates[1:]))           # the pricing chain: month-end to month-end, unbroken
+    lut = price_returns(raw, chain)
     lt = E.look_through(raw, etf_map)
+    lt = pd.concat([lt, B.blend_rows(lt, bench.values())], ignore_index=True)
     caps = E.cap_classification(lt)               # index membership, corrected below by AMFI's own ranking
     _bb = lt.dropna(subset=["BB code"]).drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
     for _c in lt["Company"].dropna().unique():
@@ -132,9 +119,7 @@ def load_core():
     funds["Cap"] = funds["Company"].map(caps).fillna("Unlisted / Other")
     indices = sorted(lt[lt["is_index"]]["Fund"].unique())
 
-    mandate = PC_mandate(indices)
-    fund_names = sorted(funds["Fund"].unique())
-    fund_bench = {f: mandate.get(f, DEFAULT_BENCH) for f in fund_names}
+    fund_bench = {f: b["index"] for f, b in bench.items()}
     fund_fm = (funds.sort_values("Date").drop_duplicates("Fund", keep="last")
                     .set_index("Fund")["FM"].to_dict())
     fund_dates = {f: sorted(g["Date"].unique()) for f, g in funds.groupby("Fund")}
@@ -143,26 +128,33 @@ def load_core():
     sector_all = (lt.sort_values(["is_index", "Date"], ascending=[False, False])
                     .drop_duplicates("Company").set_index("Company")["Sector"].to_dict())
 
-    # The pricing chain: the anchor index's own return periods, which run
-    # unbroken from the first month-end to the last.
-    chain = sorted(idx_rets.get(E.ANCHOR_INDEX, {}).keys())
-    # Extend the chain past the last index snapshot with periods priced from Yahoo closes
-    # (assets/price_returns.csv), so the latest fund month (Nov 2026) has returns too.
-    if chain and "source" not in stk_rets.columns:
-        extra = (stk_rets[stk_rets["d0"] >= chain[-1][1]][["d0", "d1"]].drop_duplicates()
-                 .sort_values("d0").itertuples(index=False, name=None))
-        for d0, d1 in extra:
-            if d0 == chain[-1][1]:
-                chain.append((d0, d1))
-
-    return dict(raw=raw, lt=lt, funds=funds, idx_rets=idx_rets,
-                stk_rets=stk_rets, caps=caps, etf_map=etf_map,
+    return dict(raw=raw, lt=lt, funds=funds, caps=caps, etf_map=etf_map,
                 etf_unmapped=etf_unmapped,
                 etf_raw=raw[~raw["is_index"] & raw["Company"].isin(etf_map)],
-                fund_bench=fund_bench, fund_fm=fund_fm, fund_dates=fund_dates,
-                dates=sorted(funds["Date"].unique()), indices=indices,
+                fund_bench=fund_bench, bench=bench, fund_fm=fund_fm, fund_dates=fund_dates,
+                dates=dates, indices=indices,
                 sector_all=sector_all, chain=chain,
-                lut=E._ret_lookup(stk_rets))
+                lut=lut)
+
+
+def price_returns(raw, chain):
+    """{(company, d0, d1): return %} between a house's month-ends, from real closing prices adjusted for dividends and splits
+    (assets/month_prices.csv). Checked against AMFI's official benchmark returns by scripts/verify.py. No price, no return: the
+    stock counts as unpriced and coverage says so."""
+    try:
+        px = pd.read_csv(PRICES, index_col="Company")
+    except OSError:
+        return {}
+    px.columns = pd.to_datetime(px.columns)
+    pairs = set(chain) | {p for _, g in raw[~raw["is_index"]].groupby("Fund")["Date"] for d in [sorted(g.unique())] for p in zip(d, d[1:])}
+    of = {d.strftime("%Y-%m"): d for d in px.columns}            # a house dated 29 May reads the 30 May close
+    out = {}
+    for d0, d1 in pairs:
+        p0, p1 = (d if d in px else of.get(d.strftime("%Y-%m")) for d in (d0, d1))
+        if p0 is not None and p1 is not None:
+            r = ((px[p1] / px[p0] - 1) * 100).dropna()
+            out.update(zip(((c, d0, d1) for c in r.index), r))
+    return out
 
 
 def bench_of(core, fund, override=MANDATE):
@@ -359,6 +351,25 @@ def load_valuations():
     })[VAL_COLS]
 
 
+FORWARD = os.path.join(HERE, "assets", "forward_valuation.csv")
+
+
+@st.cache_data(show_spinner=False)
+def _forward(mtime):
+    f = pd.read_csv(FORWARD, dtype={"symbol": str}).set_index("symbol")
+    names = pd.read_csv(os.path.join(HERE, "assets", "company_names.csv"), dtype=str).dropna(subset=["symbol"])
+    by_name = {c: s for c, s in zip(names["Company"], names["symbol"]) if s in f.index}
+    return f, by_name
+
+
+def forward():
+    """(Yahoo consensus multiples by NSE symbol, {company name: symbol}); empty before scripts/forward_valuation.py has run."""
+    try:
+        return _forward(os.path.getmtime(FORWARD))
+    except OSError:
+        return pd.DataFrame(columns=["pe_fwd", "pe_ttm", "as_of"]), {}
+
+
 def company_bb(core):
     f = core["funds"].dropna(subset=["BB code"])
     f = f[~f["BB code"].isin(["-", "", "NAN", "<NA>"])]
@@ -462,7 +473,7 @@ def stock_lines(core, company, sector, bench, start, end):
 #  Trades, net of passive drift
 # ─────────────────────────────────────────────────────────────────────────────
 @st.cache_data(show_spinner="Separating real trades from price drift…", max_entries=8)   # one per house (and hybrid view): ~100 MB each, so not all houses at once
-def trades(_core, key="v2"):
+def trades(_core, key="v3"):
     """Every real trade per fund per disclosure period.
 
         expected_i = w0_i * (1 + r_i) / (1 + R_p)     trade = w1_i - expected_i
@@ -480,7 +491,7 @@ def trades(_core, key="v2"):
     lut, funds = _core["lut"], _core["funds"]
     sect, caps = _core["sector_all"], _core["caps"]
     next_chain = {a: b for a, b in _core["chain"]}
-    rows = []
+    rows, cut = [], cut_off()
     for f, g in funds.groupby("Fund"):
         by_d = {d: s.set_index("Company")["Weight"] for d, s in g.groupby("Date")}
         ds = sorted(by_d)
@@ -497,8 +508,11 @@ def trades(_core, key="v2"):
             Rp = (w0u[priced] * r[priced]).sum() / den if den > 0 else 0.0
             expected = w0u * (1 + r.fillna(Rp) / 100) / (1 + Rp / 100)
             trade = w1u - expected
+            blind0, blind1 = ((f, d.strftime("%Y-%m")) in cut for d in (d0, d1))
             for c in uni[trade.abs().to_numpy() >= MIN_TRADE_PP]:
                 a0, a1, t = float(w0u[c]), float(w1u[c]), float(trade[c])
+                if (a0 == 0 and blind0) or (a1 == 0 and blind1):
+                    continue                             # the list was cut off: neither a new buy nor an exit can be claimed
                 rows.append((f, _core["fund_fm"].get(f, ""), d0, d1, d2, c,
                              sect.get(c, "Unclassified"), caps.get(c, "Unlisted / Other"),
                              a0, a1, a1 - a0, t,

@@ -1,10 +1,86 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
-Apr 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,489.5,,73.52,26.48,,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,517.9,,74.88,25.12,,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,458.2,,97.54,2.46,,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2026,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1280.4,,96.36,3.64,,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1386.3,,70.3,29.7,,,,,,,full portfolio,derived: value / % to NAV,,,
-Apr 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1708.8,,94.61,5.39,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Aggressive Hybrid Fund,Aggressive Hybrid Fund · manager not parsed,,Shriram Aggressive Hybrid Fund,Hybrid,471.5,,66.38,33.62,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Balanced Advantage Fund,Balanced Advantage Fund · manager not parsed,,Shriram Balanced Advantage Fund,Hybrid,608.0,,67.69,32.31,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ELSS Tax Saver Fund,ELSS Tax Saver Fund · manager not parsed,,Shriram ELSS Tax Saver Fund,Equity,481.3,,99.13,0.87,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Flexi Cap Fund,Flexi Cap Fund · manager not parsed,,Shriram Flexi Cap Fund,Equity,1340.6,,97.61,2.39,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Asset Allocation Fund,Multi Asset Allocation Fund · manager not parsed,,Shriram Multi Asset Allocation Fund,Hybrid,1467.9,,67.96,32.04,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Sector Rotation Fund,Multi Sector Rotation Fund · manager not parsed,,Shriram Multi Sector Rotation Fund,Equity,1945.6,,95.33,4.67,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Aggressive Hybrid Fund,Aggressive Hybrid Fund · manager not parsed,,Shriram Aggressive Hybrid Fund,Hybrid,478.5,,71.57,28.43,,,,,,,full portfolio,derived: value / % to NAV,66.38,33.62,Apr 2025
+May 2025,Balanced Advantage Fund,Balanced Advantage Fund · manager not parsed,,Shriram Balanced Advantage Fund,Hybrid,607.3,,65.56,34.44,,,,,,,full portfolio,derived: value / % to NAV,67.69,32.31,Apr 2025
+May 2025,ELSS Tax Saver Fund,ELSS Tax Saver Fund · manager not parsed,,Shriram ELSS Tax Saver Fund,Equity,487.4,,97.85,2.15,,,,,,,full portfolio,derived: value / % to NAV,99.13,0.87,Apr 2025
+May 2025,Flexi Cap Fund,Flexi Cap Fund · manager not parsed,,Shriram Flexi Cap Fund,Equity,1333.4,,98.42,1.58,,,,,,,full portfolio,derived: value / % to NAV,97.61,2.39,Apr 2025
+May 2025,Multi Asset Allocation Fund,Multi Asset Allocation Fund · manager not parsed,,Shriram Multi Asset Allocation Fund,Hybrid,1460.4,,65.4,34.6,,,,,,,full portfolio,derived: value / % to NAV,67.96,32.04,Apr 2025
+May 2025,Multi Sector Rotation Fund,Multi Sector Rotation Fund · manager not parsed,,Shriram Multi Sector Rotation Fund,Equity,1945.9,,91.51,8.49,,,,,,,full portfolio,derived: value / % to NAV,95.33,4.67,Apr 2025
+Jun 2025,Aggressive Hybrid Fund,Aggressive Hybrid Fund · manager not parsed,,Shriram Aggressive Hybrid Fund,Hybrid,495.6,,72.88,27.12,,,,,,,full portfolio,derived: value / % to NAV,71.57,28.43,May 2025
+Jun 2025,Balanced Advantage Fund,Balanced Advantage Fund · manager not parsed,,Shriram Balanced Advantage Fund,Hybrid,627.8,,67.49,32.51,,,,,,,full portfolio,derived: value / % to NAV,65.56,34.44,May 2025
+Jun 2025,ELSS Tax Saver Fund,ELSS Tax Saver Fund · manager not parsed,,Shriram ELSS Tax Saver Fund,Equity,506.9,,97.55,2.45,,,,,,,full portfolio,derived: value / % to NAV,97.85,2.15,May 2025
+Jun 2025,Flexi Cap Fund,Flexi Cap Fund · manager not parsed,,Shriram Flexi Cap Fund,Equity,1407.4,,97.36,2.64,,,,,,,full portfolio,derived: value / % to NAV,98.42,1.58,May 2025
+Jun 2025,Multi Asset Allocation Fund,Multi Asset Allocation Fund · manager not parsed,,Shriram Multi Asset Allocation Fund,Hybrid,1484.9,,69.93,30.07,,,,,,,full portfolio,derived: value / % to NAV,65.4,34.6,May 2025
+Jun 2025,Multi Sector Rotation Fund,Multi Sector Rotation Fund · manager not parsed,,Shriram Multi Sector Rotation Fund,Equity,2045.6,,96.2,3.8,,,,,,,full portfolio,derived: value / % to NAV,91.51,8.49,May 2025
+Jul 2025,Aggressive Hybrid Fund,Aggressive Hybrid Fund · manager not parsed,,Shriram Aggressive Hybrid Fund,Hybrid,483.2,,72.74,27.26,,,,,,,full portfolio,derived: value / % to NAV,72.88,27.12,Jun 2025
+Jul 2025,Balanced Advantage Fund,Balanced Advantage Fund · manager not parsed,,Shriram Balanced Advantage Fund,Hybrid,590.0,,68.98,31.02,,,,,,,full portfolio,derived: value / % to NAV,67.49,32.51,Jun 2025
+Jul 2025,ELSS Tax Saver Fund,ELSS Tax Saver Fund · manager not parsed,,Shriram ELSS Tax Saver Fund,Equity,492.4,,97.84,2.16,,,,,,,full portfolio,derived: value / % to NAV,97.55,2.45,Jun 2025
+Jul 2025,Flexi Cap Fund,Flexi Cap Fund · manager not parsed,,Shriram Flexi Cap Fund,Equity,1364.6,,97.65,2.35,,,,,,,full portfolio,derived: value / % to NAV,97.36,2.64,Jun 2025
+Jul 2025,Multi Asset Allocation Fund,Multi Asset Allocation Fund · manager not parsed,,Shriram Multi Asset Allocation Fund,Hybrid,1371.7,,69.76,30.24,,,,,,,full portfolio,derived: value / % to NAV,69.93,30.07,Jun 2025
+Jul 2025,Multi Sector Rotation Fund,Multi Sector Rotation Fund · manager not parsed,,Shriram Multi Sector Rotation Fund,Equity,1936.2,,95.96,4.04,,,,,,,full portfolio,derived: value / % to NAV,96.2,3.8,Jun 2025
+Aug 2025,Aggressive Hybrid Fund,Prateek Nigudkar,,Shriram Aggressive Hybrid Fund,Hybrid,475.4,,69.78,30.22,,,,,,,full portfolio,derived: value / % to NAV,72.74,27.26,Jul 2025
+Aug 2025,Balanced Advantage Fund,Prateek Nigudkar,,Shriram Balanced Advantage Fund,Hybrid,575.9,,65.86,34.14,,,,,,,full portfolio,derived: value / % to NAV,68.98,31.02,Jul 2025
+Aug 2025,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,474.1,,96.56,3.44,,,,,,,full portfolio,derived: value / % to NAV,97.84,2.16,Jul 2025
+Aug 2025,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1332.2,,95.88,4.12,,,,,,,full portfolio,derived: value / % to NAV,97.65,2.35,Jul 2025
+Aug 2025,Multi Asset Allocation Fund,Prateek Nigudkar,,Shriram Multi Asset Allocation Fund,Hybrid,1334.8,,66.31,33.69,,,,,,,full portfolio,derived: value / % to NAV,69.76,30.24,Jul 2025
+Aug 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1847.9,,97.61,2.39,,,,,,,full portfolio,derived: value / % to NAV,95.96,4.04,Jul 2025
+Sep 2025,Multi Asset Allocation Fund,Prateek Nigudkar,,SHRIRAM MULTI ASSET ALLOCATION FUND,Hybrid,1344.8,,66.74,33.26,,,,,,,full portfolio,derived: value / % to NAV,66.31,33.69,Aug 2025
+Sep 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,SHRIRAM MULTI SECTOR ROTATION FUND,Equity,1905.4,,94.81,5.19,,,,,,,full portfolio,derived: value / % to NAV,97.61,2.39,Aug 2025
+Sep 2025,Aggressive Hybrid Fund,Prateek Nigudkar,,Shriram Aggressive Hybrid Fund,Hybrid,479.0,,69.61,30.39,,,,,,,full portfolio,derived: value / % to NAV,69.78,30.22,Aug 2025
+Sep 2025,Balanced Advantage Fund,Prateek Nigudkar,,Shriram Balanced Advantage Fund,Hybrid,560.9,,68.85,31.15,,,,,,,full portfolio,derived: value / % to NAV,65.86,34.14,Aug 2025
+Sep 2025,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,477.4,,97.83,2.17,,,,,,,full portfolio,derived: value / % to NAV,96.56,3.44,Aug 2025
+Sep 2025,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1332.8,,98.18,1.82,,,,,,,full portfolio,derived: value / % to NAV,95.88,4.12,Aug 2025
+Sep 2025,Multi Asset Allocation Fund,Prateek Nigudkar,,Shriram Multi Asset Allocation Fund,Hybrid,1344.8,,66.74,33.26,,,,,,,full portfolio,derived: value / % to NAV,66.74,33.26,Sep 2025
+Sep 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1905.4,,94.81,5.19,,,,,,,full portfolio,derived: value / % to NAV,94.81,5.19,Sep 2025
+Oct 2025,Aggressive Hybrid Fund,Prateek Nigudkar,,Shriram Aggressive Hybrid Fund,Hybrid,497.5,,70.21,29.79,,,,,,,full portfolio,derived: value / % to NAV,69.61,30.39,Sep 2025
+Oct 2025,Balanced Advantage Fund,Prateek Nigudkar,,Shriram Balanced Advantage Fund,Hybrid,576.3,,70.06,29.94,,,,,,,full portfolio,derived: value / % to NAV,68.85,31.15,Sep 2025
+Oct 2025,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,498.0,,98.19,1.81,,,,,,,full portfolio,derived: value / % to NAV,97.83,2.17,Sep 2025
+Oct 2025,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1375.6,,99.47,0.53,,,,,,,full portfolio,derived: value / % to NAV,98.18,1.82,Sep 2025
+Oct 2025,Multi Asset Allocation Fund,Prateek Nigudkar,,Shriram Multi Asset Allocation Fund,Hybrid,1371.7,,69.28,30.72,,,,,,,full portfolio,derived: value / % to NAV,66.74,33.26,Sep 2025
+Oct 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1953.6,,98.05,1.95,,,,,,,full portfolio,derived: value / % to NAV,94.81,5.19,Sep 2025
+Nov 2025,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,503.8,,70.0,30.0,,,,,,,full portfolio,derived: value / % to NAV,70.21,29.79,Oct 2025
+Nov 2025,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,579.4,,70.11,29.89,,,,,,,full portfolio,derived: value / % to NAV,70.06,29.94,Oct 2025
+Nov 2025,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,499.5,,96.19,3.81,,,,,,,full portfolio,derived: value / % to NAV,98.19,1.81,Oct 2025
+Nov 2025,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1375.7,,97.5,2.5,,,,,,,full portfolio,derived: value / % to NAV,99.47,0.53,Oct 2025
+Nov 2025,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1395.3,,68.61,31.39,,,,,,,full portfolio,derived: value / % to NAV,69.28,30.72,Oct 2025
+Nov 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1985.7,,99.3,0.7,,,,,,,full portfolio,derived: value / % to NAV,98.05,1.95,Oct 2025
+Dec 2025,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,501.1,,73.13,26.87,,,,,,,full portfolio,derived: value / % to NAV,70.0,30.0,Nov 2025
+Dec 2025,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,577.0,,72.82,27.18,,,,,,,full portfolio,derived: value / % to NAV,70.11,29.89,Nov 2025
+Dec 2025,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,493.7,,99.02,0.98,,,,,,,full portfolio,derived: value / % to NAV,96.19,3.81,Nov 2025
+Dec 2025,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1369.9,,99.08,0.92,,,,,,,full portfolio,derived: value / % to NAV,97.5,2.5,Nov 2025
+Dec 2025,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1406.9,,70.21,29.79,,,,,,,full portfolio,derived: value / % to NAV,68.61,31.39,Nov 2025
+Dec 2025,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1929.3,,99.87,0.13,,,,,,,full portfolio,derived: value / % to NAV,99.3,0.7,Nov 2025
+Jan 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,493.4,,72.52,27.48,,,,,,,full portfolio,derived: value / % to NAV,73.13,26.87,Dec 2025
+Jan 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,554.9,,73.35,26.65,,,,,,,full portfolio,derived: value / % to NAV,72.82,27.18,Dec 2025
+Jan 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,477.1,,96.5,3.5,,,,,,,full portfolio,derived: value / % to NAV,99.02,0.98,Dec 2025
+Jan 2026,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1317.4,,97.47,2.53,,,,,,,full portfolio,derived: value / % to NAV,99.08,0.92,Dec 2025
+Jan 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1441.1,,67.18,32.82,,,,,,,full portfolio,derived: value / % to NAV,70.21,29.79,Dec 2025
+Jan 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1843.8,,99.8,0.2,,,,,,,full portfolio,derived: value / % to NAV,99.87,0.13,Dec 2025
+Feb 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,497.5,,70.59,29.41,,,,,,,full portfolio,derived: value / % to NAV,72.52,27.48,Jan 2026
+Feb 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,547.5,,72.73,27.27,,,,,,,full portfolio,derived: value / % to NAV,73.35,26.65,Jan 2026
+Feb 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,473.1,,96.62,3.38,,,,,,,full portfolio,derived: value / % to NAV,96.5,3.5,Jan 2026
+Feb 2026,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1308.3,,97.31,2.69,,,,,,,full portfolio,derived: value / % to NAV,97.47,2.53,Jan 2026
+Feb 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1450.1,,65.86,34.14,,,,,,,full portfolio,derived: value / % to NAV,67.18,32.82,Jan 2026
+Feb 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1806.2,,99.67,0.33,,,,,,,full portfolio,derived: value / % to NAV,99.8,0.2,Jan 2026
+Mar 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,SHRIRAM MULTI ASSET ALLOCATION FUND,Hybrid,1328.7,,67.35,32.65,,,,,,,full portfolio,derived: value / % to NAV,65.86,34.14,Feb 2026
+Mar 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,SHRIRAM MULTI SECTOR ROTATION FUND,Equity,1549.7,,97.24,2.76,,,,,,,full portfolio,derived: value / % to NAV,99.67,0.33,Feb 2026
+Mar 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,455.3,,71.81,28.19,,,,,,,full portfolio,derived: value / % to NAV,70.59,29.41,Feb 2026
+Mar 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,503.0,,72.71,27.29,,,,,,,full portfolio,derived: value / % to NAV,72.73,27.27,Feb 2026
+Mar 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,421.3,,96.25,3.75,,,,,,,full portfolio,derived: value / % to NAV,96.62,3.38,Feb 2026
+Mar 2026,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1181.8,,95.7,4.3,,,,,,,full portfolio,derived: value / % to NAV,97.31,2.69,Feb 2026
+Mar 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1328.7,,67.35,32.65,,,,,,,full portfolio,derived: value / % to NAV,67.35,32.65,Mar 2026
+Mar 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1549.7,,97.24,2.76,,,,,,,full portfolio,derived: value / % to NAV,97.24,2.76,Mar 2026
+Apr 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,489.5,,73.52,26.48,,,,,,,full portfolio,derived: value / % to NAV,71.81,28.19,Mar 2026
+Apr 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,517.9,,74.88,25.12,,,,,,,full portfolio,derived: value / % to NAV,72.71,27.29,Mar 2026
+Apr 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,458.2,,97.54,2.46,,,,,,,full portfolio,derived: value / % to NAV,96.25,3.75,Mar 2026
+Apr 2026,Flexi Cap Fund,Prateek Nigudkar,,Shriram Flexi Cap Fund,Equity,1280.4,,96.36,3.64,,,,,,,full portfolio,derived: value / % to NAV,95.7,4.3,Mar 2026
+Apr 2026,Multi Asset Allocation Fund,Prateek Nigudkar & Amit Modani,,Shriram Multi Asset Allocation Fund,Hybrid,1386.3,,70.3,29.7,,,,,,,full portfolio,derived: value / % to NAV,67.35,32.65,Mar 2026
+Apr 2026,Multi Sector Rotation Fund,Prateek Nigudkar,,Shriram Multi Sector Rotation Fund,Equity,1708.8,,94.61,5.39,,,,,,,full portfolio,derived: value / % to NAV,97.24,2.76,Mar 2026
 May 2026,Aggressive Hybrid Fund,Prateek Nigudkar & Amit Modani,,Shriram Aggressive Hybrid Fund,Hybrid,489.7,,72.3,27.7,,,,,,,full portfolio,derived: value / % to NAV,73.52,26.48,Apr 2026
 May 2026,Balanced Advantage Fund,Prateek Nigudkar & Amit Modani,,Shriram Balanced Advantage Fund,Hybrid,501.3,,73.02,26.98,,,,,,,full portfolio,derived: value / % to NAV,74.88,25.12,Apr 2026
 May 2026,ELSS Tax Saver Fund,Prateek Nigudkar,,Shriram ELSS Tax Saver Fund,Equity,459.1,,98.82,1.18,,,,,,,full portfolio,derived: value / % to NAV,97.54,2.46,Apr 2026

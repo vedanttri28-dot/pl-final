@@ -112,12 +112,16 @@ def build(log=print, src=None):
         label = "invesco"
     else:
         P, label = paths(src.ROOT, src.id), src.id
+        if os.path.basename(src.ROOT) == "added":        # sheets added by hand to a house with its own importer: never over its file
+            P.update(out_csv=os.path.join(src.ROOT, "data.csv"), out_hybrid=os.path.join(src.ROOT, "hybrid.csv"))
     icici = pd.read_csv(ICICI_CSV, encoding="utf-8-sig", dtype=str)
     icici = icici[icici["Date"] != "Date"]
     icici["Fund"], icici["FM"] = icici["Fund"].str.strip(), icici["FM"].str.strip()
     icici["_d"] = pd.to_datetime(icici["Date"], format="mixed", dayfirst=True, errors="coerce")
     idx_rows = icici[icici["Fund"].map(_is_index)]
     snap = {d.strftime("%Y-%m"): d for d in sorted(idx_rows["_d"].dropna().unique())}
+    import benchmarks
+    snap = benchmarks.month_dates(snap)
     names, by_bb = {}, {}
     for _, r in pd.concat([idx_rows, icici[~icici["Fund"].map(_is_index)]]).iterrows():
         hit = (r["Company"], r["Sector"], r["BB code"])

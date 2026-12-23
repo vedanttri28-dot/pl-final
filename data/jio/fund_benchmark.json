@@ -1,0 +1,26 @@
+{
+ "Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 Index (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Sector Rotation Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500 Index (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "S&P Bse 100",
+  "printed": "BSE 100 Index (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Balanced Advantage Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty 50 Hybrid Composite Debt 50:50 Index (TRI)",
+  "classification": "Hybrid",
+  "note": null
+ }
+}

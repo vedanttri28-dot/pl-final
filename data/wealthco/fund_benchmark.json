@@ -1,49 +1,49 @@
 {
  "Balanced Advt Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Ethical Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": "(NIFTY 500 Shariah TRI Index)",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Flexi Cap Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": "(NIFTY 500 TRI)",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Multi Cap Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Multiasset Alloc Fund": {
-  "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "index": "S&P Bse 200",
+  "printed": "i.e. NIFTY 200 TRI (40%) + NIFTY Short Duration Debt Index (45%) +Domestic Prices of Gold (10%) + Domestic Prices of Silver (5%)",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Small Cap Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Large & Mid Cap Fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Mid cap fund": {
   "index": "NIFTY 500",
-  "printed": "Riskometer",
+  "printed": null,
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  }

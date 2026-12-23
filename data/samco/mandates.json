@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31,2026)",
   "styleTags": [
    "Quant / Factor"
@@ -35,8 +35,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Dynamic Asset Allocation Fund": {
   "schemeId": "samco:Dynamic Asset Allocation Fund",
@@ -61,7 +60,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty50 Hybrid Composite Debt 50:50 Index",
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on September 30, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -72,8 +71,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "samco:ELSS Tax Saver Fund",
@@ -98,7 +96,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -109,8 +107,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Equity Savings Fund": {
   "schemeId": "samco:Equity Savings Fund",
@@ -135,7 +132,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Equity Savings TRI",
+  "benchmark": "Nifty Equity Savings",
   "riskProfile": "Moderately High Risk (The above product labelling assigned during the New Fund Offer (NFO) is based on internal assessment of the scheme characteristics or model portfolio and the same may vary post NFO when the actual investments are made.)",
   "styleTags": [],
   "psuFlag": false,
@@ -146,8 +143,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Flexicap Fund": {
   "schemeId": "samco:Flexicap Fund",
@@ -172,7 +168,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -183,8 +179,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large & Mid Cap Fund": {
   "schemeId": "samco:Large & Mid Cap Fund",
@@ -215,7 +210,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Large Midcap 250 TRI",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -226,8 +221,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "samco:Large Cap Fund",
@@ -256,7 +250,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 100 TRI",
+  "benchmark": "Nifty 100",
   "riskProfile": "Very High Risk (The Scheme Risk-o-meter is based on evaluation of the portfolio data as on October 31, 2026.)",
   "styleTags": [],
   "psuFlag": false,
@@ -267,8 +261,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 100"
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "samco:Mid Cap Fund",
@@ -297,7 +290,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Midcap 150 Total Returns Index",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -308,8 +301,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "samco:Multi Asset Allocation Fund",
@@ -334,7 +326,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "65% Nifty 50 TRI + 20% CRISIL Short Term Bond Fund Index +10% Domestic Price of Gold + 5% Domestic Price of Silver",
+  "benchmark": "65% Nifty 50 TRI + 20% CRISIL Short Term Bond Index + 10% Domestic Price of Gold + 5% Domestic Price of Silver",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -345,8 +337,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Multi Cap Fund": {
   "schemeId": "samco:Multi Cap Fund",
@@ -375,7 +366,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 Multicap 50:25:25 Total Returns Index",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "Very High Risk (The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -386,8 +377,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "samco:Small Cap Fund",
@@ -416,7 +406,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Smallcap 250 TRI",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Very High Risk(The Scheme risk-o-meter is based on evalution of the portfolio data as on October 31, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -427,8 +417,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 250 SmallCap"
+  "sleeve": "equity"
  },
  "Special Opportunities Fund": {
   "schemeId": "samco:Special Opportunities Fund",
@@ -455,7 +444,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk(The Scheme risk-o-meter isbased on evalution of the portfolio data as on September 30, 2026)",
   "styleTags": [],
   "psuFlag": false,
@@ -466,7 +455,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  }
 }

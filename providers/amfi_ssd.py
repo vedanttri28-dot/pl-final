@@ -80,7 +80,7 @@ def _since(t):
 
 
 OFFICIAL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "official_managers.csv")
-ROLE = r"(assistant fund manager|co[- ]?fund manager|fund manager|dedicated fund manager[^)]*|overseas[^)]*|primary)"
+ROLE = r"(assistant fund manager|associate fund manager|co[- ]?fund manager|fund manager|dedicated fund manager[^)]*|overseas[^)]*|primary)"
 
 
 def _split_fm(text):
@@ -108,7 +108,8 @@ def _split_fm(text):
 
 # one person, spelt differently across a house's own filings: left alone, each spelling becomes its own manager
 SAME = {"S. Bharath": "S Bharath", "Bharath S": "S Bharath", "Bharath": "S Bharath", "Dipan S. Parikh": "Dipan Parikh",
-        "R. Srinivasan": "R Srinivasan", "Sanjeev sharma": "Sanjeev Sharma"}
+        "R. Srinivasan": "R Srinivasan", "Sanjeev sharma": "Sanjeev Sharma",
+        "Nandik Malik": "Nandik Mallik", "Krishnaa Narayan": "Krishnaa N"}
 
 
 def _person(entry):
@@ -193,6 +194,7 @@ def parse(xml, scheme_id=None):
                 or re.fullmatch(r"(not applicable|n\.?a\.?|nil|none|-+)", name, re.I)          # an empty FM slot
                 or re.search(r"\b(january|february|march|april|may|june|july|august|september|october|november|"
                              r"december)\b|\d", name, re.I)                                # a date, not a person
+                or re.match(r"(associate |assistant |co-? ?)?fund manager\b", name, re.I)     # Bajaj: 'Fund Manager – Commodities'
                 or re.search(r"\b(dealer|analyst|equity|debt|research|head|cio|officer|trader)\b", name, re.I)):  # a title
             continue
         seen.add(name.casefold())
@@ -242,6 +244,7 @@ def _key(s):
     s = re.sub(r"\([^)]*\)", " ", str(s))                    # '(Existing Number of Segregated Portfolios - 2)'
     s = re.sub(r"\bAlloc\b", "Allocation", re.sub(r"\bAdvt\b", "Advantage", s, flags=re.I), flags=re.I)   # Wealth Company's sheet names
     s = re.sub(r"\b(fund|scheme|plan)\b", " ", str(s).lower().replace("&", " and "))
+    s = re.sub(r"\bchild(?:ren)?['\u2019]?s?(?: care| gift)?\b", "child", s)    # ICICI: 'Child Care Fund' is AMFI's 'Childrens Fund'
     return re.sub(r"[^a-z0-9]", "", s)
 
 

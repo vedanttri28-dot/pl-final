@@ -83,7 +83,7 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "India Gennext Fund": {
+ "Consumption Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
@@ -186,12 +186,6 @@
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Transportation And Logistics Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Consumption Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",

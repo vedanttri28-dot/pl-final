@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35 + 65 ? Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Automotive Opportunities Fund": {
   "schemeId": "sbimf:Automotive Opportunities Fund",
@@ -63,7 +62,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Auto Tri",
+  "benchmark": "Nifty Auto",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -74,8 +73,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Balanced Advantage Fund": {
   "schemeId": "sbimf:Balanced Advantage Fund",
@@ -100,7 +98,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 50 Hybrid composite debt 50:50 Index",
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -111,8 +109,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Balanced Hybrid Fund": {
   "schemeId": "sbimf:Balanced Hybrid Fund",
@@ -137,7 +134,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 50 Hybrid composite debt 50:50 Index",
+  "benchmark": "NIFTY 50 Hybrid Composite Debt 50:50 Index",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -148,8 +145,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "Banking And Financial Services Fund": {
   "schemeId": "sbimf:Banking And Financial Services Fund",
@@ -179,7 +175,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Financial Services Index",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -190,8 +186,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Children's Fund - Investment Plan": {
   "schemeId": "sbimf:Children's Fund - Investment Plan",
@@ -216,7 +211,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "CRISIL Hybrid 35 + 65 ? Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -227,8 +222,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Children's Fund - Savings Plan": {
   "schemeId": "sbimf:Children's Fund - Savings Plan",
@@ -253,7 +247,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "NIFTY 50 Hybrid Composite Debt 15:85 Index",
+  "benchmark": "Nifty 50 Hybrid Composite Debt 15:85 Conservative Index",
   "riskProfile": "HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -264,8 +258,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "equity"
  },
  "Comma Fund": {
   "schemeId": "sbimf:Comma Fund",
@@ -305,7 +298,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Commodities Index",
+  "benchmark": "Nifty Commodities",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -316,8 +309,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Consumption Opportunities Fund": {
   "schemeId": "sbimf:Consumption Opportunities Fund",
@@ -362,7 +354,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty India Consumption Index",
+  "benchmark": "Nifty India Consumption",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -373,8 +365,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty India Consumption"
+  "sleeve": "equity"
  },
  "Contra Fund": {
   "schemeId": "sbimf:Contra Fund",
@@ -399,7 +390,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [
    "Contra"
@@ -412,8 +403,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Dividend Yield Fund": {
   "schemeId": "sbimf:Dividend Yield Fund",
@@ -438,7 +428,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [
    "Dividend Yield"
@@ -451,8 +441,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "ELSS Tax Saver Fund": {
   "schemeId": "sbimf:ELSS Tax Saver Fund",
@@ -477,7 +466,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -488,8 +477,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "ESG Exclusionary Strategy Fund": {
   "schemeId": "sbimf:ESG Exclusionary Strategy Fund",
@@ -516,7 +504,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 100 ESG Index",
+  "benchmark": "Nifty 100 ESG",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -527,8 +515,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY100 ESG"
+  "sleeve": "equity"
  },
  "Energy Opportunities Fund": {
   "schemeId": "sbimf:Energy Opportunities Fund",
@@ -569,7 +556,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Energy TRI",
+  "benchmark": "Nifty Energy",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -580,8 +567,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Equity Minimum Variance Fund": {
   "schemeId": "sbimf:Equity Minimum Variance Fund",
@@ -606,7 +592,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 50 TRI",
+  "benchmark": "Nifty 50",
   "riskProfile": "VERY HIGH",
   "styleTags": [
    "Quant / Factor"
@@ -619,8 +605,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "equity"
  },
  "Equity Savings Fund": {
   "schemeId": "sbimf:Equity Savings Fund",
@@ -656,8 +641,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Flexicap Fund": {
   "schemeId": "sbimf:Flexicap Fund",
@@ -682,7 +666,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -693,8 +677,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Focused Fund": {
   "schemeId": "sbimf:Focused Fund",
@@ -719,7 +702,7 @@
   "equitySource": "category rule",
   "stockCountLimit": 30,
   "lockIn": null,
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -730,8 +713,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Healthcare Opportunities Fund": {
   "schemeId": "sbimf:Healthcare Opportunities Fund",
@@ -760,7 +742,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE Healthcare Index",
+  "benchmark": "BSE Healthcare",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -771,8 +753,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY PHARMA"
+  "sleeve": "equity"
  },
  "Infrastructure Fund": {
   "schemeId": "sbimf:Infrastructure Fund",
@@ -816,7 +797,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Infrastructure Index",
+  "benchmark": "Nifty Infrastructure",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -827,8 +808,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Innovative Opportunities Fund": {
   "schemeId": "sbimf:Innovative Opportunities Fund",
@@ -855,7 +835,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -866,8 +846,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large Cap Fund": {
   "schemeId": "sbimf:Large Cap Fund",
@@ -896,7 +875,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE 100 Index",
+  "benchmark": "BSE 100",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -907,8 +886,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 100"
+  "sleeve": "equity"
  },
  "Large and Midcap Fund": {
   "schemeId": "sbimf:Large and Midcap Fund",
@@ -939,7 +917,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY LargeMidcap 250",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -950,8 +928,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Long Term Advantage Fund - Series III": {
   "schemeId": "sbimf:Long Term Advantage Fund - Series III",
@@ -976,7 +953,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -987,8 +964,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Long Term Advantage Fund - Series IV": {
   "schemeId": "sbimf:Long Term Advantage Fund - Series IV",
@@ -1013,7 +989,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1024,8 +1000,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Long Term Advantage Fund - Series V": {
   "schemeId": "sbimf:Long Term Advantage Fund - Series V",
@@ -1050,7 +1025,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1061,8 +1036,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Long Term Advantage Fund - Series VI": {
   "schemeId": "sbimf:Long Term Advantage Fund - Series VI",
@@ -1087,7 +1061,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "3 years",
-  "benchmark": "S&P BSE 500 Index",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1098,8 +1072,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "MNC Fund": {
   "schemeId": "sbimf:MNC Fund",
@@ -1137,8 +1110,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Midcap Fund": {
   "schemeId": "sbimf:Midcap Fund",
@@ -1178,8 +1150,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "sbimf:Multi Asset Allocation Fund",
@@ -1204,7 +1175,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "45% CRISIL 10 Year Gilt Index + 40% Nifty 50 + 15% Price of Gold",
+  "benchmark": "45% BSE 500 TRI + 40% Crisil Composite Bond Fund Index + 10% Domestic Prices of Gold + 5% Domestic Prices of Silver",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1215,8 +1186,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 50"
+  "sleeve": "hybrid"
  },
  "MultiCap Fund": {
   "schemeId": "sbimf:MultiCap Fund",
@@ -1245,7 +1215,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 Multicap 50:25:25 TRI",
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1256,8 +1226,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "PSU Fund": {
   "schemeId": "sbimf:PSU Fund",
@@ -1284,7 +1253,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE PSU Index",
+  "benchmark": "BSE PSU",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": true,
@@ -1295,8 +1264,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Quality Fund": {
   "schemeId": "sbimf:Quality Fund",
@@ -1323,7 +1291,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty200 Quality 30 Index",
+  "benchmark": "Nifty 200 Quality 30",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1334,8 +1302,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "equity"
  },
  "Quant Fund": {
   "schemeId": "sbimf:Quant Fund",
@@ -1360,7 +1327,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "BSE 200 TRI",
+  "benchmark": "BSE 200",
   "riskProfile": "VERY HIGH",
   "styleTags": [
    "Quant / Factor"
@@ -1373,8 +1340,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 200"
+  "sleeve": "equity"
  },
  "Retirement Benefit Fund - Aggressive Hybrid Plan": {
   "schemeId": "sbimf:Retirement Benefit Fund - Aggressive Hybrid Plan",
@@ -1399,7 +1365,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 35 + 65 ? Aggressive Index",
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1410,8 +1376,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Retirement Benefit Fund - Aggressive Plan": {
   "schemeId": "sbimf:Retirement Benefit Fund - Aggressive Plan",
@@ -1436,7 +1401,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "S&P BSE 500 TRI",
+  "benchmark": "BSE 500",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1447,8 +1412,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P Bse 500"
+  "sleeve": "equity"
  },
  "Retirement Benefit Fund - Conservative Hybrid Plan": {
   "schemeId": "sbimf:Retirement Benefit Fund - Conservative Hybrid Plan",
@@ -1484,8 +1448,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Retirement Benefit Fund - Conservative Plan": {
   "schemeId": "sbimf:Retirement Benefit Fund - Conservative Plan",
@@ -1510,7 +1473,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": "5 years or to retirement / majority",
-  "benchmark": "NIFTY Composite Debt Index",
+  "benchmark": "CRISIL Hybrid 85+15 - Conservative Index",
   "riskProfile": "MODERATELY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1521,8 +1484,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Smallcap Fund": {
   "schemeId": "sbimf:Smallcap Fund",
@@ -1551,7 +1513,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE Small Cap Index",
+  "benchmark": "BSE 250 Smallcap",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1562,8 +1524,7 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  },
  "Technology Opportunities Fund": {
   "schemeId": "sbimf:Technology Opportunities Fund",
@@ -1597,7 +1558,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "S&P BSE Teck",
+  "benchmark": "BSE Teck",
   "riskProfile": "VERY HIGH",
   "styleTags": [],
   "psuFlag": false,
@@ -1608,7 +1569,6 @@
   "basis": "scheme name",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY IT"
+  "sleeve": "equity"
  }
 }

@@ -1,242 +1,242 @@
 {
  "Automotive Opportunities Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY AUTO TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Balanced Advantage Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX",
   "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Banking And Financial Services Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "Nifty Financial Services",
+  "printed": "NIFTY FINANCIAL SERVICES TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Comma Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY COMMODITIES TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Consumption Opportunities Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "Nifty India Consumption",
+  "printed": "NIFTY INDIA CONSUMPTION TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Contra Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Dividend Yield Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "ELSS Tax Saver Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "ESG Exclusionary Strategy Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY100 ESG",
+  "printed": "NIFTY100 ESG TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Energy Opportunities Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY ENERGY TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Aggressive Hybrid Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Equity Minimum Variance Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Equity Savings Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY EQUITY SAVINGS INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Flexicap Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Focused Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Healthcare Opportunities Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY PHARMA",
+  "printed": "BSE HEALTHCARE TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Infrastructure Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY INFRASTRUCTURE TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Innovative Opportunities Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Large Cap Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 100",
+  "printed": "BSE 100 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Large and Midcap Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LARGE MIDCAP 250 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Long Term Advantage Fund - Series III": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Long Term Advantage Fund - Series IV": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Long Term Advantage Fund - Series V": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Long Term Advantage Fund - Series VI": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "MNC Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY MNC TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Children's Fund - Savings Plan": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 15:85 INDEX",
   "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Children's Fund - Investment Plan": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Midcap Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Multi Asset Allocation Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
+ "Midcap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "NIFTY MIDCAP 150 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Asset Allocation Fund": {
+  "index": "S&P Bse 500",
+  "printed": "45% BSE 500 TRI + 40% CRISIL COMPOSITE BOND FUND INDEX + 10% DOMESTIC PRICES OF GOLD + 5% DOMESTIC PRICES OF SILVER",
+  "classification": "Hybrid",
+  "note": null
+ },
  "MultiCap Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "NIFTY 500 MULTICAP 50:25:25 TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "PSU Fund": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "BSE PSU TRI",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Quant Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 200",
+  "printed": "BSE 200 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Retirement Benefit Fund - Aggressive Hybrid Plan": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Retirement Benefit Fund - Aggressive Plan": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Retirement Benefit Fund - Conservative Hybrid Plan": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "CRISIL HYBRID 65+35 - CONSERVATIVE INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Retirement Benefit Fund - Conservative Plan": {
   "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "printed": "CRISIL HYBRID 85+15 - CONSERVATIVE INDEX",
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Smallcap Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "BSE 250 SMALLCAP INDEX TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Technology Opportunities Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY IT",
+  "printed": "BSE TECK TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Quality Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "S&P Bse 200",
+  "printed": "NIFTY 200 QUALITY 30 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Balanced Hybrid Fund": {
-  "index": "NIFTY 500",
-  "printed": "Risk-O-Meter",
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX",
   "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  }
 }

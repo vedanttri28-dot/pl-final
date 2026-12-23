@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Multi Asset Allocation Fund": {
   "schemeId": "capitalmind:Multi Asset Allocation Fund",
@@ -59,7 +58,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "(50% NIFTY 500 TRI + 25% NIFTY Composite Debt Index + 25% MCX iCOMDEX Composite Index). (As per AMFI Tier I Benchmark)",
+  "benchmark": "50% NIFTY 500 TRI + 25% NIFTY Composite Debt Index + 25% MCX iCOMDEX Composite Index",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -70,7 +69,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "hybrid"
  }
 }

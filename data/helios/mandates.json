@@ -22,7 +22,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "CRISIL Hybrid 50+50 – Moderate Total Return Index (TRI)",
+  "benchmark": "CRISIL Hybrid 50+50 - Moderate Index",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -33,8 +33,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "hybrid",
-  "benchIndex": null
+  "sleeve": "hybrid"
  },
  "Financial Services Fund": {
   "schemeId": "helios:Financial Services Fund",
@@ -64,7 +63,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "NIFTY Financial Services Total Return Index",
+  "benchmark": "Nifty Financial Services",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -75,8 +74,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "Nifty Financial Services"
+  "sleeve": "equity"
  },
  "Flexi Cap Fund": {
   "schemeId": "helios:Flexi Cap Fund",
@@ -101,7 +99,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty 500 TRI",
+  "benchmark": "Nifty 500",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -112,8 +110,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY 500"
+  "sleeve": "equity"
  },
  "Large & Mid Cap Fund": {
   "schemeId": "helios:Large & Mid Cap Fund",
@@ -144,7 +141,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Large Midcap 250 Total Return Index (TRI)",
+  "benchmark": "Nifty LargeMidcap 250",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -155,8 +152,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "NIFTY LargeMidcap 250"
+  "sleeve": "equity"
  },
  "Mid Cap Fund": {
   "schemeId": "helios:Mid Cap Fund",
@@ -185,7 +181,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Midcap 150 Total Return Index (TRI)",
+  "benchmark": "Nifty Midcap 150",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -196,8 +192,7 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": "S&P BSE 150 MidCap"
+  "sleeve": "equity"
  },
  "Small Cap Fund": {
   "schemeId": "helios:Small Cap Fund",
@@ -226,7 +221,7 @@
   "equitySource": "category rule",
   "stockCountLimit": null,
   "lockIn": null,
-  "benchmark": "Nifty Small Cap 250 Total Return Index (TRI)",
+  "benchmark": "Nifty Smallcap 250",
   "riskProfile": "Very High Risk",
   "styleTags": [],
   "psuFlag": false,
@@ -237,7 +232,6 @@
   "basis": "AMFI scheme summary document",
   "kind": "AMC",
   "limited": false,
-  "sleeve": "equity",
-  "benchIndex": null
+  "sleeve": "equity"
  }
 }

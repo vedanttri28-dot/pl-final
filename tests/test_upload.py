@@ -114,5 +114,49 @@ class Import(unittest.TestCase):
         self.assertEqual(len(pd.read_csv(self.files[0], encoding="utf-8-sig")), len(d))          # the good month is untouched
 
 
+class OwnImporter(unittest.TestCase):
+    """ICICI, SBI and Invesco keep their own files: a sheet added by hand is merged in and survives a rebuild."""
+
+    def setUp(self):
+        import desk
+        U._isins()                                     # read from the real folder, before it is swapped
+        self.D, self.t, self.was = desk, tempfile.mkdtemp(), (A.INBOX, A.HERE, desk.HERE, desk.LOG)
+        for k in ("data", "hybrid"):
+            shutil.copy(os.path.join(ROOT, f"invesco_{k}.csv"), self.t)
+        A.INBOX, A.HERE, desk.HERE, desk.LOG = os.path.join(self.t, "inbox"), self.t, self.t, os.path.join(self.t, "log.csv")
+        self.f = os.path.join(self.t, "invesco_data.csv")
+
+    def tearDown(self):
+        A.INBOX, A.HERE, self.D.HERE, self.D.LOG = self.was
+        shutil.rmtree(self.t, ignore_errors=True)
+
+    def go(self, *rows):
+        self.D.add_sheets("invesco", [("x.xlsx", sheet(*rows))])
+        for _ in range(600):
+            if not self.D.job("invesco")["running"]:
+                return self.D.job("invesco")
+            time.sleep(.1)
+
+    def test_merge_and_keep(self):
+        built = open(self.f, "rb").read()
+        n = len(pd.read_csv(self.f, encoding="utf-8-sig"))
+        rows = (["invesco india smallcap fund", *ROW[1:]], ["invesco india smallcap fund", "Nov 2026", "Infosys Ltd.", 30, None, None, None])
+        j = self.go(*rows)
+        self.assertEqual(j["done"], "ok", j["log"])
+        d = pd.read_csv(self.f, encoding="utf-8-sig", dtype=str)
+        nov = d[(d["Fund"] == "Smallcap Fund") & d["Date"].str.endswith("11-2026")]
+        self.assertEqual(dict(zip(nov["BB code"], nov["Weight"])), {"HDFCB IN": "60.00%", "INFO IN": "30.00%"})     # the month's old rows gave way
+        self.assertGreater(len(d), n - 200)                                                                       # and nothing else did
+        self.assertEqual(self.go(*rows)["done"], "failed")                                                       # the same sheet again adds nothing
+        self.assertIn("cannot be used yet", self.go(["Smallcap Fund", f"{pd.Timestamp.now():%b %Y}", *ROW[2:]])["log"][-1])       # no index weights that month
+        self.go(["Another Fund", *ROW[1:]])
+        with open(self.f, "wb") as f:
+            f.write(built)                                                                                        # what a fetch does
+        self.D.keep_added("invesco")
+        d = pd.read_csv(self.f, encoding="utf-8-sig", dtype=str)
+        self.assertEqual((d["Fund"] == "Another Fund").sum(), 1)
+        self.assertGreater((d["Date"].str.endswith("11-2026") & (d["Fund"] == "Smallcap Fund")).sum(), 2)          # the published month wins
+
+
 if __name__ == "__main__":
     unittest.main()

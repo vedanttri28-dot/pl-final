@@ -23,6 +23,7 @@ import re
 import sys
 import time
 import webbrowser
+from urllib.parse import unquote
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
@@ -54,11 +55,11 @@ def last_months(n):
     return out                                       # newest first, excluding the current (unpublished) month
 
 
-def target(house, year, month, label):
+def target(house, year, month, label, ext="xlsx"):
     slug = re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")[:60]
     d = os.path.join(INBOX, house)
     os.makedirs(d, exist_ok=True)
-    return os.path.join(d, f"{house}_portfolio_{MONTH_NAMES[month - 1][:3]}-{year}_{slug}.xlsx")
+    return os.path.join(d, f"{house}_portfolio_{MONTH_NAMES[month - 1][:3]}-{year}_{slug}.{ext}")
 
 
 def save_click(page, el, path, house, source):
@@ -225,8 +226,9 @@ def sbimf(page, months):
     got, links = 0, page.locator("a[href*='all-scheme'][href*='monthly-portfolio']")
     by_month = {}
     for i in range(links.count()):
-        m = A.month_from(os.path.basename((links.nth(i).get_attribute("href") or "").split("?")[0]))
-        by_month.setdefault(m, links.nth(i))
+        m = A.month_from(links.nth(i).text_content() or "")          # its own title: the file name can have an id glued to the year
+        if m:                                                        # (the second link of each pair just says 'Download')
+            by_month.setdefault(m, links.nth(i))
     for y, m in months:
         el = by_month.get(f"{y}-{m:02d}")
         if el is None:
@@ -288,7 +290,152 @@ def hdfc(page, months):
     return got
 
 
-COLLECTORS = {"tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
+def icicimf(page, months):
+    """ICICI Prudential MF: Downloads > Other Scheme Disclosures > Monthly Portfolio Disclosures, one zip a month."""
+    url = ("https://www.icicipruamc.com/media-center/downloads?currentTabFilter=OtherSchemeDisclosures"
+           "&&subCatTabFilter=MonthlyPortfolioDisclosures")
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(12000)
+    got = 0
+    for y, m in months:
+        title = page.get_by_text(f"Monthly Portfolio Disclosure {MONTH_NAMES[m - 1]} {y}", exact=True)
+        if not title.count():
+            log(house="icicimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        card = title.first.locator("xpath=ancestor::div[contains(@class,'learning-card')][.//text()[translate(.,'DOWNLA','downla')='download']][1]")
+        got += save_click(page, card.get_by_text(re.compile("^download$", re.I)).first,
+                          target("icicimf", y, m, "all_schemes", "zip"), "icicimf", url)
+    return got
+
+
+def axis(page, months):
+    """Axis: Statutory Disclosures > 8. Portfolios > 1. Monthly Scheme Portfolios: year, month, 'Consolidated'."""
+    url, listed = "https://www.axismf.com/statutory-disclosures", {}
+
+    def note(r):                                    # the page's own list of the month picked
+        if "get-scheme-documents" in r.url and "sdMonthSchemePortfolio" in (r.request.post_data or ""):
+            q = json.loads(r.request.post_data)
+            for d in ((r.json().get("data") or {}).get("documentList") or []):
+                listed.setdefault((q.get("year"), q.get("month")), set()).add((d["documentName"], d["docuementURL"]))
+    page.on("response", note)
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(8000)
+    page.get_by_text("8. Portfolios", exact=True).last.click()
+    page.wait_for_timeout(5000)
+    got = 0
+    for y, m in months:
+        for i, want in enumerate((str(y), MONTH_NAMES[m - 1], "Consolidated")):
+            page.locator("select, [role=combobox], .MuiSelect-select").nth(i).scroll_into_view_if_needed()
+            pick_nth(page, i, want)
+        docs = listed.get((str(y), MONTH_NAMES[m - 1]), [])
+        # the same list carries daily, weekly and ad hoc sheets of single schemes
+        for name, u in sorted([d for d in docs if re.search("monthly", d[0], re.I)] or [d for d in docs if not re.search("weekly|fortnight|ad ?hoc|daily", d[0], re.I)]):
+            path = target("axis", y, m, name, u.rsplit(".", 1)[-1])      # several workbooks a month: one name each
+            if os.path.exists(path):
+                continue
+            r = page.request.get(u)
+            if r.ok:
+                open(path, "wb").write(r.body())
+                got += 1
+            log(house="axis", file=os.path.basename(path), source=url, status="downloaded" if r.ok else f"HTTP {r.status}")
+            pause()
+        if (str(y), MONTH_NAMES[m - 1]) not in listed:
+            log(house="axis", month=f"{y}-{m:02d}", source=url, status="not listed")
+    page.remove_listener("response", note)
+    return got
+
+
+def pick_nth(page, i, want):
+    """Set the i-th dropdown on the page, native or custom."""
+    el = page.locator("select, [role=combobox], .MuiSelect-select").nth(i)
+    if el.evaluate("e => e.tagName") == "SELECT":
+        el.select_option(label=want)
+    else:
+        el.click()
+        page.wait_for_timeout(900)
+        vis_text(page, want)[-1].click()
+    page.wait_for_timeout(3500)
+
+
+def fiscal(y, m):
+    return y if m > 3 else y - 1
+
+
+def jio(page, months):
+    url = "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(9000)
+    got = 0
+    for y, m in months:
+        fy = fiscal(y, m)
+        for old, want in ((re.compile(r"^20\d\d\s*-\s*20\d\d$"), f"{fy}-{fy + 1}"),
+                          (re.compile("^(" + "|".join(MONTH_NAMES) + ")$"), MONTH_NAMES[m - 1])):
+            cur = vis_text(page, old, exact=False)
+            if cur and cur[0].inner_text().strip() != want:
+                cur[0].click()
+                page.wait_for_timeout(1500)
+                opt = vis_text(page, want)
+                if opt:
+                    opt[-1].click()
+                page.wait_for_timeout(3500)
+        links = page.locator("a[href*='.xls'], a[href*='.zip']")
+        if not links.count():
+            log(house="jio", month=f"{y}-{m:02d}", source=url, status="not listed")
+        for i in range(links.count()):
+            u = links.nth(i).get_attribute("href")
+            name = unquote(os.path.basename(u.split("?")[0]))
+            if A.TITLE_SKIP.search(re.sub("[_-]", " ", name)):
+                continue
+            path = target("jio", y, m, name.rsplit(".", 1)[0], name.rsplit(".", 1)[-1])
+            if not os.path.exists(path):
+                r = page.request.get(u)
+                if r.ok:
+                    open(path, "wb").write(r.body())
+                    got += 1
+                log(house="jio", file=os.path.basename(path), source=url, status="downloaded" if r.ok else f"HTTP {r.status}")
+                pause()
+    return got
+
+
+def bajaj(page, months):
+    """Bajaj: Downloads > Portfolio > Monthly Portfolio: pick the fiscal year, then the month."""
+    url = "https://www.bajajamc.com/downloads?portfolio="
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(9000)
+    box = page.locator("select.bd-filter-year:visible").first
+    row = box.locator("xpath=ancestor::*[.//select[contains(@class,'bd-filter-month')]][1]")
+    got = 0
+    for y, m in months:
+        fy = fiscal(y, m)
+        try:
+            box.select_option(label=f"{fy}-{(fy + 1) % 100:02d}")
+            page.wait_for_timeout(3000)
+            mon = row.locator("select.bd-filter-month").first
+            lab = next(t.strip() for t in mon.locator("option").all_inner_texts() if t.strip()[:3] == MONTH_NAMES[m - 1][:3])
+            mon.select_option(label=lab)
+            page.wait_for_timeout(4000)
+        except (StopIteration, Exception) as e:
+            log(house="bajaj", month=f"{y}-{m:02d}", source=url, status=f"month not selectable: {type(e).__name__}")
+            continue
+        sec = row.locator("xpath=ancestor::*[.//a[contains(@href,'.xls') or contains(@href,'.zip')]][1]")
+        hrefs = [h for h in (sec.locator("a[href*='.xls'], a[href*='.zip']").evaluate_all("e => e.map(a => a.href)") if sec.count() else [])
+                 if A.month_from(unquote(os.path.basename(h))) == f"{y}-{m:02d}"]
+        if not hrefs:
+            log(house="bajaj", month=f"{y}-{m:02d}", source=url, status="not listed")
+        for u in dict.fromkeys(hrefs):
+            name = unquote(os.path.basename(u))
+            path = target("bajaj", y, m, name.rsplit(".", 1)[0], name.rsplit(".", 1)[-1])
+            if not os.path.exists(path):
+                r = page.request.get(u)
+                if r.ok:
+                    open(path, "wb").write(r.body())
+                    got += 1
+                log(house="bajaj", file=os.path.basename(path), source=url, status="downloaded" if r.ok else f"HTTP {r.status}")
+                pause()
+    return got
+
+
+COLLECTORS = {"icicimf": icicimf, "axis": axis, "jio": jio, "bajaj": bajaj, "tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
 # robots.txt forbids scripts on these pages: never automated, listed for one click each
 MANUAL = {
     "mahindra": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",

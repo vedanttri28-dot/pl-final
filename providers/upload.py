@@ -127,7 +127,7 @@ def _schemes(house, data, name):
     """({scheme: equity rows}, {months printed inside}) as the importer will read them."""
     got, months = {}, set()
     for _, cells in A._books(data, name):
-        p = A.parse_sheet(cells, A.AMCS[house]["prefix"])
+        p = A.parse_sheet(cells, A.conf(house)["prefix"])
         if p and p["scheme"] and p["rows"]:
             got.setdefault(p["scheme"], len(p["rows"]))
             if p["as_of"]:
@@ -137,7 +137,7 @@ def _schemes(house, data, name):
 
 def add(house, name, data):
     """Check one file and keep it. Returns ({month: {scheme: holdings}}, undo) or raises Refused, having kept nothing."""
-    if house not in A.AMCS:
+    if house not in A.AMCS and house not in A.OWN:
         raise Refused("Unknown fund house.")
     ext = os.path.splitext(str(name).lower())[1]
     if ext not in (".xlsx", ".xls", ".zip"):

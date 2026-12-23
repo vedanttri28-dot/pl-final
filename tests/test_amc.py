@@ -13,6 +13,20 @@ from providers import amc as A  # noqa: E402
 
 
 class Pieces(unittest.TestCase):
+    def test_scheme_name_inside_one_many_line_cell(self):
+        # HSBC from June 2026: house, scheme, description and date in a single cell
+        rows = [["HSBC Mutual Fund\nHSBC Flexi Cap Fund\nHSBC Flexi Cap Fund(An open ended dynamic equity scheme.)\nPortfolio Statement as of June 30, 2026"],
+                ["Name of the Instrument", "ISIN", "Rating/Industries", "Quantity", "Market Value", "Percentage to Net Assets"],
+                ["Equity & Equity Related Instruments"], ["ICICI Bank Limited", "INE090A01021", "Banks", 10, 100, 0.0452], ["Total", None, None, None, 100, 0.0452]]
+        p = A.parse_sheet(rows, "HSBC")
+        self.assertEqual((p["scheme"], p["as_of"], len(p["rows"])), ("HSBC Flexi Cap Fund", "2026-06-30", 1))
+
+    def test_riskometer_caption_is_not_the_benchmark(self):
+        rows = [["Jio Large Cap Fund"], ["Name of the Instrument", "ISIN", "Industry", "Quantity", "Market Value", "% to Net Assets"],
+                ["Equity & Equity Related Instruments"], ["ICICI Bank Limited", "INE090A01021", "Banks", 10, 100, 4.52], ["Total", None, None, None, 100, 4.52],
+                ["Benchmark Risk-O-Meter"], ["Benchmark Name - BSE 100 Index (TRI)"]]
+        self.assertEqual(A.parse_sheet(rows, "Jio")["benchmark"], "BSE 100 Index (TRI)")
+
     def test_month_from_link_names(self):
         for name, m in [("NIMF-MONTHLY-PORTFOLIO-30-Nov-26.xls", "2026-11"), ("NIMF-MONTHLY-PORTFOLIO-30-April-25.xls", "2025-04"),
                         ("NIMF-MONTHLY-PORTFOLIO-Nov-25.xls", "2025-11"), ("RelianceMonthlyPortfolios31122013.xls", "2013-12"),

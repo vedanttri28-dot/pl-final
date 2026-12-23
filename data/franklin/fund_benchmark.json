@@ -29,11 +29,11 @@
   "classification": "Equity",
   "note": null
  },
- "Franklin India Retirement Fund": {
+ "Franklin India Aggressive Hybrid Fund": {
   "index": "NIFTY 500",
-  "printed": "CRISIL Short Term Debt Hybrid 60+40 Index (Effective August 12, 2024, the benchmark is changed from 40% Nifty 500+60% Crisil Composite Bond Index)",
+  "printed": "CRISIL Hybrid 35+65 - Aggressive Index",
   "classification": "Hybrid",
-  "note": null
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Franklin India Equity Savings Fund": {
   "index": "NIFTY 500",
@@ -89,16 +89,16 @@
   "classification": "Equity",
   "note": null
  },
- "Franklin India Aggressive Hybrid Fund": {
-  "index": "NIFTY 500",
-  "printed": "CRISIL Hybrid 35+65 - Aggressive Index",
-  "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Franklin India Dividend Yield Fund": {
   "index": "NIFTY 500",
   "printed": "Tier-1 Index: Nifty 500 (Effective August 1, 2023, the benchmark of the scheme has been changed from Nifty Dividend Opportunities 50 )",
   "classification": "Equity",
+  "note": null
+ },
+ "Franklin India Retirement Fund": {
+  "index": "NIFTY 500",
+  "printed": "CRISIL Short Term Debt Hybrid 60+40 Index (Effective August 12, 2024, the benchmark is changed from 40% Nifty 500+60% Crisil Composite Bond Index)",
+  "classification": "Hybrid",
   "note": null
  },
  "Franklin India Multi Asset Allocation Fund": {

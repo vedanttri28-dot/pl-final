@@ -1,0 +1,74 @@
+{
+ "Balanced Advantage Fund": {
+  "index": "NIFTY 50",
+  "printed": "NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Consumption Fund": {
+  "index": "Nifty India Consumption",
+  "printed": "NIFTY INDIA CONSUMPTION TOTAL RETURN INDEX (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "ELSS - Tax Saver Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TOTAL RETURN INDEX (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Flexi Cap Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Healthcare Fund": {
+  "index": "NIFTY PHARMA",
+  "printed": "BSE HEALTHCARE TOTAL RETURN INDEX (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large Cap Fund": {
+  "index": "NIFTY 100",
+  "printed": "NIFTY 100 TOTAL RETURN INDEX (TRI)",
+  "classification": "Equity",
+  "note": null
+ },
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LARGE MIDCAP 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi Asset Allocation Fund": {
+  "index": "NIFTY 50",
+  "printed": "65% NIFTY 50 TRI + 25% NIFTY SHORT DURATION DEBT INDEX + 10% DOMESTIC PRICES OF GOLD",
+  "classification": "Hybrid",
+  "note": null
+ },
+ "Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY 500 MULTICAP 50:25:25 TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "BSE 250 SMALLCAP TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY EQUITY SAVINGS TRI",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Banking and Financial Services Fund": {
+  "index": "Nifty Financial Services",
+  "printed": "NIFTY FINANCIAL SERVICES TRI",
+  "classification": "Equity",
+  "note": null
+ }
+}

@@ -1,7 +1,8 @@
 """Mandate profiles and monthly rating snapshots for every house. Run:  py scripts/mandates.py [house ...]
 
 Writes, per house: data/<id>/mandates.json (one profile per scheme), ratings.csv (one row per scheme per month) and
-manager_ratings.csv (one row per manager per mandate, never blended across mandates). Rebuilds from the holdings files each
+manager_ratings.csv (one row per manager per mandate, never blended across mandates) and ratings_book.csv.gz (every fund's latest
+weights against its own benchmark, and what it traded: the home page's search across houses). Rebuilds from the holdings files each
 time, so running it twice gives the same files. Each house runs in its own process: one failing does not stop the others."""
 from __future__ import annotations
 
@@ -73,11 +74,15 @@ def build(house, log=print):
     info = PC.PROVIDERS[house]
     if info.get("data_hybrid") and os.path.exists(info["data_hybrid"]):
         info["data"] = info["data_hybrid"]                       # this process only: hybrid schemes get a profile too
-    core = D.load_core()
     from providers.amc_registry import AMCS
-    from providers.invesco_holdings import _bench
-    funds = sorted(core["fund_bench"])
+    raw = D.E.load_holdings()
+    funds = sorted(raw[~raw["is_index"]]["Fund"].unique())
     filed = _filed(house, AMCS.get(house), funds, log)
+    if any(d.get("benchmark") for d in filed.values()):          # before the core: it decides each fund's benchmark
+        os.makedirs(os.path.dirname(M.path(house)), exist_ok=True)
+        with open(M.path(house, "filed_benchmarks.json"), "w", encoding="utf-8") as fh:
+            json.dump({f: d["benchmark"] for f, d in sorted(filed.items()) if d.get("benchmark")}, fh, indent=1, ensure_ascii=False)
+    core = D.load_core()
     fs = D.factsheet()
     fs = fs.assign(_m=pd.to_datetime(fs["Month"], format="%b %Y", errors="coerce")).sort_values("_m").drop_duplicates("Fund", keep="last").set_index("Fund")
     bands = _bands(house)
@@ -87,23 +92,48 @@ def build(house, log=print):
         d = filed.get(f) or {}
         hyb = str(cols(f, "Classification") or "") == "Hybrid" and M._kind(d.get("category"), themes=False) is None
         p = M.profile(house, f, category=d.get("category") or ("Hybrid (by its equity share)" if hyb else None),
-                      benchmark=d.get("benchmark") or cols(f, "Benchmark_name"), description=d.get("objective"), risk=d.get("risk"),
+                      benchmark=core["bench"][f]["name"], description=d.get("objective"), risk=d.get("risk"),
                       url=d.get("url") or info.get("source"), equity=bands.get(cols(f, "SFIN")), kind=info["kind"])
-        p["benchIndex"] = _bench(d.get("benchmark"))             # the filed benchmark, when we hold that index
         profs[f] = p
     out = M.path(house)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(profs, fh, indent=1, ensure_ascii=False)
     os.replace(out + ".tmp", out)
-    core["fund_bench"].update(D.filed_bench(house, core["indices"]))
     R = ratings(D, core, profs, house)
     R.to_csv(M.path(house, "ratings.csv"), index=False)
     manager_ratings(R).to_csv(M.path(house, "manager_ratings.csv"), index=False)
+    book(D, core, profs, house).to_csv(M.path(house, "ratings_book.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     import desk
     with open(M.path(house, "ratings_stamp.txt"), "w") as fh:
         fh.write(desk.data_stamp(info["data"]))
     return profs, R
+
+
+BOOK_MIN = 0.05          # a benchmark stock under 0.05% that the fund does not hold is not a gap anyone calls about
+
+
+def book(D, core, profs, house):
+    """Each fund's latest month: every stock held, or in its benchmark at BOOK_MIN and up, with the real trade since the month before."""
+    bb, T, rows = D.company_bb(core), D.trades(core), []
+    for f, p in profs.items():
+        h = D.fund_history(core, f)
+        d = h["Date"].max()
+        blind = (f, d.strftime("%Y-%m")) in D.cut_off()                            # list cut off: a stock not on it may still be held
+        g = h[(h["Date"] == d) & ((h["fund_wt"] > 0) | (h["bench_wt"] >= BOOK_MIN) & (not blind))]
+        t = T[(T["Fund"] == f) & (T["d1"] == d)].set_index("Company")
+        b = core["bench"][f]
+        x = pd.DataFrame(dict(Company=g["Company"], Sector=g["Sector"], w=g["fund_wt"], b=g["bench_wt"]))
+        gone = t[(t["w1"] == 0) & ~t.index.isin(x["Company"])]                    # sold out, and not in its benchmark
+        x = pd.concat([x, pd.DataFrame(dict(Company=gone.index, Sector=gone["Sector"].values, w=0.0, b=0.0))], ignore_index=True)
+        x["w0"], x["trade"] = x["Company"].map(t["w0"]), x["Company"].map(t["trade_pp"])
+        x["action"], x["BB"] = x["Company"].map(t["action"]), x["Company"].map(bb)
+        x["fits"] = [int(M.fit(p, M.tag(c, bb.get(c), s, house, d.strftime("%Y-%m")), w > 0 or v > 0)[0])
+                     for c, s, w, v in zip(x["Company"], x["Sector"], x["w"], x["b"])]
+        rows.append(x.assign(Month=d.strftime("%Y-%m"), Since=t["d0"].iloc[0].strftime("%Y-%m") if len(t) else None, Fund=f, FM=core["fund_fm"].get(f), Mandate=M.label(p), sleeve=p["sleeve"], cap=M.limit(p),
+                             Benchmark=b["name"], vs=b["index"], kind=b["kind"], aum=D.fund_aum(f)))
+    cols = ["Month", "Since", "Fund", "FM", "Mandate", "sleeve", "cap", "aum", "Benchmark", "vs", "kind", "Company", "BB", "Sector", "w", "b", "w0", "trade", "action", "fits"]
+    return pd.concat(rows, ignore_index=True)[cols].round(3)
 
 
 def ratings(D, core, profs, house):
@@ -115,7 +145,7 @@ def ratings(D, core, profs, house):
         mon = D.fund_monthly(core, f)
         ex = {d1.strftime("%Y-%m"): x for d1, x in zip(mon["d1"], mon["excess_bps"])} if len(mon) else {}
         index = D.bench_of(core, f)
-        alien = M.stand_in(p, index)
+        alien = core["bench"][f]["kind"] == "stand-in"            # its own index is not on file: no verdict on the manager
         for d, g in sorted(h.groupby("Date"), key=lambda kv: kv[0]):
             m = d.strftime("%Y-%m")
             tags = {c: M.tag(c, bb.get(c), s, house, m) for c, s in zip(g["Company"], g["Sector"])}
@@ -125,7 +155,7 @@ def ratings(D, core, profs, house):
             a = M.assess(p, [(w, tags[c], via.get(c, 0)) for c, w in held.items()])
             inn = {c for c in fw if M.fit(p, tags[c], fw[c] > 0 or bw[c] > 0)[0]}
             outs = sorted((c for c in held if c not in inn and tags[c]["stock"]), key=lambda c: -held[c])
-            passive, has_bench = p["sleeve"] == "passive", sum(bw.values()) > 50 and not alien
+            passive, has_bench = p["sleeve"] == "passive", sum(bw.values()) > 5 and not alien
             if passive:
                 conv, method = None, "index fund: no conviction rating"
             elif p["limited"]:
