@@ -176,7 +176,7 @@ div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
 .nw .tg.mj { background:#FDE8E7; color:#B42318; }
 .nw .w { font-size:12px; color:#8A8172; margin-left:6px; }
 @media (max-width: 900px) { .ix { grid-template-columns:repeat(2,1fr); } .hm { grid-template-columns:repeat(4,1fr); }
-  .mc, .gl { grid-template-columns:repeat(3,1fr); } .hc .g { grid-template-columns:repeat(2,1fr); } .lp-h { font-size:32px; } }
+  .mc, .gl { grid-template-columns:repeat(3,1fr); } .mc.wh { grid-template-columns:repeat(2,minmax(0,1fr)); } .hc .g { grid-template-columns:repeat(2,1fr); } .lp-h { font-size:32px; } }
 @media (max-width: 768px) {                     /* phone: a card and its three buttons fit in half a screen, every house the same */
   .hc { height:232px; min-height:0; padding:16px 18px 12px; margin-bottom:8px; border-radius:16px; }
   .hc .hn { font-size:26px; margin:2px 0 0; } .hc .t { min-height:0; -webkit-line-clamp:1; font-size:12.5px; }
@@ -669,7 +669,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
 
 
 def _view(v):
@@ -711,6 +711,9 @@ def render():
             who.best_today()
     elif v == "managers":
         who.managers()
+    elif v == "results":
+        import season
+        season.season(by_size)
     elif v == "changes":
         who.changes()
     elif v == "markets":

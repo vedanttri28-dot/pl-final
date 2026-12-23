@@ -27,6 +27,7 @@ from collections import Counter
 
 import pandas as pd
 
+import engine as E
 from providers import invesco as I
 from providers.sbi_holdings import key, _is_index
 
@@ -115,7 +116,7 @@ def build(log=print, src=None):
         if os.path.basename(src.ROOT) == "added":        # sheets added by hand to a house with its own importer: never over its file
             P.update(out_csv=os.path.join(src.ROOT, "data.csv"), out_hybrid=os.path.join(src.ROOT, "hybrid.csv"))
     icici = pd.read_csv(ICICI_CSV, encoding="utf-8-sig", dtype=str)
-    icici = icici[icici["Date"] != "Date"]
+    icici = E.mend_source_rows(icici[icici["Date"] != "Date"].copy())
     icici["Fund"], icici["FM"] = icici["Fund"].str.strip(), icici["FM"].str.strip()
     icici["_d"] = pd.to_datetime(icici["Date"], format="mixed", dayfirst=True, errors="coerce")
     idx_rows = icici[icici["Fund"].map(_is_index)]

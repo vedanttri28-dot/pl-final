@@ -375,7 +375,7 @@ A company the dashboard already knows keeps its dashboard sector. Any other comp
 - **Where they appear:** a stock page shows the newest reports and flags when they differ from the coverage sheet. Sector pages show sector reports. The Data tab lists every PDF.
 - **Coverage sheet:** never changed automatically.
 
-**Result season.** Fully automatic: BSE → NSE event calendar → NSE board-meeting filings → Yahoo Finance, refreshed in the background, each row labelled with its source.
+**Result season.** Fully automatic: BSE → NSE event calendar → NSE board-meeting filings → Yahoo Finance → last year's date, refreshed in the background, each row labelled with its source.
 
 ## Over time (Manager X-Ray)
 
@@ -665,7 +665,29 @@ Index weights come from index funds and ETFs, which must publish their whole por
 
 `landing.py` draws it, `who.py` does the cross-house arithmetic from `data/<house>/ratings_book.csv.gz` (written by
 `scripts/mandates.py`). Views: Fund houses, Who to call (a stock or a sector: who is overweight and underweight, in rupees),
-Managers, What changed, Markets, PL desk. Every house has the same two buttons: **Fetch months** and **Add Excel**.
+Managers, Result season, What changed, Markets, PL desk. Every house has the same two buttons: **Fetch months** and **Add Excel**.
+
+### Result season, every house
+
+`season.py`, on the home page. For the next 7 to 45 days: every held company that reports, who holds it against the benchmark, and
+who to call first; the same house by house; and the dates on which the listed fund houses (or the listed company that owns them)
+report themselves. The calendar is `webdata.results_calendar`, shared with the Result season block inside each house:
+
+1. the company's own date from the exchange (BSE refuses scripts, so in practice NSE's two lists);
+2. Yahoo Finance's date. It has one for about half the companies, and most are its own estimates;
+3. the weekday the company reported on a year ago.
+
+Only the first kind is shown as announced. Checked on 23 Dec 2026 against the dates NSE already had: Yahoo was a median of 1 day out
+(21 companies), last year's date 2 days (33 companies). A Yahoo estimate more than 10 days from last year's date says so. A company that
+has already reported in the same calendar quarter is not expected again, and a date in the first days of a quarter or past the filing
+deadline is not used as last year's (a company that listed in December files its September quarter around New Year).
+
+### One ticker, one company
+
+ICICI's May 2026 workbook had rows out of step, which filed Restaurant Brands Asia as Vedanta Aluminium and Quess as Vedanta Power. The
+code tables learned the wrong pairs, so every house's Vedanta Aluminium carried PL's rating on Restaurant Brands.
+`engine.mend_source_rows` now puts such rows right from the row's own source name before anything reads them (it also brings back Flexi
+Growth Fund IV's June 2026 book, whose company column is blank), and `tests/test_season.py` fails if a code ever belongs to two companies.
 
 ### Recalculating everything
 

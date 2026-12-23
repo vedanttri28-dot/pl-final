@@ -140,6 +140,10 @@ def cr(v):
     return f"{'+' if v >= .5 else '−' if v <= -.5 else ''}₹{abs(v):,.0f} cr"
 
 
+def many(n, what):
+    return f"{n} {what}{'' if n == 1 else 's'}"
+
+
 def last_move(r):
     if r.action == "New":
         return "new buy"
@@ -218,9 +222,9 @@ def one_stock(d, c, co):
     pe = (r["pe_current"], D.vlabel("pe_current") + ", PL") if r is not None and r["pe_current"] > 0 else (y["pe_fwd"], "consensus, next year") if y is not None and y["pe_fwd"] == y["pe_fwd"] else None
     stat([("PL says", r["rating"] if r is not None else "Not covered", f"target ₹{r['tp']:,.0f} · {r['upside']:+.0f}%" if r is not None and r["tp"] == r["tp"] else "", "up" if r is not None and r["rating"] in BUY else "dn" if r is not None and r["rating"] in SELL else ""),
           ("Forward P/E", f"{pe[0]:.1f}x" if pe else "—", pe[1] if pe else "no estimate published", ""),
-          ("Held by", f"{held['house'].nunique()} houses", f"{len(held)} funds, ₹{held['held_cr'].sum():,.0f} cr", ""),
-          ("Overweight", f"{(k['gap'] > NEAR).sum()} funds", "more than their benchmark", "up"),
-          ("Underweight", f"{(k['gap'] < -NEAR).sum()} funds", "less than their benchmark", "dn"),
+          ("Held by", many(held['house'].nunique(), "house"), f"{many(len(held), 'fund')}, ₹{held['held_cr'].sum():,.0f} cr", ""),
+          ("Overweight", many((k['gap'] > NEAR).sum(), "fund"), "more than their benchmark", "up"),
+          ("Underweight", many((k['gap'] < -NEAR).sum(), "fund"), "less than their benchmark", "dn"),
           ("Last month", cr(tr), f"{(g['trade'] > 0).sum()} bought, {(g['trade'] < 0).sum()} sold", "up" if tr > 0 else "dn" if tr < 0 else "")])
     side = 1 if r is not None and r["rating"] in SELL else -1
     over_under(d, g, short(co), "stock", first=side, why=("PL rates it a sell: start with the overweight funds." if side == 1 else "PL rates it a buy: start with the underweight funds.")

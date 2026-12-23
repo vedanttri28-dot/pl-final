@@ -944,45 +944,121 @@ def _yahoo_opener():
     return op, crumb
 
 
-@live(12 * 3600, wait=6, default={})
+_YAHOO = {}            # symbol -> (asked_at, (date, is_estimate) or None): one answer per company, whichever page asked
+
+
+def yahoo_known(symbols):
+    """What Yahoo has already said about these symbols: {symbol: (date, is_estimate)}."""
+    return {s: _YAHOO[s][1] for s in symbols if _YAHOO.get(s, (0, None))[1]}
+
+
+@live(1800, wait=6, default={})
 def yahoo_earnings(symbols):
-    """{symbol: (date, is_estimate)} for NSE symbols (tuple, without .NS) from Yahoo's calendarEvents.
-    {} when Yahoo is unreachable."""
+    """{symbol: (date, is_estimate)} for NSE symbols (tuple, without .NS) from Yahoo's calendarEvents. An answer is kept for 12 hours;
+    a refusal or a time-out is not an answer, so that company is asked about again at the next refresh."""
     from concurrent.futures import ThreadPoolExecutor
+    todo = [s for s in symbols if time.time() - _YAHOO.get(s, (0,))[0] > 12 * 3600]
+    if not todo:
+        return yahoo_known(symbols)
     try:
         op, crumb = _yahoo_opener()
     except Exception:
-        return {}
+        return yahoo_known(symbols)
 
     def one(sym):
         try:
-            u = (f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{sym}.NS"
+            u = (f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{urllib.parse.quote(sym)}.NS"
                  f"?modules=calendarEvents&crumb={crumb}")
             j = json.loads(op.open(urllib.request.Request(u, headers={"User-Agent": _NSE_UA}), timeout=TIMEOUT).read())
-            ev = j["quoteSummary"]["result"][0]["calendarEvents"]["earnings"]
-            ds = ev.get("earningsDate") or []
-            if not ds:
-                return None
-            return sym, (datetime.fromtimestamp(int(ds[0]["raw"]), IST).replace(tzinfo=None),
-                         bool(ev.get("isEarningsDateEstimate")))
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                return                         # 429, 5xx: refused, not answered
+            j = {}
         except Exception:
-            return None
+            return
+        try:
+            ev = j["quoteSummary"]["result"][0]["calendarEvents"]["earnings"]
+            got = datetime.fromtimestamp(int(ev["earningsDate"][0]["raw"]), IST).replace(tzinfo=None), bool(ev.get("isEarningsDateEstimate"))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = None                         # it answered: no date for this company
+        _YAHOO[sym] = (time.time(), got)
     with ThreadPoolExecutor(max_workers=8) as ex:
-        got = [g for g in ex.map(one, symbols) if g]
-    return dict(got)
+        list(ex.map(one, todo))
+    return yahoo_known(symbols)
 
 
-@live(60, wait=0, default=[])     # built in the background from the sources below, which can take 8 s on a fresh server
-def results_calendar(symbols=()):
+ANNOUNCED = ("BSE", "NSE event calendar", "NSE board meeting")      # the company's own date; every other source is an expectation
+
+
+def last_year(now=None):
+    """The same weeks one year back (364 days: the same weekday), as past_results() wants them: from 20 days before today to 76 after."""
+    d = (now or datetime.now(IST)) - timedelta(days=364)
+    return f"{d - timedelta(days=20):%d-%m-%Y}", f"{d + timedelta(days=76):%d-%m-%Y}"
+
+
+def recent(now=None):
+    """This calendar quarter so far: who has already reported."""
+    now = now or datetime.now(IST)
+    return f"{now.replace(month=_quarter(now)[1] * 3 + 1, day=1):%d-%m-%Y}", f"{now:%d-%m-%Y}"
+
+
+def _quarter(d):
+    return d.year, (d.month - 1) // 3
+
+
+def _in_season(d):
+    """A date on which a company can be reporting the quarter just ended: not in its first days, nor past the deadline (45 days; 60 after March).
+    A company that listed in December files its September quarter around New Year; that says nothing about the next one."""
+    n = (d - datetime(d.year, _quarter(d)[1] * 3 + 1, 1)).days
+    return 4 <= n <= (61 if _quarter(d)[1] == 1 else 46)
+
+
+def _plain(s):
+    return re.sub(r"[^A-Z0-9]", "", str(s).upper())
+
+
+def expected(symbols, yahoo, last, done, today):
+    """{symbol: (date, source)} for companies that have announced nothing: Yahoo's date, else the weekday they reported on a year ago.
+    Yahoo has no date for about half of them. Against dates NSE had announced (Dec 2026) both were a median of 1 to 2 days out.
+    A company that has already reported in the same calendar quarter is done with it: no date for it."""
+    ly, was = {}, {}
+    for e in last:
+        ly.setdefault(_plain(e["symbol"]), []).append(e["date"].replace(hour=0, minute=0) + timedelta(days=364))
+    for e in filter(lambda e: _in_season(e["date"]), done):
+        was.setdefault(_plain(e["symbol"]), []).append(e["date"])
+    out = {}
+    for s in symbols:
+        k = _plain(s)
+        old = sorted(o for o in ly.get(k, []) if _in_season(o))
+        ahead = next((d for d in old if d >= today), None)
+        y, guess = yahoo.get(s, (None, None))
+        if y is not None and y.replace(hour=0, minute=0, second=0) >= today:
+            d, src = y.replace(hour=0, minute=0, second=0), "Yahoo Finance (estimate)" if guess else "Yahoo Finance"
+            near = min(old, key=lambda o: abs(o - d), default=None)
+            if guess and near and abs((near - d).days) > 10:
+                src = f"Yahoo Finance (estimate; last year it was {near - timedelta(days=364):%d %b})"
+        elif ahead:
+            d, src = ahead, "expected: last year's date"
+        else:
+            continue
+        before = was.get(k, []) + ([o for o in old if o < today] if d == ahead else [])
+        if _quarter(d) not in map(_quarter, before):
+            out[s] = (d, src)
+    return out
+
+
+@live(60, wait=0, default=[])     # built in the background from the sources below, which can take 20 s on a fresh server
+def results_calendar(symbols=(), more=()):
     """Upcoming result dates from every source that answers, in this order of trust:
-    BSE forthcoming results -> NSE event calendar -> NSE board-meeting intimations -> Yahoo Finance.
-    One row per (symbol, date); each row keeps the source it came from in 'src'."""
+    BSE forthcoming results -> NSE event calendar -> NSE board-meeting intimations -> Yahoo Finance -> last year's date.
+    One row per (symbol, date); each row keeps the source it came from in 'src' (ANNOUNCED = the company's own date).
+    symbols: also ask Yahoo and last year about these; more: last year only (Yahoo is one request per name)."""
     now = datetime.now(IST)
     start, end = f"{now:%d-%m-%Y}", f"{now + timedelta(days=75):%d-%m-%Y}"
     seen_sym_date, have_sym, out = set(), set(), []
 
     def add(e, src):
-        sym = re.sub(r"[^A-Z0-9]", "", str(e["symbol"]).upper())
+        sym = _plain(e["symbol"])
         k = (sym, e["date"].date())
         if k in seen_sym_date:
             return
@@ -995,11 +1071,17 @@ def results_calendar(symbols=()):
         add(e, "NSE event calendar")
     for e in nse_board_results(start, end) or []:
         add(e, "NSE board meeting")
-    missing = tuple(sorted(s for s in symbols if re.sub(r"[^A-Z0-9]", "", s.upper()) not in have_sym))
-    for sym, (d, est) in (yahoo_earnings(missing) if missing else {}).items():
-        if d >= now.replace(tzinfo=None) - timedelta(days=1):
-            add(dict(symbol=sym, company=sym, date=d, purpose="Earnings date"),
-                "Yahoo Finance (estimate)" if est else "Yahoo Finance")
+    asked = [(bse_results,), (nse_results,), (nse_board_results, start, end)]
+    if symbols or more:
+        # Yahoo is asked with the whole list, never "the ones still missing": that list changes when an exchange answers late, and Yahoo was then asked twice
+        _, last, done = yahoo_earnings(tuple(symbols)), past_results(*last_year(now)), past_results(*recent(now))
+        asked += [(yahoo_earnings, tuple(symbols)), (past_results, *last_year(now)), (past_results, *recent(now))]
+        today = now.replace(tzinfo=None, hour=0, minute=0, second=0, microsecond=0)
+        rest = [s for s in dict.fromkeys((*symbols, *more)) if _plain(s) not in have_sym]
+        for sym, (d, src) in expected(rest, yahoo_known(rest), last, done, today).items():
+            add(dict(symbol=sym, company=sym, date=d, purpose=""), src)
+    if not all(ready(*a) for a in asked):
+        raise TimeoutError("a source is still answering")      # half a calendar is never stored as the whole one: the next ask gets it all
     return out
 
 

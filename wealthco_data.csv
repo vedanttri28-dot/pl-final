@@ -30,6 +30,8 @@ Mid cap fund,Chinmay Sathe & Aparna Shanker,Vishal Mega Mart Limited,Vishal Mega
 Small Cap Fund,Aparna Shanker & Chinmay Sathe,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-10-2026,1.9401%
 Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-10-2026,1.8644%
 Multi Cap Fund,Chinmay Sathe,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-11-2026,1.6184%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-10-2026,1.7402%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,1.6985%
 Ethical Fund,Aparna Shanker & Saloni Kapadia,UltraTech Cement Limited,Ultratech Cement Ltd.,Construction Materials,UTCEM IN,30-11-2026,0.4682%
 Ethical Fund,Aparna Shanker & Saloni Kapadia,UltraTech Cement Limited,Ultratech Cement Ltd.,Construction Materials,UTCEM IN,30-10-2026,0.4342%
 Small Cap Fund,Aparna Shanker & Chinmay Sathe,Urban Company Limited,Urban Company Ltd.,Business Services,URBANCO IN,30-10-2026,1.7369%
@@ -199,8 +201,6 @@ Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Radico Khaitan Limited,Radic
 Balanced Advt Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-11-2026,1.7656%
 Small Cap Fund,Aparna Shanker & Chinmay Sathe,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-11-2026,0.4801%
 Balanced Advt Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-10-2026,0.2754%
-Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-10-2026,1.7402%
-Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,1.6985%
 Multi Cap Fund,Chinmay Sathe,Physicswallah Limited,Physicswallah Ltd.,Education & Training,PWL IN,30-10-2026,1.5783%
 Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,Physicswallah Limited,Physicswallah Ltd.,Education & Training,PWL IN,30-10-2026,0.5184%
 Multi Cap Fund,Chinmay Sathe,Power Grid Corporation of India Limited,Power Grid Corporation Of India Ltd.,Power,PWGR IN,30-11-2026,2.1432%
@@ -397,15 +397,17 @@ Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Jindal Saw Ltd,Jindal Saw Lt
 Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Jindal Saw Ltd,Jindal Saw Ltd.,Iron & Steel,JSAW IN,30-11-2026,1.7013%
 Multiasset Alloc Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain & Niranjan Das,Jio Platforms Limited,Jio Platforms Ltd.,Telecom,JPL IN,30-11-2026,0.6447%
 Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Jio Platforms Limited,Jio Platforms Ltd.,Telecom,JPL IN,30-11-2026,0.2347%
-Mid cap fund,Chinmay Sathe & Aparna Shanker,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,4.1846%
-Mid cap fund,Chinmay Sathe & Aparna Shanker,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,3.6327%
-Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,2.4569%
-Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Limited + ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,3.6356%
-Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,2.291%
-Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited + ITC Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,4.4779%
-Multiasset Alloc Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain & Niranjan Das,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,1.7978%
-Multiasset Alloc Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain & Niranjan Das,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.6186%
-Multi Cap Fund,Chinmay Sathe,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,1.1793%
+Mid cap fund,Chinmay Sathe & Aparna Shanker,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-10-2026,4.1846%
+Mid cap fund,Chinmay Sathe & Aparna Shanker,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,3.6327%
+Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-10-2026,2.4569%
+Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,2.291%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-10-2026,2.2636%
+Multiasset Alloc Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain & Niranjan Das,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-10-2026,1.7978%
+Multiasset Alloc Fund,Aparna Shanker & Umesh Sharma & Neeraj Jain & Niranjan Das,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,1.6186%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,1.2751%
+Multi Cap Fund,Chinmay Sathe,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-10-2026,1.1793%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,2.3605%
+Flexi Cap Fund,Aparna Shanker & Chinmay Sathe,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-10-2026,2.2143%
 Mid cap fund,Chinmay Sathe & Aparna Shanker,Indian Railway Catering & Tourism Corp,Indian Railway Catering And Tourism Corporation Ltd.,Hospitality,IRCTC IN,30-10-2026,1.5159%
 Mid cap fund,Chinmay Sathe & Aparna Shanker,Indian Railway Catering & Tourism Corp,Indian Railway Catering And Tourism Corporation Ltd.,Hospitality,IRCTC IN,30-11-2026,1.4108%
 Large & Mid Cap Fund,Aparna Shanker & Chinmay Sathe,Info Edge (India) Limited,Info Edge (India) Ltd.,IT,INFOE IN,30-10-2026,2.3297%

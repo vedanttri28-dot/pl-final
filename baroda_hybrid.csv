@@ -35,6 +35,11 @@ Aggressive Hybrid Fund,Jitendra Sriram & Kushant Arora & Prashant Pimple,Varun B
 ESG Best-in-Class Strategy Fund,Rohan Korde & Kushant Arora,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-11-2026,0.72%
 Value Fund,Rohan Korde & Ankeet Pandya,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-11-2026,0.68%
 Multi Cap Fund,Rohan Korde & Ankeet Pandya,Varun Beverages Limited,Varun Beverages Ltd.,FMCG,VBL IN,30-11-2026,0.61%
+Manufacturing Fund,Kushant Arora & Himanshu Singh,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,2.61%
+Large Cap Fund,Jitendra Sriram & Kushant Arora,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,1.05%
+Value Fund,Rohan Korde & Ankeet Pandya,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,0.98%
+Balanced Advantage Fund,Jitendra Sriram & Kushant Arora & Neeraj Saxena & Prashant Pimple,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,0.76%
+Dividend Yield Fund,Himanshu Singh & Rohan Korde,Vedanta Aluminium Metal Limited,Vedanta Aluminium Metal Ltd.,Non - Ferrous Metals,VAML IN,30-11-2026,0.71%
 Business Conglomerates Fund,Rohan Korde & Kushant Arora,UltraTech Cement Limited,Ultratech Cement Ltd.,Construction Materials,UTCEM IN,30-11-2026,4.16%
 Dividend Yield Fund,Himanshu Singh & Rohan Korde,UltraTech Cement Limited,Ultratech Cement Ltd.,Construction Materials,UTCEM IN,30-11-2026,2.78%
 Value Fund,Rohan Korde & Ankeet Pandya,UltraTech Cement Limited,Ultratech Cement Ltd.,Construction Materials,UTCEM IN,30-11-2026,1.85%
@@ -301,11 +306,6 @@ Large & Mid Cap Fund,Jitendra Sriram & Kirtan Mehta,RBL Bank Limited,RBL Bank Lt
 Business Cycle Fund,Rohan Korde & Ankeet Pandya,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-11-2026,1%
 Innovation Fund,Jitendra Sriram & Abhay Joshi,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-11-2026,0.89%
 Mid Cap Fund,Rohan Korde & Ankeet Pandya,RBL Bank Limited,RBL Bank Ltd.,Bank,RBK IN,30-11-2026,0.73%
-Manufacturing Fund,Kushant Arora & Himanshu Singh,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,2.61%
-Large Cap Fund,Jitendra Sriram & Kushant Arora,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,1.05%
-Value Fund,Rohan Korde & Ankeet Pandya,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,0.98%
-Balanced Advantage Fund,Jitendra Sriram & Kushant Arora & Neeraj Saxena & Prashant Pimple,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,0.76%
-Dividend Yield Fund,Himanshu Singh & Rohan Korde,Vedanta Aluminium Metal Limited,Restaurant Brands Asia Ltd.,Hospitality,RBA IN,30-11-2026,0.71%
 Small Cap Fund,Paresh Jain & Himanshu Singh,PhysicsWallah Limited,Physicswallah Ltd.,Education & Training,PWL IN,30-11-2026,2.34%
 Childrens Fund,Silky Jain & Yash Mehta,PhysicsWallah Limited,Physicswallah Ltd.,Education & Training,PWL IN,30-11-2026,1.4%
 Innovation Fund,Jitendra Sriram & Abhay Joshi,PhysicsWallah Limited,Physicswallah Ltd.,Education & Training,PWL IN,30-11-2026,0.89%
@@ -740,14 +740,15 @@ Large & Mid Cap Fund,Jitendra Sriram & Kirtan Mehta,JK Cement Limited,JK Cement 
 Multi Cap Fund,Rohan Korde & Ankeet Pandya,JK Cement Limited,JK Cement Ltd.,Construction Materials,JKCE IN,30-11-2026,0.72%
 Banking & Financial Services Fund,Silky Jain & Yash Mehta,The Jammu & Kashmir Bank Limited,The Jammu & Kashmir Bank Ltd.,Bank,JKBK IN,30-11-2026,0.32%
 Multi Cap Fund,Rohan Korde & Ankeet Pandya,The Jammu & Kashmir Bank Limited,The Jammu & Kashmir Bank Ltd.,Bank,JKBK IN,30-11-2026,0.06%
-India Consumption Fund,Paresh Jain & Himanshu Singh,ITC Limited + ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,6.57%
+Small Cap Fund,Paresh Jain & Himanshu Singh,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,1.05%
+India Consumption Fund,Paresh Jain & Himanshu Singh,ITC Hotels Limited,ITC Hotels Ltd.,FMCG,ITCHOTEL IN,30-11-2026,0.91%
+India Consumption Fund,Paresh Jain & Himanshu Singh,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,5.66%
 Business Conglomerates Fund,Rohan Korde & Kushant Arora,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,2.77%
 Dividend Yield Fund,Himanshu Singh & Rohan Korde,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,2.3%
 Value Fund,Rohan Korde & Ankeet Pandya,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.78%
 Large Cap Fund,Jitendra Sriram & Kushant Arora,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.4%
 Aggressive Hybrid Fund,Jitendra Sriram & Kushant Arora & Prashant Pimple,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.3%
 Business Cycle Fund,Rohan Korde & Ankeet Pandya,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.2%
-Small Cap Fund,Paresh Jain & Himanshu Singh,ITC Hotels Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,1.05%
 Multi Cap Fund,Rohan Korde & Ankeet Pandya,ITC Limited,ITC Ltd.,FMCG,ITC IN,30-11-2026,0.86%
 Health and Wellness Fund,Rohan Korde & Ankeet Pandya,IPCA Laboratories Limited,Ipca Laboratories Ltd.,Healthcare,IPCA IN,30-11-2026,5.33%
 Mid Cap Fund,Rohan Korde & Ankeet Pandya,IPCA Laboratories Limited,Ipca Laboratories Ltd.,Healthcare,IPCA IN,30-11-2026,1.91%

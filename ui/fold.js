@@ -13,7 +13,18 @@
   const row = h => { let e = h; while (e && !(e.parentElement && e.parentElement.matches(BLOCK))) e = e.parentElement; return e; };
   const set = (e, k, v) => { if (e.getAttribute(k) !== v) e.setAttribute(k, v); };
 
+  let tab = '';
+  function showTab() {                                  // phones: the tabs slide sideways, so the open one is brought into view
+    const on = d.querySelector('.st-key-pl_nav [data-testid="stBaseButton-primary"]');
+    if (!on) return;
+    const nav = on.closest('.st-key-pl_nav'), now = on.textContent + nav.scrollWidth + '/' + nav.clientWidth;   // again when the bar changes size
+    if (now === tab) return;
+    tab = now;
+    nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - 60;
+  }
+
   function apply() {
+    showTab();
     const hide = new Set(), hs = heads();
     for (const h of hs) {
       const c = shut(h);

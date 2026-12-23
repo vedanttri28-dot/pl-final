@@ -1970,11 +1970,11 @@ def _held_symbols():
 
 @st.fragment(run_every="2s")
 def _calendar_loading():
-    """Stands in for the result dates while BSE / NSE answer, then redraws the page once with them."""
+    """Stands in for the result dates while the exchange and Yahoo answer, then redraws the page once with them."""
     W.results_calendar(_held_symbols())
     if W.ready(W.results_calendar, _held_symbols()):
         st.rerun(scope="app")
-    html('<p class="note">Loading result dates from BSE and NSE…</p>')
+    html('<p class="note">Loading result dates from the exchange and Yahoo Finance, up to 20 seconds…</p>')
 
 
 def _nse_calendar():
@@ -2021,11 +2021,10 @@ def _rating_of(co):
 def last_year_results():
     """The same weeks one year back: which held names reported then, and how the stock did
     in the month around it (from the pricing chain). Dates from NSE's event calendar."""
-    today = _today()
-    a, b = today - pd.DateOffset(years=1) - pd.Timedelta(days=20), today - pd.DateOffset(years=1) + pd.Timedelta(days=60)
+    a, b = (pd.to_datetime(x, dayfirst=True) for x in W.last_year())
     with st.expander(f"Last year's result season: {a:%d %b %Y} to {b:%d %b %Y}", expanded=False):
-        rows = W.past_results(f"{a:%d-%m-%Y}", f"{b:%d-%m-%Y}")
-        if not W.ready(W.past_results, f"{a:%d-%m-%Y}", f"{b:%d-%m-%Y}"):
+        rows = W.past_results(*W.last_year())
+        if not W.ready(W.past_results, *W.last_year()):
             html('<p class="note">Loading last year\'s dates from NSE…</p>')
         if not rows:
             html('<p class="note">NSE did not return last year\'s calendar (offline or refused). No dates are invented.</p>')
@@ -2057,7 +2056,7 @@ def last_year_results():
 def result_season():
     days = ss.get("rs_days", 7)
     html(C.section("Result season", f"results due in the next {days} days × who is over / under the name · "
-                                    f"sources, in order: BSE · NSE event calendar · NSE board-meeting filings · Yahoo Finance · earnings_calendar.csv if uploaded · each row names its source · "
+                                    f"sources, in order: BSE · NSE event calendar · NSE board-meeting filings · Yahoo Finance · last year's date · earnings_calendar.csv if uploaded · each row names its source · "
                                     f"positions as of {C.mon(end)}"))
     cal, err = load_calendar()
     if not W.ready(W.results_calendar, _held_symbols()):   # never hold the page for the exchanges
@@ -2118,7 +2117,7 @@ def result_season():
         c1, c2 = st.columns([5, 1.4], gap="small", vertical_alignment="center")
         with c1:
             html(f'<div class="rs-row {cls}"><span class="rs-tag">{tag}</span><div><div class="rs-h">'
-                 f'{C.esc(short(r.company))} reports {when}{q} <span class="rs-src">{C.esc(r.src)}</span></div>'
+                 f'{C.esc(short(r.company))} {"reports" if r.src in W.ANNOUNCED + ("calendar file",) else "should report"} {when}{q} <span class="rs-src">{C.esc(r.src)}</span></div>'
                  f'<div class="rs-b">{body}</div></div></div>')
         with c2:
             if rows:

@@ -207,6 +207,27 @@ DEMERGED = {"itc hotels limited": ("ITC Hotels Ltd.", "ITCHOTEL IN"),
             "siemens energy india limited": ("Siemens Energy India Ltd.", "ENRIN IN")}
 
 
+def mend_source_rows(df):
+    """ICICI's export, before anything reads it: the row's own source name ('Company_icici format') puts right three faults.
+      * a blank Company: Flexi Growth Fund IV's whole June 2026 book has none, and was dropped
+      * a Vedanta company written on another's row: May 2026 files Restaurant Brands Asia as Vedanta Aluminium, SRF and City Union Bank too
+      * a demerged company filed under its parent (DEMERGED)"""
+    if "Company_icici format" not in df.columns:
+        return df
+    src = df["Company_icici format"].astype("string").str.strip()
+    named = src.notna() & (src != "")
+    co = df["Company"].astype("string").str.strip()
+    ved = r"vedanta|talwandi sabo|malco energy"                    # the last two are the old names of Vedanta Power and Vedanta Oil & Gas
+    wrong = named & (co.isna() | (co == "") | (co.str.contains("vedanta", case=False, na=False) & ~src.str.contains(ved, case=False, na=False)))
+    which = lambda s: s.str.lower().str.extract(r"vedanta (alum|power|oil|iron)", expand=False)
+    wrong |= named & which(co).notna() & which(src).notna() & (which(co) != which(src))
+    df.loc[wrong, "Company"] = src[wrong]
+    for name, (company, bb) in DEMERGED.items():
+        hit = src.str.lower() == name
+        df.loc[hit, "Company"], df.loc[hit, "BB code"] = company, bb
+    return df
+
+
 def load_holdings(path=None):
     """Read and clean the holdings export. Returns a tidy long DataFrame."""
     built = False
@@ -215,23 +236,16 @@ def load_holdings(path=None):
         built = PC.current() != "icici"
         path = PC.info()["data"] if built else DATA_PATH
     df = pd.read_csv(path, encoding="utf-8-sig")
-    df = df[df["Date"] != "Date"]  # header rows repeated inside the file by earlier appends
+    df = mend_source_rows(df[df["Date"] != "Date"].copy())  # header rows are repeated inside the file by earlier appends
     for c in ("Fund", "FM"):
         df[c] = df[c].astype("string").str.strip()
+    df["FM"] = df["FM"].fillna(df.groupby(["Fund", "Date"])["FM"].transform("first"))   # a row with no manager belongs to the rest of its book
     import aliases
     idx = df["FM"] == df["Fund"]
     df.loc[~idx, "FM"] = aliases.canon_fm(df.loc[~idx, "FM"])   # one spelling per manager, no 'Not Applicable'
 
     df["Date"] = pd.to_datetime(df["Date"], format="mixed", dayfirst=True, errors="coerce")
     df = df.dropna(subset=["Date", "Company"])
-
-    # The source files the demerged companies under their parent: 'ITC Hotels Limited' as ITC Ltd. / ITC IN
-    # and 'Siemens Energy India Limited' as Siemens Ltd. / SIEM IN, so each fund carries two rows for the
-    # parent and one of them is dropped as a duplicate. The source's own name column says which is which.
-    if "Company_icici format" in df.columns:
-        for src, (name, bb) in DEMERGED.items():
-            hit = df["Company_icici format"].astype(str).str.strip().str.lower() == src
-            df.loc[hit, "Company"], df.loc[hit, "BB code"] = name, bb
 
     df = one_name(df)
 

@@ -35,7 +35,7 @@ class Gate(unittest.TestCase):
             self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch"}, keys)
 
     def test_every_home_view(self):
-        for view in ("call", "managers", "changes", "markets"):
+        for view in ("call", "results", "managers", "changes", "markets"):
             with self.subTest(view):
                 at = run({"provider": "home", "view": view})
                 self.assertFalse(at.exception, at.exception)

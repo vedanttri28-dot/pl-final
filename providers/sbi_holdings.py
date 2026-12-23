@@ -81,7 +81,7 @@ def _bench(text):
 
 def build(log=print):
     icici = pd.read_csv(ICICI_CSV, encoding="utf-8-sig", dtype=str)
-    icici = icici[icici["Date"] != "Date"]
+    icici = E.mend_source_rows(icici[icici["Date"] != "Date"].copy())
     icici["Fund"], icici["FM"] = icici["Fund"].str.strip(), icici["FM"].str.strip()
     icici["_d"] = pd.to_datetime(icici["Date"], format="mixed", dayfirst=True, errors="coerce")
     idx_rows = icici[icici["Fund"].map(_is_index)]
@@ -93,9 +93,6 @@ def build(log=print):
     names = {}
     for _, r in pd.concat([idx_rows, icici[~icici["Fund"].map(_is_index)]]).iterrows():
         comp, bb = r["Company"], r["BB code"]
-        src = str(r.get("Company_icici format") or "").strip().lower()
-        if src in E.DEMERGED:            # ICICI files ITC Hotels / Siemens Energy under the parent: undo it here too
-            comp, bb = E.DEMERGED[src]
         for n in (comp, r.get("Company_icici format")):
             if isinstance(n, str) and n.strip():
                 names[key(n)] = (comp, r["Sector"], bb)
