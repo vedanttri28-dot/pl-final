@@ -164,10 +164,11 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
   .pl-side {{ display: inline-block; }}
   [data-testid="stMainBlockContainer"], .block-container {{ padding: 0 16px 48px 16px !important; }}
   .stApp div.st-key-pl_head {{ margin: 0 -16px !important; min-width: calc(100% + 32px) !important; width: calc(100% + 32px) !important;
-    flex-wrap: nowrap !important; min-height: 50px !important; padding: 0 10px 0 0 !important; gap: 8px !important; }}
+    min-height: 50px !important; padding: 0 10px 0 0 !important; gap: 0 8px !important; }}
+  .stApp div.st-key-pl_head div.st-key-pl_find {{ padding: 0 6px 8px 16px; box-sizing: border-box; }}
   .tape {{ margin: 0 -16px 16px -16px; padding: 8px 16px; }}
   /* one line of tabs that slides sideways, always in reach of the thumb */
-  .st-key-pl_head > div:not(:has(.pl-fold-all)) {{ min-width: 0 !important; flex: 1 1 auto !important; }}
+  .st-key-pl_head > div:not(:has(.pl-fold-all)) {{ min-width: 0 !important; flex: 1 1 0 !important; }}
   .st-key-pl_nav {{ flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-left: 16px; width: 100% !important; }}
   .st-key-pl_nav::-webkit-scrollbar {{ display: none; }}
   .st-key-pl_head > div:has(.pl-brand) {{ display: none !important; }}
@@ -188,6 +189,11 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
   justify-content: space-between !important; flex-wrap: wrap; gap: 8px 24px !important;
 }}
 .st-key-pl_head > div {{ width: auto !important; }}
+/* the search box: its own line under the tabs, the same on every page, always on screen */
+.stApp div.st-key-pl_head > div:has(.st-key-pl_find) {{ flex: 1 0 100% !important; width: 100% !important; order: 9; }}
+.stApp div.st-key-pl_find, .stApp div.st-key-pl_find > div, .stApp div.st-key-pl_find [data-testid="stSelectbox"] {{ width: 100% !important; }}
+.stApp div.st-key-pl_find {{ padding: 0 0 10px 0; }}
+.st-key-pl_find [data-baseweb="select"] > div {{ background: #FFFFFF !important; }}
 /* Streamlit pins block width to 100%, which undid the -32px bleed on the right: min-width wins over width */
 .st-key-pl_head {{ min-width: calc(100% + 64px) !important; max-width: none !important; box-sizing: border-box !important; }}
 /* the brand's wrapper was 9px tall, so the text hung below the tab labels' centre line */

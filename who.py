@@ -171,19 +171,32 @@ def best_calls(d, c):
     return x.sort_values("score", ascending=False)
 
 
-def lookup(key):
-    """Pick a stock or a sector: who is overweight and underweight in it, across every house. True when something is picked."""
+@st.cache_data(show_spinner=False, max_entries=2)
+def _names(stamp, mtime):
     d, c = books(), calls()
     if d.empty:
-        return False
+        return {}
     bb = d.dropna(subset=["BB"]).drop_duplicates("Company").set_index("Company")["BB"]
     cos, secs = (d.groupby(k)["held_cr"].sum().sort_values(ascending=False).index for k in ("Company", "Sector"))
 
-    def lab(o):
-        t = str(bb.get(o[1], ""))
-        return f"{o[1]} · sector" if o[0] else short(o[1]) + (f" · {t.replace(' IN', '')}" if t else "") + (f" · PL {c['rating'].get(t)}" if t in c.index else "")
-    pick = st.selectbox("Who is overweight or underweight a stock or a sector, in every house", [(0, x) for x in cos] + [(1, x) for x in secs], index=None,
-                        key=f"wh_{key}", format_func=lab, placeholder="Stock or sector… (try HDFC Bank, INFO, Pharma)")
+    def lab(x):
+        t = str(bb.get(x, ""))
+        return short(x) + (f" · {t.replace(' IN', '')}" if t else "") + (f" · PL {c['rating'].get(t)}" if t in c.index else "")
+    return {**{(0, x): lab(x) for x in cos}, **{(1, x): f"{x} · sector" for x in secs}}
+
+
+def names():
+    """{(0, company) or (1, sector): how a search box shows it}, the most held first."""
+    return _names(_stamp("ratings_book.csv.gz"), os.path.getmtime(E.COVERAGE_PATH) if os.path.exists(E.COVERAGE_PATH) else 0)
+
+
+def lookup(key):
+    """Pick a stock or a sector: who is overweight and underweight in it, across every house. True when something is picked."""
+    d, c, opts = books(), calls(), names()
+    if d.empty:
+        return False
+    pick = st.selectbox("Who is overweight or underweight a stock or a sector, in every house", list(opts), index=None,
+                        key=f"wh_{key}", format_func=lambda o: opts.get(o, str(o[1])), placeholder="Stock or sector… (try HDFC Bank, INFO, Pharma)")
     if pick:
         (one_sector if pick[0] else one_stock)(d, c, pick[1])
     return bool(pick)

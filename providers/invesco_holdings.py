@@ -127,6 +127,30 @@ def paths(root, house_id):
                 log=j("warnings", "holdings_build.log"))
 
 
+def _stay(path, col, disk):
+    """Rows already in an output for months with no parsed file here. The live server has only what GitHub has (the outputs, not the
+    parsed months), so a rebuild there used to leave a house with just the months it had fetched itself."""
+    if not os.path.exists(path) or os.path.getsize(path) < 5:
+        return None, None
+    old = pd.read_csv(path, encoding="utf-8-sig", dtype=str)
+    if col not in old:
+        return None, None
+    old = old[old[col] != col]
+    s = old[col].astype(str)
+    if col == "Date":
+        d = pd.to_datetime(s, format="mixed", dayfirst=True, errors="coerce")
+    else:                                               # 'Nov 2026' or '2026-11'
+        d = pd.to_datetime(s, format="%b %Y", errors="coerce").fillna(pd.to_datetime(s, format="%Y-%m", errors="coerce"))
+    m = d.dt.strftime("%Y-%m")
+    keep = m.notna() & ~m.isin(disk)
+    return old[keep], m[keep]
+
+
+def _with_old(new, path, col, disk):
+    old, _ = _stay(path, col, disk)
+    return new if old is None or old.empty else pd.concat([old.reindex(columns=new.columns) if len(new.columns) else old, new], ignore_index=True)
+
+
 def build(log=print, src=None):
     """src: anything with months_on_disk(), load_month(m), short_name(s), ROOT and id (providers.amc.Source).
     None = Invesco, the house this was written for."""
@@ -148,13 +172,18 @@ def build(log=print, src=None):
     import benchmarks
     snap = benchmarks.month_dates(snap)
     names, by_bb = {}, {}
-    for _, r in pd.concat([idx_rows, icici[~icici["Fund"].map(_is_index)]]).iterrows():
-        hit = (r["Company"], r["Sector"], r["BB code"])
-        for n in (r["Company"], r.get("Company_icici format")):
+    known = pd.concat([idx_rows, icici[~icici["Fund"].map(_is_index)]])
+    if "Company_icici format" not in known:
+        known["Company_icici format"] = None
+    # last line wins, as before; each different line once (iterrows over all 57,000 took 15 seconds a build)
+    known = known[["Company", "Sector", "BB code", "Company_icici format"]].drop_duplicates(keep="last")
+    for co, sec, bb, printed in known.itertuples(index=False, name=None):
+        hit = (co, sec, bb)
+        for n in (co, printed):
             if isinstance(n, str) and n.strip():
                 names[key(n)] = hit
-        if isinstance(r["BB code"], str) and r["BB code"].strip():
-            by_bb[r["BB code"].strip()] = hit
+        if isinstance(bb, str) and bb.strip():
+            by_bb[bb.strip()] = hit
     by_isin = _isin_map(by_bb)
     isin_sym, name_sym = _symbols()
     yahoo = _yahoo_industry()
@@ -251,22 +280,36 @@ def build(log=print, src=None):
     df["Weight"] = df["Weight"].map(lambda v: f"{round(v, 4):g}%")
     months_used = set(pd.to_datetime(df["Date"], dayfirst=True).dt.strftime("%Y-%m"))
     idx = idx_rows[idx_rows["_d"].dt.strftime("%Y-%m").isin(months_used)][COLS]
+    disk = set(src.months_on_disk())
     for path, keep in ((P["out_csv"], {"Equity"}), (P["out_hybrid"], {"Equity", "Hybrid"})):
-        out = pd.concat([df[df["_cls"].isin(keep)][COLS], idx], ignore_index=True)
+        out = _with_old(pd.concat([df[df["_cls"].isin(keep)][COLS], idx], ignore_index=True), path, "Date", disk)
         out.to_csv(path + ".tmp", index=False, encoding="utf-8-sig")
         os.replace(path + ".tmp", path)
 
-    fs = pd.DataFrame(fact).sort_values("_month")
+    fs = pd.DataFrame(fact)
+    was, was_m = _stay(P["factsheet"], "Month", disk)
+    if was is not None and len(was):
+        was = was.reindex(columns=[c for c in fs.columns if c != "_month"]).assign(_month=was_m)
+        for c in ("AUM_mn", "AAUM_cr", "Equity_pct", "Debt_pct", "Expense_regular", "Expense_direct", "NAV_regular_growth"):
+            was[c] = pd.to_numeric(was[c], errors="coerce")
+        fs = pd.concat([was, fs], ignore_index=True)
+    fs = fs.sort_values("_month", kind="stable")
     prev = fs.groupby("Fund")[["Equity_pct", "Debt_pct", "Month"]].shift(1)
     fs["Equity_pct_prev"], fs["Debt_pct_prev"], fs["Prev_month"] = prev["Equity_pct"], prev["Debt_pct"], prev["Month"]
     fs.drop(columns="_month").to_csv(P["factsheet"], index=False)
-    pd.DataFrame(top).drop(columns="_month").to_csv(P["top_sectors"], index=False)
-    pd.DataFrame(mgrs, columns=["Month", "Fund", "Manager", "Role", "Managing_since", "Joint", "Source", "Source_url"]
-                 ).to_csv(P["managers"], index=False)
-    pd.DataFrame(links).to_csv(P["links"], index=False)
+    _with_old(pd.DataFrame(top).drop(columns="_month"), P["top_sectors"], "Month", disk).to_csv(P["top_sectors"], index=False)
+    _with_old(pd.DataFrame(mgrs, columns=["Month", "Fund", "Manager", "Role", "Managing_since", "Joint", "Source", "Source_url"]),
+              P["managers"], "Month", disk).to_csv(P["managers"], index=False)
+    _with_old(pd.DataFrame(links), P["links"], "Month", disk).to_csv(P["links"], index=False)
+
+    have = pd.read_csv(P["out_hybrid"], encoding="utf-8-sig", dtype=str, usecols=["Fund", "FM", "Date"])
+    have = have[have["Fund"] != have["FM"]].drop_duplicates()
+    have["m"] = pd.to_datetime(have["Date"], format="mixed", dayfirst=True).dt.strftime("%Y-%m")
+    if os.path.exists(P["bench_map"]):                  # funds seen only in the months kept above
+        with open(P["bench_map"], encoding="utf-8") as f:
+            bmap = {**{k: v for k, v in json.load(f).items() if k in set(have.loc[~have["m"].isin(disk), "Fund"])}, **bmap}
     json.dump(bmap, open(P["bench_map"], "w", encoding="utf-8"), indent=1)
 
-    have = df.assign(m=pd.to_datetime(df["Date"], dayfirst=True).dt.strftime("%Y-%m"))
     for fund, g in have.groupby("Fund"):
         got = set(g["m"])
         for m in sorted(x for x in snap if min(got) <= x <= max(got) and x not in got):   # pre-launch is not a gap

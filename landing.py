@@ -350,6 +350,7 @@ DESK_CSS = """<style>
 .dk-tag.icici { background:#FBE9EA; color:#B02A2F; } .dk-tag.sbi { background:#E6EEFB; color:#003DA5; }
 .dk-st { min-height:42px; font-size:12.5px; line-height:1.35; padding:5px 9px; border-radius:8px; margin-bottom:8px;
          display:flex; align-items:center; box-sizing:border-box; }
+@media (max-width: 768px) { .dk-row { grid-template-columns: 44px 1fr 92px; } .dk-row > :nth-child(n+4) { grid-column: 2 / -1; } .dk-row.h > :nth-child(n+4) { display:none; } .dk-st { display:block !important; } }
 .dk-st.ok { background:#EEF4EE; color:#2E5E3A; }
 .dk-st.warn { background:#FBF1E3; color:#7A4B10; }
 .stApp div[class*="st-key-dk_icici_add"] button, .stApp div.st-key-dk_sbi_fetch button, .stApp div.st-key-dk_invesco_fetch button {
@@ -696,7 +697,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "log": "My calls", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk", "log": "My calls"}
 
 
 def _view(v):
@@ -718,13 +719,15 @@ def render():
                 st.button(t, key=f"lpv_{k}", type="primary" if k == v else "secondary", on_click=_view, args=(k,))
         html('<span class="pl-fold-all">Minimise all</span>')
         html(T.BRAND)
+        with st.container(key="pl_find"):
+            import search as SR
+            SR.bar()
     try:
         W.prewarm(W.load_feeds())     # quotes and headlines start downloading before they are asked for
     except Exception:
         pass
     if v == "houses":
         html('<div class="lp-h">Who do you want to reach today?</div>')
-        import search as SR
         SR.box("lp_search")
         if who.lookup("home"):
             return

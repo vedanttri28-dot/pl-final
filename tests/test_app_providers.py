@@ -39,6 +39,24 @@ class Gate(unittest.TestCase):
             with self.subTest(view):
                 at = run({"provider": "home", "view": view})
                 self.assertFalse(at.exception, at.exception)
+                self.assertGreater(len(at.selectbox(key="hs_all").options), 2000)          # the same search box on every page
+
+    def test_the_search_bar_opens_a_stock_and_a_manager(self):
+        at = run({"provider": "home", "view": "markets"})
+        bar = at.selectbox(key="hs_all")
+        bar.set_value(next(o for o in bar.options if o.startswith("Stock · HDFC Bank · "))).run()
+        self.assertFalse(at.exception, at.exception)
+        self.assertEqual((at.query_params["view"], at.selectbox(key="wh_call").value), ("call", (0, "HDFC Bank Ltd.")))
+        self.assertIsNone(at.selectbox(key="hs_all").value)
+        bar = at.selectbox(key="hs_all")
+        bar.set_value(next(o for o in bar.options if o.startswith("Manager · ") and "— Invesco" in o)).run()
+        self.assertFalse(at.exception, at.exception)
+        self.assertEqual((at.query_params["provider"], at.query_params["page"]), ("invesco", "xray"))
+        self.assertTrue(at.selectbox(key="gsearch_sb").options)
+
+    def test_my_calls_is_the_last_tab(self):
+        import landing
+        self.assertEqual(list(landing.VIEWS)[-1], "log")
 
     def test_the_month_log_opens_from_its_button(self):
         at = run({"provider": "home"})

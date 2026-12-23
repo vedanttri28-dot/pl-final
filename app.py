@@ -828,9 +828,10 @@ def _on_gsearch(wkey):
 
 def search_box(wkey, label="Search any stock or sector", help_=None):
     """One searchable box over all sectors and all ~2,600 listed companies; picking one opens it."""
+    import search as SR
     opts, labels = _search_index()      # once per run: a cached call per option unpickled the index 2,700 times
     st.selectbox(label, opts, index=None, key=wkey, format_func=lambda x: labels.get(x, x),
-                 on_change=_on_gsearch, args=(wkey,), placeholder="🔍  Stock, sector, manager, fund, house…",
+                 on_change=_on_gsearch, args=(wkey,), placeholder=SR.HOLDER,
                  label_visibility="collapsed", help=help_)
 
 
@@ -939,8 +940,6 @@ with st.sidebar:
     ss["live"] = True                    # always live: quotes and news refresh themselves
     st.markdown('<p class="rail-live"><span class="live-dot"></span>Live · every 60s</p>',
                 unsafe_allow_html=True)
-    search_box("gsearch_sb", help_="Every sector and every NSE-listed company (about 2,600), "
-                                   "not only what the funds hold or PL covers")
     st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
               on_click=lambda: ss.__setitem__("_open_rating", True),
               help="Record a new PL rating / target for any company; it replaces the coverage sheet's call "
@@ -1112,6 +1111,8 @@ with st.container(key="pl_head", horizontal=True):
                       on_click=go, args=(p,))
     st.markdown('<span class="pl-side" role="button" tabindex="0">☰ Filters</span><span class="pl-fold-all">Minimise all</span>', unsafe_allow_html=True)
     st.markdown(T.BRAND, unsafe_allow_html=True)
+    with st.container(key="pl_find"):
+        search_box("gsearch_sb")
 
 # Known holes in the provider's own source documents, said where the numbers are read rather than in a log.
 GAPS = D.data_gaps()

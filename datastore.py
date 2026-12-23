@@ -107,6 +107,50 @@ def _commit(cfg, csv_text, message, private=False):
                            f"the sha, someone else saved first: reload and try again.") from e
 
 
+def blob_sha(data: bytes):
+    """What git calls these bytes."""
+    import hashlib
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def commit_files(files, message, private=False, merge=None):
+    """Several files in one commit, all or none. files: {path in the repo: (bytes before, bytes now)}; before is None for a new file.
+    A file that changed on GitHub since 'before' is never overwritten: merge[path](GitHub's bytes, ours) joins the two, and without
+    one the whole commit is refused. Returns None when no token is set, False when GitHub already has all of it, else True."""
+    cfg = github_config()
+    if not cfg:
+        return None
+    from github import Github, GithubException, InputGitTreeElement
+    import base64
+    repo = Github(cfg["token"]).get_repo(cfg["repo"])
+    if private and repo.private is not True:
+        raise PublicRepo("The GitHub repository is public, so this was not sent there.")
+    for attempt in range(3):
+        ref = repo.get_git_ref(f"heads/{cfg['branch']}")
+        head = repo.get_git_commit(ref.object.sha)
+        there = {t.path: t.sha for t in repo.get_git_tree(head.tree.sha, recursive=True).tree if t.type == "blob"}
+        parts = []
+        for path, (old, new) in files.items():
+            sha = there.get(path)
+            if sha == blob_sha(new):
+                continue
+            if sha is not None and (old is None or sha != blob_sha(old)):
+                if path not in (merge or {}):
+                    raise RuntimeError(f"{path} was changed on GitHub by someone else since this page loaded it. Reboot the app and add the file again.")
+                new = merge[path](base64.b64decode(repo.get_git_blob(sha).content), new)
+            blob = repo.create_git_blob(base64.b64encode(new).decode(), "base64")
+            parts.append(InputGitTreeElement(path, "100644", "blob", sha=blob.sha))
+        if not parts:
+            return False
+        commit = repo.create_git_commit(message, repo.create_git_tree(parts, head.tree), [head])
+        try:
+            ref.edit(commit.sha, force=False)
+            return True
+        except GithubException as e:                  # someone saved in between: look again, never force
+            if e.status != 422 or attempt == 2:
+                raise RuntimeError(f"GitHub refused the save (HTTP {e.status}).") from e
+
+
 def save_text(rel_path: str, text: str, message: str):
     """Write a small text file next to the app (e.g. assets/feeds.json) and,
     when GitHub is configured, commit it so it survives a Cloud restart."""

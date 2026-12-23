@@ -228,6 +228,8 @@ def render():
         st.button("← SBI Life dashboard", key="sbi_back", type="primary", width="stretch",
                   on_click=lambda: st.query_params.pop("page", None))
         switch_button(st)
+    import search as SR
+    SR.bar()
     if d is None or d["fund_month"].empty:
         html(C.page_header("SBI Life", "newsletter archive", "No data yet."))
         st.info("Run `py scripts/refresh.py --provider sbi --backfill` to download and parse the newsletters.")

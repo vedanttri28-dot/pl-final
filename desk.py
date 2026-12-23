@@ -426,6 +426,7 @@ def amc_fetch(house, start=None, end=None):
     def run():
         try:
             from providers import amc as A
+            was = _bytes([*house_files(house), *_SHARED])
             if _AMCS[house].get("inbox_only"):
                 _by_browser(house, log)
             done = A.refresh(house, start or (now_ist() - pd.DateOffset(months=3)).strftime("%Y-%m"), end, log=log)
@@ -434,8 +435,11 @@ def amc_fetch(house, start=None, end=None):
             prices(log)
             if late:
                 log(f"{', '.join(map(mon_name, late))} {NO_YARD}")
-            log_update(house, "month", ", ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in done) or "checked, nothing new",
-                       f"fetched from {A.page_url(house)}")
+            what = ", ".join(map(mon_name, done)) or "checked, nothing new"
+            if done:
+                rate_now(house, log)
+            _log_line(house, what, f"fetched from {A.page_url(house)}")
+            publish(house, was, what, log)
             J["done"] = "ok"
         except Exception as e:
             log(f"FAILED {e!r}")
@@ -551,6 +555,81 @@ def keep_added(house):
             pd.concat([old, add], ignore_index=True).to_csv(path, index=False, encoding="utf-8-sig")
 
 
+PRIVATE = ("PMS", "AIF")                       # their holdings are not published: never sent to a repository anyone can read
+_SHARED = ("assets/update_log.csv", "assets/month_prices.csv", "assets/index_weights.csv")
+
+
+def house_files(house):
+    """Every file GitHub must have for a restarted server to show this house as it is now."""
+    from providers.amc import OWN
+    own = [f"{house}_data.csv", f"{house}_hybrid.csv"]
+    if house in OWN:
+        return own
+    d = f"data/{house}/"
+    return own + [d + f for f in ("fund_factsheet.csv", "fund_top_sectors.csv", "fund_benchmark.json", "fund_managers.csv", "portfolio_links.csv",
+                                  "data_gaps.csv", "filed_benchmarks.json", "manager_ratings.csv", "mandates.json", "ratings.csv",
+                                  "ratings_book.csv.gz", "ratings_trades.csv.gz", "ratings_stamp.txt")]
+
+
+def _bytes(rels):
+    out = {}
+    for r in rels:
+        p = os.path.join(HERE, r)
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                out[r] = f.read() if r.endswith(".gz") else f.read().replace(b"\r\n", b"\n")      # as git stores it
+    return out
+
+
+def _join_lines(theirs, ours):
+    """GitHub's lines, then the ones only we have: a log or price table two people added to."""
+    a, b = (x.decode("utf-8-sig").replace("\r\n", "\n").splitlines() for x in (theirs, ours))
+    have = set(a)
+    return ("\n".join(a + [x for x in b if x not in have]) + "\n").encode("utf-8")
+
+
+def _theirs(theirs, ours):
+    return theirs                              # prices and index weights are worked out again from public files: GitHub's copy stands
+
+
+def _ours(theirs, ours):
+    return ours                                # worked out from the holdings, and those are checked
+
+
+def publish(house, before, what, log):
+    """Send a house's files to GitHub so an added month survives a restart and everyone sees it. before: _bytes() from before the change.
+    Never raises: the month is in either way, and the card says where it was saved."""
+    import datastore as DS
+    try:
+        now = _bytes([*house_files(house), *_SHARED])
+        files = {r: (before.get(r), b) for r, b in now.items() if before.get(r) != b}
+        kind = _AMCS.get(house, {}).get("kind", "AMC")
+        done = DS.commit_files(files, f"data: {house} {what}", private=kind in PRIVATE,
+                               merge={**{r: _ours for r in files if r.startswith("data/")}, _SHARED[0]: _join_lines,
+                                      _SHARED[1]: _theirs, _SHARED[2]: _theirs}) if files else False
+        if done:
+            log("saved to GitHub")
+        return done
+    except DS.PublicRepo:
+        log("NOT saved for good: this house's holdings are private and the GitHub repository is public. It is gone when the app restarts, so keep the file")
+    except Exception as e:
+        log(f"NOT saved for good: {e} It is gone when the app restarts, so keep the file")
+    return None
+
+
+def rate_now(house, log):
+    """The mandates and ratings the call lists read. Without them a new month shows inside the house but not in Who to call."""
+    log("rating the funds")
+    if _script("mandates.py", house):
+        log("ratings could not be worked out now: they are when the house is opened")
+
+
+def _log_line(house, what, detail):
+    """One line in the update log, on disk only: publish() sends it along with the data it speaks of."""
+    pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=what,
+                                              detail=detail)])]).to_csv(LOG, index=False, lineterminator="\n")
+
+
 def add_sheets(house, files):
     """Import holdings files a person picked: [(name, bytes)]. All are checked first; if one is refused, or the import
     fails, nothing is kept. Runs in the background as the house's own job."""
@@ -564,6 +643,7 @@ def add_sheets(house, files):
         from providers import amc as A
         from providers import upload as U
         undo, before = [], {p: open(p, "rb").read() if os.path.exists(p) else None for p in out}
+        was = _bytes([*house_files(house), *_SHARED])
         try:
             months, own = {}, house in A.OWN
             for name, data in files:
@@ -602,9 +682,13 @@ def add_sheets(house, files):
                 raise U.Refused("No equity scheme was found in it (debt and hybrid funds alone do not open a house).")
             prices(J["log"].append)
             when = ", ".join(mon_name(m) for m in sorted(months) if m not in late)
-            pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=when,
-                                                      detail="added by hand on the home page")])]).to_csv(LOG, index=False)   # not log_update: that can commit
-            J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added" + (f". {', '.join(map(mon_name, late))} {NO_YARD}" if late else ""))
+            if not own:
+                rate_now(house, J["log"].append)
+            _log_line(house, when, "added by hand on the home page")
+            tail = []
+            saved = publish(house, was, when, tail.append)
+            J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added" + (f". {', '.join(map(mon_name, late))} {NO_YARD}" if late else "")
+                            + (" and saved to GitHub" if saved else f". {tail[-1]}" if tail else ""))
             J["done"] = "ok"
         except Exception as e:
             for back in reversed(undo):

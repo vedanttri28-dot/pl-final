@@ -139,3 +139,46 @@ def box(key, placeholder=None, scope=None):
     st.session_state["provider"] = house
     st.query_params.from_dict(link(house, ent, ident))
     st.rerun()
+
+
+HOLDER = "🔍  Search any stock, sector, fund, manager or house"
+
+
+@st.cache_data(show_spinner=False, max_entries=2)
+def _everything(mt, stamp, cov):
+    """{label: what it opens} for the bar on the home pages."""
+    import who
+    rows = entries()
+    out = {r[0]: r[1:] for r in rows if r[1] in ("house", "pending")}
+    out.update({f"{'Sector' if k else 'Stock'} · {v.removesuffix(' · sector')}": ("who", k, x, None) for (k, x), v in who.names().items()})
+    out.update({r[0]: r[1:] for r in rows if r[0] not in out})
+    return out
+
+
+def everything():
+    import who
+    return _everything(_mtimes(), who._stamp("ratings_book.csv.gz"), os.path.getmtime(who.E.COVERAGE_PATH) if os.path.exists(who.E.COVERAGE_PATH) else 0)
+
+
+def _open(key):
+    ss = st.session_state
+    hit = everything().get(ss.get(key))
+    ss[key] = None
+    if not hit:
+        return
+    kind, house, ent, ident = hit
+    if kind == "who":                                       # a stock or a sector: who holds it, in every house
+        ss.pop("provider", None)
+        ss["wh_call"] = (house, ent)
+        st.query_params.from_dict({"provider": "home", "view": "call"})
+    elif kind in ("pending", "pfund", "pmanager"):
+        st.toast(f"{ident} has no holdings here yet. Add its Excel sheet from its card on Fund houses.")
+    else:
+        ss["provider"] = house
+        st.query_params.from_dict(link(house, ent, ident))
+
+
+def bar(key="hs_all"):
+    """The one search box in the top bar of every page outside a house; inside a house app.search_box sits in the same place."""
+    st.selectbox("Search everything", list(everything()), index=None, key=key, on_change=_open, args=(key,), placeholder=HOLDER,
+                 label_visibility="collapsed")

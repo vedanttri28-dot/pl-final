@@ -362,7 +362,7 @@ They appear on the X-Ray, and on the Data tab for every fund.
 A company the dashboard already knows keeps its dashboard sector. Any other company gets the dashboard sector that most companies in its industry already sit in. Rerun the script to refresh; it keeps what it already has.
 
 **Search.**
-- The sidebar search covers every sector and every listed company and jumps straight to its page.
+- The search under the tabs covers every sector and every listed company and jumps straight to its page.
 - The Deep-Dive pickers search everything.
 - The market map's sector and stock pickers are type-to-search.
 - Every chart table with more than 12 rows has its own search box.
@@ -720,6 +720,18 @@ Every holding of the last three months was matched to its printed ISIN, and ever
 - **Block and bulk deals** (What changed, `deals.py`): NSE's list since the last portfolios, with the buyer and seller names NSE prints matched to the
   houses here. It shows only deals above 0.5% of a company or done in the block window, so no line is not proof of no trade.
 - **Log** (small button on every house card): every month on file, how many funds and lines, when it was added and from where.
+
+### Search on every page, and uploads that last (24 Dec 2026)
+
+- **Search** sits under the tabs on every page and stays on screen. On the home pages (`search.bar`) a stock or sector opens who holds it in
+  every house; a fund, manager or house opens that house. Inside a house (`app.search_box`) the same box opens that house's own page.
+- **An added month is now saved for good.** Add Excel and Fetch months used to change only the server's disk, so on the live site a restart
+  wiped them. `desk.publish` sends the house's files to GitHub as one commit (`datastore.commit_files`: all or nothing, never over somebody
+  else's change, never a force push). It needs the `GITHUB_TOKEN` secret, which the ratings upload already uses. The card says "saved to
+  GitHub", or says plainly that it was not and why.
+- **PMS and AIF holdings are not public**, so they are sent only when GitHub says the repository is private. Otherwise the card says so.
+- **A rebuild keeps months it has no parsed file for** (`invesco_holdings._stay`). The live server has the finished files but not the parsed
+  months, so one fetch there used to cut a house to the three months it had just read.
 
 ### Updating by itself
 
