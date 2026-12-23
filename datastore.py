@@ -73,9 +73,16 @@ def _backup():
     return dst
 
 
-def _commit(cfg, csv_text, message):
+class PublicRepo(RuntimeError):
+    pass
+
+
+def _commit(cfg, csv_text, message, private=False):
+    """private=True: the text names people or clients, so it is written only if GitHub says, now, that the repository is private."""
     from github import Github, GithubException  # imported lazily: optional dep
     repo = Github(cfg["token"]).get_repo(cfg["repo"])
+    if private and repo.private is not True:
+        raise PublicRepo("The GitHub repository is public, so this was not sent there.")
     folder = "/".join(cfg["path"].split("/")[:-1])
     # The sha comes from the directory listing: it has no size limit, while
     # fetching a >1 MB file as JSON does. A stale sha makes GitHub refuse the
@@ -117,6 +124,28 @@ def save_text(rel_path: str, text: str, message: str):
         except Exception as e:  # noqa: BLE001
             out.append(("err", str(e)))
     return out
+
+
+def save_private(rel_path: str, text: str, message: str):
+    """save_text for a file that must never be public: a dated copy of the old one first, then the disk, then GitHub only if it is private."""
+    full = os.path.join(HERE, rel_path)
+    if os.path.exists(full):
+        os.makedirs(BACKUP_DIR, exist_ok=True)
+        stem, ext = os.path.splitext(os.path.basename(full))
+        shutil.copy2(full, os.path.join(BACKUP_DIR, f"{stem}_{datetime.now():%Y%m%d}{ext}"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    cfg = github_config()
+    if not cfg:
+        return [("ok", "Saved on this computer only.")]
+    try:
+        _commit(dict(cfg, path=rel_path.replace(os.sep, "/")), text, message, private=True)
+        return [("ok", "Saved, and backed up to your private repository.")]
+    except PublicRepo as e:
+        return [("warn", f"Saved here, but not backed up: {e} Download a copy to be safe.")]
+    except Exception as e:  # noqa: BLE001
+        return [("err", f"Saved here, but the backup failed: {e}")]
 
 
 def save(df: pd.DataFrame, message: str):

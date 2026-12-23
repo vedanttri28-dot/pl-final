@@ -689,6 +689,44 @@ code tables learned the wrong pairs, so every house's Vedanta Aluminium carried 
 `engine.mend_source_rows` now puts such rows right from the row's own source name before anything reads them (it also brings back Flexi
 Growth Fund IV's June 2026 book, whose company column is blank), and `tests/test_season.py` fails if a code ever belongs to two companies.
 
+### One book, one name, one code (24 Dec 2026)
+
+Every holding of the last three months was matched to its printed ISIN, and every fund-month was added up. What was wrong, and the rule now:
+
+- **A book counted twice.** Half-yearly files print a scheme again under another spelling, and Samco's and Shriram's March 2026 books were
+  added to themselves. `amc.one_book` keeps one portfolio per fund and month.
+- **One company, two codes.** Files carry old codes (`LTIM IN`, `JSP IN`) and PL's sheet the new ones, so PL's rating reached Jindal Steel,
+  KPIL, PVR Inox, GE Vernova and Westlife in some houses and not in others. `scripts/company_names.py` now gives each company one code, PL's
+  own when PL covers it, and `engine.one_name` applies it whatever the file printed.
+- **A code only for stocks the house had held.** A stock a house never owned had no BB code there, so it lost its PL rating and could not
+  come up as "PL says Buy, they own none". `data.company_bb` now also reads the index rows and the shared name table.
+- **Companies NSE does not list** (NSE itself, REITs, InvITs) are joined by ISIN in `scripts/company_names.py`; they had up to four names.
+- **A printed name that contradicts its ISIN** loses to the ISIN (`invesco_holdings.match`). HEG is the one exception: its old ISIN kept
+  the old name until the October 2026 split.
+- **Two funds with almost no stocks** (a dynamic term fund, a retirement "50s plan") were classed as equity and are now left out as debt.
+
+`scripts/verify.py` reports any fund-month above 102%, and any under 5% that is not a new fund's first.
+
+### Ten calls, my calls, big deals and the month log (24 Dec 2026)
+
+- **Ten calls for today** (Who to call, `morning.py`): `who.best_calls` decides what a call is; this orders them by what happened. The reasons
+  are dated facts: PL changed its view in the last ten days, results within a week, a 3% move, a block deal by another institution, or the
+  fund trading the other way last month. One call a house, a stock at most twice. A call logged in the last two weeks, or already answered
+  by a block deal of at least half the ask, is left out.
+- **My calls** (`calllog.py`): who was called, about what, what they said. The result comes from `data/<house>/ratings_trades.csv.gz`: that
+  manager's funds' trades, price moves removed, in the first three month-ends after the call. No holdings yet reads "waiting", never "no".
+  The log is private: `assets/call_log.csv` is gitignored, `datastore.save_private` asks GitHub whether the repository is private before every
+  write and does not send it otherwise, and on Streamlit's servers the page stays shut until a `DESK_PASSWORD` secret is set.
+- **Block and bulk deals** (What changed, `deals.py`): NSE's list since the last portfolios, with the buyer and seller names NSE prints matched to the
+  houses here. It shows only deals above 0.5% of a company or done in the block window, so no line is not proof of no trade.
+- **Log** (small button on every house card): every month on file, how many funds and lines, when it was added and from where.
+
+### Updating by itself
+
+`py scripts/monthly.py` fetches the month that is due for every house that lacks it, rebuilds, rates, checks against AMFI and runs every test.
+With `--push` it also commits and pushes, only when all of that passed and `scripts/scan_staged.py` found nothing private. It never forces a
+push and never starts with unsaved work in the folder. The one-line Windows schedule is at the top of the file.
+
 ### Recalculating everything
 
 ```

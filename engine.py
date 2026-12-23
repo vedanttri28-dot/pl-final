@@ -133,16 +133,17 @@ def company_names():
 
 
 def one_name(df):
-    """Every spelling of a company becomes one name, and a missing BB code is filled from the same table. Two spellings of one
-    company in one book are two lines of it (a partly paid share, a second ISIN): their weights add up."""
+    """Every spelling of a company becomes one name with one BB code, both from the same table: a code printed in the file gives way,
+    since files carry old codes (LTIM IN) and other companies' codes (RBA IN on Vedanta Aluminium), and PL's rating is joined on it.
+    Two spellings of one company in one book are two lines of it (a partly paid share, a second ISIN): their weights add up."""
     names = company_names()
     hit = df["Company"].map(names)
     ok = hit.notna()
     df["_src"] = df["Company"]
     df.loc[ok, "Company"] = hit[ok].str[0]
     if "BB code" in df.columns:
-        blank = ok & (df["BB code"].isna() | df["BB code"].astype(str).str.strip().isin(["", "-", "nan"]))
-        df.loc[blank, "BB code"] = hit[blank].str[1]
+        known = ok & (hit.str[1].fillna("") != "")
+        df.loc[known, "BB code"] = hit[known].str[1]
     return df
 
 
@@ -204,7 +205,8 @@ def clean_bb_codes(df):
 FUND_SPELLINGS = {"Dynamic P E Fund": "Dynamic P/E Fund", "Pension Multi Cap": "Pension Multi Cap Growth Fund"}
 
 DEMERGED = {"itc hotels limited": ("ITC Hotels Ltd.", "ITCHOTEL IN"),
-            "siemens energy india limited": ("Siemens Energy India Ltd.", "ENRIN IN")}
+            "siemens energy india limited": ("Siemens Energy India Ltd.", "ENRIN IN"),
+            "ntpc green energy limited": ("NTPC Green Energy Ltd.", "NTPCGREE IN")}       # three 2025 rows, and every house's NTPC Green became NTPC
 
 
 def mend_source_rows(df):

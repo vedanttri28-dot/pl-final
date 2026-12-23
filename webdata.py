@@ -931,6 +931,42 @@ def nse_board_results(start, end):
     return _nse_board_meetings(start, end)
 
 
+def _nse_deals(kind, start, end):
+    """NSE's block or bulk deals as its site's own CSV download: the JSON feed stops at 70 rows. None when NSE does not answer."""
+    import csv
+    import http.cookiejar
+    import io
+    op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    req = urllib.request.Request(f"{NSE}/api/historicalOR/bulk-block-short-deals?optionType={kind}_deals&from={start}&to={end}&csv=true",
+                                 headers={"User-Agent": _NSE_UA, "Referer": NSE + "/", "Accept": "*/*"})
+    try:
+        with op.open(req, timeout=20) as r:
+            t = r.read(8_000_000).decode("utf-8-sig", "replace")
+    except Exception:
+        return None
+    rows = list(csv.reader(io.StringIO(t)))
+    if not rows or [c.strip() for c in rows[0][:5]] != ["Date", "Symbol", "Security Name", "Client Name", "Buy / Sell"]:
+        return None                                       # an error page, or a new layout: say nothing rather than misread it
+    n = lambda x: float(str(x).replace(",", ""))
+    out = []
+    for r in rows[1:]:
+        try:
+            out.append(dict(date=_nse_date(r[0]).strftime("%Y-%m-%d"), symbol=r[1].strip(), name=r[2].strip(), client=r[3].strip(), side=r[4].strip().upper(),
+                            qty=n(r[5]), price=n(r[6]), kind=kind))
+        except (ValueError, IndexError, AttributeError):
+            continue
+    return out
+
+
+@live(30 * 60, wait=6, default=[])
+def big_deals(start, end):
+    """Every NSE block and bulk deal from start to end ('01-12-2026'): [dict(date, symbol, name, client, side, qty, price, kind)]."""
+    a, b = _nse_deals("block", start, end), _nse_deals("bulk", start, end)
+    if a is None or b is None:
+        raise TimeoutError("NSE did not answer")         # not stored: half a list would read as "no deals"
+    return a + b
+
+
 def _yahoo_opener():
     import http.cookiejar
     op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()),

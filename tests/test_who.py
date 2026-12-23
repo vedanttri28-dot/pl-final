@@ -66,5 +66,31 @@ class CutOffList(unittest.TestCase):
         self.assertNotIn("Fresh", self.acts({("F", "2026-04")}))
 
 
+class Codes(unittest.TestCase):
+    def test_a_stock_the_house_never_held_still_has_its_code(self):
+        rows = lambda co, bb, ix: pd.DataFrame({"Company": [co], "BB code": [bb], "Date": [pd.Timestamp("2026-11-30")], "is_index": [ix]})
+        core = dict(lt=pd.concat([rows("Held Ltd.", "HELD IN", False), rows("Index Ltd.", "IDX IN", True), rows("Blank Ltd.", "-", True)]),
+                    funds=rows("Held Ltd.", "HELD IN", False))
+        with mock.patch.object(D.E, "company_names", lambda: {"BLANK LTD": ("Blank Ltd.", "BLNK IN"), "NO CODE": ("No Code Ltd.", "")}):
+            self.assertEqual(D.company_bb(core), {"Held Ltd.": "HELD IN", "Index Ltd.": "IDX IN", "Blank Ltd.": "BLNK IN"})
+
+    def test_every_book_row_has_the_one_code_of_its_company(self):
+        known = {co: bb for co, bb in D.E.company_names().values() if bb}
+        b = W.books()
+        b = b[b["Company"].isin(known)]
+        wrong = b[b["BB"].fillna("") != b["Company"].map(known)]
+        self.assertEqual(wrong.groupby(["Company", "BB"], dropna=False).size().head(5).to_dict(), {})
+
+    def test_the_shared_code_is_pls_own_and_belongs_to_one_company(self):
+        known = {co: bb for co, bb in D.E.company_names().values() if bb}
+        self.assertEqual(len(set(known.values())), len(known))
+        self.assertEqual(sorted(set(W.calls().index) - set(known.values())), [])
+
+    def test_a_printed_code_gives_way_to_the_shared_one(self):
+        d = pd.DataFrame({"Company": ["Alpha Limited", "Alpha Limited", "Unlisted Co"], "BB code": ["OLD IN", "", "UN IN"]})
+        with mock.patch.object(D.E, "company_names", lambda: {"Alpha Limited": ("Alpha Ltd.", "NEW IN"), "Unlisted Co": ("Unlisted Co", "")}):
+            self.assertEqual(list(D.E.one_name(d)["BB code"]), ["NEW IN", "NEW IN", "UN IN"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,18 +2,18 @@ Manager,Mandate,Funds,n,Excess_12m_bps,Months,Track,Conviction_pp,Worst_complian
 Aatur Shah,Quant / Factor,Equity Minimum Variance Fund,1,561.31,12,Ahead,40.37,pass
 Aatur Shah,Retirement / Children,Child Care Fund; Life Cycle Fund 2031,2,238.84,12,Ahead,68.26,pass
 Aatur Shah,Small Cap,Small Cap Fund,1,-542.27,12,Behind,72.76,pass
-Ajaykumar Solanki,Hybrid,Equity Savings Fund,1,26.37,12,In line,44.39,pass
+Ajaykumar Solanki,Hybrid,Equity Savings Fund,1,26.15,12,In line,44.39,pass
 Akhil Kakar,Hybrid,Conservative Hybrid Fund,1,2.63,12,In line,17.4,pass
 Akhil Kakkar,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Balanced Hybrid Fund; Multi Asset Allocation Fund,4,152.85,12,Ahead,40.12,pass
 Antariksha Banerjee,Hybrid,Multi Asset Allocation Fund,1,-120.97,12,Behind,33.18,pass
 Antariksha Banerjee,Thematic · Banking & Financial Services,Banking & Financial Services Fund,1,-302.62,12,Behind,29.83,pass
 Antariksha Banerjee,Thematic · PSU,PSU Equity Fund,1,152.1,12,Ahead,23.74,pass
-Archana Nair,Hybrid,Equity Savings Fund,1,26.37,12,In line,44.39,pass
+Archana Nair,Hybrid,Equity Savings Fund,1,26.15,12,In line,44.39,pass
 Ayush Shah,Thematic · ESG,ESG Exclusionary Strategy Fund,1,-619.0,12,Behind,56.86,warning
 Darshil Dedhia,Hybrid,Retirement Fund - Hybrid Aggressive Plan; Retirement Fund - Hybrid Conservative Plan,2,623.05,12,Ahead,42.2,pass
 Darshil Dedhia,Retirement / Children,Child Care Fund; Retirement Fund - Pure Equity Plan,2,346.94,12,Ahead,67.87,pass
 Dharmesh Kakkad,Contra,Contra Fund,1,,0,Too short to rate,71.34,pass
-Dharmesh Kakkad,Hybrid,Equity Savings Fund,1,26.37,12,In line,44.39,pass
+Dharmesh Kakkad,Hybrid,Equity Savings Fund,1,26.15,12,In line,44.39,pass
 Dharmesh Kakkad,Thematic · Pharma & Healthcare,Healthcare Fund,1,,0,Too short to rate,48.19,pass
 Dharmesh Kakkad,Value,Value Fund,1,-282.4,12,Behind,53.25,pass
 Divya Jain,Retirement / Children,Life Cycle Fund 2041,1,,0,Too short to rate,68.51,pass
@@ -30,7 +30,7 @@ Lalit Kumar,Thematic · Conglomerate,Conglomerate Fund,1,329.01,12,Ahead,63.62,w
 Manasvi Shah,Hybrid,Retirement Fund - Hybrid Aggressive Plan; Retirement Fund - Hybrid Conservative Plan,2,623.05,12,Ahead,42.2,pass
 Manasvi Shah,Quant / Factor,Active Momentum Fund,1,-553.53,12,Behind,75.51,pass
 Manasvi Shah,Retirement / Children,Life Cycle Fund 2036,1,,0,Too short to rate,70.56,pass
-Manish Banthia,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Balanced Hybrid Fund; Conservative Hybrid Fund; Equity Savings Fund; Multi Asset Allocation Fund,6,83.68,12,In line,37.05,pass
+Manish Banthia,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Balanced Hybrid Fund; Conservative Hybrid Fund; Equity Savings Fund; Multi Asset Allocation Fund,6,83.62,12,In line,37.05,pass
 Manish Banthia,Retirement / Children,Life Cycle Fund 2031; Life Cycle Fund 2036; Life Cycle Fund 2041,3,,0,Too short to rate,68.23,pass
 Masoomi Jhurmarvala,Thematic · Sector-agnostic,Quality Fund,1,985.54,12,Ahead,77.49,pass
 Masoomi Jhurmarvala,Value,Value Fund,1,-282.4,12,Behind,53.25,pass
@@ -42,7 +42,7 @@ Mittul Kalawadia,Thematic · ESG,ESG Exclusionary Strategy Fund,1,-619.0,12,Behi
 Nitya Mishra,Hybrid,Aggressive Hybrid Fund,1,,0,Too short to rate,42.93,pass
 Nitya Mishra,Quant / Factor,Equity Minimum Variance Fund,1,561.31,12,Ahead,40.37,pass
 Nitya Mishra,Thematic · Consumption,FMCG Fund,1,-168.14,12,Behind,14.96,pass
-Nitya Mishra,Thematic · Energy & Resources,Energy Opportunities Fund,1,-152.38,12,Behind,39.21,pass
+Nitya Mishra,Thematic · Energy & Resources,Energy Opportunities Fund,1,-155.63,12,Behind,38.91,pass
 Priyanka Khandelwal,ELSS,ELSS – Tax Saver Fund; Long Term Wealth Enhancement Fund,2,97.84,12,In line,60.26,pass
 Priyanka Khandelwal,Thematic · Consumption,Bharat Consumption Fund; Rural Opportunities Fund,2,-80.24,12,In line,19.38,fail
 Priyanka Khandelwal,Thematic · Transport & Logistics,Transportation and Logistics Fund,1,,0,No matching index,8.32,pass
@@ -51,7 +51,7 @@ Rajat Chandak,Flexi Cap,Flexi Cap Fund,1,794.56,12,Ahead,63.16,pass
 Rajat Chandak,Hybrid,Balanced Advantage Fund,1,426.67,12,Ahead,33.94,pass
 Rajat Chandak,Small Cap,Small Cap Fund,1,-542.27,12,Behind,72.76,pass
 Rajat Chandak,Thematic · Transport & Logistics,Transportation and Logistics Fund,1,,0,No matching index,8.32,pass
-Ritesh Lunawat,Hybrid,Equity Savings Fund,1,26.37,12,In line,44.39,pass
+Ritesh Lunawat,Hybrid,Equity Savings Fund,1,26.15,12,In line,44.39,pass
 Rohit Lakhotia,Hybrid,Retirement Fund - Hybrid Aggressive Plan; Retirement Fund - Hybrid Conservative Plan,2,623.05,12,Ahead,42.2,pass
 Rohit Lakhotia,Retirement / Children,Child Care Fund; Life Cycle Fund 2031; Life Cycle Fund 2036; Life Cycle Fund 2041; Retirement Fund - Pure Equity Plan,5,346.94,12,Ahead,68.08,pass
 Roshan Chutkey,Hybrid,Balanced Hybrid Fund; Conservative Hybrid Fund,2,2.63,12,In line,33.92,pass
@@ -82,16 +82,16 @@ Sharmila D'silva,Retirement / Children,Retirement Fund - Pure Equity Plan,1,455.
 Sharmila D'silva,Small Cap,Small Cap Fund,1,-542.27,12,Behind,72.76,pass
 Sharmila D'silva,Thematic · Banking & Financial Services,Banking & Financial Services Fund,1,-302.62,12,Behind,29.83,pass
 Sharmila D'silva,Thematic · Consumption,Bharat Consumption Fund; FMCG Fund,2,-124.19,12,Behind,25.64,pass
-Sharmila D'silva,Thematic · Energy & Resources,Energy Opportunities Fund,1,-152.38,12,Behind,39.21,pass
+Sharmila D'silva,Thematic · Energy & Resources,Energy Opportunities Fund,1,-155.63,12,Behind,38.91,pass
 Sharmila D'silva,Thematic · Infrastructure,Infrastructure Fund,1,660.06,12,Ahead,54.52,warning
 Sharmila D'silva,Thematic · Manufacturing,Manufacturing Fund,1,187.22,12,Ahead,53.43,pass
 Sharmila D'silva,Thematic · Pharma & Healthcare,Healthcare Fund,1,,0,Too short to rate,48.19,pass
-Sharmila D'silva,Thematic · Technology,Technology Fund,1,-144.09,12,Behind,35.76,pass
+Sharmila D'silva,Thematic · Technology,Technology Fund,1,-183.56,12,Behind,35.76,pass
 Sharmila D'silva,Thematic · Transport & Logistics,Transportation and Logistics Fund,1,,0,No matching index,8.32,pass
 Sharmila D’mello,Thematic · Exports,Exports and Services Fund,1,438.67,12,Ahead,57.34,warning
 Sharmila D’mello,Thematic · MNC,MNC Fund,1,-36.99,12,In line,54.1,warning
-Sri Sharma,Hybrid,Balanced Advantage Fund; Equity Savings Fund,2,226.52,12,Ahead,39.16,pass
+Sri Sharma,Hybrid,Balanced Advantage Fund; Equity Savings Fund,2,226.41,12,Ahead,39.16,pass
 Sri Sharma,Thematic · Exports,Exports and Services Fund,1,438.67,12,Ahead,57.34,warning
 Vaibhav Dusad,Large Cap,Large Cap Fund,1,-91.35,12,In line,20.87,pass
-Vaibhav Dusad,Thematic · Innovation,Innovation Fund,1,138.44,12,Ahead,71.8,warning
-Vaibhav Dusad,Thematic · Technology,Technology Fund,1,-144.09,12,Behind,35.76,pass
+Vaibhav Dusad,Thematic · Innovation,Innovation Fund,1,94.45,12,In line,71.8,warning
+Vaibhav Dusad,Thematic · Technology,Technology Fund,1,-183.56,12,Behind,35.76,pass

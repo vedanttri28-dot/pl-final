@@ -41,12 +41,6 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Dynamic Term Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "ELSS Tax Saver Fund": {
   "index": "NIFTY 500",
   "printed": null,

@@ -4,14 +4,14 @@ Ajay Khandelwal,Flexi Cap,Flexicap Fund,1,-173.59,12,Behind,90.0,pass
 Ajay Khandelwal,Large & Mid Cap,Large and Midcap Fund,1,912.89,12,Ahead,59.81,pass
 Ajay Khandelwal,Large Cap,Large Cap Fund,1,-4.38,12,In line,14.9,warning
 Ajay Khandelwal,Mid Cap,Midcap Fund,1,-32.34,12,In line,46.58,pass
-Ajay Khandelwal,Quant / Factor,Active Momentum Fund; Quant Fund,2,542.62,12,Ahead,89.14,pass
-Ajay Khandelwal,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
+Ajay Khandelwal,Quant / Factor,Active Momentum Fund; Quant Fund,2,533.5,12,Ahead,89.14,pass
+Ajay Khandelwal,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
 Ajay Khandelwal,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
 Ajay Khandelwal,Thematic · Infrastructure,Infrastructure Fund,1,153.04,12,Ahead,39.58,fail
 Ajay Khandelwal,Thematic · Manufacturing,Manufacturing Fund,1,-332.8,12,Behind,62.45,pass
-Ajay Khandelwal,Thematic · Sector-agnostic,Quality Fund; Special Opportunities Fund,2,1114.43,12,Ahead,94.47,pass
-Ajay Khandelwal,Thematic · Services,Services Fund,1,905.83,12,Ahead,82.56,pass
-Aliasgar Shakir,Thematic · Consumption,Consumption Fund,1,1672.78,12,Ahead,47.37,warning
+Ajay Khandelwal,Thematic · Sector-agnostic,Quality Fund; Special Opportunities Fund,2,1112.62,12,Ahead,94.47,pass
+Ajay Khandelwal,Thematic · Services,Services Fund,1,821.34,12,Ahead,82.56,pass
+Aliasgar Shakir,Thematic · Consumption,Consumption Fund,1,1662.26,12,Ahead,47.37,warning
 Ankit Agarwal,Contra,Contra Fund,1,118.9,6,Ahead,74.96,pass
 Ankit Agarwal,ELSS,ELSS Tax Saver Fund,1,732.39,12,Ahead,94.88,pass
 Ankit Agarwal,Flexi Cap,Flexicap Fund,1,-173.59,12,Behind,90.0,pass
@@ -20,25 +20,25 @@ Ankit Agarwal,Hybrid,Balanced Advantage Fund,1,-619.01,12,Behind,65.97,pass
 Ankit Agarwal,Large & Mid Cap,Large and Midcap Fund,1,912.89,12,Ahead,59.81,pass
 Ankit Agarwal,Mid Cap,Midcap Fund,1,-32.34,12,In line,46.58,pass
 Ankit Agarwal,Quant / Factor,Quant Fund,1,328.94,12,Ahead,82.23,pass
-Ankit Agarwal,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
-Ankit Agarwal,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,566.67,12,Ahead,89.79,pass
+Ankit Agarwal,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
+Ankit Agarwal,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,565.76,12,Ahead,89.79,pass
 Atul Mehra,Large Cap,Large Cap Fund,1,-4.38,12,In line,14.9,warning
 Atul Mehra,Multi Cap,Multi Cap Fund,1,915.14,12,Ahead,82.49,pass
 Atul Mehra,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
 Atul Mehra,Thematic · Infrastructure,Infrastructure Fund,1,153.04,12,Ahead,39.58,fail
-Atul Mehra,Thematic · Innovation,Innovation Opportunities Fund,1,1053.44,12,Ahead,81.36,warning
+Atul Mehra,Thematic · Innovation,Innovation Opportunities Fund,1,884.32,12,Ahead,81.36,warning
 Atul Mehra,Thematic · Manufacturing,Manufacturing Fund,1,-332.8,12,Behind,62.45,pass
 Atul Mehra,Thematic · Sector-agnostic,Business Cycle Fund,1,18.9,12,In line,80.42,pass
-Atul Mehra,Thematic · Services,Services Fund,1,905.83,12,Ahead,82.56,pass
-Atul Mehra,Thematic · Technology,Digital India Fund,1,-298.32,12,Behind,64.63,warning
+Atul Mehra,Thematic · Services,Services Fund,1,821.34,12,Ahead,82.56,pass
+Atul Mehra,Thematic · Technology,Digital India Fund,1,-384.1,12,Behind,64.63,warning
 Bhalchandra Shinde,Contra,Contra Fund,1,118.9,6,Ahead,74.96,pass
 Bhalchandra Shinde,Multi Cap,Multi Cap Fund,1,915.14,12,Ahead,82.49,pass
-Bhalchandra Shinde,Quant / Factor,Active Momentum Fund,1,756.31,12,Ahead,96.05,pass
-Bhalchandra Shinde,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
+Bhalchandra Shinde,Quant / Factor,Active Momentum Fund,1,738.06,12,Ahead,96.05,pass
+Bhalchandra Shinde,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
 Bhalchandra Shinde,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
 Bhalchandra Shinde,Thematic · Infrastructure,Infrastructure Fund,1,153.04,12,Ahead,39.58,fail
 Bhalchandra Shinde,Thematic · Manufacturing,Manufacturing Fund,1,-332.8,12,Behind,62.45,pass
-Bhalchandra Shinde,Thematic · Services,Services Fund,1,905.83,12,Ahead,82.56,pass
+Bhalchandra Shinde,Thematic · Services,Services Fund,1,821.34,12,Ahead,82.56,pass
 Rakesh Shetty,Contra,Contra Fund,1,118.9,6,Ahead,74.96,pass
 Rakesh Shetty,ELSS,ELSS Tax Saver Fund,1,732.39,12,Ahead,94.88,pass
 Rakesh Shetty,Flexi Cap,Flexicap Fund,1,-173.59,12,Behind,90.0,pass
@@ -48,16 +48,16 @@ Rakesh Shetty,Large & Mid Cap,Large and Midcap Fund,1,912.89,12,Ahead,59.81,pass
 Rakesh Shetty,Large Cap,Large Cap Fund,1,-4.38,12,In line,14.9,warning
 Rakesh Shetty,Mid Cap,Midcap Fund,1,-32.34,12,In line,46.58,pass
 Rakesh Shetty,Multi Cap,Multi Cap Fund,1,915.14,12,Ahead,82.49,pass
-Rakesh Shetty,Quant / Factor,Active Momentum Fund; Quant Fund,2,542.62,12,Ahead,89.14,pass
-Rakesh Shetty,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
+Rakesh Shetty,Quant / Factor,Active Momentum Fund; Quant Fund,2,533.5,12,Ahead,89.14,pass
+Rakesh Shetty,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
 Rakesh Shetty,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
-Rakesh Shetty,Thematic · Consumption,Consumption Fund,1,1672.78,12,Ahead,47.37,warning
+Rakesh Shetty,Thematic · Consumption,Consumption Fund,1,1662.26,12,Ahead,47.37,warning
 Rakesh Shetty,Thematic · Infrastructure,Infrastructure Fund,1,153.04,12,Ahead,39.58,fail
-Rakesh Shetty,Thematic · Innovation,Innovation Opportunities Fund,1,1053.44,12,Ahead,81.36,warning
+Rakesh Shetty,Thematic · Innovation,Innovation Opportunities Fund,1,884.32,12,Ahead,81.36,warning
 Rakesh Shetty,Thematic · Manufacturing,Manufacturing Fund,1,-332.8,12,Behind,62.45,pass
-Rakesh Shetty,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,566.67,12,Ahead,89.79,pass
-Rakesh Shetty,Thematic · Services,Services Fund,1,905.83,12,Ahead,82.56,pass
-Rakesh Shetty,Thematic · Technology,Digital India Fund,1,-298.32,12,Behind,64.63,warning
+Rakesh Shetty,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,565.76,12,Ahead,89.79,pass
+Rakesh Shetty,Thematic · Services,Services Fund,1,821.34,12,Ahead,82.56,pass
+Rakesh Shetty,Thematic · Technology,Digital India Fund,1,-384.1,12,Behind,64.63,warning
 Sandeep Jain,Hybrid,Balanced Advantage Fund,1,-619.01,12,Behind,65.97,pass
 Sandeep Jain,Multi Cap,Multi Cap Fund,1,915.14,12,Ahead,82.49,pass
 Sandeep Jain,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
@@ -69,15 +69,15 @@ Swapnil Mayekar,Large & Mid Cap,Large and Midcap Fund,1,912.89,12,Ahead,59.81,pa
 Swapnil Mayekar,Large Cap,Large Cap Fund,1,-4.38,12,In line,14.9,warning
 Swapnil Mayekar,Mid Cap,Midcap Fund,1,-32.34,12,In line,46.58,pass
 Swapnil Mayekar,Multi Cap,Multi Cap Fund,1,915.14,12,Ahead,82.49,pass
-Swapnil Mayekar,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
+Swapnil Mayekar,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
 Swapnil Mayekar,Thematic · Banking & Financial Services,Financial Services Fund,1,161.44,9,Ahead,42.63,pass
-Swapnil Mayekar,Thematic · Consumption,Consumption Fund,1,1672.78,12,Ahead,47.37,warning
+Swapnil Mayekar,Thematic · Consumption,Consumption Fund,1,1662.26,12,Ahead,47.37,warning
 Swapnil Mayekar,Thematic · Infrastructure,Infrastructure Fund,1,153.04,12,Ahead,39.58,fail
-Swapnil Mayekar,Thematic · Innovation,Innovation Opportunities Fund,1,1053.44,12,Ahead,81.36,warning
+Swapnil Mayekar,Thematic · Innovation,Innovation Opportunities Fund,1,884.32,12,Ahead,81.36,warning
 Swapnil Mayekar,Thematic · Manufacturing,Manufacturing Fund,1,-332.8,12,Behind,62.45,pass
-Swapnil Mayekar,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,566.67,12,Ahead,89.79,pass
-Swapnil Mayekar,Thematic · Services,Services Fund,1,905.83,12,Ahead,82.56,pass
-Swapnil Mayekar,Thematic · Technology,Digital India Fund,1,-298.32,12,Behind,64.63,warning
+Swapnil Mayekar,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,565.76,12,Ahead,89.79,pass
+Swapnil Mayekar,Thematic · Services,Services Fund,1,821.34,12,Ahead,82.56,pass
+Swapnil Mayekar,Thematic · Technology,Digital India Fund,1,-384.1,12,Behind,64.63,warning
 Varun Sharma,Contra,Contra Fund,1,118.9,6,Ahead,74.96,pass
 Varun Sharma,ELSS,ELSS Tax Saver Fund,1,732.39,12,Ahead,94.88,pass
 Varun Sharma,Flexi Cap,Flexicap Fund,1,-173.59,12,Behind,90.0,pass
@@ -85,10 +85,10 @@ Varun Sharma,Focused,Focused Fund,1,2163.39,12,Ahead,81.63,pass
 Varun Sharma,Hybrid,Balanced Advantage Fund,1,-619.01,12,Behind,65.97,pass
 Varun Sharma,Large & Mid Cap,Large and Midcap Fund,1,912.89,12,Ahead,59.81,pass
 Varun Sharma,Mid Cap,Midcap Fund,1,-32.34,12,In line,46.58,pass
-Varun Sharma,Quant / Factor,Active Momentum Fund,1,756.31,12,Ahead,96.05,pass
-Varun Sharma,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,63.21,pass
-Varun Sharma,Thematic · Consumption,Consumption Fund,1,1672.78,12,Ahead,47.37,warning
-Varun Sharma,Thematic · Innovation,Innovation Opportunities Fund,1,1053.44,12,Ahead,81.36,warning
-Varun Sharma,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,566.67,12,Ahead,89.79,pass
-Varun Sharma,Thematic · Technology,Digital India Fund,1,-298.32,12,Behind,64.63,warning
-Vishal Ashar,Quant / Factor,Active Momentum Fund,1,756.31,12,Ahead,96.05,pass
+Varun Sharma,Quant / Factor,Active Momentum Fund,1,738.06,12,Ahead,96.05,pass
+Varun Sharma,Small Cap,Small Cap Fund,1,1118.68,12,Ahead,64.24,pass
+Varun Sharma,Thematic · Consumption,Consumption Fund,1,1662.26,12,Ahead,47.37,warning
+Varun Sharma,Thematic · Innovation,Innovation Opportunities Fund,1,884.32,12,Ahead,81.36,warning
+Varun Sharma,Thematic · Sector-agnostic,Business Cycle Fund; Quality Fund; Special Opportunities Fund,3,565.76,12,Ahead,89.79,pass
+Varun Sharma,Thematic · Technology,Digital India Fund,1,-384.1,12,Behind,64.63,warning
+Vishal Ashar,Quant / Factor,Active Momentum Fund,1,738.06,12,Ahead,96.05,pass

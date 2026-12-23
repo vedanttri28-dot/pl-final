@@ -32,13 +32,42 @@ class Gate(unittest.TestCase):
         keys = {b.key for b in at.button}
         self.assertLessEqual({"lp_go_icici", "lp_go_sbi"}, keys)
         for h in ("icici", "sbi", "nippon"):                              # every house: fetch and add a sheet
-            self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch"}, keys)
+            self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch", f"dk_{h}_log"}, keys)
 
     def test_every_home_view(self):
-        for view in ("call", "results", "managers", "changes", "markets"):
+        for view in ("call", "results", "log", "managers", "changes", "markets"):
             with self.subTest(view):
                 at = run({"provider": "home", "view": view})
                 self.assertFalse(at.exception, at.exception)
+
+    def test_the_month_log_opens_from_its_button(self):
+        at = run({"provider": "home"})
+        at.button(key="dk_hdfc_log").click().run()
+        self.assertFalse(at.exception)
+        self.assertIn("Nov 2026", " ".join(m.value for m in at.markdown))
+        import desk as DK
+        import provider_ctx as PC
+        t = next(d.value for d in at.dataframe if "How" in d.value)
+        self.assertEqual(len(t), len(DK.months_status("hdfc", PC.PROVIDERS["hdfc"]["data"])))       # every month on file, not the last six
+
+    def test_a_call_is_logged_from_the_page_and_shows_as_waiting(self):
+        import tempfile
+        from unittest import mock
+        import calllog
+        import datastore
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(calllog, "HERE", d), mock.patch.object(datastore, "HERE", d), \
+                mock.patch.object(datastore, "BACKUP_DIR", os.path.join(d, "b")), mock.patch.object(datastore, "github_config", lambda: None):
+            at = run({"provider": "home", "view": "log"})
+            self.assertTrue(at.button(key="cl_save").disabled)
+            at.selectbox(key="cl_house").set_value("hdfc").run()
+            at.selectbox(key="cl_fm").set_value(at.selectbox(key="cl_fm").options[0]).run()
+            co = at.selectbox(key="cl_co")
+            co.select_index(0).run()
+            at.button(key="cl_save").click().run()
+            self.assertFalse(at.exception)
+            log = calllog.load()
+            self.assertEqual((len(log), log["house"][0], log["ask"][0]), (1, "hdfc", "Buy more"))
+            self.assertIn("waiting for", " ".join(str(v) for t in at.dataframe for v in t.value.to_numpy().ravel()))
 
     def test_desk(self):
         at = run({"provider": "home", "view": "desk"})

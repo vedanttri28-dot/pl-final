@@ -285,6 +285,35 @@ class Renames(unittest.TestCase):
                     json.dump({"schemes": {n: {"scheme": n, "holdings": h} for n, h in s.items()}}, f)
             self.assertEqual(src.renames(), {"Hybrid 95 Fund": "Aggressive Hybrid Fund"})
 
+    def test_one_book_filed_under_two_spellings_counts_once(self):
+        from providers import amc as A
+        h = [{"isin": "X", "weight": 60}, {"isin": "Y", "weight": 30}]
+        out = A.one_book({"MADE UP CAP FUND": dict(fund="Made Up Cap Fund", holdings=h, benchmark=None),
+                          "Made Up Cap Fund": dict(fund="Made Up Cap Fund", holdings=h, benchmark="Nifty 100 TRI"),
+                          "Other Fund": dict(fund="Other Fund", holdings=h)})
+        self.assertEqual(sorted(v["fund"] for v in out.values()), ["Made Up Cap Fund", "Other Fund"])
+        kept = next(v for v in out.values() if v["fund"] == "Made Up Cap Fund")
+        self.assertEqual((sum(x["weight"] for x in kept["holdings"]), kept["benchmark"], kept.get("problems")), (90, "Nifty 100 TRI", None))
+        two = A.one_book({"a": dict(fund="F", holdings=h[:1]), "b": dict(fund="F", holdings=[{"isin": "Z", "weight": 50}, {"isin": "Q", "weight": 9}])})
+        self.assertEqual(len(two), 1)
+        self.assertIn("two different portfolios", next(iter(two.values()))["problems"][0])
+
+    def test_a_fund_that_is_debt_by_name_is_not_equity(self):
+        from providers import amc as A
+        self.assertEqual(A.classify("Some House Dynamic Term Fund"), "Debt")
+        self.assertEqual(A.classify("Some House Retirement Fund - The 50s Plan"), "Debt")
+        self.assertEqual(A.classify("Some House Retirement Fund - The 30s Plan"), "Equity")
+
+    def test_the_isin_beats_a_name_that_contradicts_it(self):
+        from providers import invesco_holdings as H
+        names = {H.key("Alpha Health Ltd"): ("Alpha Health Ltd.", "Pharma", "AH IN")}
+        go = lambda isin, sym: H.match(dict(isin=isin, name="Alpha Health Ltd"), {}, names, sym, {"Alpha Health Ltd.": "AHEALTH"})
+        self.assertIsNone(go("INE1", {"INE1": "AHYGIENE"}))                       # another company's ISIN
+        self.assertEqual(go("INE1", {"INE1": "AHEALTH"})[2], "AH IN")
+        self.assertEqual(go("INE9", {})[2], "AH IN")                              # an ISIN NSE does not list: the name still counts
+        heg = next(iter(H.OLD_NAME_RIGHT))
+        self.assertEqual(go(heg, {heg: "NEWNAME"})[2], "AH IN")
+
     def test_debt_manager_alone_is_not_credited_with_the_stocks(self):
         from providers import amfi_ssd as S
         t = S.Teams.__new__(S.Teams)

@@ -401,7 +401,7 @@ def _classify_name(scheme, description=""):
         return "Passive"
     if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe|asian)", n, re.I):
         return "International"
-    if re.search(r"fixed horizon|capital protection|retirement fund\s*-?\s*income", n, re.I):
+    if re.search(r"fixed horizon|capital protection|\bterm fund|retirement fund\s*-?\s*(income|the 50s)", n, re.I):
         return "Debt"
     c = I.classify(n, description)
     return "Unclassified" if c == "Other" else c
@@ -427,6 +427,7 @@ class Source:
             v["fund"] = ren.get(f, f)
             if v["fund"] != f:
                 v.setdefault("problems", []).append(f"renamed: '{f}' is now '{v['fund']}' (same holdings)")
+        doc["schemes"] = one_book(doc["schemes"])
         return doc
 
     def renames(self):
@@ -464,6 +465,24 @@ class Source:
             keep = {"ELSS", "MNC", "PSU", "ESG", "US", "ETF", "FOF", "IT", "II", "III", "IV", "TRI", "&"}
             s = " ".join(w if w in keep else w.capitalize() for w in s.split())
         return s
+
+
+def one_book(schemes):
+    """One portfolio per fund and month. The half-yearly file prints the same book again under another spelling ('SAMCO LARGE CAP FUND',
+    'Samco Large Cap Fund'), and added together the fund held 136% of itself. The fuller line stays and takes what only the other has."""
+    out = {}
+    for k, v in schemes.items():
+        old = next((o for o, w in out.items() if w["fund"] == v["fund"]), None)
+        if old is None:
+            out[k] = v
+            continue
+        a, b = out.pop(old), v
+        if len(b.get("holdings") or []) > len(a.get("holdings") or []):
+            a, b, old = b, a, k
+        if a.get("holdings") and b.get("holdings") and _overlap(*({h["isin"]: h["weight"] for h in x["holdings"]} for x in (a, b))) < 95:
+            a.setdefault("problems", []).append(f"two different portfolios are filed as '{a['fund']}' this month: the one with more names is kept")
+        out[old] = {**b, **{f: x for f, x in a.items() if x not in (None, "", [], {})}}
+    return out
 
 
 def _overlap(a, b):

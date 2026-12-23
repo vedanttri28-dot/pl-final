@@ -371,10 +371,13 @@ def forward():
 
 
 def company_bb(core):
-    f = core["funds"].dropna(subset=["BB code"])
-    f = f[~f["BB code"].isin(["-", "", "NAN", "<NA>"])]
-    return (f.sort_values("Date").drop_duplicates("Company", keep="last")
-             .set_index("Company")["BB code"].to_dict())
+    """Company -> BB code: the shared name table, then the house's own rows, then its index rows. A stock this house has never
+    held has no row of its own, and without a code it lost its PL rating: exactly the 'PL says Buy, they own none' names."""
+    def codes(d):
+        d = d.dropna(subset=["BB code"])
+        d = d[~d["BB code"].astype(str).str.upper().isin(["-", "", "NAN", "<NA>"])]
+        return d.sort_values("Date").drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
+    return {**codes(core["lt"]), **codes(core["funds"]), **{co: bb for co, bb in E.company_names().values() if bb}}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -942,17 +945,9 @@ def tag_of(core, company, bb=None):
 UNIVERSE_INDEX = "S&P Bse 500"
 
 
-def all_bb(core):
-    """Company -> BB code from index rows as well as fund rows (fund rows win)."""
-    lt = core["lt"].dropna(subset=["BB code"])
-    lt = lt[~lt["BB code"].astype(str).str.upper().isin(["-", "", "NAN", "<NA>"])]
-    out = lt.sort_values("Date").drop_duplicates("Company", keep="last").set_index("Company")["BB code"].to_dict()
-    return {**out, **company_bb(core)}
-
-
 @st.cache_data(show_spinner=False)
 def all_bb_cached(_core):
-    return all_bb(_core)
+    return company_bb(_core)
 
 
 def universe(core, index=UNIVERSE_INDEX):

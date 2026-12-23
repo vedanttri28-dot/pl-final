@@ -185,6 +185,8 @@ div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
   .hc .w { min-height:0; -webkit-line-clamp:1; }
   .stApp:has(.lp-top) [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; }
   .stApp:has(.lp-top) [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width:0 !important; flex:1 1 0 !important; }
+  .stApp:has(.lp-top) [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:has([class*="st-key-dk_"][class*="_log"]) { flex:0 0 56px !important; }
+  .stApp div[class*="st-key-dk_"] button { padding-left:4px !important; padding-right:4px !important; }
 }
 </style>"""
 
@@ -223,14 +225,16 @@ def _due(last):
 
 
 def month_buttons(key):
-    """Fetch, or add the file yourself: the same pair under every house."""
-    a, b = st.columns(2, gap="small")
+    """Fetch, add the file yourself, or open the month log: the same three under every house."""
+    a, b, c = st.columns([5, 5, 2.4], gap="small")
     if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
                 help="Downloads the newest months from the house's own site and rebuilds its pages"):
         ss.pop(f"up_seen_{key}", None)
         DK.fetch(key)
     if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
         add_sheet(key)
+    if c.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
+        month_log(key)
     if DK.job(key)["running"] or DK.job(key)["done"]:
         job_status(key)
 
@@ -605,6 +609,29 @@ def _roster(key, _mtime):
     return len(r) or None, len({p.strip() for t in r["Managers"] for p in t.split("&") if p.strip()}) or None
 
 
+@st.dialog("Month log", width="large")
+def month_log(key):
+    """Every month on file for one house. Drawn only when it is opened, so 45 closed logs cost the page nothing."""
+    ms, s = DK.months_status(key, PC.PROVIDERS[key]["data"]), house_stats(key, _mtime(key))
+    st.markdown(f"**{PC.PROVIDERS[key]['name']}** · {_due(s['last'])}")
+    if ms.empty:
+        return
+    have = pd.PeriodIndex(pd.to_datetime("01 " + ms["Month"]), freq="M")
+    gaps = [m.strftime("%b %Y") for m in pd.period_range(have.min(), have.max(), freq="M") if m not in have]
+    if gaps:
+        st.caption("Not on file in between: " + ", ".join(gaps))
+    old = ms["Last updated"] == "before the log"
+    t = ms.assign(Month=pd.to_datetime("01 " + ms["Month"]), **{"Last updated": ms["Last updated"].mask(old, "before 22 Dec 2026"), "How": ms["How"].mask(old, "loaded before the log began")})
+    st.dataframe(t, hide_index=True, width="stretch", height=min(560, 38 + 35 * len(t)), key=f"ml_{key}",
+                 column_config={"Month": st.column_config.DateColumn(format="MMM YYYY"), "Rows": st.column_config.NumberColumn(format="localized", help="holdings lines read that month"),
+                                "How": st.column_config.Column("Where it came from", width=260)})
+    st.download_button("Download", ms.to_csv(index=False).encode("utf-8-sig"), f"{key}_months.csv", key=f"ml_dl_{key}")
+    job = DK.job(key)
+    if job["log"]:
+        st.caption("Last fetch")
+        st.code("\n".join(job["log"][-12:]), language=None)
+
+
 @st.dialog("Add Excel")
 def add_sheet(key):
     """Pick files, import them, see why not. One dialog for every house; a new house opens as soon as one month is in."""
@@ -669,7 +696,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "log": "My calls", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk"}
 
 
 def _view(v):
@@ -708,13 +735,20 @@ def render():
         waiting_houses()
     elif v == "call":
         if not who.lookup("call"):
+            import morning
+            morning.panel()
             who.best_today()
     elif v == "managers":
         who.managers()
     elif v == "results":
         import season
         season.season(by_size)
+    elif v == "log":
+        import calllog
+        calllog.page()
     elif v == "changes":
+        import deals
+        deals.show()
         who.changes()
     elif v == "markets":
         market_board()

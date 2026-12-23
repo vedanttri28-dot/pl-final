@@ -1083,42 +1083,6 @@
   "limited": false,
   "sleeve": "equity"
  },
- "Retirement Fund - The 50s Plan": {
-  "schemeId": "absl:Retirement Fund - The 50s Plan",
-  "providerId": "absl",
-  "fund": "Retirement Fund - The 50s Plan",
-  "sebiCategory": "Solution Oriented Scheme - Retirement Fund",
-  "mandateType": "Retirement / Children",
-  "capBandRules": {},
-  "band": null,
-  "maxRank": null,
-  "sectorThemeRules": {
-   "themes": [],
-   "sectors": null,
-   "excluded": [],
-   "min": null,
-   "testable": true
-  },
-  "minMaxEquity": [
-   0,
-   100
-  ],
-  "equitySource": "category rule",
-  "stockCountLimit": null,
-  "lockIn": "5 years or to retirement / majority",
-  "benchmark": "CRISIL Short Term Debt Hybrid 75+25 Index",
-  "riskProfile": "Moderately High",
-  "styleTags": [],
-  "psuFlag": false,
-  "allowedUniverse": "any cap",
-  "description": "OM",
-  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_11898.xml",
-  "confidence": "high",
-  "basis": "AMFI scheme summary document",
-  "kind": "AMC",
-  "limited": false,
-  "sleeve": "equity"
- },
  "Small Cap Fund": {
   "schemeId": "absl:Small Cap Fund",
   "providerId": "absl",

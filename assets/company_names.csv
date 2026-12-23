@@ -22,11 +22,9 @@ EQ - 3M INDIA LTD.,3M India Ltd.,3M IN,3MINDIA
 3P Land Holdings Limited,3P Land Holdings Limited,,3PLAND
 3i Infotech Limited,3i Infotech Limited,,3IINFOLTD
 5Paisa Capital Limited,5Paisa Capital Limited,,5PAISA
-6% TVS Motor Co Non Convertible Redeemable Preference shares**,6% TVS Motor Co Non Convertible Redeemable Preference shares **,,
 63 Moons Technologies Limited,63 moons technologies limited,,63MOONS
 63 Moons Technologies Ltd.,63 moons technologies limited,,63MOONS
 63 moons technologies limited,63 moons technologies limited,,63MOONS
-7.50% Cholamandalam Investment & Finance Co. Ltd. (30/09/2026) **,7.50% Cholamandalam Investment and Finance Company Limited (30/09/2026) **,,
 A B Infrabuild Limited,A B Infrabuild Limited,,ABINFRA
 A-One Steels India Limited,A-One Steels India Limited,,AONESTEELS
 A2Z Infra Engineering Limited,A2Z Infra Engineering Limited,,A2ZINFRA
@@ -335,10 +333,12 @@ Akums Drugs And Pharmaceuticals Ltd,Akums Drugs & Pharmaceuticals Ltd.,AKUMS IN,
 Akums Drugs and Pharmaceuticals Limited,Akums Drugs & Pharmaceuticals Ltd.,AKUMS IN,AKUMS
 Akums Drugs and Pharmaceuticals Ltd.,Akums Drugs & Pharmaceuticals Ltd.,AKUMS IN,AKUMS
 EQ - AKUMS DRUGS AND PHARMACEUTICAL LTD,Akums Drugs & Pharmaceuticals Ltd.,AKUMS IN,AKUMS
-AKZO NOBEL INDIA LTD,Akzo Nobel India Ltd.,,
-AKZO NOBEL INDIA LTD.,Akzo Nobel India Ltd.,,
-Akzo Nobel India Limited,Akzo Nobel India Ltd.,,
-Akzo Nobel India Ltd,Akzo Nobel India Ltd.,,
+AKZO NOBEL INDIA LTD,Akzo Nobel India Ltd.,AKZO IN,
+AKZO NOBEL INDIA LTD.,Akzo Nobel India Ltd.,AKZO IN,
+Akzo Nobel India Limited,Akzo Nobel India Ltd.,AKZO IN,
+Akzo Nobel India Ltd,Akzo Nobel India Ltd.,AKZO IN,
+Akzo Nobel India Ltd.,Akzo Nobel India Ltd.,AKZO IN,
+EQ - AKZO NOBEL INDIA LTD.,Akzo Nobel India Ltd.,AKZO IN,
 Alankit Limited,Alankit Limited,,ALANKIT
 Albert David Limited,Albert David Limited,,ALBERTDAVD
 Alembic Limited,Alembic Limited,,ALEMBICLTD
@@ -390,9 +390,10 @@ Alpa Laboratories Limited,Alpa Laboratories Limited,,ALPA
 Alphageo (India) Limited,Alphageo (India) Limited,,ALPHAGEO
 Alpine Texworld Limited,Alpine Texworld Limited,,ALPINETEX
 ALTIUS TELECOM INFRASTRUCTURE TRUST,Altius Telecom Infrastructure Trust,,
-Altius Telecom Infrastructure Trust INVIT,Altius Telecom Infrastructure Trust (INVIT),,
+Altius Telecom Infrastructure Trust (INVIT),Altius Telecom Infrastructure Trust,,
+Altius Telecom Infrastructure Trust INVIT,Altius Telecom Infrastructure Trust,,
 Alufluoride Limited,Alufluoride Limited,,ALUFLUOR
-Amagi Media Labs Limited,Amagi Media Labs Limited,,AMAGI
+Amagi Media Labs Limited,Amagi Media Labs Ltd.,AMAGI IN,AMAGI
 Amal Limited,Amal Limited,,AMAL
 Amanta Healthcare Limited,Amanta Healthcare Limited,,AMANTA
 AMARA RAJA ENERGY & MOBILITY LTD,Amara Raja Energy & Mobility Ltd.,ARENM IN,ARE&M
@@ -762,6 +763,7 @@ EQ - BSE LTD,BSE Ltd.,BSE IN,BSE
 BSL Limited,BSL Limited,,BSL
 Baazar Style Retail Limited,Baazar Style Retail Limited,,STYLEBAAZA
 Bafna Pharmaceuticals Limited,Bafna Pharmaceuticals Limited,,BAFNAPH
+Bagmane Prime Office REIT,Bagmane Prime Office REIT,BAGMANE IN,
 Baheti Recycling Industries Limited,Baheti Recycling Industries Limited,,BAHETI
 Baid Finserv Limited,Baid Finserv Limited,,BAIDFIN
 BAJAJ AUTO LTD,Bajaj Auto Ltd.,BJAUT IN,BAJAJ-AUTO
@@ -1095,7 +1097,10 @@ Britannia Industries Limited,Britannia Industries Ltd.,BRIT IN,BRITANNIA
 Britannia Industries Ltd,Britannia Industries Ltd.,BRIT IN,BRITANNIA
 Britannia Industries Ltd.,Britannia Industries Ltd.,BRIT IN,BRITANNIA
 EQ - BRITANNIA INDUSTRIES LTD.,Britannia Industries Ltd.,BRIT IN,BRITANNIA
-BROOKFIELD INDIA REAL ESTATE TRUST,Brookfield India Real Estate Trust,,
+BROOKFIELD INDIA REAL ESTATE TRUST,Brookfield India Real Estate Trust REIT,BIRET IN,
+Brookfield India Real Estate,Brookfield India Real Estate Trust REIT,BIRET IN,
+Brookfield India Real Estate Trust,Brookfield India Real Estate Trust REIT,BIRET IN,
+Brookfield India Real Estate Trust REIT,Brookfield India Real Estate Trust REIT,BIRET IN,
 Brooks Laboratories Limited,Brooks Laboratories Limited,,BROOKS
 Burnpur Cement Limited,Burnpur Cement Limited,,BURNPUR
 Butterfly Gandhimathi Appliances Limited,Butterfly Gandhimathi Appliances Limited,,BUTTERFLY
@@ -1198,6 +1203,7 @@ Capillary Technologies India Limited,Capillary Technologies India Limited,,CAPIL
 Capillary Technologies India Ltd,Capillary Technologies India Limited,,CAPILLARY
 Capillary Technologies India Ltd.,Capillary Technologies India Limited,,CAPILLARY
 Capital India Finance Limited,Capital India Finance Limited,,CIFL
+Capital Infra Trust InvIT,Capital Infra Trust,,
 Capital Small Finance Bank Limited,Capital Small Finance Bank Limited,,CAPITALSFB
 Capital Trust Limited,Capital Trust Limited,,CAPTRUST
 Caplin Point Laboratories Limited,Caplin Point Laboratories Ltd.,CLPL IN,CAPLIPOINT
@@ -1323,9 +1329,14 @@ Cholamandalam Financial Holdings Limited,Cholamandalam Financial Holdings Ltd.,C
 Cholamandalam Financial Holdings Ltd,Cholamandalam Financial Holdings Ltd.,CHOLAHLD IN,CHOLAHLDNG
 Cholamandalam Financial Holdings Ltd.,Cholamandalam Financial Holdings Ltd.,CHOLAHLD IN,CHOLAHLDNG
 EQ - CHOLAMANDALAM FINANCIAL HOLDIN,Cholamandalam Financial Holdings Ltd.,CHOLAHLD IN,CHOLAHLDNG
+7.5% Cholamandalam Investment and Company Ltd - 30/09/2026,Cholamandalam Investment and Finance Company Ltd (CCD),,
+7.50% 7.50% Cholamandalam Investment and Finance Company Limited (30/09/2026) (30/09/2026) **,Cholamandalam Investment and Finance Company Ltd (CCD),,
+7.50% Cholamandalam Investment & Finance Co. Ltd. (30/09/2026) **,Cholamandalam Investment and Finance Company Ltd (CCD),,
+7.50% Cholamandalam Investment and Finance Company Limited (30/09/2026) **,Cholamandalam Investment and Finance Company Ltd (CCD),,
 Cholamandalam Investment and Finance Company Ltd -CCD,Cholamandalam Investment and Finance Company Ltd (CCD),,
 Cholamandalam Investment and Finance Company Ltd CCD,Cholamandalam Investment and Finance Company Ltd (CCD),,
 Cholamandalam Investment and Finance Company Ltd-CCD,Cholamandalam Investment and Finance Company Ltd (CCD),,
+Cholamandalam Investment and Finance Company LtdCCD,Cholamandalam Investment and Finance Company Ltd (CCD),,
 CHOLAMANDALAM INVESTMENT & FINANCE CO LTD,Cholamandalam Investment and Finance Company Ltd.,CIFC IN,CHOLAFIN
 CHOLAMANDALAM INVESTMENT & FINANCE CO LTD.,Cholamandalam Investment and Finance Company Ltd.,CIFC IN,CHOLAFIN
 Cholamandalam Invest & Finance Co Ltd,Cholamandalam Investment and Finance Company Ltd.,CIFC IN,CHOLAFIN
@@ -1472,6 +1483,7 @@ Crompton Greaves Consumer Electricals Ltd.,Crompton Greaves Consumer Electricals
 EQ - CROMPTON GREAVES CONSUMER ELEC,Crompton Greaves Consumer Electricals Ltd.,CROMPTON IN,CROMPTON
 Crown Lifters Limited,Crown Lifters Limited,,CROWN
 Crystal Crop Protection Limited,Crystal Crop Protection Limited,,CRYSTALCP
+CUBE HIGHWAYS TRUST - INVIT,Cube Highways Trust-InvIT Fund,,
 Cubex Tubings Limited,Cubex Tubings Limited,,CUBEXTUB
 CUMMINS INDIA LTD,Cummins India Ltd.,KKC IN,CUMMINSIND
 CUMMINS INDIA LTD.,Cummins India Ltd.,KKC IN,CUMMINSIND
@@ -1678,6 +1690,7 @@ Dollar Industries Limited,Dollar Industries Limited,,DOLLAR
 Dollex Agrotech Limited,Dollex Agrotech Limited,,DOLLEX
 Dolphin Offshore Enterprises (India) Limited,Dolphin Offshore Enterprises (India) Limited,,DOLPHIN
 Donear Industries Limited,Donear Industries Limited,,DONEAR
+Dr.Agarwals Eye Hospital Limited,Dr Agarwal's Eye Hospital Ltd.,,
 DR. AGARWALS HEALTH CARE LTD,Dr. Agarwal's Health Care Ltd.,AGARWALE IN,AGARWALEYE
 DR. AGARWALS HEALTH CARE LTD.,Dr. Agarwal's Health Care Ltd.,AGARWALE IN,AGARWALEYE
 Dr Agarwal's Health Care Ltd,Dr. Agarwal's Health Care Ltd.,AGARWALE IN,AGARWALEYE
@@ -1814,8 +1827,9 @@ Embassy Developments Ltd,Embassy Developments Ltd.,EMBDL IN,EMBDL
 Embassy Developments Ltd.,Embassy Developments Ltd.,EMBDL IN,EMBDL
 Equinox India Developments Limited,Embassy Developments Ltd.,EMBDL IN,EMBDL
 Indiabulls Real Estate Ltd.,Embassy Developments Ltd.,EMBDL IN,EMBDL
-EMBASSY OFFICE PARKS REIT,Embassy Office Parks REIT,,
-Embassy Office Parks Reit,Embassy Office Parks REIT,,
+EMBASSY OFFICE PARKS REIT,Embassy Office Parks REIT,EMBASSY IN,
+Embassy Office Parks REIT,Embassy Office Parks REIT,EMBASSY IN,
+Embassy Office Parks Reit,Embassy Office Parks REIT,EMBASSY IN,
 EQ - EMCURE PHARMACEUTICALS LTD,Emcure Pharmaceuticals Ltd.,EMCURE IN,EMCURE
 Emcure Pharmaceuticals Limited,Emcure Pharmaceuticals Ltd.,EMCURE IN,EMCURE
 Emcure Pharmaceuticals Ltd,Emcure Pharmaceuticals Ltd.,EMCURE IN,EMCURE
@@ -2043,17 +2057,17 @@ Ganesh Housing Corporation Limited,GANESH HOUSING LIMITED,,GANESHHOU
 Ganesh Housing Ltd,GANESH HOUSING LIMITED,,GANESHHOU
 Ganesh Housing Ltd.,GANESH HOUSING LIMITED,,GANESHHOU
 GE Power India Limited,GE Power India Limited,,GVPIL
-EQ - GE VERNOVA T & D INDIA LTD,GE Vernova T&D India,GETD IN,GVT&D
-GE T&D India Ltd.,GE Vernova T&D India,GETD IN,GVT&D
-GE VERNOVA T&D INDIA LTD,GE Vernova T&D India,GETD IN,GVT&D
-GE VERNOVA T&D INDIA LTD.,GE Vernova T&D India,GETD IN,GVT&D
-GE VERNOVA T&D INDIA LTD^,GE Vernova T&D India,GETD IN,GVT&D
-GE Vernova T&D India Limited,GE Vernova T&D India,GETD IN,GVT&D
-GE Vernova T&D India Ltd,GE Vernova T&D India,GETD IN,GVT&D
-GE Vernova T&D India Ltd.,GE Vernova T&D India,GETD IN,GVT&D
-Ge Vernova T&D India Limited,GE Vernova T&D India,GETD IN,GVT&D
-Ge Vernova T&D India Ltd,GE Vernova T&D India,GETD IN,GVT&D
-Ge Vernova T&D India Ltd.,GE Vernova T&D India,GETD IN,GVT&D
+EQ - GE VERNOVA T & D INDIA LTD,GE Vernova T&D India,GVTD IN,GVT&D
+GE T&D India Ltd.,GE Vernova T&D India,GVTD IN,GVT&D
+GE VERNOVA T&D INDIA LTD,GE Vernova T&D India,GVTD IN,GVT&D
+GE VERNOVA T&D INDIA LTD.,GE Vernova T&D India,GVTD IN,GVT&D
+GE VERNOVA T&D INDIA LTD^,GE Vernova T&D India,GVTD IN,GVT&D
+GE Vernova T&D India Limited,GE Vernova T&D India,GVTD IN,GVT&D
+GE Vernova T&D India Ltd,GE Vernova T&D India,GVTD IN,GVT&D
+GE Vernova T&D India Ltd.,GE Vernova T&D India,GVTD IN,GVT&D
+Ge Vernova T&D India Limited,GE Vernova T&D India,GVTD IN,GVT&D
+Ge Vernova T&D India Ltd,GE Vernova T&D India,GVTD IN,GVT&D
+Ge Vernova T&D India Ltd.,GE Vernova T&D India,GVTD IN,GVT&D
 GFL Limited,GFL Limited,,GFLLIMITED
 GHCL Limited,GHCL Limited,,GHCL
 GHCL Ltd,GHCL Limited,,GHCL
@@ -2371,6 +2385,7 @@ Gujarat State Fertilizers & Chemicals Limited,Gujarat State Fertilizers & Chemic
 Gujarat State Fertilizers & Chemicals Ltd,Gujarat State Fertilizers & Chemicals Ltd.,GSFC IN,GSFC
 Gujarat State Fertilizers & Chemicals Ltd.,Gujarat State Fertilizers & Chemicals Ltd.,GSFC IN,GSFC
 Gujarat State Fertilizers and Chemicals Ltd.,Gujarat State Fertilizers & Chemicals Ltd.,GSFC IN,GSFC
+EQ - GUJARAT STATE PETRONET LTD.,Gujarat State Petronet Ltd.,,
 GUJARAT STATE PETRONET LIMITED,Gujarat State Petronet Ltd.,,
 GUJARAT STATE PETRONET LTD,Gujarat State Petronet Ltd.,,
 GUJARAT STATE PETRONET LTD.,Gujarat State Petronet Ltd.,,
@@ -2967,6 +2982,7 @@ INOX WIND LTD (RIGHTS - 29.07.2025),Inox Wind Ltd.,INXW IN,INOXWIND
 Inox Wind Limited,Inox Wind Ltd.,INXW IN,INOXWIND
 Inox Wind Ltd,Inox Wind Ltd.,INXW IN,INOXWIND
 Inox Wind Ltd.,Inox Wind Ltd.,INXW IN,INOXWIND
+Inox Wind Limited - Rights share**,Inox Wind Ltd.(Right Share),,
 Insecticides (India) Limited,Insecticides (India) Limited,,INSECTICID
 Insecticides India Ltd,Insecticides (India) Limited,,INSECTICID
 Insolation Energy Limited,Insolation Energy Limited,,INA
@@ -3026,15 +3042,18 @@ ISGEC Heavy Engineering Ltd.,Isgec Heavy Engineering Limited,,ISGEC
 Isgec Heavy Engineering Limited,Isgec Heavy Engineering Limited,,ISGEC
 Ishan Dyes and Chemicals Limited,Ishan Dyes and Chemicals Limited,,ISHANCH
 Ivalue Infosolutions Limited,Ivalue Infosolutions Limited,,IVALUE
-J.B. Chemicals & Pharmaceuticals Ltd,J.B. Chemicals & Pharmaceuticals Limited,,
-J.B.CHEMICALS & PHARMACEUTICALS LTD,J.B. Chemicals & Pharmaceuticals Limited,,
-J.B.CHEMICALS & PHARMACEUTICALS LTD.,J.B. Chemicals & Pharmaceuticals Limited,,
-J.B.Chemicals & Pharmaceuticals Ltd.,J.B. Chemicals & Pharmaceuticals Limited,,
 J.G.Chemicals Limited,J.G.Chemicals Limited,,JGCHEM
 J.K.Shah Commerce Education Limited,J.K.Shah Commerce Education Limited,,JKSHAH
 J.Kumar Infraprojects Limited,J.Kumar Infraprojects Limited,,JKIL
 J.Kumar Infraprojects Ltd,J.Kumar Infraprojects Limited,,JKIL
 J.Kumar Infraprojects Ltd.,J.Kumar Infraprojects Limited,,JKIL
+EQ - J.B.CHEMICALS & PHARMACEUTICAL,JB Chemicals & Pharmaceuticals Ltd.,,
+J B Chemicals and Pharma Ltd,JB Chemicals & Pharmaceuticals Ltd.,,
+J.B. Chemicals & Pharmaceuticals Limited,JB Chemicals & Pharmaceuticals Ltd.,,
+J.B. Chemicals & Pharmaceuticals Ltd,JB Chemicals & Pharmaceuticals Ltd.,,
+J.B.CHEMICALS & PHARMACEUTICALS LTD,JB Chemicals & Pharmaceuticals Ltd.,,
+J.B.CHEMICALS & PHARMACEUTICALS LTD.,JB Chemicals & Pharmaceuticals Ltd.,,
+J.B.Chemicals & Pharmaceuticals Ltd.,JB Chemicals & Pharmaceuticals Ltd.,,
 JB Chemicals & Pharmaceuticals Limited,JB Chemicals & Pharmaceuticals Ltd.,,
 EQ - JBM AUTO LTD.,JBM Auto Ltd.,JBMA IN,JBMA
 JBM AUTO LTD,JBM Auto Ltd.,JBMA IN,JBMA
@@ -3439,6 +3458,7 @@ Knack Packaging Limited,Knack Packaging Limited,,KNACK
 Knowledge Marine & Eng Ltd,Knowledge Marine & Engineering Works Limited,,KMEW
 Knowledge Marine & Engineering Work Ltd.,Knowledge Marine & Engineering Works Limited,,KMEW
 Knowledge Marine & Engineering Works Limited,Knowledge Marine & Engineering Works Limited,,KMEW
+Knowledge Realty Trust,Knowledge Realty Trust,KRT IN,
 Kohinoor Foods Limited,Kohinoor Foods Limited,,KOHINOOR
 Kokuyo Camlin Limited,Kokuyo Camlin Limited,,KOKUYOCMLN
 Kolte - Patil Developers Limited,Kolte - Patil Developers Limited,,KOLTEPATIL
@@ -3707,6 +3727,13 @@ M K Proteins Limited,M K Proteins Limited,,MKPL
 M TEK COPPER LIMITED,M TEK COPPER LIMITED,,MCL
 M. K. Sons Fine Jewels Limited,M. K. Sons Fine Jewels Limited,,MKJEWELS
 M.K. Exim (India) Limited,M.K. Exim (India) Limited,,MKEXIM
+Mahindra & Mahindra Financial Services Limited - Rights Share,MAHINDRA & MAH FIN SER RTS OFF 194 INR **,,
+Mahindra & Mahindra Financial Services Limited-Rights Share,MAHINDRA & MAH FIN SER RTS OFF 194 INR **,,
+RGT REN - Mahindra & Mahindra Financial Ser LTD,MAHINDRA & MAH FIN SER RTS OFF 194 INR **,,
+Mahindra Lifespace Developers Ltd (Right Share),MAHINDRA LIFESPACE DEV RTS OFF 257 INR ** #,,
+Mahindra Lifespace Developers Ltd - Rights,MAHINDRA LIFESPACE DEV RTS OFF 257 INR ** #,,
+Mahindra Logistics Limited-Right share,MAHINDRA LOGISTICS LTD RIGHTS EX DATE 23-07-2025,,
+RGT REN - MAHINDRA LOGISTICS LTD,MAHINDRA LOGISTICS LTD RIGHTS EX DATE 23-07-2025,,
 MAS Financial Services Limited,MAS Financial Services Limited,,MASFIN
 Mas Financial Services Limited,MAS Financial Services Limited,,MASFIN
 Mas Financial Services Ltd.,MAS Financial Services Limited,,MASFIN
@@ -3782,7 +3809,6 @@ Maharashtra Seamless Limited,Maharashtra Seamless Ltd.,MHS IN,MAHSEAMLES
 Maharashtra Seamless Ltd,Maharashtra Seamless Ltd.,MHS IN,MAHSEAMLES
 Maharashtra Seamless Ltd.,Maharashtra Seamless Ltd.,MHS IN,MAHSEAMLES
 Maheshwari Logistics Limited,Maheshwari Logistics Limited,,MAHESHWARI
-Mahindra & Mahindra Financial Services Limited - Rights Share,Mahindra & Mahindra Financial Services Limited-Rights Share,,
 EQ - MAHINDRA & MAHINDRA FINANCIAL,Mahindra & Mahindra Financial Services Ltd.,MMFS IN,M&MFIN
 MAHINDRA AND MAHINDRA FINANCIAL SERVICES LTD,Mahindra & Mahindra Financial Services Ltd.,MMFS IN,M&MFIN
 MAHINDRA AND MAHINDRA FINANCIAL SERVICES LTD.,Mahindra & Mahindra Financial Services Ltd.,MMFS IN,M&MFIN
@@ -3961,6 +3987,7 @@ EQ - MINDA CORPORATION LTD,Minda Corporation Ltd.,MDA IN,MINDACORP
 Minda Corporation Limited,Minda Corporation Ltd.,MDA IN,MINDACORP
 Minda Corporation Ltd,Minda Corporation Ltd.,MDA IN,MINDACORP
 Minda Corporation Ltd.,Minda Corporation Ltd.,MDA IN,MINDACORP
+Mindspace Business Parks REIT,Mindspace Business Parks REIT,MINDSPCE IN,
 Mindteck (India) Limited,Mindteck (India) Limited,,MINDTECK
 Mirza International Limited,Mirza International Limited,,MIRZAINT
 Mishra Dhatu Nigam Limited,Mishra Dhatu Nigam Limited,,MIDHANI
@@ -4153,11 +4180,17 @@ National Aluminium Company Ltd.,National Aluminium Company Ltd.,NACL IN,NATIONAL
 NATIONAL FERTILIZERS LTD,National Fertilizers Ltd.,NFL IN,NFL
 National Fertilizers Limited,National Fertilizers Ltd.,NFL IN,NFL
 National Fertilizers Ltd.,National Fertilizers Ltd.,NFL IN,NFL
-National Securities Depository Limited,National Securities Depository Ltd.,,
-National Securities Depository Ltd,National Securities Depository Ltd.,,
+EQ - NATIONAL SECURITIES DEPOSITORY LIMITED,National Securities Depository Ltd.,NSDL IN,
+National Securities Depository Limited,National Securities Depository Ltd.,NSDL IN,
+National Securities Depository Ltd,National Securities Depository Ltd.,NSDL IN,
+National Securities Depository Ltd.,National Securities Depository Ltd.,NSDL IN,
+National Securities Depository Ltd.A**,National Securities Depository Ltd.,NSDL IN,
 National Standard (India) Limited,National Standard (India) Limited,,NATIONSTD
-National Stock Exchange Of India Ltd,National Stock Exchange Of India Ltd.,,
-National Stock Exchange of India Ltd.,National Stock Exchange Of India Ltd.,,
+EQ - NATIONAL STOCK EXCHANGE OF INDIA LIMITED,National Stock Exchange Of India Ltd.,NSE IN,
+NSE India Ltd.,National Stock Exchange Of India Ltd.,NSE IN,
+National Stock Exchange Of India Ltd,National Stock Exchange Of India Ltd.,NSE IN,
+National Stock Exchange Of India Ltd.,National Stock Exchange Of India Ltd.,NSE IN,
+National Stock Exchange of India Ltd.,National Stock Exchange Of India Ltd.,NSE IN,
 Natural Capsules Limited,Natural Capsules Limited,,NATCAPSUQ
 EQ - NAVA LTD.,Nava Ltd.,NAVA IN,NAVA
 NAVA LIMITED,Nava Ltd.,NAVA IN,NAVA
@@ -4229,7 +4262,10 @@ Newgen Software Technologies Limited,Newgen Software Technologies Ltd.,NEWGEN IN
 Newgen Software Technologies Ltd,Newgen Software Technologies Ltd.,NEWGEN IN,NEWGEN
 Newgen Software Technologies Ltd.,Newgen Software Technologies Ltd.,NEWGEN IN,NEWGEN
 Next Mediaworks Limited,Next Mediaworks Limited,,NEXTMEDIA
-Nexus Select Trust REIT,Nexus Select Trust - REIT,,
+Nexus Select Mall Management Private Ltd,Nexus Select Trust,NXST IN,
+Nexus Select Trust,Nexus Select Trust,NXST IN,
+Nexus Select Trust - REIT,Nexus Select Trust,NXST IN,
+Nexus Select Trust REIT,Nexus Select Trust,NXST IN,
 Nicco Parks & Resorts Limited,Nicco Parks & Resorts Limited,,NICCOPAR
 Nila Infrastructures Limited,Nila Infrastructures Limited,,NILAINFRA
 Nila Spaces Limited,Nila Spaces Limited,,NILASPACES
@@ -4316,6 +4352,7 @@ OIL INDIA LTD.,Oil India Ltd.,OINL IN,OIL
 Oil India Limited,Oil India Ltd.,OINL IN,OIL
 Oil India Ltd,Oil India Ltd.,OINL IN,OIL
 Oil India Ltd.,Oil India Ltd.,OINL IN,OIL
+Ola Electric Mobility Ltd. R**,Ola Electric Mobility Ltd - Rights,,
 EQ - OLECTRA GREENTECH LTD,Olectra Greentech Ltd.,OLECTRA IN,OLECTRA
 Olectra Greentech Limited,Olectra Greentech Ltd.,OLECTRA IN,OLECTRA
 Olectra Greentech Ltd,Olectra Greentech Ltd.,OLECTRA IN,OLECTRA
@@ -4581,8 +4618,10 @@ Pine Labs Ltd,Pine Labs Ltd.,PINELABS IN,PINELABS
 Pine Labs Ltd.,Pine Labs Ltd.,PINELABS IN,PINELABS
 Pioneer Embroideries Limited,Pioneer Embroideries Limited,,PIONEEREMB
 Pioneer Investcorp Limited,Pioneer Investcorp Limited,,PIONRINV
-Piramal Enterprises Limited,Piramal Enterprises Ltd.,,
-Piramal Enterprises Ltd,Piramal Enterprises Ltd.,,
+EQ - PIRAMAL ENTERPRISES LTD.,Piramal Enterprises Ltd.,PIEL IN,
+Piramal Enterprises Limited,Piramal Enterprises Ltd.,PIEL IN,
+Piramal Enterprises Ltd,Piramal Enterprises Ltd.,PIEL IN,
+Piramal Enterprises Ltd.,Piramal Enterprises Ltd.,PIEL IN,
 Dewan Housing Finance Corporation Ltd.,Piramal Finance Ltd.,PIRAMALF IN,PIRAMALFIN
 EQ - PIRAMAL FINANCE LTD,Piramal Finance Ltd.,PIRAMALF IN,PIRAMALFIN
 PIRAMAL FINANCE LTD,Piramal Finance Ltd.,PIRAMALF IN,PIRAMALFIN
@@ -4645,11 +4684,12 @@ Power Grid Corporation Of India Ltd.,Power Grid Corporation Of India Ltd.,PWGR I
 Power Grid Corporation of India Limited,Power Grid Corporation Of India Ltd.,PWGR IN,POWERGRID
 Power Grid Corporation of India Ltd,Power Grid Corporation Of India Ltd.,PWGR IN,POWERGRID
 Power Grid Corporation of India Ltd.,Power Grid Corporation Of India Ltd.,PWGR IN,POWERGRID
-Power Grid Infrastructure Investment Trust (InvIT),Power Grid Infrastructure Investment Trust(InvIT),,
 POWER MECH PROJECTS LIMITED,Power Mech Projects Limited,,POWERMECH
 Power Mech Projects Limited,Power Mech Projects Limited,,POWERMECH
 Power Mech Projects Ltd.,Power Mech Projects Limited,,POWERMECH
 POWERGRID INFRASTRUCTURE INVESTMENT TRUST,Powergrid Infrastructure Investment Trust,,
+Power Grid Infrastructure Investment Trust (InvIT),Powergrid Infrastructure Investment Trust,,
+Power Grid Infrastructure Investment Trust(InvIT),Powergrid Infrastructure Investment Trust,,
 Powerica Limited,Powerica Limited,,POWERICA
 Prabha Energy Limited,Prabha Energy Limited,,PRABHA
 Pradeep Metals Limited,Pradeep Metals Limited,,PRADPME
@@ -4990,6 +5030,7 @@ Rhetan TMT Limited,Rhetan TMT Limited,,RHETAN
 Rico Auto Industries Limited,Rico Auto Industries Limited,,RICOAUTO
 Rishabh Instruments Limited,Rishabh Instruments Limited,,RISHABH
 Ritco Logistics Limited,Ritco Logistics Limited,,RITCO
+ROADSTAR INFRA INVESTMENT TRUST - INV-IT,Roadstar Infra Investment Trust,,
 Robust Hotels Limited,Robust Hotels Limited,,RHL
 Rolex Rings Limited,Rolex Rings Limited,,ROLEXRINGS
 Rolex Rings Ltd,Rolex Rings Limited,,ROLEXRINGS
@@ -5100,6 +5141,7 @@ SKY GOLD AND DIAMONDS LIMITED,SKY GOLD AND DIAMONDS LIMITED,,SKYGOLD
 SKY Gold & Diamonds Ltd.,SKY GOLD AND DIAMONDS LIMITED,,SKYGOLD
 Sky Gold And Diamonds Limited,SKY GOLD AND DIAMONDS LIMITED,,SKYGOLD
 SMC Global Securities Limited,SMC Global Securities Limited,,SMCGLOBAL
+SML Mahindra Limited -Rights,SML MAHINDRA LIMITED RTS OFF 3506 INR ** #,,
 SML Isuzu Limited,SML Mahindra Limited,,SMLMAH
 SML Mahindra Limited,SML Mahindra Limited,,SMLMAH
 SML Mahindra Limited **,SML Mahindra Limited,,SMLMAH
@@ -5109,6 +5151,7 @@ SML Mahindra Ltd.,SML Mahindra Limited,,SMLMAH
 SMS Pharmaceuticals Limited,SMS Pharmaceuticals Limited,,SMSPHARMA
 SMS Pharmaceuticals Ltd,SMS Pharmaceuticals Limited,,SMSPHARMA
 SONAM LIMITED,SONAM LIMITED,,SONAMLTD
+EQ - S.P.APPARELS LTD,SP Apparels Ltd.,,
 SPEL Semiconductor Limited,SPEL Semiconductor Limited,,SPELS
 SPICEJET LTD,SPICEJET LTD.,,
 Spicejet Limited,SPICEJET LTD.,,
@@ -5507,6 +5550,7 @@ Spacenet Enterprises India Limited,Spacenet Enterprises India Limited,,SPCENET
 SPANDANA SPHOORTY FINANCIAL LIMITED,Spandana Sphoorty Financial Limited,,SPANDANA
 Spandana Sphoorty Financial Limited,Spandana Sphoorty Financial Limited,,SPANDANA
 Sparkle Gold Rock Ltd.,Sparkle Gold Rock Limited,,
+Sree Jayalakshmi Autospin Limited,Sparkle Gold Rock Limited,,
 Speciality Restaurants Limited,Speciality Restaurants Limited,,SPECIALITY
 Spectrum Electrical Industries Limited,Spectrum Electrical Industries Limited,,SPECTRUM
 Spectrum Electrical Industries Limited.,Spectrum Electrical Industries Limited,,SPECTRUM
@@ -5793,8 +5837,16 @@ TV Vision Limited,TV Vision Limited,,TVVISION
 TVS Electronics Limited,TVS Electronics Limited,,TVSELECT
 TVS Holdings Limited,TVS Holdings Ltd.,TVSHLTD IN,TVSHLTD
 TVS Holdings Ltd.,TVS Holdings Ltd.,TVSHLTD IN,TVSHLTD
-TVS Motor Co Ltd (Non- Convertible Preference Shares) ##,TVS Motor Co Ltd (Non- Convertible Preference Shares),,
+6% NCR Preference Shares TVS Motors,TVS Motor Company Limited (Preference Share),,
+6% Non Convertible Redeemable - TVS Motor Company Limited,TVS Motor Company Limited (Preference Share),,
+6% TVS Motor Co Non Convertible Redeemable Preference shares **,TVS Motor Company Limited (Preference Share),,
+6% TVS Motor Co Non Convertible Redeemable Preference shares**,TVS Motor Company Limited (Preference Share),,
+TVS MOTOR COMPANY LTD (PREFERENCE SHARE) EX DT - 25/08/2025,TVS Motor Company Limited (Preference Share),,
+TVS Motor Co Ltd (Non- Convertible Preference Shares),TVS Motor Company Limited (Preference Share),,
+TVS Motor Co Ltd (Non- Convertible Preference Shares) ##,TVS Motor Company Limited (Preference Share),,
 TVS Motor Company Limited (Preference Share) **,TVS Motor Company Limited (Preference Share),,
+TVS Motor Company Ltd 6.00% (Cumulative Non-Convertible Redeemable Preference Share) 01-Sep-2026**,TVS Motor Company Limited (Preference Share),,
+TVS Motor Company Ltd 6.00% (Preference Share) 25-Aug-2026,TVS Motor Company Limited (Preference Share),,
 EQ - TVS MOTOR COMPANY LTD,TVS Motor Company Ltd.,TVSL IN,TVSMOTOR
 TVS MOTOR COMPANY LTD,TVS Motor Company Ltd.,TVSL IN,TVSMOTOR
 TVS MOTOR COMPANY LTD.,TVS Motor Company Ltd.,TVSL IN,TVSMOTOR

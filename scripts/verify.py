@@ -37,7 +37,8 @@ def check(house, me):
     f = core["funds"]
     assert not f.duplicated(["Fund", "Date", "Company"]).any(), f"{house}: a company twice in one book"
     tot = f.groupby(["Fund", "Date"])["Weight"].sum()
-    bad += [f"{house} {k[0]} {k[1]:%b %Y}: weights add to {v:.1f}%" for k, v in tot[(tot > 102.5) | (tot < 5)].items()]
+    first = tot.reset_index().groupby("Fund")["Date"].min()             # a new fund's first month may be nearly all cash
+    bad += [f"{house} {k[0]} {k[1]:%b %Y}: weights add to {v:.1f}%" for k, v in tot[(tot > 102) | (tot < 5)].items() if v > 102 or k[1] != first[k[0]]]
     ix = core["lt"][core["lt"]["is_index"]].groupby(["Fund", "Date"])["Weight"].sum()
     for fund, b in core["bench"].items():
         share, w = sum(s for _, s in b["legs"]) * 100, ix[b["index"]] if b["index"] in ix else pd.Series(dtype=float)

@@ -262,42 +262,6 @@
   "limited": false,
   "sleeve": "equity"
  },
- "Dynamic Term Fund": {
-  "schemeId": "baroda:Dynamic Term Fund",
-  "providerId": "baroda",
-  "fund": "Dynamic Term Fund",
-  "sebiCategory": "Dynamic Term Fund",
-  "mandateType": "Flexi Cap",
-  "capBandRules": {},
-  "band": null,
-  "maxRank": null,
-  "sectorThemeRules": {
-   "themes": [],
-   "sectors": null,
-   "excluded": [],
-   "min": null,
-   "testable": true
-  },
-  "minMaxEquity": [
-   65,
-   100
-  ],
-  "equitySource": "category rule",
-  "stockCountLimit": null,
-  "lockIn": null,
-  "benchmark": "CRISIL Dynamic Bond A-III Index",
-  "riskProfile": "Moderate",
-  "styleTags": [],
-  "psuFlag": false,
-  "allowedUniverse": "any cap",
-  "description": "The primary objective of the Scheme is to generate income through investments in a range of Debt and Money Market Instruments of various maturities with a view to maximising income while maintaining an optimum balance between yield, safety and liquidity.",
-  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_12921.xml",
-  "confidence": "low",
-  "basis": "no mandate wording found: treated as any-cap",
-  "kind": "AMC",
-  "limited": false,
-  "sleeve": "equity"
- },
  "ELSS Tax Saver Fund": {
   "schemeId": "baroda:ELSS Tax Saver Fund",
   "providerId": "baroda",

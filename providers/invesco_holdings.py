@@ -76,6 +76,30 @@ def _isin_map(names_by_bb):
     return out
 
 
+OLD_NAME_RIGHT = {"INE545A01024"}      # HEG: this ISIN was 'HEG Ltd.' until the October 2026 split, in the funds and in the index alike
+
+
+def _symbols():
+    """({ISIN: NSE symbol}, {company name: NSE symbol}), to tell when a printed name and its ISIN are two different companies."""
+    try:
+        u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["symbol", "isin"], dtype=str).dropna()
+        n = pd.read_csv(os.path.join(HERE, "assets", "company_names.csv"), usecols=["Company", "symbol"], dtype=str).dropna()
+    except (OSError, ValueError):
+        return {}, {}
+    return dict(zip(u["isin"].str.strip(), u["symbol"].str.strip())), dict(zip(n["Company"], n["symbol"]))
+
+
+def match(h, by_isin, names, isin_sym, name_sym):
+    """(Company, Sector, BB) for one printed holding, or None. The ISIN decides; the printed name is used only while it does not
+    contradict it (Quant printed P&G Health beside P&G Hygiene's ISIN for one month: a sale and a purchase that never happened)."""
+    hit = by_isin.get(h["isin"])
+    if hit:
+        return hit
+    hit = names.get(key(h["name"]))
+    a, b = isin_sym.get(h["isin"]), name_sym.get(hit[0]) if hit else None
+    return None if a and b and a != b and h["isin"] not in OLD_NAME_RIGHT else hit
+
+
 def _yahoo_industry():
     """{ISIN: Yahoo's industry}: the fallback sector for a stock whose own workbook prints no usable industry."""
     try:
@@ -132,6 +156,7 @@ def build(log=print, src=None):
         if isinstance(r["BB code"], str) and r["BB code"].strip():
             by_bb[r["BB code"].strip()] = hit
     by_isin = _isin_map(by_bb)
+    isin_sym, name_sym = _symbols()
     yahoo = _yahoo_industry()
     nse_name = _nse_names()
 
@@ -184,7 +209,7 @@ def build(log=print, src=None):
             date = snap[month].strftime("%d-%m-%Y")
             ind = Counter()
             for h in s.get("holdings") or []:
-                hit = by_isin.get(h["isin"]) or names.get(key(h["name"]))
+                hit = match(h, by_isin, names, isin_sym, name_sym)
                 etf = h["isin"].startswith("INF")
                 if hit:
                     company, sector, bb = hit

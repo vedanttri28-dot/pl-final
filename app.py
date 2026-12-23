@@ -155,10 +155,10 @@ MISSING_MONTHS = [m for m in pd.period_range(pd.Timestamp(DATES[0]), pd.Timestam
 MISSING_TXT = " and ".join(pd.Timestamp(m + "-01").strftime("%b %Y") for m in MISSING_MONTHS)
 @st.cache_resource(show_spinner=False, max_entries=4)
 def _all_bb(provider, n, last, _core):
-    return D.all_bb(_core)
+    return D.company_bb(_core)
 
 
-BB = _all_bb(PROVIDER, len(core["funds"]), str(DATES[-1]) if DATES else "", core)   # fund rows first, then index rows
+BB = _all_bb(PROVIDER, len(core["funds"]), str(DATES[-1]) if DATES else "", core)   # shared name table, then fund rows, then index rows
 VAL_BY_BB = val.drop_duplicates("BB code").set_index("BB code") if not val.empty else pd.DataFrame()
 SECTOR_MED = D.sector_median_pe(val)
 _TEAMS = set(core["fund_fm"].values())

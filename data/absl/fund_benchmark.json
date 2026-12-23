@@ -167,12 +167,6 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Retirement Fund - The 50s Plan": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Small Cap Fund": {
   "index": "NIFTY 500",
   "printed": null,

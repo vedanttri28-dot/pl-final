@@ -29,6 +29,8 @@ assets/client_contacts_check.csv
 data/*/*/normalized.json
 scripts/check_contacts.py
 assets/client_contacts.csv
+# calls logged on the home page name clients' managers: never published
+assets/call_log.csv
 # PMS and AIF holdings added by hand are private: never published
 /3p_data.csv
 /3p_hybrid.csv

@@ -104,10 +104,18 @@ def build(house, log=print):
     R.to_csv(M.path(house, "ratings.csv"), index=False)
     manager_ratings(R).to_csv(M.path(house, "manager_ratings.csv"), index=False)
     book(D, core, profs, house).to_csv(M.path(house, "ratings_book.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
+    recent_trades(D.trades(core)).to_csv(M.path(house, "ratings_trades.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
     import desk
     with open(M.path(house, "ratings_stamp.txt"), "w") as fh:
         fh.write(desk.data_stamp(info["data"]))
     return profs, R
+
+
+def recent_trades(T, months=4):
+    """The real trades of the last few month-ends: what a manager did after a call (calllog.py) is read from these. A name of the form
+    ratings_* keeps the hand-added private houses' file out of git, like their other ratings."""
+    t = T[T["d1"].isin(sorted(T["d1"].unique())[-months:])]
+    return t[["Fund", "d1", "Company", "trade_pp", "action"]].assign(trade_pp=t["trade_pp"].astype(float).round(3), d1=pd.to_datetime(t["d1"]).dt.strftime("%Y-%m-%d"))      # a house with one month on file has no trades yet: an empty file, not a crash
 
 
 BOOK_MIN = 0.05          # a benchmark stock under 0.05% that the fund does not hold is not a gap anyone calls about
@@ -247,15 +255,18 @@ def main(houses):
             profs, R = build(h)
         print(f"{h}: {len(profs)} schemes, {len(R)} scheme-months, {time.time() - t:.0f}s")
         return
-    houses = houses or known
+    houses, failed = houses or known, []
 
     def one(h):
         r = subprocess.run([sys.executable, "-W", "ignore", os.path.abspath(__file__), h], capture_output=True, text=True,
                            encoding="utf-8", errors="replace", env=dict(os.environ, PYTHONIOENCODING="utf-8"), cwd=HERE)
+        failed.extend([h] * (r.returncode != 0))
         print((r.stdout.strip().splitlines() or ["?"])[-1] if r.returncode == 0 else f"{h}: FAILED {r.stderr.strip()[-300:]}", flush=True)
     with ThreadPoolExecutor(5) as ex:
         list(ex.map(one, houses))
     summary(houses)
+    if failed:
+        raise SystemExit("not rated: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
