@@ -43,6 +43,7 @@ import research as RS
 import desk as DK
 import audit as AU
 import vault as V
+import editor as ED
 from engine import COVERAGE_PATH as E_COV
 from ui import components as C
 from ui import theme as T
@@ -1026,6 +1027,8 @@ def rating_dialog(co=None):
     and used everywhere in place of the coverage sheet's rating until a newer sheet is loaded."""
     universe = sorted(core["sector_all"], key=lambda c: short(c).lower())
     v_now = val_for(co) if co else None
+    if not ED.gate("add a rating", "rating", True):
+        return
     with st.form("rating_dialog_form", border=False):
         c1, c2 = st.columns([3, 2])
         pick = c1.selectbox("Company", universe, format_func=stock_label,
@@ -1045,14 +1048,15 @@ def rating_dialog(co=None):
         if not pick or not rating:
             st.error("Pick the company and the new rating.")
             return
-        notes = RS.load_notes()
         row = dict(company=pick, bb=BB.get(pick, ""), date=str(date), rating=rating, tp=f"{tp:g}" if tp else "",
                    cmp=f"{cmp_:g}" if cmp_ else "", headline=head.strip(), source="rating update (by hand)",
                    added=pd.Timestamp.now(tz="Asia/Kolkata").strftime("%Y-%m-%d %H:%M"))
-        ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", RS.notes_csv(notes, row),
-                                        f"data: PL rating update for {short(pick)}")
+        with DS.ALONE:
+            ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", RS.notes_csv(RS.load_notes(), row),
+                                            f"data: PL rating update for {short(pick)}")
         _reports.clear()
-        st.toast(f"Saved: {short(pick)} → {rating}", icon="✅")
+        good = ss["_save_msgs"][0][0] == "ok"
+        st.toast(f"Saved: {short(pick)} → {rating}" if good else ss["_save_msgs"][0][1], icon="✅" if good else "⚠️")
         st.rerun()
 
 
@@ -5333,6 +5337,18 @@ def checked_returns():
     st.dataframe(t, hide_index=True, width="stretch", height=min(420, 38 + 35 * len(t)), column_config={k: st.column_config.NumberColumn(format="%.1f%%") for k in pc})
 
 
+def opened(box, now):
+    """The text a person started from when they opened this box: what others save while it is open is then kept, not wiped."""
+    n = ss.setdefault(f"_{box}_n", 0)
+    if f"{box}_txt{n}" not in ss:
+        ss[f"_{box}_start"] = now
+    return ss[f"_{box}_start"]
+
+
+def closed(box):
+    ss[f"_{box}_n"] += 1                                       # a new box with the file as it is now
+
+
 def data_sources():
     """Benchmarks, aliases, the earnings calendar and the PL model: each
     shown with what did not match, so nothing is guessed silently."""
@@ -5360,13 +5376,15 @@ def data_sources():
         with st.expander(f"Ambiguous aliases ({len(conf)}): add a row to assets/aliases.csv to pick the winner"):
             st.dataframe(pd.DataFrame([(k, " | ".join(v)) for k, v in conf], columns=["Alias (normalised)", "Could mean"]),
                          hide_index=True, width="stretch")
-    if os.path.exists(A.ALIAS_FILE):
+    if ED.name() and os.path.exists(A.ALIAS_FILE):
         with st.expander("Edit assets/aliases.csv"):
-            txt = st.text_area("aliases.csv", open(A.ALIAS_FILE, encoding="utf-8").read(), height=220,
-                               label_visibility="collapsed", key="alias_txt")
+            start = opened("alias", open(A.ALIAS_FILE, encoding="utf-8").read())
+            txt = st.text_area("aliases.csv", start, height=220, label_visibility="collapsed", key=f"alias_txt{ss['_alias_n']}")
             if st.button("Save aliases", key="alias_save"):
-                ss["_save_msgs"] = DS.save_text("assets/aliases.csv", txt, "data: update aliases")
-                st.info("Saved. Restart the app (or clear the cache) for the change to apply everywhere.")
+                ss["_save_msgs"] = DS.save_text("assets/aliases.csv", txt, "data: update aliases", base=start) + [
+                    ("info", "Restart the app (or clear the cache) for a changed alias to apply everywhere.")]
+                closed("alias")
+                st.rerun()
 
     # Earnings calendar
     html(C.section("Earnings calendar", "NSE's board-meeting calendar (automatic, every 3 hours) plus an optional "
@@ -5387,11 +5405,11 @@ def data_sources():
                               cls="dn" if len(bad) else "")]))
         if len(bad):
             st.dataframe(bad[["Ticker", "Date", "Quarter", "problem"]], hide_index=True, width="stretch")
-    upc = st.file_uploader("Upload earnings_calendar.csv", type=["csv"], key="cal_up")
+    upc = st.file_uploader("Upload earnings_calendar.csv", type=["csv"], key="cal_up") if ED.name() else None
     if upc is not None and st.button("Save calendar", key="cal_save", type="primary"):
         V.keep("calendar", [(upc.name, upc.getvalue())])
         ss["_save_msgs"] = DS.save_text("earnings_calendar.csv", upc.getvalue().decode("utf-8-sig"),
-                                        "data: earnings calendar")
+                                        "data: earnings calendar", merge=DS.last_wins)
         _calendar.clear()
         st.rerun()
 
@@ -5417,10 +5435,10 @@ def data_sources():
         if len(miss):
             html('<p class="note">Not matched (add to assets/aliases.csv): ' + C.esc(", ".join(miss["name"])) + '</p>')
         raw("model portfolio rows", MODEL.drop(columns=["source"]))
-    if st.button("Re-read the PDF", key="mp_reread"):
+    if ED.name() and st.button("Re-read the PDF", key="mp_reread"):
         try:
             _df, _chk, txt = MP.build()
-            ss["_save_msgs"] = DS.save_text("assets/pl_model_portfolio.csv", txt, "data: PL model portfolio")
+            ss["_save_msgs"] = DS.save_text("assets/pl_model_portfolio.csv", txt, "data: PL model portfolio", merge=DS.last_wins)
             _model.clear()
         except Exception as e:
             ss["_save_msgs"] = [("err", f"Could not read the PDF: {e}")]
@@ -5439,7 +5457,7 @@ def _report_names():
 
 def research_ui():
     """PL equity reports: read page 1, a person checks the fields, then save."""
-    if st.button("＋  Add a rating update by hand", key="data_add_rating", type="primary"):
+    if ED.name() and st.button("＋  Add a rating update by hand", key="data_add_rating", type="primary"):
         rating_dialog()
     html(C.section("PL equity reports", "update the talking points from new PL company reports · reviewed by you "
                                         "before anything is saved · assets/research_notes.csv"))
@@ -5451,6 +5469,11 @@ def research_ui():
         C.kpi("In use", "Yes" if ss.get("use_reports", True) else "No", "switch under Advanced in the sidebar",
               small=True),
     ]))
+    if not ED.name():
+        if len(notes):
+            show = notes.sort_values("added", ascending=False)
+            st.dataframe(show.assign(company=show["company"].map(short)), hide_index=True, width="stretch", height=min(320, 38 + 35 * len(show)))
+        return
     ups = st.file_uploader("Upload PL company reports (PDF)", type=["pdf"], accept_multiple_files=True, key="rep_up")
     if ups:
         os.makedirs(RS.REPORTS_DIR, exist_ok=True)
@@ -5497,8 +5520,9 @@ def research_ui():
                        cmp=f"{cmp_:g}" if cmp_ else "", headline=head.strip(),
                        source="" if src == "(enter a note by hand)" else src,
                        added=pd.Timestamp.now(tz="Asia/Kolkata").strftime("%Y-%m-%d %H:%M"))
-            ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", RS.notes_csv(notes, row),
-                                            f"data: PL report note for {short(co)}")
+            with DS.ALONE:
+                ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", RS.notes_csv(RS.load_notes(), row),
+                                                f"data: PL report note for {short(co)}")
             _reports.clear()
             st.rerun()
     if len(notes):
@@ -5506,10 +5530,11 @@ def research_ui():
         st.dataframe(show.assign(company=show["company"].map(short)), hide_index=True, width="stretch",
                      height=min(320, 38 + 35 * len(show)))
         with st.expander("Edit or delete saved reports (assets/research_notes.csv)"):
-            txt = st.text_area("research_notes.csv", notes.to_csv(index=False), height=200,
-                               label_visibility="collapsed", key="rep_txt")
+            start = opened("rep", notes.to_csv(index=False))
+            txt = st.text_area("research_notes.csv", start, height=200, label_visibility="collapsed", key=f"rep_txt{ss['_rep_n']}")
             if st.button("Save the file", key="rep_txt_save"):
-                ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", txt, "data: edit PL report notes")
+                ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", txt, "data: edit PL report notes", base=start)
+                closed("rep")
                 _reports.clear()
                 st.rerun()
 
@@ -5655,6 +5680,33 @@ def fetch_status(house):
     st.code("\n".join(job["log"]), language=None)
 
 
+def saved_changes():
+    """The owner's list of every save on the live app, and the way back from one."""
+    if not (DS.LIVE and ED.owner()):
+        return
+    html(C.section("Saved changes", "every save on the live app, newest first · nothing is erased: an undo is a new save, and what others saved after it stays"))
+    try:
+        ev = V.events()
+    except Exception as e:  # noqa: BLE001
+        st.warning(f"The list could not be read from the vault ({type(e).__name__}). Saving is not affected.")
+        return
+    if not ev:
+        html('<p class="note">No saves yet since receipts began.</p>')
+        return
+    t = pd.DataFrame(ev)
+    st.dataframe(pd.DataFrame({"When": pd.to_datetime(t["at_ist"]).dt.tz_localize(None), "Who": t["actor"], "File": t["path"], "What": t["note"], "Receipt": t["event_id"].str[:8]}),
+                 hide_index=True, width="stretch", height=min(360, 38 + 35 * len(t)), column_config={"When": st.column_config.DatetimeColumn(format="D MMM, HH:mm:ss")})
+    c = st.columns([4, 1], vertical_alignment="bottom")
+    pick = c[0].selectbox("Take one back", ev, index=None, key="undo_pick", placeholder="Pick a change", format_func=lambda e: f"{e['at_ist'][5:16].replace('T', ' ')} · {e['actor']} · {e['note']} · {e['event_id'][:8]}")
+    if c[1].button("Undo it", key="undo_go", width="stretch", disabled=not pick):
+        ss["_save_msgs"] = V.undo(pick)
+        for box in ("alias", "rep"):                                             # an open box would still show the file as it was
+            if f"_{box}_n" in ss:
+                closed(box)
+        ss.pop("_fix", None)
+        st.rerun()
+
+
 def add_month_panel(raw_df):
     html(C.section("Add a month", "drop the monthly CSV or Excel · column titles that differ are matched for you · "
                                   "nothing is saved until you press Save"))
@@ -5688,15 +5740,57 @@ def add_month_panel(raw_df):
     if jumps:
         st.dataframe(pd.DataFrame(jumps, columns=["Fund", "Company", "Was %", "Now %"]), hide_index=True, width="stretch")
     raw("rows to add", rows.head(200))
+    seen, ss["_add_seen"] = ss.get("_add_seen"), (up.file_id, int(pd.util.hash_pandas_object(raw_df[gone], index=False).sum()))
     if st.button("Save", type="primary"):
+        if seen != ss["_add_seen"]:
+            st.warning("Somebody changed this month while you were looking. Check the numbers above again, then press Save once more.")
+            return
         V.keep(PROVIDER, [(up.name, up.getvalue())])
         months = sorted({pd.Timestamp(d).strftime("%b %Y") for d in clean["Date"]}, key=lambda m: pd.Timestamp("01 " + m))
         ss["_save_msgs"] = DS.save(pd.concat([raw_df[~gone], rows], ignore_index=True),
                                    f"data: {PROVIDER} add {len(rows)} rows from {up.name}"
-                                   + (f", replacing {int(gone.sum())}" if gone.any() else ""))
+                                   + (f", replacing {int(gone.sum())}" if gone.any() else ""), base=raw_df)
         ss["_save_msgs"] += DK.log_update(PROVIDER, "month", ", ".join(months),
                                           f"uploaded {up.name}" + (" (replaced an earlier upload)" if gone.any() else ""))
         st.rerun()
+
+
+def fix_rows(raw_df):
+    html(C.section("Fix a bad row", "pick the fund and month, edit or delete, then save"))
+    c = st.columns([3, 2, 3], gap="medium")
+    fsel = c[0].selectbox("Fund or index", sorted(raw_df["Fund"].unique()), key="ed_fund")
+
+    def _dkey(s):
+        d = pd.to_datetime(s, dayfirst=True, errors="coerce")
+        return d if pd.notna(d) else pd.Timestamp(0)
+
+    dsel = c[1].selectbox("Date", sorted(raw_df[raw_df["Fund"] == fsel]["Date"].unique(), key=_dkey, reverse=True),
+                          key="ed_date")
+    q = c[2].text_input("Company contains", key="ed_q")
+    mask = (raw_df["Fund"] == fsel) & (raw_df["Date"] == dsel)
+    if q:
+        mask &= raw_df["Company"].str.contains(q, case=False, na=False)
+    now, what = raw_df[mask], (PROVIDER, fsel, dsel, q)
+    if ss.get("_fix", (None,))[0] != what:
+        ss["_fix"] = (what, now)
+    sub = ss["_fix"][1]                                        # the rows as they were when this person opened them
+    with st.expander(f"Show Raw Data · edit {len(sub)} rows"):
+        edited = st.data_editor(sub, num_rows="dynamic", width="stretch", height=420, key="editor")
+        kept = edited.index.intersection(sub.index)
+        deleted, added = len(sub) - len(kept), len(edited) - len(kept)
+        changed = int((edited.loc[kept].astype(str) != sub.loc[kept].astype(str)).any(axis=1).sum()) if len(kept) else 0
+        html(f'<p class="note">Pending: <span class="gd">{changed}</span> changed · <span class="dn">{deleted}</span> deleted · '
+             f'<span class="up">{added}</span> added</p>')
+        if changed or deleted or added:
+            ok = st.checkbox("I have checked these changes", key="ed_ok")
+            if st.button("Save changes", type="primary", disabled=not ok):
+                rest = raw_df.drop(index=now.index)
+                full = pd.concat([rest, edited.fillna("").astype(str)], ignore_index=True)
+                same = now.reset_index(drop=True).equals(sub.reset_index(drop=True))
+                ss["_save_msgs"] = DS.save(full, f"data: edit {fsel} {dsel} ({changed} changed, {deleted} deleted, "
+                                                 f"{added} added)", base=raw_df if same else pd.concat([rest, sub], ignore_index=True))
+                ss.pop("_fix")
+                st.rerun()
 
 
 def page_data():
@@ -5713,6 +5807,8 @@ def page_data():
     ]))
     for lvl, msg in ss.pop("_save_msgs", []):
         (st.success if lvl == "ok" else st.error if lvl == "err" else st.info)(msg)
+    ED.gate("add a month, fix a row or change a source", "data")
+    saved_changes()
     number_checks()
     method_section()
     pp_ = pl_public()
@@ -5747,7 +5843,9 @@ def page_data():
                                             "last added · the other house is never shown or touched here"))
     st.dataframe(DK.months_status(PROVIDER, DS.data_file()), hide_index=True, width="stretch", height=260)
 
-    if PROVIDER in DK.FETCHED:
+    if not ED.name():
+        pass
+    elif PROVIDER in DK.FETCHED:
         fetch_panel(PROVIDER)
     else:
         add_month_panel(raw_df)
@@ -5758,20 +5856,20 @@ def page_data():
     html(C.section("News feeds", "RSS / Atom feeds or news pages for The Wire and 'In the news now' · saved to "
                                  "assets/feeds.json (and GitHub when configured)"))
     feeds = W.load_feeds()
-    if st.button("Reset to the default feeds", key="feed_reset"):
-        ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json(W.DEFAULT_FEEDS), "feeds: reset to defaults")
+    if ED.name() and st.button("Reset to the default feeds", key="feed_reset"):
+        ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json(W.DEFAULT_FEEDS), "feeds: reset to defaults", merge=DS.last_wins)
         news.clear()
         st.rerun()
     nc = st.columns([5, 1], vertical_alignment="bottom")
-    new_url = nc[0].text_input("Feed or page URL", key="feed_url", placeholder="https://…/rss")
-    if nc[1].button("Add feed", width="stretch"):
+    new_url = nc[0].text_input("Feed or page URL", key="feed_url", placeholder="https://…/rss") if ED.name() else ""
+    if ED.name() and nc[1].button("Add feed", width="stretch"):
         u = (new_url or "").strip()
         if not u.lower().startswith(("http://", "https://")):
             st.error("Enter a full http(s) URL.")
         else:
             r = W.fetch_headlines.__wrapped__(u)
             if r["ok"]:
-                ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json(feeds + [u]), f"feeds: add {r['source']}")
+                ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json(feeds + [u]), base=W.feeds_json(feeds), message=f"feeds: add {r['source']}")
                 news.clear()
                 st.rerun()
             st.error(f"No headlines found at {u}: unreachable, or neither a feed nor a page with headlines. "
@@ -5786,42 +5884,14 @@ def page_data():
         lines = "".join(f'<div class="d">· {C.esc(W.clean_title(it))}</div>' for it in r["items"])
         fc[0].markdown(f'<div class="hm" style="display:block"><div class="n">{C.esc(r["source"] or u)} {status}</div>'
                        f'<div class="d">{C.esc(u)}</div>{lines}</div>', unsafe_allow_html=True)
-        if fc[1].button("Remove", key=f"feed_rm_{i}", width="stretch"):
+        if ED.name() and fc[1].button("Remove", key=f"feed_rm_{i}", width="stretch"):
             ss["_save_msgs"] = DS.save_text("assets/feeds.json", W.feeds_json([x for x in feeds if x != u]),
-                                            f"feeds: remove {r['source']}")
+                                            f"feeds: remove {r['source']}", base=W.feeds_json(feeds))
             news.clear()
             st.rerun()
 
-    # Edit
-    html(C.section("Fix a bad row", "pick the fund and month, edit or delete, then save"))
-    c = st.columns([3, 2, 3], gap="medium")
-    fsel = c[0].selectbox("Fund or index", sorted(raw_df["Fund"].unique()), key="ed_fund")
-
-    def _dkey(s):
-        d = pd.to_datetime(s, dayfirst=True, errors="coerce")
-        return d if pd.notna(d) else pd.Timestamp(0)
-
-    dsel = c[1].selectbox("Date", sorted(raw_df[raw_df["Fund"] == fsel]["Date"].unique(), key=_dkey, reverse=True),
-                          key="ed_date")
-    q = c[2].text_input("Company contains", key="ed_q")
-    mask = (raw_df["Fund"] == fsel) & (raw_df["Date"] == dsel)
-    if q:
-        mask &= raw_df["Company"].str.contains(q, case=False, na=False)
-    sub = raw_df[mask]
-    with st.expander(f"Show Raw Data · edit {len(sub)} rows"):
-        edited = st.data_editor(sub, num_rows="dynamic", width="stretch", height=420, key="editor")
-        kept = edited.index.intersection(sub.index)
-        deleted, added = len(sub) - len(kept), len(edited) - len(kept)
-        changed = int((edited.loc[kept].astype(str) != sub.loc[kept].astype(str)).any(axis=1).sum()) if len(kept) else 0
-        html(f'<p class="note">Pending: <span class="gd">{changed}</span> changed · <span class="dn">{deleted}</span> deleted · '
-             f'<span class="up">{added}</span> added</p>')
-        if changed or deleted or added:
-            ok = st.checkbox("I have checked these changes", key="ed_ok")
-            if st.button("Save changes", type="primary", disabled=not ok):
-                full = pd.concat([raw_df.drop(index=sub.index), edited.fillna("").astype(str)], ignore_index=True)
-                ss["_save_msgs"] = DS.save(full, f"data: edit {fsel} {dsel} ({changed} changed, {deleted} deleted, "
-                                                 f"{added} added)")
-                st.rerun()
+    if ED.name():
+        fix_rows(raw_df)
 
     html(C.section("Exports", "the layers behind every chart"))
     fund = st.selectbox("Fund", FUNDS, key="raw_fund", format_func=lambda f: fund_label(f, True))

@@ -8,7 +8,6 @@ of price moves, in the funds that manager runs. A month-end book cannot say on w
 of the call may have come before it, and none of this proves the call caused it."""
 from __future__ import annotations
 
-import hmac
 import os
 import threading
 
@@ -146,11 +145,12 @@ def gate():
         return True
     H.head("My calls", "private")
     got = st.text_input("Password", type="password", key="cl_pw")
-    if got and hmac.compare_digest(got.encode(), str(pw).encode()):
-        st.session_state["desk_open"] = True
-        st.rerun()
     if got:
-        st.error("That is not the password.")
+        import editor
+        say = editor.enter(got)
+        if st.session_state.get("desk_open"):
+            st.rerun()
+        st.error(say or "This page needs the owner's password, not an editor's code.")
     return False
 
 

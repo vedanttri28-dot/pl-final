@@ -41,7 +41,18 @@ def now_ist():
 
 def _save(rel, text, msg):
     import datastore as DS   # lazy: datastore imports streamlit
-    return DS.save_text(rel, text, msg, merge=_join_lines if rel in ("assets/update_log.csv", "assets/pl_rating_log.csv") else None)
+    how = {"assets/update_log.csv": _join_lines, "assets/pl_rating_log.csv": _join_lines, "pl_coverage.csv": DS.last_wins}      # a new coverage sheet replaces the old one whole
+    return DS.save_text(rel, text, msg, merge=how.get(rel))
+
+
+def _alone(fn):
+    """Reads a file, changes it and saves it: one person after the other, or the second wipes out what the first just added."""
+    @functools.wraps(fn)
+    def go(*a, **k):
+        import datastore as DS
+        with DS.ALONE:
+            return fn(*a, **k)
+    return go
 
 
 # ── update log ──────────────────────────────────────────────────────────────
@@ -61,6 +72,7 @@ def load_log():
     return pd.concat([a, b], ignore_index=True).sort_values("when", kind="stable") if len(b) else a
 
 
+@_alone
 def log_update(house, kind, what, detail=""):
     """house: 'icici', 'sbi' or 'pl'. kind: 'month', 'call', 'report'."""
     lg = pd.concat([_read_log(LOG), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house,
@@ -128,6 +140,7 @@ def _num(x):
         return None
 
 
+@_alone
 def add_call(row):
     """Add one PL call. The same company, date, rating and target already on file is not added twice.
     A changed call for the same company on the same date replaces the old one (the newer entry wins).
@@ -155,6 +168,7 @@ def add_call(row):
     return True, f"Saved: {row['company']} → {row['rating']}"
 
 
+@_alone
 def delete_calls(keys):
     """Delete calls by (company, date). The copy written to research_notes.csv goes too. Returns how many went."""
     keys = {(str(c), str(d)) for c, d in keys}
@@ -271,8 +285,12 @@ def add_report(data, filename, company="", fields=None):
         fh.write(data)
     rep = dict(sha=sha, file=filename, stored=f"{sha[:10]}_{safe}", company=company, added=now_ist().strftime("%Y-%m-%d %H:%M"),
                points=pts, how=how, **(fields or {}))
-    reps.insert(0, rep)
-    _save("assets/equity_reports.json", json.dumps(reps, indent=1, ensure_ascii=False), f"reports: {filename}")
+    import datastore as DS
+    with DS.ALONE:                                    # reading the PDF took a while: start from the list as it is now
+        reps = load_reports()
+        if any(r["sha"] == sha for r in reps):
+            return rep, False
+        _save("assets/equity_reports.json", json.dumps([rep, *reps], indent=1, ensure_ascii=False), f"reports: {filename}")
     log_update("pl", "report", company or filename, f"{len(pts)} points · {how.split(':')[0]}")
     return rep, True
 
@@ -281,6 +299,7 @@ def delete_report(sha):
     return delete_reports([sha])
 
 
+@_alone
 def delete_reports(shas):
     """Delete reports by file hash, with their stored PDFs. Returns how many went."""
     shas, reps = set(shas), load_reports()
@@ -399,6 +418,8 @@ def job(house):
 
 def fetch(house, **kw):
     """Start one house's fetch. A running or failing job never touches another house's job or files."""
+    import editor
+    _JOBS[house]["by"] = editor.name()                # for the receipt
     if house in _AMCS:
         return amc_fetch(house, **kw)
     return {"icici": icici_fetch, "sbi": sbi_fetch, "invesco": invesco_fetch}[house](**kw)
@@ -613,6 +634,15 @@ def _private(house):
     return _AMCS.get(house, {}).get("kind", "AMC") in PRIVATE
 
 
+def _receipts(house, before, what):
+    """Who brought these months in, in the list of saved changes. Only the holdings: the tables made from them follow."""
+    import datastore as DS
+    for r, b in _bytes([f"{house}_data.csv", f"{house}_hybrid.csv"]).items():
+        if before.get(r) != b:
+            was = before.get(r)
+            DS._written(DS.receipt("months", r, f"{house} {what}", _JOBS.get(house, {}).get("by", "")), was and DS._clean(was), DS._clean(b), home=HERE, wait=True)
+
+
 def publish(house, before, what, log, after=None):
     """Send a house's files to GitHub so an added month survives a restart and everyone sees it. before: _bytes() from before the change.
     Never raises: the month is in either way, and the card says where it was saved. after() runs once it is safe, also when that is later."""
@@ -621,6 +651,7 @@ def publish(house, before, what, log, after=None):
         if DS.LIVE and _private(house):
             import vault as V
             V.state([r for r in [*house_files(house), PRIVATE_LOG] if os.path.exists(os.path.join(HERE, r))], f"{house} {what}", after)
+            _receipts(house, before, what)
             log("saved in the private vault")
             return True
         now = _bytes([*house_files(house), *_SHARED])
@@ -632,6 +663,8 @@ def publish(house, before, what, log, after=None):
                                           _SHARED[1]: _theirs, _SHARED[2]: _theirs})
             if after and sent is not None:
                 after()
+            if sent is not None:
+                _receipts(house, before, what)
             return sent
         done = DS.send(f"{house} {what}", go) if files else False
         if not files and after:
@@ -666,7 +699,8 @@ def add_sheets(house, files):
     J = _JOBS[house]
     if J["running"]:
         return False
-    J.update(running=True, log=["checking the file"], done=None)
+    import editor
+    J.update(running=True, log=["checking the file"], done=None, by=editor.name())
     out = [os.path.join(HERE, f"{house}_{k}.csv") for k in ("data", "hybrid")]
 
     def run():

@@ -6,12 +6,14 @@ be read by anyone, so everything else goes here:
     originals/<month>/<where>/<file>   every uploaded file exactly as it came, stored before the app does anything with it
     waiting/<house>/<file>             uploads still being imported: a restart in the middle finishes them (resume)
     state/<path in the app>            private files the app works from (the call log, PMS and AIF holdings), put back at start (restore)
+    events/<month>/<time>_<id>.json    one receipt for every save on the live app: who, when, which file, before and after
 
 Only the live app uses it: on a computer the disk is already permanent. Secrets: VAULT_REPO (default <owner>/pl-dashboard-vault) and
 VAULT_TOKEN (default GITHUB_TOKEN). It is never written to unless GitHub says, at that moment, that the repository is private."""
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import threading
@@ -184,6 +186,94 @@ def state(rels, what, after=None):
     return DS.send("private " + rels[0], go)
 
 
+_NEW, _SENDING = [], threading.Lock()
+
+
+def event(ev, wait=False):
+    """One receipt (datastore.receipt), a file of its own: added, never changed. Sent from the background, several at once in one commit;
+    wait=True: sent here and now, by a job that is in the background already."""
+    _NEW.append(ev)
+    if wait:
+        return _send_events()
+    threading.Thread(target=_send_events, name="receipts", daemon=True).start()
+
+
+def _send_events():
+    with _SENDING:
+        if not _NEW:
+            return
+        n = len(_NEW)
+        name = lambda e: f"events/{e['at_utc'][:7]}/{e['at_utc'][:19].replace(':', '')}_{e['event_id']}.json"
+
+        def go():
+            files = {name(e): json.dumps(e, ensure_ascii=False, indent=1).encode() for e in _NEW[:n]}
+            out = _put(files, f"receipts: {len(files)}")
+            del _NEW[:n]
+            return out
+        try:
+            DS.send("receipts", go)
+        except Exception:  # noqa: BLE001
+            pass                                                       # queued: send() goes on trying, and the banner says so
+
+
+_SEEN = {}
+
+
+def events(n=40):
+    """The newest receipts, newest first."""
+    import base64
+    if not DS.LIVE:
+        p = os.path.join(HERE, DS.EVENTS)
+        if not os.path.exists(p):
+            return []
+        with open(p, encoding="utf-8") as f:
+            return [json.loads(x) for x in f.readlines()[-n:]][::-1]
+    repo = _open()
+    tree = repo.get_git_tree(repo.get_git_commit(repo.get_git_ref(f"heads/{_S['branch']}").object.sha).tree.sha, recursive=True).tree
+    for t in sorted((t for t in tree if t.type == "blob" and t.path.startswith("events/")), key=lambda t: t.path)[-n:]:
+        if t.path not in _SEEN:
+            _SEEN[t.path] = json.loads(base64.b64decode(repo.get_git_blob(t.sha).content))
+    return [_SEEN[p] for p in sorted(_SEEN)[::-1][:n]]
+
+
+def undo(ev):
+    """Take back one change and keep everything saved after it. Returns what to say."""
+    import base64
+    from github import Github
+    if not DS.LIVE:
+        return [("err", "On this computer every older file is in backups/.")]
+    if not ev.get("before") or not ev.get("after"):
+        return [("err", "This was the first version of the file: there is nothing before it.")]
+    try:
+        cfg = _cfg() if DS._hidden(ev["path"]) or ev["path"] == "assets/call_log.csv" else DS.github_config()
+        repo = Github(cfg["token"]).get_repo(cfg["repo"])
+        was, then = (base64.b64decode(repo.get_git_blob(ev[k]).content) for k in ("before", "after"))
+    except Exception as e:  # noqa: BLE001
+        return [("err", f"The older version could not be read from GitHub ({type(e).__name__}). Nothing changed.")]
+    try:
+        import editor
+        no = editor.refused()
+        out = [("err", no)] if no else DS._store(ev["path"], was, then, f"undo {ev['event_id'][:8]}: {ev['note']}", books=ev["path"].endswith("_data.csv"), action="undo")[0]
+    except DS.Clash as e:
+        return [("err", str(e))]
+    import streamlit as st
+    st.cache_data.clear()
+    return out
+
+
+def waiting_zip():
+    """The files whose last save has not reached GitHub: something to hold on to if the app must be restarted."""
+    import io
+    import zipfile
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        for w in list(DS.UNSAVED):
+            p = os.path.normpath(os.path.join(HERE, w))
+            if p.startswith(HERE + os.sep) and os.path.isfile(p):
+                z.write(p, w)
+    return b.getvalue()
+
+
 def banner():
     """On every page of the live app, only while something is not safe yet."""
     if not DS.LIVE:
@@ -194,3 +284,6 @@ def banner():
     elif DS.UNSAVED:
         st.error(f"Do not reboot yet: {len(DS.UNSAVED)} change(s) have not reached GitHub ({', '.join(list(DS.UNSAVED)[:3])}). "
                  "The app tries again every minute, and this message goes when they are safe.")
+        import editor
+        if editor.name() and any(os.path.isfile(os.path.join(HERE, w)) for w in list(DS.UNSAVED)):
+            st.download_button("Download what is not safe yet", waiting_zip(), "not_saved_yet.zip", "application/zip", key="unsaved_zip")

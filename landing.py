@@ -14,6 +14,7 @@ import pandas as pd
 import streamlit as st
 
 import desk as DK
+import editor as ED
 import provider_ctx as PC
 import webdata as W
 
@@ -229,8 +230,11 @@ def month_buttons(key):
     a, b, c = st.columns([5, 5, 2.4], gap="small")
     if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
                 help="Downloads the newest months from the house's own site and rebuilds its pages"):
-        ss.pop(f"up_seen_{key}", None)
-        DK.fetch(key)
+        if ED.name():
+            ss.pop(f"up_seen_{key}", None)
+            DK.fetch(key)
+        else:
+            ED.ask("fetch months")
     if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
         add_sheet(key)
     if c.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
@@ -414,9 +418,12 @@ def calls_panel():
     src = (f"from <b>{_esc(last['file'].rsplit(' [', 1)[0])}</b>, uploaded {_esc(last['uploaded'])}" if last is not None
            else "from the valuation sheet loaded before the logbook started")
     html(f'<div class="dk-st ok">{len(cov)} stocks rated {src}. {_esc(mix)}</div>')
-    up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
-    up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
-    if go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None):
+    up = go = None
+    if ED.gate("update ratings, and to add or delete calls and reports", "calls"):
+        up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
+        up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
+        go = go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None)
+    if up and go:
         ok, msg, ch = DK.import_valuation(up.getvalue(), up.name)
         (st.success if ok else st.warning)(msg)
         if ok:
@@ -485,7 +492,7 @@ def calls_table():
 def delete_calls_box():
     """Delete any calls on file, not only the ones in the window shown."""
     allc = DK.load_calls()
-    if allc.empty:
+    if allc.empty or not ED.name():
         return
     with st.expander(f"Delete calls ({len(allc)} on file)"):
         opts = {f"{r.date} · {r.company} · {r.rating}" + (f" · TP ₹{r.tp}" if r.tp else ""): (r.company, r.date)
@@ -500,10 +507,7 @@ def delete_calls_box():
             st.rerun()
 
 
-def reports_panel():
-    book = _book()
-    html('<div class="lp-sec"><h3>Equity reports</h3><span class="m">upload a report: 5 points to pitch, each with '
-         'reading links · the same file uploaded twice is kept once</span></div>')
+def add_report_box(book):
     with st.expander("＋ Add an equity report", expanded=False):
         ups = st.file_uploader("Report PDFs", type=["pdf"], accept_multiple_files=True, key="dk_rep",
                                label_visibility="collapsed")
@@ -523,6 +527,14 @@ def reports_panel():
                     rep, new = DK.add_report(data, f.name, co or fields.get("company") or "",
                                              {k: fields.get(k) for k in ("rating", "tp", "cmp", "date", "headline")})
                 (st.toast if new else st.info)(f"{f.name}: " + ("5 points ready" if new else "already uploaded, kept once"))
+
+
+def reports_panel():
+    book = _book()
+    html('<div class="lp-sec"><h3>Equity reports</h3><span class="m">upload a report: 5 points to pitch, each with '
+         'reading links · the same file uploaded twice is kept once</span></div>')
+    if ED.name():
+        add_report_box(book)
     reps = DK.load_reports()
     if not reps:
         html('<p class="mu" style="font-size:14px">No reports yet.</p>')
@@ -550,11 +562,13 @@ def reports_panel():
             txt = f"{title}\n{meta}\n\n" + "\n".join(f"{i}. {p['point']}\n   {p['detail']}" for i, p in enumerate(rep["points"], 1))
             c = st.columns(2)
             c[0].download_button("Download the 5 points", txt, file_name=f"{rep['sha'][:8]}_points.txt", key=f"dl_{rep['sha'][:10]}")
-            if c[1].button("Delete this report", key=f"del_{rep['sha'][:10]}"):
+            if ED.name() and c[1].button("Delete this report", key=f"del_{rep['sha'][:10]}"):
                 DK.delete_report(rep["sha"])
                 st.rerun()
     if len(reps) > 12:
         html(f'<p class="mu" style="font-size:13px">Showing the newest 12 of {len(reps)}. Older ones can be deleted below.</p>')
+    if not ED.name():
+        return
     with st.expander(f"Delete reports ({len(reps)} on file)"):
         opts = {f"{r['added']} · {r.get('company') or '—'} · {r['file']}": r["sha"] for r in reps}
         pick = st.multiselect("Reports to delete", list(opts), key="dk_rep_del", placeholder="Pick one or more")
@@ -640,6 +654,8 @@ def add_sheet(key):
     from providers.amc import conf, page_url
     c, job = conf(key), DK.job(key)
     st.markdown(f"**{c['name']}**")
+    if not ED.gate("add a month", f"add_{key}", True):
+        return
     ups = st.file_uploader("Monthly holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
                            help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
     if st.button("Import", key=f"up_go_{key}", type="primary", width="stretch", disabled=not ups or job["running"]):
