@@ -6,7 +6,8 @@ r"""The monthly update, start to finish: every house's new portfolio, the rating
     py scripts/monthly.py --daily --push  every day: last month's portfolios as each house files them; stops early when nothing is new
 
 --daily throws away whatever the last run left and starts from what GitHub has, so it only runs in a separate copy of the repository that holds
-a file called .auto-copy. Never put that file in the folder you work in.
+a file called .auto-copy. That copy also needs the parsed months Git does not carry (data/<house>/20*/normalized.json, data/index_funds) of
+every public house: the company names and index weights are rebuilt from all of them. Never put that file in the folder you work in.
 
 Portfolios are out by the 10th of the next month. A house whose site needs a browser, refuses scripts or publishes nothing is listed at the end: add
 its file with Add Excel. Windows Task Scheduler runs scripts/monthly.cmd every evening from that separate copy ("PL dashboard daily").
@@ -22,10 +23,10 @@ from datetime import datetime
 import pandas as pd
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(HERE)                 # last: scripts/mandates.py must not hide the app's mandates.py for the app's own imports
+sys.path.insert(0, HERE)              # first: scripts/mandates.py must not hide the app's mandates.py
 LOG = os.path.join(HERE, "logs", "monthly.log")
 TESTS = [["tests.test_app_providers"], ["tests.test_amc", "tests.test_invesco", "tests.test_one_month_house", "tests.test_season", "tests.test_deals"],
-         ["tests.test_providers", "tests.test_benchmarks", "tests.test_mandates", "tests.test_who", "tests.test_calllog", "tests.test_monthly", "tests.test_names", "tests.test_saving"], ["tests.test_desk", "tests.test_search", "tests.test_upload"]]
+         ["tests.test_providers", "tests.test_benchmarks", "tests.test_mandates", "tests.test_who", "tests.test_calllog", "tests.test_monthly", "tests.test_names", "tests.test_saving", "tests.test_vault"], ["tests.test_desk", "tests.test_search", "tests.test_upload"]]
 TRAILER = "Automatic monthly update (scripts/monthly.py): every check and test passed."
 
 
@@ -114,7 +115,27 @@ def checks():
     """[(name, passed, last lines)]: the figures against AMFI, then every test."""
     out = [("figures against AMFI", *py("scripts/verify.py"))]
     with ThreadPoolExecutor(3) as ex:
-        out += [("tests " + " ".join(t.split(".")[1] for t in g), ok, o) for g, (ok, o) in zip(TESTS, ex.map(lambda g: py("-m", "unittest", *g), TESTS))]
+        got = list(zip(TESTS, ex.map(lambda g: py("-m", "unittest", *g), TESTS)))
+    for g, (ok, o) in got:
+        name = "tests " + " ".join(t.split(".")[1] for t in g)
+        if not ok:                                               # two groups can want one file at the same moment: once more, alone
+            say(f"{name}: failed beside the others, trying it alone. {o[-300:]}")
+            ok, o = py("-m", "unittest", *g)
+        out.append((name, ok, o))
+    return out
+
+
+def shrunk():
+    """Shared tables that lost a fifth of their lines or more: rebuilt from too few files, never a real month."""
+    out = []
+    for f in git("diff", "HEAD", "--name-only", "--", "assets/*.csv")[1].splitlines():
+        if f == "assets/big_deals.csv" or not f.endswith(".csv"):                     # a rolling window: allowed to shrink
+            continue
+        old, p = git("show", f"HEAD:{f}")[1].count("\n") + 1, os.path.join(HERE, f)
+        with open(p, encoding="utf-8") as h:
+            new = sum(1 for _ in h)
+        if new < .8 * old:
+            out.append(f"{f} {old} -> {new} lines")
     return out
 
 
@@ -164,9 +185,13 @@ def main():
     if a.daily and not set(fetch) - set(sort_houses(month)[0]) and not stale_houses():
         say(f"nothing new today; still waiting for {len(fetch) + len(hand)} houses" if fetch or hand else "nothing new today; every house has the month")
         return 0
+    broken = []
     for name, args in (("index weights", ["scripts/index_weights.py", "--scan"]), ("closing prices", ["scripts/month_prices.py"]), ("AMFI returns", ["scripts/amfi_performance.py"]),
                        ("company names", ["scripts/company_names.py"])):
-        say(f"{name}: {'ok' if py(*args)[0] else 'FAILED'}")
+        ok, o = py(*args)
+        say(f"{name}: {'ok' if ok else 'FAILED ' + o[-200:]}")
+        if not ok and name in ("index weights", "company names"):   # the other two keep their last good file
+            broken.append((name, False, o))
     with ThreadPoolExecutor(3) as ex:                                # again, now that the month's index weights are on file
         list(ex.map(lambda h: py("-c", f"from providers import amc as A; A.build({h!r})"), [h for h in fetch if h not in ("sbi", "invesco", *failed)]))
     stale = stale_houses()
@@ -181,7 +206,7 @@ def main():
         say(f"block and bulk deals: {deals.save(deals.since(who.books()))}")
     except Exception as e:  # noqa: BLE001
         say(f"block and bulk deals: not fetched ({type(e).__name__})")
-    res = checks()
+    res = checks() + broken + [("shared tables", False, s) for s in shrunk()]
     for n, ok, o in res:
         say(f"{n}: {'passed' if ok else 'FAILED ' + o[-400:]}")
     if hand or failed:

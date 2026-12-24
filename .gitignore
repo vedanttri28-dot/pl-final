@@ -154,3 +154,5 @@ data/*/added/
 
 # marks the separate copy the daily check runs in
 .auto-copy
+# months of PMS and AIF houses: names what was added to a private house
+assets/update_log_private.csv

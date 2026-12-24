@@ -30,6 +30,7 @@ REPORTS = os.path.join(HERE, "assets", "equity_reports.json")
 REPORT_DIR = os.path.join(HERE, "reports", "desk")
 LOG = os.path.join(HERE, "assets", "update_log.csv")
 CALL_COLS = ["date", "company", "bb", "rating", "tp", "cmp", "note", "added"]
+PRIVATE_LOG = "assets/update_log_private.csv"
 LOG_COLS = ["when", "house", "kind", "what", "detail"]
 RATINGS = ["BUY", "ACCUMULATE", "HOLD", "REDUCE", "SELL"]
 
@@ -40,19 +41,29 @@ def now_ist():
 
 def _save(rel, text, msg):
     import datastore as DS   # lazy: datastore imports streamlit
-    return DS.save_text(rel, text, msg)
+    return DS.save_text(rel, text, msg, merge=_join_lines if rel in ("assets/update_log.csv", "assets/pl_rating_log.csv") else None)
 
 
 # ── update log ──────────────────────────────────────────────────────────────
-def load_log():
-    if not os.path.exists(LOG):
+def _read_log(path):
+    if not os.path.exists(path):
         return pd.DataFrame(columns=LOG_COLS)
-    return pd.read_csv(LOG, dtype=str, keep_default_na=False)
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def _private_log():
+    """Months of PMS and AIF houses: not in the public log."""
+    return os.path.join(HERE, PRIVATE_LOG)
+
+
+def load_log():
+    a, b = _read_log(LOG), _read_log(_private_log())
+    return pd.concat([a, b], ignore_index=True).sort_values("when", kind="stable") if len(b) else a
 
 
 def log_update(house, kind, what, detail=""):
     """house: 'icici', 'sbi' or 'pl'. kind: 'month', 'call', 'report'."""
-    lg = pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house,
+    lg = pd.concat([_read_log(LOG), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house,
                                                    kind=kind, what=what, detail=detail)])], ignore_index=True)
     return _save("assets/update_log.csv", lg.tail(2000).to_csv(index=False), f"log: {house} {kind} {what}")
 
@@ -73,7 +84,7 @@ def months_status(house, data_path):
     """Cached until the holdings file or the update log changes: the landing page asks for every house on every
     rerun, and reading each house's whole csv each time grows with every house added."""
     mt = lambda p: os.path.getmtime(p) if os.path.exists(p) else 0
-    return _months_status(house, data_path, mt(data_path), mt(LOG)).copy()
+    return _months_status(house, data_path, mt(data_path), (mt(LOG), mt(_private_log()))).copy()
 
 
 @functools.lru_cache(maxsize=128)
@@ -248,6 +259,8 @@ def add_report(data, filename, company="", fields=None):
     for r in reps:
         if r["sha"] == sha:
             return r, False
+    import vault as V
+    V.keep("reports", [(filename, data)])
     text = _pdf_text(data)
     pts, how = five_points_ai(text, company), "AI (Claude)"
     if not pts:
@@ -596,24 +609,40 @@ def _ours(theirs, ours):
     return ours                                # worked out from the holdings, and those are checked
 
 
-def publish(house, before, what, log):
+def _private(house):
+    return _AMCS.get(house, {}).get("kind", "AMC") in PRIVATE
+
+
+def publish(house, before, what, log, after=None):
     """Send a house's files to GitHub so an added month survives a restart and everyone sees it. before: _bytes() from before the change.
-    Never raises: the month is in either way, and the card says where it was saved."""
+    Never raises: the month is in either way, and the card says where it was saved. after() runs once it is safe, also when that is later."""
     import datastore as DS
     try:
+        if DS.LIVE and _private(house):
+            import vault as V
+            V.state([r for r in [*house_files(house), PRIVATE_LOG] if os.path.exists(os.path.join(HERE, r))], f"{house} {what}", after)
+            log("saved in the private vault")
+            return True
         now = _bytes([*house_files(house), *_SHARED])
         files = {r: (before.get(r), b) for r, b in now.items() if before.get(r) != b}
-        kind = _AMCS.get(house, {}).get("kind", "AMC")
-        done = DS.commit_files(files, f"data: {house} {what}", private=kind in PRIVATE,
-                               merge={**{r: _ours for r in files if r.startswith("data/")}, _SHARED[0]: _join_lines,
-                                      _SHARED[1]: _theirs, _SHARED[2]: _theirs}) if files else False
+
+        def go():
+            sent = DS.commit_files(files, f"data: {house} {what}", private=_private(house),
+                                   merge={**{r: _ours for r in files if r.startswith("data/")}, _SHARED[0]: _join_lines,
+                                          _SHARED[1]: _theirs, _SHARED[2]: _theirs})
+            if after and sent is not None:
+                after()
+            return sent
+        done = DS.send(f"{house} {what}", go) if files else False
+        if not files and after:
+            after()
         if done:
             log("saved to GitHub")
         return done
     except DS.PublicRepo:
         log("NOT saved for good: this house's holdings are private and the GitHub repository is public. It is gone when the app restarts, so keep the file")
     except Exception as e:
-        log(f"NOT saved for good: {e} It is gone when the app restarts, so keep the file")
+        log(f"NOT saved for good yet: {e} The app keeps trying. Keep the file, and do not reboot until the red message at the top is gone")
     return None
 
 
@@ -626,8 +655,9 @@ def rate_now(house, log):
 
 def _log_line(house, what, detail):
     """One line in the update log, on disk only: publish() sends it along with the data it speaks of."""
-    pd.concat([load_log(), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=what,
-                                              detail=detail)])]).to_csv(LOG, index=False, lineterminator="\n")
+    path = _private_log() if _private(house) else LOG
+    pd.concat([_read_log(path), pd.DataFrame([dict(when=now_ist().strftime("%Y-%m-%d %H:%M"), house=house, kind="month", what=what,
+                                                   detail=detail)])]).to_csv(path, index=False, lineterminator="\n")
 
 
 def add_sheets(house, files):
@@ -640,11 +670,20 @@ def add_sheets(house, files):
     out = [os.path.join(HERE, f"{house}_{k}.csv") for k in ("data", "hybrid")]
 
     def run():
+        import datastore as DS
+        import vault as V
         from providers import amc as A
         from providers import upload as U
+        held, safe = [], False
         undo, before = [], {p: open(p, "rb").read() if os.path.exists(p) else None for p in out}
         was = _bytes([*house_files(house), *_SHARED])
         try:
+            if DS.LIVE and not _private(house) and DS.github_config() is None:
+                raise U.Refused("Not added: the app has no GitHub key, so it would be lost at the next restart. Keep the file.")
+            try:
+                held = V.keep(house, files, need=_private(house), wait=True)            # before anything reads it
+            except V.NotKept as e:
+                raise U.Refused(str(e)) from None
             months, own = {}, house in A.OWN
             for name, data in files:
                 flat = _flat_book(data, name) if own else None
@@ -686,9 +725,10 @@ def add_sheets(house, files):
                 rate_now(house, J["log"].append)
             _log_line(house, when, "added by hand on the home page")
             tail = []
-            saved = publish(house, was, when, tail.append)
+            safe = True                                    # from here on it is imported: resume it after a restart unless GitHub has it
+            saved = publish(house, was, when, tail.append, after=lambda: V.release(held))
             J["log"].append(f"{len(set().union(*months.values()))} schemes for {when} added" + (f". {', '.join(map(mon_name, late))} {NO_YARD}" if late else "")
-                            + (" and saved to GitHub" if saved else f". {tail[-1]}" if tail else ""))
+                            + (f" and {tail[-1]}" if saved else f". {tail[-1]}" if tail else ""))
             J["done"] = "ok"
         except Exception as e:
             for back in reversed(undo):
@@ -701,6 +741,8 @@ def add_sheets(house, files):
                     os.remove(p)
             J["log"].append(str(e) if isinstance(e, U.Refused) else f"import failed: {e!r}")
             J["done"] = "failed"
+            if not safe:
+                V.release(held)
         finally:
             J["running"] = False
 
@@ -935,6 +977,8 @@ def import_valuation(data, name):
     log = load_rating_log()
     if (log["file"].str.endswith(f"[{sha}]")).any():
         return False, f"{name} was uploaded before ({sha}): nothing to change.", pd.DataFrame()
+    import vault as V
+    V.keep("ratings", [(name, data)])
     os.makedirs(VAL_DIR, exist_ok=True)
     path = os.path.join(VAL_DIR, f"{now_ist():%Y%m%d_%H%M}_{re.sub(r'[^A-Za-z0-9._-]', '_', name)}")
     with open(path, "wb") as fh:

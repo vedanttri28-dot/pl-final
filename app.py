@@ -42,6 +42,7 @@ import modelport as MP
 import research as RS
 import desk as DK
 import audit as AU
+import vault as V
 from engine import COVERAGE_PATH as E_COV
 from ui import components as C
 from ui import theme as T
@@ -117,6 +118,8 @@ def _warm_core():
 
 PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
 
+V.start()                               # after a restart: private files back, cut-off uploads finished
+V.banner()
 PC.register_amcs()                      # a house onboarded while the server runs is known to every module at once
 _qp = st.query_params.get("provider")
 if _qp in PC.PROVIDERS:
@@ -5386,6 +5389,7 @@ def data_sources():
             st.dataframe(bad[["Ticker", "Date", "Quarter", "problem"]], hide_index=True, width="stretch")
     upc = st.file_uploader("Upload earnings_calendar.csv", type=["csv"], key="cal_up")
     if upc is not None and st.button("Save calendar", key="cal_save", type="primary"):
+        V.keep("calendar", [(upc.name, upc.getvalue())])
         ss["_save_msgs"] = DS.save_text("earnings_calendar.csv", upc.getvalue().decode("utf-8-sig"),
                                         "data: earnings calendar")
         _calendar.clear()
@@ -5453,6 +5457,12 @@ def research_ui():
         for u in ups:
             with open(os.path.join(RS.REPORTS_DIR, os.path.basename(u.name)), "wb") as fh:
                 fh.write(u.getvalue())
+        if DS.LIVE and ss.get("_rep_kept") != [u.file_id for u in ups]:      # once per upload, not on every click
+            try:
+                V.state([os.path.relpath(os.path.join(RS.REPORTS_DIR, os.path.basename(u.name)), RS.HERE).replace(os.sep, "/") for u in ups], "PL reports")
+                ss["_rep_kept"] = [u.file_id for u in ups]
+            except Exception as e:  # noqa: BLE001
+                st.warning(f"These PDFs are not stored for good yet: {e}. Keep the files.")
         pend = RS.pending_files(notes)
     src = st.selectbox("Report to review", pend + ["(enter a note by hand)"], key="rep_pick")
     found, msgs = {}, []
@@ -5679,6 +5689,7 @@ def add_month_panel(raw_df):
         st.dataframe(pd.DataFrame(jumps, columns=["Fund", "Company", "Was %", "Now %"]), hide_index=True, width="stretch")
     raw("rows to add", rows.head(200))
     if st.button("Save", type="primary"):
+        V.keep(PROVIDER, [(up.name, up.getvalue())])
         months = sorted({pd.Timestamp(d).strftime("%b %Y") for d in clean["Date"]}, key=lambda m: pd.Timestamp("01 " + m))
         ss["_save_msgs"] = DS.save(pd.concat([raw_df[~gone], rows], ignore_index=True),
                                    f"data: {PROVIDER} add {len(rows)} rows from {up.name}"

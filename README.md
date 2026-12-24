@@ -733,6 +733,15 @@ Every holding of the last three months was matched to its printed ISIN, and ever
 - **A rebuild keeps months it has no parsed file for** (`invesco_holdings._stay`). The live server has the finished files but not the parsed
   months, so one fetch there used to cut a house to the three months it had just read.
 
+### The vault: nothing added on the live app is lost
+
+`vault.py` keeps a second, private repository (`<owner>/pl-dashboard-vault`, or the `VAULT_REPO` secret; key `VAULT_TOKEN`, else `GITHUB_TOKEN`).
+
+- Every uploaded file is stored there as it came, before the app reads it (`originals/`). An import a restart cut off is finished at the next start.
+- The call log and PMS/AIF holdings live there (`state/`) and are put back when the server starts. They still never go to this repository.
+- A save GitHub refuses is tried again every minute. Until it works, every page says "Do not reboot yet".
+- What cannot be kept is refused with the reason. Without the vault, PMS/AIF uploads and My calls are shut on the live app; public houses still save here.
+
 ### Updating by itself
 
 `py scripts/monthly.py` fetches the month that is due for every house that lacks it, rebuilds, rates, checks against AMFI and runs every test.

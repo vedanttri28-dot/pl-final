@@ -4,6 +4,7 @@
 import gzip
 import importlib.util
 import os
+import subprocess
 import sys
 import unittest
 from unittest import mock
@@ -29,6 +30,15 @@ class Due(unittest.TestCase):
 
     def test_the_daily_check_looks_at_the_month_just_ended(self):
         self.assertEqual([MO.last_month(d) for d in ("2026-12-24", "2027-01-01", "2027-01-31")], ["2026-11", "2026-12", "2026-12"])
+
+
+class AsAScript(unittest.TestCase):
+    def test_run_as_a_script_it_uses_the_apps_own_mandates(self):
+        """Python puts scripts/ first on the path of a script there, and scripts/mandates.py is another file."""
+        code = ("import runpy, sys; sys.path[0] = sys.argv[1]; runpy.run_path(sys.argv[1] + '/monthly.py'); "
+                "import mandates; mandates.path('sbi', 'x')")
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", code, os.path.join(ROOT, "scripts")], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
 
 
 class Daily(unittest.TestCase):
@@ -72,6 +82,12 @@ class Stops(unittest.TestCase):
         self.assertEqual(self.go(tests_pass=False)[:2], (1, []))
         self.assertEqual(self.go(push=False)[:2], (0, []))
         self.assertIn("by hand (Add Excel): icici", self.go()[2])
+
+    def test_a_failed_table_or_one_that_shrank_is_not_published(self):
+        with mock.patch.object(MO, "shrunk", lambda: ["assets/company_names.csv 6820 -> 3420 lines"]):
+            self.assertEqual(self.go()[:2], (1, []))
+        with mock.patch.object(MO, "git", lambda *a: (True, "assets/index_sources.csv" if a[0] == "diff" else "x\n" * 10 ** 6)):
+            self.assertEqual(len(MO.shrunk()), 1)
 
     def test_never_publishes_someones_unsaved_work(self):
         self.assertEqual(self.go(dirty=" M app.py")[:2], (1, []))

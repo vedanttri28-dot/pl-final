@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import threading
 
 import pandas as pd
 import streamlit as st
@@ -25,6 +26,7 @@ REL = "assets/call_log.csv"
 COLS = ["id", "date", "house", "manager", "company", "bb", "ask", "said", "note"]
 ASKS = {"Buy more": 1, "Cut": -1}
 SAID = ["Will act", "Interested", "Wants more", "Not now", "No", "No answer"]
+_LOCK = threading.Lock()     # two people saving at once: one after the other
 MONTHS = 3                   # a call is followed for the first three month-ends after it
 LIVE = HERE.replace(os.sep, "/").startswith("/mount/")          # Streamlit's servers, where anyone with the link can open the app
 
@@ -41,6 +43,11 @@ def _write(d, what):
 
 
 def add(row):
+    with _LOCK:
+        return _add(row)
+
+
+def _add(row):
     d = load()
     row = {k: str(row.get(k) or "").strip() for k in COLS}
     row["id"] = pd.Timestamp.now(tz="Asia/Kolkata").strftime("%Y%m%d%H%M%S%f")
@@ -49,8 +56,9 @@ def add(row):
 
 
 def delete(ids):
-    d = load()
-    return _write(d[~d["id"].isin(set(ids))], "deleted")
+    with _LOCK:
+        d = load()
+        return _write(d[~d["id"].isin(set(ids))], "deleted")
 
 
 # ── what they did ────────────────────────────────────────────────────────────
@@ -126,8 +134,13 @@ def gate():
     pw = DS._secret("DESK_PASSWORD")
     if not pw:
         H.head("My calls", "closed on the web")
-        st.info("This page holds client names, so it does not open on the web app yet. It works on your own computer. To use it here: make the GitHub "
-                "repository private, then add DESK_PASSWORD to the app's secrets in Streamlit.")
+        st.info("This page holds client names, so it does not open on the web app yet. It works on your own computer. To use it here: set up the private "
+                "vault (vault.py), then add DESK_PASSWORD to the app's secrets in Streamlit.")
+        return False
+    import vault as V
+    if V.why_not():
+        H.head("My calls", "closed for now")
+        st.error(f"Calls cannot be stored safely right now, so this page is shut rather than lose one: {V.why_not()}.")
         return False
     if st.session_state.get("desk_open"):
         return True

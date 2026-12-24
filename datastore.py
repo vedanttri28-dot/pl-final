@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import os
 import shutil
+import threading
+import time
 from datetime import datetime
 
 import pandas as pd
@@ -34,6 +36,9 @@ import streamlit as st
 HERE = os.path.dirname(os.path.abspath(__file__))
 BACKUP_DIR = os.path.join(HERE, "backups")
 DEFAULT_REPO = "vedanttri28-dot/pl-final"
+LIVE = HERE.replace(os.sep, "/").startswith("/mount/")          # Streamlit's servers: the disk is wiped on every restart
+UNSAVED = {}                                                    # {what: how to send it}: on this disk, not on GitHub yet
+_RETRY = threading.Lock()
 
 
 def _secret(name, default=None):
@@ -77,6 +82,50 @@ class PublicRepo(RuntimeError):
     pass
 
 
+def tries(fn, n=3):
+    """GitHub drops a request now and then: ask again before calling it a failure."""
+    for i in range(n):
+        try:
+            return fn()
+        except PublicRepo:
+            raise
+        except Exception:
+            if i == n - 1:
+                raise
+            time.sleep(1 + 2 * i)
+
+
+def send(what, fn):
+    """Run one save. If it fails it is not forgotten: it is tried every minute until it works, and vault.banner() says so on every page."""
+    try:
+        out = tries(fn)
+        UNSAVED.pop(what, None)
+        return out
+    except PublicRepo:
+        raise
+    except Exception:
+        UNSAVED[what] = fn
+        threading.Thread(target=_resend, name="resend", daemon=True).start()
+        raise
+
+
+def _resend():
+    if not _RETRY.acquire(blocking=False):
+        return                                                  # one is already at it
+    try:
+        while UNSAVED:
+            time.sleep(60)
+            for what, fn in list(UNSAVED.items()):
+                try:
+                    fn()
+                    if UNSAVED.get(what) is fn:
+                        del UNSAVED[what]
+                except Exception:  # noqa: BLE001
+                    pass
+    finally:
+        _RETRY.release()
+
+
 def _commit(cfg, csv_text, message, private=False):
     """private=True: the text names people or clients, so it is written only if GitHub says, now, that the repository is private."""
     from github import Github, GithubException  # imported lazily: optional dep
@@ -113,11 +162,11 @@ def blob_sha(data: bytes):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def commit_files(files, message, private=False, merge=None):
-    """Several files in one commit, all or none. files: {path in the repo: (bytes before, bytes now)}; before is None for a new file.
+def commit_files(files, message, private=False, merge=None, cfg=None):
+    """Several files in one commit, all or none. files: {path in the repo: (bytes before, bytes now)}; before is None for a new file, now is None to remove it.
     A file that changed on GitHub since 'before' is never overwritten: merge[path](GitHub's bytes, ours) joins the two, and without
     one the whole commit is refused. Returns None when no token is set, False when GitHub already has all of it, else True."""
-    cfg = github_config()
+    cfg = cfg or github_config()
     if not cfg:
         return None
     from github import Github, GithubException, InputGitTreeElement
@@ -132,6 +181,10 @@ def commit_files(files, message, private=False, merge=None):
         parts = []
         for path, (old, new) in files.items():
             sha = there.get(path)
+            if new is None:
+                if sha:
+                    parts.append(InputGitTreeElement(path, "100644", "blob", sha=None))
+                continue
             if sha == blob_sha(new):
                 continue
             if sha is not None and (old is None or sha != blob_sha(old)):
@@ -151,9 +204,10 @@ def commit_files(files, message, private=False, merge=None):
                 raise RuntimeError(f"GitHub refused the save (HTTP {e.status}).") from e
 
 
-def save_text(rel_path: str, text: str, message: str):
+def save_text(rel_path: str, text: str, message: str, merge=None):
     """Write a small text file next to the app (e.g. assets/feeds.json) and,
-    when GitHub is configured, commit it so it survives a Cloud restart."""
+    when GitHub is configured, commit it so it survives a Cloud restart.
+    merge(GitHub's bytes, ours): for a log two people add to; without it the newer save stands."""
     out = []
     full = os.path.join(HERE, rel_path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -163,10 +217,17 @@ def save_text(rel_path: str, text: str, message: str):
     cfg = github_config()
     if cfg:
         try:
-            _commit(dict(cfg, path=rel_path.replace(os.sep, "/")), text, message)
+            rel = rel_path.replace(os.sep, "/")
+
+            def go():
+                with open(full, "rb") as fh:                    # as it is when sent: a retry must not bring back an older version
+                    return commit_files({rel: (None, fh.read().replace(b"\r\n", b"\n"))}, message, merge={rel: merge or (lambda _t, ours: ours)})
+            send(rel, go)
             out.append(("ok", f"Committed {rel_path} to {cfg['repo']}."))
         except Exception as e:  # noqa: BLE001
-            out.append(("err", str(e)))
+            out.append(("err", f"Not on GitHub yet: {e} The app keeps trying; do not reboot until the red message is gone."))
+    elif LIVE:
+        out.append(("err", "Not saved for good: the app has no GITHUB_TOKEN secret, so this is gone at the next restart."))
     return out
 
 
@@ -180,6 +241,13 @@ def save_private(rel_path: str, text: str, message: str):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
+    if LIVE:
+        import vault as V
+        try:
+            V.state([rel_path.replace(os.sep, "/")], message)
+            return [("ok", "Saved, and stored in the private vault.")]
+        except Exception as e:  # noqa: BLE001
+            return [("err", f"Not stored yet: {e}. Download a copy, and do not reboot until the red message is gone.")]
     cfg = github_config()
     if not cfg:
         return [("ok", "Saved on this computer only.")]
@@ -204,7 +272,7 @@ def save(df: pd.DataFrame, message: str):
     cfg = github_config()
     if cfg:
         try:
-            _commit(cfg, df.to_csv(index=False), message)
+            send(cfg["path"], lambda t=df.to_csv(index=False): _commit(cfg, t, message))
             out.append(("ok", f"Committed to {cfg['repo']}:{cfg['path']} — "
                               "Streamlit Cloud will redeploy in about a minute."))
         except Exception as e:  # noqa: BLE001 — shown to the user verbatim
