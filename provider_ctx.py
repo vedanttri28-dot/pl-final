@@ -114,6 +114,13 @@ def scope() -> str:
     return current() + ("+hybrid" if hybrid_on() else "")
 
 
+def stamp() -> tuple:
+    """When the house's holdings and the shared index weights last changed. Part of every cache key, so a month that arrives from
+    GitHub while the app is running is shown without a restart."""
+    return tuple(os.path.getmtime(p) if os.path.exists(p) else 0
+                 for p in (os.path.join(HERE, info()["data"]), os.path.join(HERE, "assets", "index_weights.csv")))
+
+
 def info(provider=None) -> dict:
     d = PROVIDERS[provider or current()]
     return dict(d, data=d["data_hybrid"]) if hybrid_on(provider) else d
@@ -145,7 +152,8 @@ def _wrap(func, kw):
     def outer(*a, **k):
         # the live module's scope(), never the one bound when this function was decorated: after a hot reload the old
         # copy did not know newly added houses and keyed them all as 'icici', so houses read each other's cache
-        return cached(sys.modules[__name__].scope(), *a, **k)
+        live = sys.modules[__name__]
+        return cached((live.scope(), live.stamp()), *a, **k)
 
     outer.clear = cached.clear
     return outer

@@ -3,11 +3,13 @@ r"""The monthly update, start to finish: every house's new portfolio, the rating
     py scripts/monthly.py                 fetch, rebuild, check; nothing leaves this computer
     py scripts/monthly.py --push          the same, then commit and push, only if every check and test passed
     py scripts/monthly.py --month 2026-12 one month instead of the one now due
+    py scripts/monthly.py --daily --push  every day: last month's portfolios as each house files them; stops early when nothing is new
+
+--daily throws away whatever the last run left and starts from what GitHub has, so it only runs in a separate copy of the repository that holds
+a file called .auto-copy. Never put that file in the folder you work in.
 
 Portfolios are out by the 10th of the next month. A house whose site needs a browser, refuses scripts or publishes nothing is listed at the end: add
-its file with Add Excel. To run it by itself on the 12th of every month at 7 in the evening, once, in PowerShell from this folder:
-
-    schtasks /Create /TN "PL dashboard monthly" /SC MONTHLY /D 12 /ST 19:00 /TR "$PWD\scripts\monthly.cmd"
+its file with Add Excel. Windows Task Scheduler runs scripts/monthly.cmd every evening from that separate copy ("PL dashboard daily").
 
 Everything it did is in logs/monthly.log. If a check fails, the new data stays here, unpushed, for a person to look at."""
 import argparse
@@ -53,6 +55,24 @@ def git(*args):
 def due(today=None):
     """The newest month whose portfolios should be out."""
     return str((pd.Timestamp(today or datetime.now()) - pd.Timedelta(days=12)).to_period("M") - 1)
+
+
+def last_month(today=None):
+    """The month houses are filing now: they come in one by one between the 1st and about the 10th."""
+    return str(pd.Timestamp(today or datetime.now()).to_period("M") - 1)
+
+
+def start_clean():
+    """Back to exactly what GitHub has, so a run that failed yesterday cannot block today's. Only in the automatic copy."""
+    if not os.path.exists(os.path.join(HERE, ".auto-copy")):
+        say("stopped: --daily only runs in the separate automatic copy (see the top of scripts/monthly.py)")
+        return False
+    for step in (("fetch", "origin"), ("checkout", "-f", "main"), ("reset", "--hard", "origin/main")):
+        ok, o = git(*step)
+        if not ok:
+            say(f"stopped, git {step[0]} failed: {o[-400:]}")
+            return False
+    return True
 
 
 def sort_houses(month):
@@ -124,9 +144,12 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--push", action="store_true")
     a.add_argument("--month")
+    a.add_argument("--daily", action="store_true")
     a = a.parse_args()
-    month = a.month or due()
+    month = a.month or (last_month() if a.daily else due())
     say(f"── {month} ──")
+    if a.daily and not start_clean():
+        return 1
     if a.push and (git("rev-parse", "--abbrev-ref", "HEAD")[1] != "main" or git("status", "--porcelain", "-uno")[1]):
         say("stopped: this folder has unsaved work or is not on main, and an automatic update must not publish it")
         return 1
@@ -138,6 +161,9 @@ def main():
     failed = [h for h, ok, _ in got if not ok]
     for h, ok, o in got:
         say(f"{h}: {'ok' if ok else 'FAILED'} {o.splitlines()[-1][:160] if o else ''}")
+    if a.daily and not set(fetch) - set(sort_houses(month)[0]) and not stale_houses():
+        say(f"nothing new today; still waiting for {len(fetch) + len(hand)} houses" if fetch or hand else "nothing new today; every house has the month")
+        return 0
     for name, args in (("index weights", ["scripts/index_weights.py", "--scan"]), ("closing prices", ["scripts/month_prices.py"]), ("AMFI returns", ["scripts/amfi_performance.py"]),
                        ("company names", ["scripts/company_names.py"])):
         say(f"{name}: {'ok' if py(*args)[0] else 'FAILED'}")
@@ -167,7 +193,7 @@ def main():
         return 1
     if a.push:
         ok = push(month)
-        say("pushed. Reboot the live app in Streamlit to show it" if ok else "stopped")
+        say("pushed. The live app picks it up by itself" if ok else "stopped")
         return 0 if ok else 1
     say("done, not pushed (run with --push to publish)")
     return 0

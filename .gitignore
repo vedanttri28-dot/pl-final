@@ -151,3 +151,6 @@ assets/call_log.csv
 data/index_funds/
 # sheets added by hand to ICICI, SBI and Invesco
 data/*/added/
+
+# marks the separate copy the daily check runs in
+.auto-copy

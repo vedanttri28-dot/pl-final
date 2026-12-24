@@ -737,7 +737,10 @@ Every holding of the last three months was matched to its printed ISIN, and ever
 
 `py scripts/monthly.py` fetches the month that is due for every house that lacks it, rebuilds, rates, checks against AMFI and runs every test.
 With `--push` it also commits and pushes, only when all of that passed and `scripts/scan_staged.py` found nothing private. It never forces a
-push and never starts with unsaved work in the folder. The one-line Windows schedule is at the top of the file.
+push and never starts with unsaved work in the folder.
+
+`--daily --push` is the same for every day: it looks for the month just ended, publishes houses as they file, and stops early when nothing is
+new. It resets to what GitHub has first, so it only runs in a separate copy of the repository marked with a `.auto-copy` file.
 
 ### Recalculating everything
 

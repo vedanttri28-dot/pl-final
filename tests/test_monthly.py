@@ -27,6 +27,36 @@ class Due(unittest.TestCase):
         self.assertEqual([MO.due(d) for d in ("2026-12-24", "2027-01-05", "2027-01-13")], ["2026-11", "2026-11", "2026-12"])
 
 
+    def test_the_daily_check_looks_at_the_month_just_ended(self):
+        self.assertEqual([MO.last_month(d) for d in ("2026-12-24", "2027-01-01", "2027-01-31")], ["2026-11", "2026-12", "2026-12"])
+
+
+class Daily(unittest.TestCase):
+    def go(self, houses):
+        """houses: what sort_houses says before the fetch, then after it."""
+        pushed, said = [], []
+        with mock.patch.object(MO, "start_clean", lambda: True), mock.patch.object(MO, "git", lambda *a: (True, "main" if a[0] == "rev-parse" else "")), \
+                mock.patch.object(MO, "say", said.append), mock.patch.object(MO, "py", lambda *a, **k: (True, "")), \
+                mock.patch.object(MO, "sort_houses", mock.Mock(side_effect=houses)), mock.patch.object(MO, "stale_houses", lambda: []), \
+                mock.patch.object(MO, "checks", lambda: [("tests", True, "")]), mock.patch.object(MO, "push", lambda m: pushed.append(m) or True), \
+                mock.patch.dict(sys.modules, {"deals": mock.MagicMock(), "who": mock.MagicMock()}), \
+                mock.patch.object(sys, "argv", ["monthly.py", "--month", "2026-12", "--daily", "--push"]):
+            return MO.main(), pushed, " ".join(said)
+
+    def test_a_quiet_day_publishes_nothing_and_a_new_house_is_published(self):
+        code, pushed, said = self.go([(["aa", "bb"], []), (["aa", "bb"], [])])
+        self.assertEqual((code, pushed), (0, []))
+        self.assertIn("waiting for 2 houses", said)
+        self.assertEqual(self.go([(["aa", "bb"], []), (["bb"], [])])[:2], (0, ["2026-12"]))
+
+    def test_never_resets_a_folder_someone_works_in(self):
+        ran = []
+        with mock.patch.object(MO, "HERE", os.path.join(ROOT, "no such folder")), mock.patch.object(MO, "say"), \
+                mock.patch.object(MO, "git", lambda *a: ran.append(a) or (True, "")):
+            self.assertFalse(MO.start_clean())
+        self.assertEqual(ran, [])
+
+
 class Stops(unittest.TestCase):
     def go(self, tests_pass=True, dirty="", push=True):
         pushed, said = [], []
@@ -53,6 +83,26 @@ class Stops(unittest.TestCase):
         self.assertEqual([a[0] for a in ran], ["add", "reset"])
         with open(MO.__file__, encoding="utf-8") as f:
             self.assertNotIn("--force", f.read())
+
+
+class LiveApp(unittest.TestCase):
+    def test_a_running_app_reloads_when_a_house_gets_new_holdings(self):
+        import streamlit as st
+        import provider_ctx as PC
+        PC.install()
+        ran = []
+
+        @st.cache_data(show_spinner=False)
+        def load():
+            ran.append(1)
+            return len(ran)
+
+        with mock.patch.object(PC, "scope", lambda: "sbi"):
+            with mock.patch.object(PC, "stamp", lambda: (1, 1)):
+                self.assertEqual([load(), load()], [1, 1])
+            with mock.patch.object(PC, "stamp", lambda: (2, 1)):
+                self.assertEqual(load(), 2)
+        self.assertTrue(all(PC.stamp()))
 
 
 class Scan(unittest.TestCase):
