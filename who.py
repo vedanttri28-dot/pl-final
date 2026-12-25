@@ -44,7 +44,7 @@ def _stamp(name):
 
 
 @st.cache_data(show_spinner="Reading every house's latest book…", max_entries=2)
-def _books(stamp, _shares_stamp=None):
+def _books(stamp, shares_stamp=None):
     d = pd.concat([pd.read_csv(M.path(h, "ratings_book.csv.gz")).assign(house=h) for h, _ in stamp], ignore_index=True)
     d["House"] = d["house"].map(lambda h: PC.PROVIDERS[h].get("short") or PC.PROVIDERS[h]["name"])
     d = d[d["sleeve"] != "passive"]                                   # an index fund cannot act on a call
