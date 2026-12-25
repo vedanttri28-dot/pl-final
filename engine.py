@@ -4184,6 +4184,14 @@ POSITIVE_RATINGS = {"BUY", "ACCUMULATE"}
 NEGATIVE_RATINGS = {"REDUCE", "SELL"}
 
 
+# The file is not in the public repository (desk.PL_OWN). Without it every page must still find its columns.
+_YEARLY = ("revenue", "pat", "ebitda", "eps", "bv", "roe", "roce", "pe", "pbv", "ev_ebitda", "ev_sales", "ev", "mcap")
+COVERAGE_COLS = ["ticker", "company", "pl_sector", "rating", "cmp", "tp", "upside", "mcap_bn", "shares_os",
+                 *(f"{k}_{y}" for k in _YEARLY for y in range(2024, 2030)), *(f"eps_growth_{y}" for y in range(2026, 2030)),
+                 *(f"{k}_{m}" for k in ("abs", "rel") for m in ("1m", "3m", "6m", "12m")), "pe_trailing", "pe_current", "pe_forward",
+                 "roe_forward", "evebitda_forward", "eps_cagr", "rating_rank", "is_positive"]
+
+
 def load_coverage(path=None):
     """PL's coverage universe: rating, target price and the valuations.
 
@@ -4193,7 +4201,7 @@ def load_coverage(path=None):
     """
     p = path or COVERAGE_PATH
     if not os.path.exists(p):
-        return pd.DataFrame()
+        return pd.DataFrame(columns=COVERAGE_COLS)
     cov = pd.read_csv(p)
     if "ticker" in cov.columns:
         cov["ticker"] = (cov["ticker"].astype("string")

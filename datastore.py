@@ -187,7 +187,7 @@ def commit_files(files, message, private=False, merge=None, cfg=None):
     from github import Github, GithubException, InputGitTreeElement
     import base64
     repo = Github(cfg["token"]).get_repo(cfg["repo"])
-    if private and repo.private is not True:
+    if (private or any(map(_hidden, files))) and repo.private is not True:
         raise PublicRepo("The GitHub repository is public, so this was not sent there.")
     for attempt in range(3):
         ref = repo.get_git_ref(f"heads/{cfg['branch']}")
@@ -232,10 +232,10 @@ def _clean(b):
 
 
 def _hidden(rel):
-    """Holdings of a PMS or AIF: they must never reach the public repository, whichever page changed them."""
+    """Holdings of a PMS or AIF and PL's own ratings and calls: they must never reach the public repository, whichever page changed them."""
     import desk as DK
     m = re.fullmatch(r"([a-z0-9]+)_(data|hybrid)\.csv", rel)
-    return bool(m and DK._private(m[1]))
+    return rel in DK.PL_OWN or bool(m and DK._private(m[1]))
 
 
 def _table(b):
@@ -326,7 +326,7 @@ def _store(rel, ours, base, message, books=False, merge=None, action="save"):
         if _hidden(rel):
             if not LIVE:
                 _written(ev, disk and _clean(disk), _clean(ours))
-                return [("ok", f"Saved on this computer only: this house's holdings are private. Receipt {ev['event_id'][:8]}.")], ours
+                return [("ok", f"Saved on this computer only: this file is private. Receipt {ev['event_id'][:8]}.")], ours
             import vault as V
             try:
                 V.state([rel], message)

@@ -126,7 +126,8 @@ class Save(Shared):
             [t.start() for t in ts]
             [t.join() for t in ts]
             got = h.files["icici_data.csv"].decode()
-            log = h.files["assets/update_log.csv"].decode()
+        self.assertEqual(list(h.files), ["icici_data.csv"])                              # the update log quotes PL's calls: never in public
+        log = self.disk("assets/update_log.csv")
         self.assertEqual({f"N{i}" for i in range(20)} - {x.split(",")[0] for x in got.splitlines()}, set())
         self.assertEqual((len(got.splitlines()), sum(f",m{i}," in log for i in range(20))), (23, 20))
 

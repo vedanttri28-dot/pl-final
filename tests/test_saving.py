@@ -100,6 +100,13 @@ class Commit(unittest.TestCase):
         with Hub({}, private=True) as h:
             self.assertTrue(DS.commit_files({"a": (None, b"secret")}, "m", private=True))
 
+    def test_pl_s_own_files_never_reach_a_public_repository(self):
+        for f in DK.PL_OWN:
+            with Hub({}) as h:
+                with self.assertRaises(DS.PublicRepo):
+                    DS.commit_files({f: (None, b"x"), "sbi_data.csv": (None, b"y")}, "m")
+                self.assertEqual(h.files, {})
+
 
 class Publish(unittest.TestCase):
     def setUp(self):
@@ -116,16 +123,15 @@ class Publish(unittest.TestCase):
         with open(os.path.join(self.t, rel), "w", encoding="utf-8", newline="") as f:
             f.write(text)
 
-    def test_a_new_house_and_its_log_line_reach_github(self):
+    def test_a_new_house_reaches_github_and_its_log_line_the_vault(self):
         self.put("assets/update_log.csv", "when,house,kind,what,detail\r\nold,x,month,y,z\r\n")
         was, said = DK._bytes([*DK.house_files("mahindra"), *DK._SHARED]), []
         self.put("mahindra_data.csv", "Fund,Date\r\nF,30-11-2026\r\n")
         DK._log_line("mahindra", "Nov 2026", "added by hand")
-        with Hub({"assets/update_log.csv": b"when,house,kind,what,detail\nold,x,month,y,z\ncolleague,x,month,y,z\n"}) as h:
+        with Hub({}) as h, mock.patch.object(DS, "LIVE", True), mock.patch("vault.state") as keep, mock.patch("vault.event"):
             self.assertTrue(DK.publish("mahindra", was, "Nov 2026", said.append))
-        self.assertEqual(h.files["mahindra_data.csv"], b"Fund,Date\nF,30-11-2026\n")
-        log = h.files["assets/update_log.csv"].decode()
-        self.assertTrue("colleague" in log and "mahindra,month,Nov 2026" in log and log.count("old,x") == 1, log)
+        self.assertEqual(h.files, {"mahindra_data.csv": b"Fund,Date\nF,30-11-2026\n"})          # the log quotes PL's calls: vault only
+        self.assertEqual(keep.call_args[0][0], ["assets/update_log.csv"])
         self.assertEqual(said, ["saved to GitHub"])
 
     def test_a_private_house_says_it_was_not_saved(self):

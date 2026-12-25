@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the wording is spelled in pieces so this file does not find itself
 SECRET = re.compile(r"gh[pousr]_\w{20,}|sk-[\w-]{20,}|AKIA\w{16}|(api[_-]?key|secret|password)\s*=\s*['\"][^'\"]{6,}|C:[/\\]+Users[/\\]", re.I)
 OURS = re.compile(r"\b(our|my|the user's|pl's) " + r"clients? (list|sheet|are|is|include)|relationship " + r"manager:", re.I)
-FILES = re.compile(r"client_contacts|call_log\.csv|/added/|secrets\.toml|\.env$|settings\.local|(^|/)inbox/", re.I)
+FILES = re.compile(r"client_contacts|call_log\.csv|^pl_coverage.*\.csv|assets/(calls_log|pl_rating_log|research_notes|update_log)|/added/|secrets\.toml|\.env$|settings\.local|(^|/)inbox/", re.I)
 
 
 def private_words():

@@ -590,7 +590,9 @@ def keep_added(house):
 
 
 PRIVATE = ("PMS", "AIF")                       # their holdings are not published: never sent to a repository anyone can read
-_SHARED = ("assets/update_log.csv", "assets/month_prices.csv", "assets/index_weights.csv")
+# PL's own estimates, ratings and calls, and the log that quotes them: the live app keeps them in the private vault, a computer on its disk
+PL_OWN = ("pl_coverage.csv", "assets/calls_log.csv", "assets/pl_rating_log.csv", "assets/research_notes.csv", "assets/update_log.csv")
+_SHARED = ("assets/month_prices.csv", "assets/index_weights.csv")
 
 
 def house_files(house):
@@ -659,8 +661,7 @@ def publish(house, before, what, log, after=None):
 
         def go():
             sent = DS.commit_files(files, f"data: {house} {what}", private=_private(house),
-                                   merge={**{r: _ours for r in files if r.startswith("data/")}, _SHARED[0]: _join_lines,
-                                          _SHARED[1]: _theirs, _SHARED[2]: _theirs})
+                                   merge={**{r: _ours for r in files if r.startswith("data/")}, **dict.fromkeys(_SHARED, _theirs)})
             if after and sent is not None:
                 after()
             if sent is not None:
@@ -669,6 +670,12 @@ def publish(house, before, what, log, after=None):
         done = DS.send(f"{house} {what}", go) if files else False
         if not files and after:
             after()
+        if DS.LIVE:
+            import vault as V
+            try:
+                V.state([PL_OWN[-1]], f"log: {house} {what}")
+            except Exception as e:  # noqa: BLE001
+                log(f"its line in the update log is not stored yet: {e}")
         if done:
             log("saved to GitHub")
         return done

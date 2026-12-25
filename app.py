@@ -118,9 +118,11 @@ def _warm_core():
     D.all_sectors(c)
 
 
+if DS.LIVE and not os.path.exists(E_COV):
+    V._S["restored"] = False            # an update took the private files off this server's disk: fetch them again
+V.start()                               # after a restart: private files back, cut-off uploads finished. Before the caches fill
 PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
 
-V.start()                               # after a restart: private files back, cut-off uploads finished
 V.banner()
 PC.register_amcs()                      # a house onboarded while the server runs is known to every module at once
 _qp = st.query_params.get("provider")

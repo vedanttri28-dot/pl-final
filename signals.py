@@ -351,7 +351,8 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
                          in_book=a is not None, rating=str(v["rating"]).upper() if pd.notna(v["rating"]) else "",
                          upside=v["upside"], cmp=v["cmp"], tp=v["tp"], ask=ask, pos=pos, why=why, why_kind=kind,
                          fits=tuple(x["fits"]), n_fit=len(x["fits"]), n_funds=n))
-    cs = pd.DataFrame(rows)
+    cs = pd.DataFrame(rows, columns=["Company", "bb", "Sector", "fund_wt", "bench_wt", "gap", "n_hold", "shares", "value", "in_book", "rating", "upside", "cmp", "tp", "ask", "pos",
+                                     "why", "why_kind", "fits", "n_fit", "n_funds"])          # no PL sheet: no rows, but every page finds its columns
     cs["order"] = cs["ask"].map(ASK_ORDER).fillna(9)
     return cs, secs
 

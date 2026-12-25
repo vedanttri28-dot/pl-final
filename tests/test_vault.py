@@ -96,6 +96,26 @@ class Live(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(self.disk, "marcellus_data.csv")))
             self.assertEqual(DK.load_log()["house"].tolist(), ["marcellus"])
 
+    def test_pl_s_own_files_live_in_the_vault_and_come_back(self):
+        with Hub({"state/pl_coverage.csv": b"ticker,rating\nTCS IN,BUY\n"}, private=True) as h, mock.patch("editor.refused", lambda: ""), mock.patch("editor.name", lambda: "A"):
+            V.start()                                                        # a new server: GitHub's public copy of the app does not have it
+            f = os.path.join(self.disk, "pl_coverage.csv")
+            self.assertEqual(open(f, "rb").read(), b"ticker,rating\nTCS IN,BUY\n")
+            said = DK._save("pl_coverage.csv", "ticker,rating\nTCS IN,HOLD\n", "new sheet")
+            self.assertIn("private vault", said[0][1])
+            self.assertEqual(h.files["state/pl_coverage.csv"], b"ticker,rating\nTCS IN,HOLD\n")
+            self.assertNotIn("pl_coverage.csv", h.files)
+            self.restart()
+            V.start()
+            self.assertIn(b"HOLD", open(os.path.join(self.disk, "pl_coverage.csv"), "rb").read())
+
+    def test_a_vault_that_does_not_answer_is_said_on_the_page(self):
+        with Hub({}, private=True) as h, mock.patch.object(DS, "github_config", lambda: {}), mock.patch("streamlit.warning") as said:
+            h.down = True
+            V.start()
+            V.banner()
+        self.assertIn("could not be read", said.call_args[0][0])
+
     def test_an_upload_cut_off_by_a_restart_is_finished_once(self):
         with Hub({}, private=True) as h:
             V.start()
