@@ -15,6 +15,7 @@ import html as _html
 import numpy as np
 import pandas as pd
 
+import shares as SH
 from ui.theme import GOLD, GREEN, RED
 
 POSITIVE = {"BUY", "ACCUMULATE"}
@@ -124,10 +125,15 @@ def rating_badge(r):
     return f'<span class="badge {cls}">PL {esc(u)}</span>'
 
 
+def moved(n):
+    """' · +12,50,000 shares' beside a trade; nothing where the house prints no count."""
+    return f" · {SH.text(n, True)} shares" if nz(n) and n else ""
+
+
 def call_card(rank, r, short):
-    buy = (f'<span class="up">{esc(short(r.top_buy[0]))} {pp(r.top_buy[1])}</span>'
+    buy = (f'<span class="up">{esc(short(r.top_buy[0]))} {pp(r.top_buy[1])}{moved(r.top_buy[2])}</span>'
            if r.top_buy else '<span class="mu">—</span>')
-    sell = (f'<span class="dn">{esc(short(r.top_sell[0]))} {pp(r.top_sell[1])}</span>'
+    sell = (f'<span class="dn">{esc(short(r.top_sell[0]))} {pp(r.top_sell[1])}{moved(r.top_sell[2])}</span>'
             if r.top_sell else '<span class="mu">—</span>')
     aum = cr(r.aum_cr) if r.aum_cr else "AUM n/a"
     return _one(f"""
@@ -167,7 +173,7 @@ def hm_row(r, short):
 <div class="hm"><div style="display:flex;gap:10px;align-items:flex-start">
 <span class="ic {"up" if hit else "dn"}">{"✓" if hit else "✗"}</span>
 <div><div class="n">{esc(short(r.Company))}</div>
-<div class="d">{r.action} {pp(r.trade_pp)} · {mon(r.d1)} · then {r.next_rel:+.1f}% vs benchmark</div></div></div>
+<div class="d">{r.action} {pp(r.trade_pp)}{moved(r.change)} · {mon(r.d1)} · then {r.next_rel:+.1f}% vs benchmark</div></div></div>
 <div class="v {"up" if hit else "dn"}">{bps(r.pnl_bps)}<small>P&amp;L IMPACT</small></div></div>""")
 
 

@@ -42,6 +42,7 @@ MANAGERS = os.path.join(I.ROOT, "fund_managers.csv")
 LINKS = os.path.join(I.ROOT, "portfolio_links.csv")
 GAPS = os.path.join(I.ROOT, "data_gaps.csv")
 LOG = os.path.join(I.ROOT, "warnings", "holdings_build.log")
+RUPEES = {"icicipension"}             # its Market value column is in rupees, every other house prints lakhs
 COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector", "BB code", "Date", "Weight"]
 
 # The index each Invesco benchmark names -> that index's name in the holdings file. A benchmark with no index on
@@ -123,8 +124,25 @@ def paths(root, house_id):
     j = lambda *p: os.path.join(root, *p)
     return dict(out_csv=os.path.join(HERE, f"{house_id}_data.csv"), out_hybrid=os.path.join(HERE, f"{house_id}_hybrid.csv"),
                 factsheet=j("fund_factsheet.csv"), top_sectors=j("fund_top_sectors.csv"), bench_map=j("fund_benchmark.json"),
-                managers=j("fund_managers.csv"), links=j("portfolio_links.csv"), gaps=j("data_gaps.csv"),
+                managers=j("fund_managers.csv"), links=j("portfolio_links.csv"), gaps=j("data_gaps.csv"), shares=j("ratings_shares.csv.gz"), rest=j("ratings_rest.csv.gz"),
                 log=j("warnings", "holdings_build.log"))
+
+
+def _write_rest(src, path, label, funds):
+    """Bonds, cash, futures, foreign shares and REITs of the newest month on disk. A fund with none read this time keeps the rows it had."""
+    months = src.months_on_disk()
+    month = months[-1] if months else ""
+    unit = 1e7 if label in RUPEES else 100
+    new = pd.DataFrame([dict(Date=month, Fund=v["fund"], Section=x["section"], Name=x["name"], ISIN=x["isin"], Rating=x["rating"], Quantity=x["quantity"],
+                             Value_cr=None if x["value_lakh"] is None else round(x["value_lakh"] / unit, 4), Weight=x["weight"], Yield=x["yield"],
+                             Maturity=x["maturity"], Coupon=x["coupon"])
+                        for v in (src.load_month(month)["schemes"].values() if months else ()) if v["fund"] in funds for x in v.get("rest") or []])
+    if new.empty:
+        return
+    if os.path.exists(path):
+        old = pd.read_csv(path)
+        new = pd.concat([old[~old["Fund"].isin(new["Fund"])], new], ignore_index=True)
+    new.to_csv(path, index=False, compression={"method": "gzip", "mtime": 0})
 
 
 def _stay(path, col, disk):
@@ -157,7 +175,7 @@ def build(log=print, src=None):
     if src is None:
         src = I
         P = dict(out_csv=OUT_CSV, out_hybrid=OUT_HYBRID, factsheet=FACTSHEET, top_sectors=TOP_SECTORS, bench_map=BENCH_MAP,
-                 managers=MANAGERS, links=LINKS, gaps=GAPS, log=LOG)
+                 managers=MANAGERS, links=LINKS, gaps=GAPS, shares=os.path.join(I.ROOT, "ratings_shares.csv.gz"), rest=os.path.join(I.ROOT, "ratings_rest.csv.gz"), log=LOG)
         label = "invesco"
     else:
         P, label = paths(src.ROOT, src.id), src.id
@@ -253,7 +271,7 @@ def build(log=print, src=None):
                 ind[h["industry"] or "Other"] += h["weight"]
                 rows.append(dict(Fund=fund, FM=fm, **{"Company_icici format": h["name"]}, Company=company, Sector=sector,
                                  _ind=h["industry"], **{"BB code": bb}, Date=date, Weight=h["weight"], _etf=etf,
-                                 _cls=cls, _isin=h["isin"]))
+                                 _cls=cls, _isin=h["isin"], _q=h.get("quantity") or None, _v=h.get("value_lakh")))
             for sec, w in ind.most_common(10):
                 top.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund, Sector_NIC=sec,
                                 Pct=round(w, 2), _month=month))
@@ -272,10 +290,12 @@ def build(log=print, src=None):
     df["BB code"] = df["BB code"].fillna("")
     # one row per (fund, month, company): two lines for one company (two ISINs, a partly paid line) are one position
     keys = ["Fund", "Date", "Company"]
+    df["_q"], df["_v"] = pd.to_numeric(df["_q"], errors="coerce"), pd.to_numeric(df["_v"], errors="coerce")
+    whole = lambda x: x.sum(skipna=False)                   # one line with no count: the position's count is not known
     df = (df.sort_values(["BB code", "Weight"], ascending=False).groupby(keys, sort=False, dropna=False)
             .agg(**{"FM": ("FM", "first"), "_cls": ("_cls", "first"), "BB code": ("BB code", "first"),
                     "Company_icici format": ("Company_icici format", lambda x: " + ".join(dict.fromkeys(x))),
-                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum")}).reset_index())
+                    "Sector": ("Sector", "first"), "Weight": ("Weight", "sum"), "_q": ("_q", whole), "_v": ("_v", whole), "_isin": ("_isin", "first"), "_ind": ("_ind", "first")}).reset_index())
     assert not df.duplicated(["Fund", "Date", "Company"]).any(), f"duplicate {label} position"
     df["Weight"] = df["Weight"].map(lambda v: f"{round(v, 4):g}%")
     months_used = set(pd.to_datetime(df["Date"], dayfirst=True).dt.strftime("%Y-%m"))
@@ -285,6 +305,13 @@ def build(log=print, src=None):
         out = _with_old(pd.concat([df[df["_cls"].isin(keep)][COLS], idx], ignore_index=True), path, "Date", disk)
         out.to_csv(path + ".tmp", index=False, encoding="utf-8-sig")
         os.replace(path + ".tmp", path)
+
+    q = df[df["_q"] > 0]
+    q = pd.DataFrame({"Date": q["Date"], "Fund": q["Fund"], "Company": q["Company"], "ISIN": q["_isin"], "Industry": q["_ind"], "Shares": q["_q"].round().astype("int64"),
+                      "Value_cr": (q["_v"] / (1e7 if label in RUPEES else 100)).round(4)})
+    _with_old(q, P["shares"], "Date", disk).to_csv(P["shares"], index=False, compression={"method": "gzip", "mtime": 0})
+
+    _write_rest(src, P["rest"], label, set(df["Fund"]))
 
     fs = pd.DataFrame(fact)
     was, was_m = _stay(P["factsheet"], "Month", disk)

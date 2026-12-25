@@ -252,6 +252,77 @@ def scheme_name(t, prefix=""):
     return name if len(name) > 8 else None
 
 
+def rest_rows(cells, equity):
+    """The sheet's rows that parse_sheet leaves out: bonds, money market, futures, foreign shares, REITs, cash. equity = parse_sheet's rows.
+    [dict(section, name, isin, rating, quantity, value_lakh, weight, yield, maturity, coupon)], as printed."""
+    hdr = next((i for i, r in enumerate(cells[:30]) if any(re.fullmatch(r"ISIN( NO\.?| CODE| NUMBER)?", _txt(v).upper()) for v in r)), None)
+    if hdr is None:
+        return []
+    cols = {_txt(v).lower(): j for j, v in enumerate(cells[hdr]) if _txt(v)}
+    pick = lambda *keys: next((j for x in keys for k, j in cols.items() if x in k), None)
+    c = dict(name=pick("instrument", "name of", "security", "issuer", "company", "particulars"), isin=pick("isin"), rating=pick("rating", "industry", "sector"),
+             quantity=pick("quantity"), value_lakh=pick("market", "mkt val", "value"),
+             weight=pick("% to nav", "% to net", "net assets", "% of nav", "% to aum", "% of net", "% of portfolio", "percent", "%"),
+             maturity=pick("maturity date"), coupon=pick("coupon"))
+    c["yield"] = next((j for k, j in cols.items() if re.search(r"ytm|yield", k) and "call" not in k), None)
+    if c["name"] is None or c["weight"] is None:
+        return []
+    get = lambda r, k: r[c[k]] if c[k] is not None and c[k] < len(r) else None
+    known = {x["isin"]: x["weight"] for x in equity}
+    out, section, seen, scale = [], "", set(), 1
+    for r in cells[hdr + 1:]:
+        name, isin, w, v = _txt(get(r, "name")), _txt(get(r, "isin")).rstrip("/* "), I._num(get(r, "weight")), I._num(get(r, "value_lakh"))
+        head = name or next((_txt(x) for x in r if len(_txt(x)) > 2), "")
+        if re.match(r"(?i)^(grand[\s_]*total|total net assets|net assets|total aum)", head):
+            break
+        if isin in known and isin not in seen:
+            seen.add(isin)
+            out.append(dict(name=name, isin=isin, value_lakh=v, equity=True))     # only to recognise the headings that carry its total
+            if w and known[isin] / w > 50:                          # weights printed as fractions of 1
+                scale = 100
+            continue
+        if re.match(r"(?i)^(sub|grand)?[\s-]*total\b|.*\btotal$", head) or not head:
+            continue
+        if w is None and v is None:
+            if not isin and not re.match(r"(?i)^(nil|n\.?a\.?)$", head):
+                section = head[:90]
+            continue
+        if not name and not isin:
+            name = head
+        if not isin and (not w and not v or re.match(r"(?i)^equity (&|and) equity", name)) or name.lower() == "nil":
+            continue
+        if not v and w and abs(w) > 1:                              # UTI: a written-off paper at value 0 and '2497.89%'
+            w = 0.0
+        cash = not isin and re.search(r"(?i)treps|tri-?party|repo\b|receivable|payable|\bcash\b|margin|current asset|clearing corp", name)
+        out.append(dict(section="Cash, repo and receivables" if cash else section, name=name, isin=isin, rating=_txt(get(r, "rating")), quantity=I._num(get(r, "quantity")), value_lakh=v,
+                        weight=w, maturity=_txt(get(r, "maturity")), coupon=I._num(get(r, "coupon")), **{"yield": I._num(get(r, "yield"))}))
+    i = len(out) - 1
+    while i >= 0:                                                  # ICICI, Jio: a heading that prints the total of the rows under or over it
+        x = out[i]
+        if not x["isin"] and not x.get("quantity") and not x.get("section", "").startswith("Cash,") and x["value_lakh"] and abs(x["value_lakh"]) > 1:
+            for side in (out[i + 1:], out[:i][::-1]):
+                run, hit = 0.0, False
+                for n, y in enumerate(side):
+                    run += y["value_lakh"] or 0
+                    if abs(run - x["value_lakh"]) <= .02 + .005 * n:
+                        hit = True
+                        break
+                if hit:
+                    if side and side[0] is (out[i + 1] if i + 1 < len(out) else None):
+                        for y in side[:n + 1]:
+                            y["section"] = y.get("section") or x["name"]
+                    out.pop(i)
+                    break
+        i -= 1
+    out = [x for x in out if not x.get("equity")]
+    for x in out:
+        if x["weight"] is not None:
+            x["weight"] = round(x["weight"] * scale, 6)
+        if x["yield"] is not None and 0 < x["yield"] < .5:
+            x["yield"] = round(x["yield"] * 100, 4)                # 0.0712 in a cell formatted as a percentage
+    return out
+
+
 def parse_sheet(cells, prefix=""):
     """One scheme's sheet (list of rows). Returns dict(scheme, description, as_of, benchmark, equity_total,
     rows [dict(name, isin, industry, quantity, value_lakh, weight)], problems []) or None if it is not a portfolio."""
@@ -544,7 +615,7 @@ def process_month(amc_id, month, urls, log=print):
             schemes[p["scheme"]] = dict(
                 scheme=p["scheme"], fund=src.short_name(p["scheme"]), classification=cls,
                 description=p["description"], as_of=p["as_of"], benchmark=p["benchmark"],
-                equity_total=p["equity_total"], holdings=p["rows"], aum_cr=aum_cr, aum_source="derived: value / % to NAV",
+                equity_total=p["equity_total"], holdings=p["rows"], rest=rest_rows(cells, p["rows"]), aum_cr=aum_cr, aum_source="derived: value / % to NAV",
                 managers=[dict(name=n, role=None, since=None, source=None) for n in p.get("managers", [])], portfolio_links=[dict(label="Monthly portfolio", url=public_link(u, src.cfg), kind="workbook")],
                 holdings_disclosure="full", problems=p["problems"], sheet=f"{fn}:{sname}")
             if cls == "Unclassified":

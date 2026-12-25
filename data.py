@@ -32,6 +32,7 @@ import engine as E
 import mandates as M
 import refdata as R
 import provider_ctx as PC
+import shares as SH
 
 
 def benchmarks_of(funds, have=()):
@@ -489,7 +490,8 @@ def trades(_core, key="v3"):
     disclosure date (next_ret, with d2 its end). Relative return vs a
     benchmark is added later in trades_view(), so the benchmark override
     does not force a recompute. Columns: Fund, FM, d0, d1, d2, Company,
-    Sector, Cap, w0, w1, raw_pp, trade_pp, action, next_ret
+    Sector, Cap, w0, w1, raw_pp, trade_pp, action, next_ret,
+    change (number of shares bought or sold, net of bonus and splits)
     """
     lut, funds = _core["lut"], _core["funds"]
     sect, caps = _core["sector_all"], _core["caps"]
@@ -522,9 +524,11 @@ def trades(_core, key="v3"):
                              "New" if a0 == 0 and a1 > 0 else "Exit" if a1 == 0 and a0 > 0
                              else "Add" if t > 0 else "Trim",
                              lut.get((c, d1, d2), np.nan) if d2 is not None else np.nan))
-    return pd.DataFrame(rows, columns=[
+    t = pd.DataFrame(rows, columns=[
         "Fund", "FM", "d0", "d1", "d2", "Company", "Sector", "Cap", "w0", "w1",
         "raw_pp", "trade_pp", "action", "next_ret"])
+    h = SH.held(PC.current())[["Fund", "Date", "Company", "change"]].rename(columns={"Date": "d1"})
+    return t.merge(h, on=["Fund", "d1", "Company"], how="left") if len(t) else t.assign(change=np.nan)
 
 
 def trades_view(core, tr, override, start, end):
@@ -575,6 +579,15 @@ def _positions(_core, fund, end, override):
     p["via_etf"] = p["Company"].map(g.set_index("Company")["via_etf"]).fillna(0.0)
     # Belt and braces after the engine fix: one sector per name everywhere
     p["Sector"] = p["Company"].map(core["sector_all"]).fillna(p["Sector"])
+    # Direct holding only: number of shares, Rs crore, shares bought or sold since the month before. Blank = not disclosed, 0 = not held
+    h = SH.held(PC.current())
+    known, h = len(h) > 0, h[(h["Fund"] == fund) & (h["Date"] == d)].set_index("Company")
+    for c in ("shares", "value", "change", "isin", "industry"):
+        p[c] = p["Company"].map(h[c])
+    if known:
+        out = p["fund_wt"] <= 0
+        p.loc[out, ["shares", "value"]] = 0.0
+        p.loc[out, "change"] = p.loc[out, "change"].fillna(0.0)
     return p
 
 
@@ -584,6 +597,7 @@ def sector_tilts(core, fund, end, override=MANDATE):
         return p
     s = p.groupby("Sector")[["fund_wt", "bench_wt"]].sum()
     s["active_pp"] = s["fund_wt"] - s["bench_wt"]
+    s["stocks"] = p[p["fund_wt"] > 0].groupby("Sector")["Company"].nunique().reindex(s.index).fillna(0).astype(int)
     return s.reset_index().sort_values("active_pp")
 
 
@@ -815,7 +829,7 @@ def sector_ownership(core, sector, end, override=MANDATE):
         bw = float(r["bench_wt"].sum()) if len(r) else 0.0
         if fw > 0 or bw > 0:
             rows.append(dict(Fund=fd, FM=core["fund_fm"].get(fd, ""), fund_wt=fw, bench_wt=bw,
-                             active=fw - bw, bench=bench_of(core, fd, override)))
+                             active=fw - bw, stocks=int(r["stocks"].sum()), bench=bench_of(core, fd, override)))
     return pd.DataFrame(rows)
 
 
@@ -856,13 +870,15 @@ def link_table(core, ft, end, override, start):
             continue
         p = p[(p["fund_wt"] > 0) | (p["bench_wt"] > 0.25)].copy()
         p["Fund"], p["FM"] = fd, core["fund_fm"].get(fd, "")
-        rows.append(p[["FM", "Fund", "Sector", "Company", "fund_wt", "bench_wt", "active_wt"]])
+        rows.append(p[["FM", "Fund", "Sector", "Company", "fund_wt", "bench_wt", "active_wt", "shares", "value"]])
     if not rows:
         return pd.DataFrame()
     t = pd.concat(rows, ignore_index=True)
     t["Sector"] = t["Sector"].fillna("Unclassified")
     tr = ft.groupby(["Fund", "Company"])["trade_pp"].sum()
     t["trade_pp"] = [tr.get((f, c), 0.0) for f, c in zip(t["Fund"], t["Company"])]
+    ch = ft.groupby(["Fund", "Company"])["change"].sum(min_count=1)
+    t["change"] = [ch.get((f, c), 0.0) for f, c in zip(t["Fund"], t["Company"])]
     t["ret"] = t["Company"].map(stock_window_returns(core, start, end))
     return t
 
@@ -878,9 +894,9 @@ def fund_history(_core, fund, override=MANDATE, key="v1"):
     for d in _core["fund_dates"].get(fund, []):
         p = positions(_core, fund, d, override)
         if len(p):
-            rows.append(p[["Company", "Sector", "fund_wt", "bench_wt"]].assign(Date=d))
+            rows.append(p[["Company", "Sector", "fund_wt", "bench_wt", "shares"]].assign(Date=d))
     if not rows:
-        return pd.DataFrame(columns=["Date", "Company", "Sector", "fund_wt", "bench_wt", "gap_bps"])
+        return pd.DataFrame(columns=["Date", "Company", "Sector", "fund_wt", "bench_wt", "shares", "gap_bps"])
     h = pd.concat(rows, ignore_index=True)
     h["gap_bps"] = (h["fund_wt"] - h["bench_wt"]) * 100
     return h

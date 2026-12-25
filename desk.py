@@ -596,7 +596,7 @@ _SHARED = ("assets/update_log.csv", "assets/month_prices.csv", "assets/index_wei
 def house_files(house):
     """Every file GitHub must have for a restarted server to show this house as it is now."""
     from providers.amc import OWN
-    own = [f"{house}_data.csv", f"{house}_hybrid.csv"]
+    own = [f"{house}_data.csv", f"{house}_hybrid.csv", f"data/{house}/ratings_shares.csv.gz", f"data/{house}/ratings_rest.csv.gz"]
     if house in OWN:
         return own
     d = f"data/{house}/"

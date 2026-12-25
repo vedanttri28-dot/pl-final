@@ -14,6 +14,8 @@ import pandas as pd
 
 import data as D
 import mandates as M
+import provider_ctx as PC
+import shares as SH
 
 POSITIVE = {"BUY", "ACCUMULATE"}
 NEGATIVE = {"REDUCE", "SELL"}
@@ -42,12 +44,13 @@ def manager_stock_flows(ft):
     divided by his fund count (equal-weighted; AUM is not disclosed for all)."""
     if ft.empty:
         return pd.DataFrame(columns=["FM", "Company", "Sector", "trade_pp", "avg_pp",
-                                     "new", "exit", "n_funds"])
+                                     "new", "exit", "change", "n_funds"])
     n_funds = ft.groupby("FM")["Fund"].nunique().rename("n_funds")
     g = (ft.groupby(["FM", "Company", "Sector"])
            .agg(trade_pp=("trade_pp", "sum"),
                 new=("action", lambda a: (a == "New").sum()),
-                exit=("action", lambda a: (a == "Exit").sum()))
+                exit=("action", lambda a: (a == "Exit").sum()),
+                change=("change", SH.total))
            .reset_index().merge(n_funds, on="FM"))
     g["avg_pp"] = g["trade_pp"] / g["n_funds"]
     return g
@@ -188,9 +191,9 @@ def call_list(core, ft, val, end, override=D.MANDATE):
             "aum_cr": sum(a for a in aum if a) or None,
             "gross_pp": r.gross_pp, "net_pp": r.net_pp, "conviction": r.new + r.exit,
             "pitch_score": float(ideas["priority"].head(5).sum()) if not ideas.empty else 0.0,
-            "top_buy": (tb["Company"].iloc[0], tb["avg_pp"].iloc[0])
+            "top_buy": (tb["Company"].iloc[0], tb["avg_pp"].iloc[0], tb["change"].iloc[0])
                        if not tb.empty and tb["avg_pp"].iloc[0] > 0 else None,
-            "top_sell": (ts["Company"].iloc[0], ts["avg_pp"].iloc[0])
+            "top_sell": (ts["Company"].iloc[0], ts["avg_pp"].iloc[0], ts["change"].iloc[0])
                         if not ts.empty and ts["avg_pp"].iloc[0] < 0 else None,
             "top_idea": ideas.iloc[0].to_dict() if not ideas.empty else None,
             "sentence": pitch_sentence(sf, ideas),
@@ -215,7 +218,9 @@ def composition(core, ft, end, funds=None):
         cur = cur[cur["Fund"].isin(list(funds))]
         ft = ft[ft["Fund"].isin(list(funds))]
     n = cur["Fund"].nunique()
-    g = cur.groupby(["Sector", "Company"])["Weight"].sum().div(max(n, 1)).reset_index()
+    cur = SH.with_shares(cur, PC.current())
+    g = cur.groupby(["Sector", "Company"]).agg(Weight=("Weight", "sum"), shares=("shares", SH.total)).reset_index()
+    g["Weight"] /= max(n, 1)
     sig = complex_stock_signals(ft)
     g = g.merge(sig[["Company", "avg_pp", "n_buy", "n_sell"]], on="Company", how="left")
     g[["avg_pp", "n_buy", "n_sell"]] = g[["avg_pp", "n_buy", "n_sell"]].fillna(0)
@@ -313,16 +318,18 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
         p = D.positions(core, f, end, override)
         if p.empty:
             continue
-        parts.append(p[["Company", "fund_wt", "bench_wt", "Sector"]].assign(Fund=f))
+        parts.append(p[["Company", "fund_wt", "bench_wt", "Sector", "shares", "value"]].assign(Fund=f))
     n = len(parts)
     if n == 0:
         return pd.DataFrame(), pd.DataFrame()
     P = pd.concat(parts, ignore_index=True)
     agg = P.groupby("Company").agg(fund_wt=("fund_wt", "sum"), bench_wt=("bench_wt", "sum"),
-                                   n_hold=("fund_wt", lambda s: int((s > 0).sum())), Sector=("Sector", "first"))
+                                   n_hold=("fund_wt", lambda s: int((s > 0).sum())), Sector=("Sector", "first"),
+                                   shares=("shares", SH.total), value=("value", SH.total))
     agg[["fund_wt", "bench_wt"]] /= n
     secs = P.groupby("Sector")[["fund_wt", "bench_wt"]].sum() / n
     secs["gap"] = secs["fund_wt"] - secs["bench_wt"]
+    secs["stocks"] = P[P["fund_wt"] > 0].groupby("Sector")["Company"].nunique().reindex(secs.index).fillna(0).astype(int)
 
     held = {}
     for f, c, a, b in zip(P["Fund"], P["Company"], P["fund_wt"], P["bench_wt"]):
@@ -340,6 +347,7 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
         why, kind = D.why_line(v, sector_med.get(v["pl_sector"]))
         rows.append(dict(Company=co, bb=v["BB code"], Sector=sector, fund_wt=fw, bench_wt=bw, gap=fw - bw,
                          n_hold=int(a["n_hold"]) if a is not None else 0,
+                         shares=a["shares"] if a is not None else 0.0, value=a["value"] if a is not None else 0.0,
                          in_book=a is not None, rating=str(v["rating"]).upper() if pd.notna(v["rating"]) else "",
                          upside=v["upside"], cmp=v["cmp"], tp=v["tp"], ask=ask, pos=pos, why=why, why_kind=kind,
                          fits=tuple(x["fits"]), n_fit=len(x["fits"]), n_funds=n))

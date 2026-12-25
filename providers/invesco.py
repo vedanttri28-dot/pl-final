@@ -260,6 +260,8 @@ def parse_holdings(data):
         out["problems"].append(f"equity rows add to {s}%, the sheet's equity total says {out['equity_total']}%")
     if not done_equity and out["rows"]:
         out["problems"].append("no equity Total line found")
+    from providers.amc import rest_rows              # amc imports this module
+    out["rest"] = rest_rows(cells, out["rows"])
     return out
 
 
@@ -461,7 +463,7 @@ def process_month(month, fs_url, holdings, log=print, scopes=("Equity", "Hybrid"
             h = parse_holdings(path)
             rec["classification"] = classify(scheme, h["description"])
             rec.update(as_of=h["as_of"], description=h["description"], benchmark_holdings=h["benchmark"], nav=h["nav"],
-                       equity_total=h["equity_total"], holdings=h["rows"], problems=h["problems"])
+                       equity_total=h["equity_total"], holdings=h["rows"], rest=h.get("rest") or [], problems=h["problems"])
             warnings += [f"{scheme}: {p}" for p in h["problems"]]
         except Exception as e:
             rec.update(holdings=[], problems=[f"unreadable: {e!r}"])

@@ -763,3 +763,13 @@ py scripts/verify.py                   # against AMFI; exits 1 if anything is ou
 
 Houses whose site needs a real browser use `scripts/collect_blocked.py --house <id>`. A site that refuses scripts or whose
 robots.txt forbids them is never worked around: download the file yourself and use Add Excel.
+
+## Number of shares and number of stocks (25 Dec 2026)
+
+Every weight now has its count beside it: a stock shows the number of shares held (and bought or sold), a sector or fund the number of stocks.
+
+* `data/<house>/ratings_shares.csv.gz`: shares, value in Rs crore, ISIN and industry for each fund, month and company, from the Quantity and Market
+  value columns of the house's own portfolio file. `data/<house>/ratings_rest.csv.gz`: the newest sheet's other rows (bonds, cash, futures, foreign
+  shares, REITs) with rating, yield and maturity. Both are written by the normal build; `shares.py` reads them.
+* Shares traded = this portfolio minus the one before, after scaling for a bonus or split. Rights, mergers and demergers are not adjusted.
+* ICICI Pru Life and SBI Life publish weights only, so they show no count. Nothing is estimated. A stock held only through an ETF says so.

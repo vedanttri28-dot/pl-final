@@ -36,6 +36,7 @@ import mandates as M
 import datastore as DS
 import engine as E
 import signals as S
+import shares as SH
 import webdata as W
 import aliases as A
 import modelport as MP
@@ -1626,7 +1627,7 @@ def _touches(it, book):
             continue
         fw, bw = g["fund_wt"].sum(), g["bench_wt"].sum()
         top = ", ".join(short(c) for c in g.sort_values("fund_wt", ascending=False)["Company"].head(3))
-        out.append(f'<span class="mt-sec"><b>{C.esc(sec)}</b> {HS} {fw:.1f}% vs benchmarks {bw:.1f}% '
+        out.append(f'<span class="mt-sec"><b>{C.esc(sec)}</b> {HS} {fw:.1f}% in {int((g["fund_wt"] > 0).sum())} stocks vs benchmarks {bw:.1f}% '
                    f'(<span class="{C.sign_cls(fw - bw)}">{(fw - bw) * 100:+,.0f} bps</span>) · {C.esc(top)}</span>')
     cos = [c for c in it["companies"] if c in set(book["Company"])][:3]
     if cos:
@@ -1846,9 +1847,9 @@ def _house_top(end, n=40):
     funds = tuple(D.active_funds(core, end))
     bk = _book(funds, end, BENCH)
     if bk.empty:
-        return pd.DataFrame(columns=["Company", "house"])
+        return pd.DataFrame(columns=["Company", "house", "n"])
     h = (bk.groupby("Company")["fund_wt"].sum() / max(1, len(funds))).sort_values(ascending=False)
-    return h.head(n).rename("house").reset_index()
+    return h.head(n).rename("house").reset_index().merge(bk.groupby("Company")["shares"].agg(SH.total).rename("n").reset_index(), on="Company")
 
 
 def _short_rating(r):
@@ -1879,7 +1880,7 @@ def live_book():
         v, _ = effective_val(r.Company)
         tp = v["tp"] if v is not None and C.nz(v["tp"]) else np.nan
         rat = str(v["rating"]).upper() if v is not None and C.nz(v["rating"]) else ""
-        rows.append(dict(Company=r.Company, house=r.house, px=q["price"], pct=q["pct"], rating=rat, tp=tp,
+        rows.append(dict(Company=r.Company, house=r.house, n=r.n, px=q["price"], pct=q["pct"], rating=rat, tp=tp,
                          up=(tp / q["price"] - 1) * 100 if C.nz(tp) else np.nan,
                          hi=q.get("hi52"), lo=q.get("lo52"),
                          pl_cmp=v["cmp"] if v is not None and C.nz(v["cmp"]) else None))
@@ -1895,7 +1896,7 @@ def live_book():
 
     def tbl(d, title):
         body = "".join(f'<tr><td><div class="cs-co">{C.esc(short(r.Company))}</div><div class="cs-sub">'
-                       f'{r.house:.2f}% of the avg {HS} fund</div></td><td class="num">₹{r.px:,.1f}</td>'
+                       f'{r.house:.2f}% of the avg {HS} fund{f" · {SH.text(r.n)} shares" if C.nz(r.n) else ""}</div></td><td class="num">₹{r.px:,.1f}</td>'
                        f'<td class="num {C.sign_cls(r.pct)}">{r.pct:+.2f}%</td><td>{_short_rating(r.rating)}</td>'
                        f'<td class="num {C.sign_cls(r.up)}">{f"{r.up:+.1f}%" if C.nz(r.up) else "—"}</td></tr>'
                        for r in d.itertuples(index=False))
@@ -2046,6 +2047,7 @@ def last_year_results():
         house = tuple(D.active_funds(core, end))
         bk = _book(house, end, BENCH)
         g = bk.groupby("Company")[["fund_wt", "bench_wt"]].sum() / max(len(house), 1)
+        nsh = bk.groupby("Company")["shares"].agg(SH.total)
         wk = df.assign(week=pd.to_datetime(df["date"]).dt.to_period("W-SUN").dt.start_time).groupby("week").size()
         fig = pgo.Figure(pgo.Bar(x=wk.index, y=wk.values, marker_color=NAVY, opacity=.8,
                                  hovertemplate="Week of %{x|%d %b %Y}: %{y} held names reported<extra></extra>"))
@@ -2055,6 +2057,7 @@ def last_year_results():
                           "Symbol": df["symbol"], "Purpose": df["purpose"], "Source": df["src"],
                           "House gap today (bps)": [round((g.loc[c, "fund_wt"] - g.loc[c, "bench_wt"]) * 100)
                                                     if c in g.index else None for c in df["company"]],
+                          "Shares held today": [SH.text(nsh.get(c, 0)) for c in df["company"]],
                           "PL rating today": [_rating_of(c) for c in df["company"]]})
         st.dataframe(t, hide_index=True, width="stretch", height=min(520, 38 + 35 * len(t)))
         html(f'<p class="note">{len(t)} results by names the funds hold, from NSE\'s event calendar and board-meeting filings (Source column) for the same weeks a '
@@ -2114,14 +2117,16 @@ def result_season():
         pl = (f' · PL {C.esc(str(v["rating"]).upper())}' + (f', {v["upside"]:+.1f}% to PL target' if C.nz(v["upside"]) else "")
               if v is not None and C.nz(v["rating"]) else " · no PL call")
         q = f" · {C.esc(r.Quarter)}" if r.Quarter else ""
+        own_n = SH.total(bk[bk["Company"] == r.company]["shares"])
+        own_n = f" · {HS} funds hold {SH.text(own_n)} shares" if C.nz(own_n) and own_n else ""
         if rows:
             fd, gap = rows[0]
             more = f" · {len(rows) - 1} more fund{'s' if len(rows) > 2 else ''} beyond ±50 bps" if len(rows) > 1 else ""
             body = (f'{C.esc(fd)} is {"overweight" if gap > 0 else "underweight"} by {(abs(gap)) * 100:,.0f} bps vs '
-                    f'{C.esc(D.bench_of(core, fd, BENCH))}{more}{pl}.')
+                    f'{C.esc(D.bench_of(core, fd, BENCH))}{more}{pl}{own_n}.')
         else:
             tag, cls = "PREP", "cool"
-            body = f"No {HS} fund is more than 50 bps away from its benchmark{pl}."
+            body = f"No {HS} fund is more than 50 bps away from its benchmark{pl}{own_n}."
         c1, c2 = st.columns([5, 1.4], gap="small", vertical_alignment="center")
         with c1:
             html(f'<div class="rs-row {cls}"><span class="rs-tag">{tag}</span><div><div class="rs-h">'
@@ -2167,6 +2172,7 @@ def model_vs_icici():
     havg = (bk.groupby("Company")["fund_wt"].sum() / len(house)) if len(bk) else pd.Series(dtype=float)
     st_ = MODEL[MODEL["kind"] == "stock"].copy()
     st_["icici"] = st_["company"].map(havg).fillna(0.0)
+    st_["n"] = st_["company"].map(bk.groupby("Company")["shares"].agg(SH.total)) if len(bk) else np.nan
     in_pl = float(st_["icici"].sum())
     norm = view == "Normalized to PL universe"
     if norm and in_pl > 0:
@@ -2214,7 +2220,7 @@ def model_vs_icici():
         def lst(df, title, empty):
             rows = "".join(f'<tr><td><div class="cs-co">{C.esc(short(r.company))}</div><div class="cs-sub">'
                            f'{C.esc(r.pool)}</div></td><td class="num">{r.pl_wt:.1f}%</td><td class="num">'
-                           f'{r.icici:.1f}%</td><td class="num {C.sign_cls(r.gap)}">{(r.gap) * 100:+,.0f} bps</td></tr>'
+                           f'{r.icici:.1f}%<div class="cs-sub">{f"{SH.text(r.n)} shares" if C.nz(r.n) and r.n else ""}</div></td><td class="num {C.sign_cls(r.gap)}">{(r.gap) * 100:+,.0f} bps</td></tr>'
                            for r in df.itertuples(index=False))
             html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>{title}</th><th class="num">PL</th>'
                  f'<th class="num">{HS}</th><th class="num">{HS} − PL</th></tr></thead><tbody>'
@@ -2293,8 +2299,8 @@ def call_of_the_day():
                  f'<div class="ft-why">Nobody bought or sold enough in {FLOW_LABEL} to call about.</div></div>')
         else:
             r = CALLS.iloc[0]
-            buy = (f'<span class="up">▲ {C.esc(short(r.top_buy[0]))} {C.pp(r.top_buy[1])}</span>' if r.top_buy else "—")
-            sell = (f'<span class="dn">▼ {C.esc(short(r.top_sell[0]))} {C.pp(r.top_sell[1])}</span>' if r.top_sell else "—")
+            buy = (f'<span class="up">▲ {C.esc(short(r.top_buy[0]))} {C.pp(r.top_buy[1])}{C.moved(r.top_buy[2])}</span>' if r.top_buy else "—")
+            sell = (f'<span class="dn">▼ {C.esc(short(r.top_sell[0]))} {C.pp(r.top_sell[1])}{C.moved(r.top_sell[2])}</span>' if r.top_sell else "—")
             html(f'<div class="feature"><div class="ft-top"><span class="ft-k">N° 01 · Call of the day</span>'
                  f'<span class="ft-urg"><b>{r.call_score:.0f}</b> urgency</span></div>'
                  f'<div class="ft-nm">{C.esc(r.FM)}</div>'
@@ -2493,6 +2499,7 @@ def market_map(funds, key, who):
                    "click a sector to zoom in, a stock to see it below"))
 
     sec = comp.groupby("Sector")["Weight"].sum().sort_values(ascending=False)
+    n_sec = comp.groupby("Sector")["Company"].nunique()
     opts = ["All sectors"] + list(sec.index)
     wk = f"w_{fkey}"
     ss[wk] = ss[fkey] if ss[fkey] in opts else "All sectors"
@@ -2521,7 +2528,7 @@ def market_map(funds, key, who):
                                   "the funds' benchmarks they don't hold (tile = index weight). + every listed company: "
                                   "also every NSE-listed company in each sector, held by nobody (small tiles).")
     st.selectbox("Sector · type to search", opts, key=wk, on_change=_on_filter, label_visibility="collapsed",
-                 format_func=lambda x: x if x == "All sectors" else f"{x}  ·  {float(sec.get(x, 0)):.1f}%")
+                 format_func=lambda x: x if x == "All sectors" else f"{x}  ·  {float(sec.get(x, 0)):.1f}%  ·  {n_sec.get(x, 0)} stocks")
     by_ask = ss.get(mk) == "What to ask"
     by_gap = ss.get(mk) == "Over / underweight"
     view = comp if not ss[fkey] else comp[comp["Sector"] == ss[fkey]]
@@ -2534,7 +2541,7 @@ def market_map(funds, key, who):
                if len(bk) else pd.Series(dtype=float))
 
     mode = ss.get(shk) or "What they hold"
-    held_ = view.groupby("Company").agg(Sector=("Sector", "first"), w=("Weight", "sum"), pp=("avg_pp", "sum"))
+    held_ = view.groupby("Company").agg(Sector=("Sector", "first"), w=("Weight", "sum"), pp=("avg_pp", "sum"), n=("shares", SH.total))
     tiles = held_.assign(bw=0.0, kind="held")
     if mode != "What they hold" and len(bk):
         bb = bk.groupby("Company").agg(Sector=("Sector", "first"), fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
@@ -2586,8 +2593,8 @@ def market_map(funds, key, who):
                 colors.append(float(np.clip(sg, -glim * 3, glim * 3)))
             else:
                 colors.append(float(np.clip(g["pp"].sum(), -lim, lim)))
-            cdata.append(["sector", s_, g["pp"].sum() * 100, "", "", "", gfmt(sg), f"{g['w'].sum():.2f}%"])
-            texts.append(f"{g['w'].sum():.2f}% held<br>{gfmt(sg)}")
+            cdata.append(["sector", s_, g["pp"].sum() * 100, "", "", "", gfmt(sg), f"{g['w'].sum():.2f}% in {int((g['w'] > 0).sum())} stocks"])
+            texts.append(f"{g['w'].sum():.2f}% held in {int((g['w'] > 0).sum())} stocks<br>{gfmt(sg)}")
             for c, r in g.iterrows():
                 if r["kind"] == "listed":
                     ur = UNIV_ROW.get(c) if c.startswith("NSE:") else UNIV_BY_HOUSE.get(c)
@@ -2604,10 +2611,11 @@ def market_map(funds, key, who):
                 cg = float(gap_co.get(c, 0.0))
                 colors.append(ASK_SCORE.get(a, 0.0) if by_ask else float(np.clip(cg, -glim, glim)) if by_gap
                               else float(np.clip(r["pp"], -lim, lim)))
-                wtxt = f"{r['w']:.2f}%" + (f" · index {r['bw']:.2f}%" if r["bw"] else "")
+                nsh = f"{SH.text(r['n'])} shares" if r["kind"] == "held" and C.nz(r["n"]) else ""
+                wtxt = f"{r['w']:.2f}%" + (f" · {nsh}" if nsh else "") + (f" · index {r['bw']:.2f}%" if r["bw"] else "")
                 cdata.append(["stock", c, r["pp"] * 100, a or "—", rat.get(c, "") or _rating_of(c) or "not covered",
                               pos.get(c, ""), gfmt(cg), wtxt])
-                texts.append((f"{r['w']:.2f}%<br>" if r["kind"] == "held" else f"not held · index {r['bw']:.2f}%<br>")
+                texts.append((f"{r['w']:.2f}%<br>" + (f"{nsh}<br>" if nsh else "") if r["kind"] == "held" else f"not held · index {r['bw']:.2f}%<br>")
                              + gfmt(cg) + (f"<br>{ASK_TAG.get(a, '')}" if ASK_TAG.get(a) else ""))
         if by_ask:
             cmin, cmax = -1, 1
@@ -2678,6 +2686,7 @@ def market_map(funds, key, who):
                  format_func=lambda c: (any_label(c) if c.startswith("NSE:") else stock_label(c))
                  + f" · {kind_w.get(allv.loc[c, 'kind'], '')}"
                  + (f" · {float(allv.loc[c, 'w']):.2f}%" if allv.loc[c, "w"] else "")
+                 + (f" · {SH.text(allv.loc[c, 'n'])} shares" if C.nz(allv.loc[c, "n"]) else "")
                  + (f" · {ask[c]}" if ask.get(c) else ""))
     if ss[skey]:
         _stock_panel(ss[skey], scope_t, key, ask, pos, rat, who)
@@ -2694,7 +2703,7 @@ def _book(funds, end, bench):
         p = D.positions(core, fd, end, bench)
         if p.empty:
             continue
-        p = p[["Company", "Sector", "fund_wt", "bench_wt", "via_etf"]].copy()
+        p = p[["Company", "Sector", "fund_wt", "bench_wt", "via_etf", "shares", "value", "change", "isin", "industry"]].copy()
         p["Fund"] = fd
         rows.append(p)
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
@@ -2710,8 +2719,9 @@ def position_of(co, funds):
         r = bk[(bk["Fund"] == fd) & (bk["Company"] == co)] if len(bk) else bk
         fw = float(r["fund_wt"].sum()) if len(r) else 0.0
         bw = float(r["bench_wt"].sum()) if len(r) else 0.0
-        rows.append((fd, core["fund_fm"].get(fd, ""), D.bench_of(core, fd, BENCH), fw, bw, fw - bw))
-    df = pd.DataFrame(rows, columns=["Fund", "FM", "Benchmark", "fw", "bw", "gap"])
+        rows.append((fd, core["fund_fm"].get(fd, ""), D.bench_of(core, fd, BENCH), fw, bw, fw - bw,
+                     *((SH.total(r["shares"]), SH.total(r["value"])) if len(r) else (0.0, 0.0))))
+    df = pd.DataFrame(rows, columns=["Fund", "FM", "Benchmark", "fw", "bw", "gap", "shares", "value"])
     if df.empty:
         return 0.0, 0.0, df
     return float(df["fw"].mean()), float(df["bw"].mean()), df
@@ -2766,16 +2776,28 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
     out["Index"] = [f"{x:.2f}%" for x in idx]
     out["vs index"] = [f"{x * 100:+,.0f} bps" for x in (avg - idx)]
     out["Buying"] = [_flow_txt(flows.get(c, 0.0)) for c in piv.index]
+    q = bk.groupby("Company").agg(shares=("shares", SH.total), value=("value", SH.total), change=("change", SH.total),
+                                  isin=("isin", "first"), industry=("industry", "first")).reindex(piv.index)
+    where = 2 if n == 1 else 3                                  # the count sits right beside the weight
+    if HAS_N:
+        out.insert(where + 0, "Shares", [SH.text(x) for x in q["shares"]])
+        out.insert(where + 1, "Shares traded", ["·" if x == 0 else SH.text(x, True) if C.nz(x) else "n/a" for x in q["change"]])
+        out.insert(where + 2, "Value", [f"₹{x:,.2f} cr" if C.nz(x) else "n/a" for x in q["value"]])
     out["Fwd P/E"] = [fwd_txt(c) for c in piv.index]
     if covered:
         out["Target"] = [C.rupee(v["tp"]) if C.nz(v["tp"]) else "—" for v in vals]
         out["Upside"] = [f"{v['upside']:+.0f}%" if C.nz(v["upside"]) else "—" for v in vals]
     out["PL call"] = [rat.get(c, "") or _rating_of(c) or "—" for c in piv.index]
     out["Ask"] = [ask.get(c, "") or "—" for c in piv.index]
+    if HAS_N:
+        out["Industry (as filed)"] = q["industry"].fillna("n/a").values
+        out["ISIN"] = q["isin"].fillna("n/a").values
     order = np.argsort(-avg.values)
     out = out.iloc[order].reset_index(drop=True)
     names = list(piv.index[order])
     html(f'<p class="note">{len(out)} stocks {"held and covered by PL" if covered else "held"} · sorted by weight · click a row to see it below · '
+         + (" · ".join(f"{C.esc(f)}: {int((piv[f] > 0).sum())} stocks" for f in piv.columns) + " · " if n > 1 else "")
+         + ('Shares and value are the direct holding, as filed; shares traded is since the portfolio before · ' if HAS_N else f'{HS} publishes weights, not the number of shares · ') +
          'Fwd P/E: PL estimate where marked PL, else analyst consensus (Yahoo Finance)</p>')
     tk = f"{key}_{'cov' if covered else 'tbl'}_{ss.get(f'{key}_secf') or 'all'}_{len(scope)}"
 
@@ -2792,12 +2814,26 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
     for col in out.columns:
         if col == "Buying":
             sty = sty.map(_sty_flow, subset=[col])
-        elif col in ("vs index", "Upside"):
+        elif col in ("vs index", "Upside", "Shares traded"):
             sty = sty.map(_sty_signed, subset=[col])
         elif col in ("PL call", "Ask"):
             sty = sty.map(_sty_call, subset=[col])
     st.dataframe(sty, key=tk, on_select=_cb, selection_mode="single-cell", hide_index=True,
                  height=min(620, 38 + 35 * len(out)), width="stretch")
+
+
+HAS_N = len(SH.held(PROVIDER)) > 0            # ICICI Pru Life and SBI Life print weights only: said once per page, not on every row
+
+
+def n_words(n, weight=0.0, via_etf=0.0):
+    return f" · {SH.words(n, weight, via_etf)}" if HAS_N else ""
+
+
+def shares_kpi(g):
+    """The number of shares behind a weight: g = rows of _book for one stock."""
+    n, cr = (SH.total(g["shares"]), SH.total(g["value"])) if len(g) else (0.0, 0.0)
+    return C.kpi("Shares held", SH.text(n), f"₹{cr:,.2f} cr, as filed" if C.nz(cr) and n else "none" if n == 0 else "this house prints weights only"
+                 if not HAS_N else "held through an ETF, or no count printed", small=True)
 
 
 def _stock_panel(co, scope, key, ask, pos, rat, who):
@@ -2809,7 +2845,8 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
     bw = g["bench_wt"].sum() / n if len(g) else 0.0
     v = val_for(co)
     ret = D.stock_window_returns(core, start, end).get(co, np.nan)
-    tr = FT[(FT["Company"] == co) & FT["Fund"].isin(scope)]["trade_pp"].sum() / n
+    ft = FT[(FT["Company"] == co) & FT["Fund"].isin(scope)]
+    tr = ft["trade_pp"].sum() / n
     a = ask.get(co, "")
     sector = core["sector_all"].get(co, "")
     html(f'<div class="glass" style="margin-top:14px"><div class="co-head">{W.logo_html(co, BB.get(co), size=44)}'
@@ -2825,8 +2862,9 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
         html(C.why_html(why, kind))
     html(C.kpi_row([
         C.kpi("They hold", f"{fw:.2f}%", "average across these funds" if n > 1 else "of the fund"),
+        shares_kpi(g),
         C.kpi("Index", f"{bw:.2f}%", f"{(fw - bw) * 100:+,.0f} bps vs index", cls=C.sign_cls(fw - bw)),
-        C.kpi("Net buying", _flow_txt(tr), FLOW_LABEL, cls="up" if tr > 0.005 else "dn" if tr < -0.005 else ""),
+        C.kpi("Net buying", _flow_txt(tr), FLOW_LABEL + C.moved(SH.total(ft["change"])), cls="up" if tr > 0.005 else "dn" if tr < -0.005 else ""),
         C.kpi("Return", f"{ret:+.1f}%" if C.nz(ret) else "n/a", f"{C.mon(start)} – {C.mon(end)}", cls=C.sign_cls(ret)),
         C.kpi("Forward P/E", fwd_txt(co), (lambda f: f"{f['basis']} · {f['who']}" if f else "")(fwd_for(co)), small=True),
         C.kpi("PL upside", f"{v['upside']:+.0f}%" if v is not None and C.nz(v["upside"]) else "n/a",
@@ -2834,12 +2872,16 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
               cls=C.sign_cls(v["upside"]) if v is not None else ""),
     ]))
     if n > 1 and len(g):
-        gg = g.set_index("Fund").reindex(list(scope)).fillna(0).sort_values("fund_wt")
+        gg = g.set_index("Fund").reindex(list(scope))
+        gg[["fund_wt", "bench_wt", "via_etf"]] = gg[["fund_wt", "bench_wt", "via_etf"]].fillna(0)
+        gg["shares"] = gg["shares"].where(gg["fund_wt"] > 0, 0.0)
+        gg = gg.sort_values("fund_wt")
         fig = pgo.Figure()
         fig.add_bar(y=gg.index, x=gg["bench_wt"], orientation="h", name="Index", marker_color="rgba(91,101,119,.45)",
                     hovertemplate="%{y}: index %{x:.2f}%<extra></extra>")
         fig.add_bar(y=gg.index, x=gg["fund_wt"], orientation="h", name="Fund", marker_color=GOLD,
-                    hovertemplate="%{y}: %{x:.2f}%<extra></extra>")
+                    customdata=[n_words(*x) for x in zip(gg["shares"], gg["fund_wt"], gg["via_etf"])],
+                    hovertemplate="%{y}: %{x:.2f}%%{customdata}<extra></extra>")
         fig.update_layout(barmode="group", bargap=.3)
         fig.update_xaxes(ticksuffix="%")
         T.polish(fig, height=max(240, 34 * len(gg)), title="Which of their funds hold it")
@@ -2874,7 +2916,9 @@ def _sector_panel(sector, scope, key, who):
         per = per.sort_values("fund_wt")
         fig = pgo.Figure()
         fig.add_bar(y=per.index, x=per["bench_wt"], orientation="h", name="Index", marker_color="rgba(91,101,119,.45)")
-        fig.add_bar(y=per.index, x=per["fund_wt"], orientation="h", name="Fund", marker_color=GOLD)
+        cnt = g[g["fund_wt"] > 0].groupby("Fund")["Company"].nunique().reindex(per.index).fillna(0).astype(int)
+        fig.add_bar(y=per.index, x=per["fund_wt"], orientation="h", name="Fund", marker_color=GOLD, customdata=cnt,
+                    hovertemplate="%{y}: %{x:.2f}% · %{customdata} stocks<extra></extra>")
         fig.update_layout(barmode="group", bargap=.3)
         fig.update_xaxes(ticksuffix="%")
         T.polish(fig, height=max(240, 34 * len(per)), title=f"{sector}: each fund vs its index")
@@ -2918,7 +2962,7 @@ def _reasons(r, bench):
         tp = f", TP ₹{r.tp:,.0f}" if C.nz(r.tp) else ""
         up = f", {r.upside:+.1f}% to target" if C.nz(r.upside) else ""
         out.append((f"PL {r.rating}{tp}{up}", "pl"))
-    out.append((f"holds {r.fund_wt:.2f}% vs {r.bench_wt:.2f}% in {bench} ({(r.gap) * 100:+,.0f} bps)", "book"))
+    out.append((f"holds {r.fund_wt:.2f}%" + (f" · {SH.text(r.shares)} shares" if C.nz(r.shares) and r.shares else "") + f" vs {r.bench_wt:.2f}% in {bench} ({(r.gap) * 100:+,.0f} bps)", "book"))
     if C.nz(r.pe) and r.pe > 0 and C.nz(r.med):
         side = ("in line with" if abs(r.pe / r.med - 1) < .02 else "cheaper than" if r.pe < r.med else "dearer than")
         out.append((f"{D.vlabel('pe_trailing')} {r.pe:.1f}x, {side} the {r.pl_sector} median {r.med:.1f}x", "calc"))
@@ -3021,8 +3065,9 @@ def mandate_block(fund):
     n_out = int((b["In mandate"] == "review").sum())
     with st.expander(f"Holdings against the mandate · {len(b) - n_out} in, {n_out} to review ({b.loc[b['In mandate'] == 'review', 'fund_wt'].sum():.1f}% of the fund)"):
         st.dataframe(b.sort_values(["In mandate", "fund_wt"], ascending=[True, False])[
-            ["Company", "fund_wt", "Cap", "Rank", "Sector", "PSU", "Related", "In mandate", "Why"]].rename(columns={"fund_wt": "Weight %"}),
-            hide_index=True, width="stretch", column_config={"Weight %": st.column_config.NumberColumn(format="%.2f")})
+            ["Company", "fund_wt", "shares", "value", "Cap", "Rank", "Sector", "PSU", "Related", "In mandate", "Why"]].rename(columns={"fund_wt": "Weight %", "shares": "Shares", "value": "₹ cr"}),
+            hide_index=True, width="stretch", column_config={"Weight %": st.column_config.NumberColumn(format="%.2f"), "Shares": st.column_config.NumberColumn(format="localized"),
+                                                             "₹ cr": st.column_config.NumberColumn(format="%.2f")})
         html('<p class="note">A name to review sits outside the band the fund is named for. SEBI lets most funds keep 20 to 35% there, so '
              'it is a breach only when a floor above says so. These names are left out of conviction and never shown as an ask.</p>')
     if len(r) > 1:
@@ -3065,7 +3110,7 @@ def drift_review(cs, key):
         return
     with st.expander(f"Drift / review · {len(d)} held outside the mandate · {n} PL names left out"):
         if len(d):
-            st.dataframe(pd.DataFrame({"Stock": [short(c) for c in d["Company"]], "Weight %": d["fund_wt"].round(2).values,
+            st.dataframe(pd.DataFrame({"Stock": [short(c) for c in d["Company"]], "Weight %": d["fund_wt"].round(2).values, "Shares": [SH.text(x) for x in d["shares"]],
                                        "PL rating": d["rating"].values, "Why it is not an ask": d["pos"].values}), hide_index=True, width="stretch")
         html(f'<p class="note">{n} PL-rated names they do not hold are left out because no fund in this view may own them.</p>')
 
@@ -3191,7 +3236,7 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
                                                      ascending=[True, False])
         if sname in secs.index:
             sr = secs.loc[sname]
-            stxt = (f'they hold <b>{sr.fund_wt:.1f}%</b> · index {sr.bench_wt:.1f}% · '
+            stxt = (f'they hold <b>{sr.fund_wt:.1f}%</b> in <b>{sr.stocks:.0f} stock{"s" if sr.stocks != 1 else ""}</b> · index {sr.bench_wt:.1f}% · '
                     f'<span class="{C.sign_cls(sr.gap)}">{(sr.gap) * 100:+,.0f} bps {"over" if sr.gap >= 0 else "under"}</span>')
         else:
             stxt = '<span class="mu">not in their book or index</span>'
@@ -3205,7 +3250,7 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
             body.append(
                 f'<tr><td><div class="cs-co">{C.esc(short(r.Company))}</div>'
                 f'<div class="cs-why">{C.esc(r.why)} · {C.esc(fits_words(r))}</div></td>'
-                f'<td class="num">{r.fund_wt:.2f}%<div class="cs-sub">{r.n_hold} of {len(funds)} hold</div></td>'
+                f'<td class="num">{r.fund_wt:.2f}%<div class="cs-sub">{f"{SH.text(r.shares)} shares<br>" if C.nz(r.shares) and r.shares else "count not disclosed<br>" if r.n_hold and HAS_N else ""}{r.n_hold} of {len(funds)} hold</div></td>'
                 f'<td class="num">{r.bench_wt:.2f}%</td>'
                 f'<td>{_gapbar(r.gap, lim)}</td>'
                 f'<td>{pl}<div class="cs-sub"><span class="{C.sign_cls(r.upside)}">{up}</span> {tp}</div></td>'
@@ -3235,8 +3280,8 @@ def sector_bars(funds, key, who):
     fig = pgo.Figure()
     fig.add_bar(y=s.index, x=s["bench_wt"], orientation="h", name="Index", marker_color="rgba(91,101,119,.45)",
                 hovertemplate="%{y}: index %{x:.1f}%<extra></extra>")
-    fig.add_bar(y=s.index, x=s["fund_wt"], orientation="h", name=who, marker_color=GOLD,
-                hovertemplate="%{y}: " + who.replace("%", "") + " %{x:.1f}%<extra></extra>")
+    fig.add_bar(y=s.index, x=s["fund_wt"], orientation="h", name=who, marker_color=GOLD, customdata=s["stocks"],
+                hovertemplate="%{y}: " + who.replace("%", "") + " %{x:.1f}% · %{customdata} stocks<extra></extra>")
     fig.update_layout(barmode="group", bargap=.35, bargroupgap=.08)
     fig.update_xaxes(ticksuffix="%")
     fig.update_yaxes(tickfont=dict(size=12, color="#4A5465"))
@@ -3391,6 +3436,10 @@ def _x_columns_cached(sel, start, end, lens, bench):
 
 def _x_columns(t):
     nf = lambda g: max(1, g["Fund"].nunique())
+    # beside every weight: how many shares when one stock is picked, else how many stocks
+    one = bool(ss.get("x_stock"))
+    what = "Shares" if one else "Stocks"
+    count = lambda h: SH.text(SH.total(h["shares"])) if one else str(h[h["fund_wt"] > 0]["Company"].nunique())
     out = {}
     # Managers
     g = _xfilter(t, "fm")
@@ -3400,10 +3449,10 @@ def _x_columns(t):
     for fm, h in g.groupby("FM"):
         n = nf(h)
         q = D.quadrant(asx.get(fm, SPLIT), perf.get(fm, 0), SPLIT)[0] if fm in perf else "n/a"
-        rows.append((fm, h["fund_wt"].sum() / n, h["trade_pp"].sum() / n, perf.get(fm, np.nan), q))
-    m = pd.DataFrame(rows, columns=["name", "w", "tr", "perf", "q"]).sort_values("w", ascending=False)
+        rows.append((fm, h["fund_wt"].sum() / n, h["trade_pp"].sum() / n, perf.get(fm, np.nan), q, count(h)))
+    m = pd.DataFrame(rows, columns=["name", "w", "tr", "perf", "q", "n"]).sort_values("w", ascending=False)
     out["fm"] = (m["name"].tolist(), pd.DataFrame({
-        "Manager": m["name"], "Weight": [f"{x:.2f}%" for x in m["w"]], "Buying": [_flow_txt(x) for x in m["tr"]],
+        "Manager": m["name"], "Weight": [f"{x:.2f}%" for x in m["w"]], what: m["n"], "Buying": [_flow_txt(x) for x in m["tr"]],
         "vs bench": [f"{(x) * 100:+,.0f} bps" if C.nz(x) else "n/a" for x in m["perf"]], "Quadrant": m["q"]}))
     # Funds
     g = _xfilter(t, "fund")
@@ -3412,11 +3461,11 @@ def _x_columns(t):
     for fd, h in g.groupby("Fund"):
         e = sk["excess_pp"].get(fd, np.nan) if len(sk) else np.nan
         q = D.quadrant(sk["active_share"][fd], e, SPLIT)[0] if len(sk) and fd in sk.index else "n/a"
-        rows.append((fd, h["fund_wt"].sum(), h["active_wt"].sum(), h["trade_pp"].sum(), e, q))
-    f = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "perf", "q"]).sort_values("w", ascending=False)
+        rows.append((fd, h["fund_wt"].sum(), h["active_wt"].sum(), h["trade_pp"].sum(), e, q, count(h)))
+    f = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "perf", "q", "n"]).sort_values("w", ascending=False)
     out["fund"] = (f["name"].tolist(), pd.DataFrame({
         "Fund": f["name"], "Benchmark": [D.bench_of(core, x, BENCH) for x in f["name"]],
-        "Weight": [f"{x:.2f}%" for x in f["w"]], "vs index": [f"{x * 100:+,.0f} bps" for x in f["gap"]],
+        "Weight": [f"{x:.2f}%" for x in f["w"]], what: f["n"], "vs index": [f"{x * 100:+,.0f} bps" for x in f["gap"]],
         "Buying": [_flow_txt(x) for x in f["tr"]], "vs bench": [f"{(x) * 100:+,.0f} bps" if C.nz(x) else "n/a" for x in f["perf"]],
         "Quadrant": f["q"]}))
     # Sectors
@@ -3426,11 +3475,11 @@ def _x_columns(t):
         n = nf(h)
         w = h["fund_wt"]
         r = (h["ret"] * w).sum() / w[h["ret"].notna()].sum() if w[h["ret"].notna()].sum() > 0 else np.nan
-        rows.append((s_, w.sum() / n, h["active_wt"].sum() / n, h["trade_pp"].sum() / n, r))
-    s = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "ret"]).sort_values("w", ascending=False)
+        rows.append((s_, w.sum() / n, h["active_wt"].sum() / n, h["trade_pp"].sum() / n, r, count(h)))
+    s = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "ret", "n"]).sort_values("w", ascending=False)
     s = s[s["w"] > 0.005]
     out["sector"] = (s["name"].tolist(), pd.DataFrame({
-        "Sector": s["name"], "Weight": [f"{x:.2f}%" for x in s["w"]], "vs index": [f"{x * 100:+,.0f} bps" for x in s["gap"]],
+        "Sector": s["name"], "Weight": [f"{x:.2f}%" for x in s["w"]], what: s["n"], "vs index": [f"{x * 100:+,.0f} bps" for x in s["gap"]],
         "Buying": [_flow_txt(x) for x in s["tr"]], "Return": [f"{x:+.1f}%" if C.nz(x) else "n/a" for x in s["ret"]]}))
     # Stocks
     g = _xfilter(t, "stock")
@@ -3443,11 +3492,13 @@ def _x_columns(t):
         rt, up = calls.get(co, ("", np.nan))
         act = S.ask_in(core, co, rt, {f: (a, b) for f, a, b in zip(h["Fund"], h["fund_wt"], h["bench_wt"])})["ask"]
         act = ASK_STYLE[act][1] if act in S.BLOCKED else act or "—"
-        rows.append((co, h["fund_wt"].sum() / n, gap, h["trade_pp"].sum() / n, h["ret"].iloc[0], rt or "—", up, act, held))
-    k = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "ret", "rt", "up", "act", "held"])
+        rows.append((co, h["fund_wt"].sum() / n, gap, h["trade_pp"].sum() / n, h["ret"].iloc[0], rt or "—", up, act, held,
+                     SH.total(h["shares"]), SH.total(h["change"])))
+    k = pd.DataFrame(rows, columns=["name", "w", "gap", "tr", "ret", "rt", "up", "act", "held", "n", "ch"])
     k = k[(k["w"] > 0.005) | (k["gap"].abs() > 0.1)].sort_values("w", ascending=False)
     out["stock"] = (k["name"].tolist(), pd.DataFrame({
-        "Stock": [short(x) for x in k["name"]], "Weight": [f"{x:.2f}%" for x in k["w"]],
+        "Stock": [short(x) for x in k["name"]], "Weight": [f"{x:.2f}%" for x in k["w"]], "Shares": [SH.text(x) for x in k["n"]],
+        "Shares traded": ["·" if x == 0 else SH.text(x, True) if C.nz(x) else "n/a" for x in k["ch"]],
         "vs index": [f"{x * 100:+,.0f} bps" for x in k["gap"]], "Buying": [_flow_txt(x) for x in k["tr"]],
         "Return": [f"{x:+.1f}%" if C.nz(x) else "n/a" for x in k["ret"]], "Fwd P/E": [fwd_txt(x) for x in k["name"]], "PL call": k["rt"],
         "Upside": [f"{x:+.0f}%" if C.nz(x) else "—" for x in k["up"]], "Ask": k["act"]}))
@@ -3530,8 +3581,9 @@ def _x_verdict(t):
         cards.append(C.kpi("What to ask", act, (f"PL {C.esc(rt)} · {up:+.0f}% upside · " if rt else "not in PL coverage · ")
                            + f"{(gap) * 100:+,.0f} bps vs index", cls="up" if act in S.PL_POS else "dn" if act in S.PL_NEG else "gd"))
         who = (f"{C.esc(ss.x_fund)}" if ss.x_fund else f"{C.esc(ss.x_fm)}'s funds" if ss.x_fm else f"{n} funds")
-        sentence = (f"{who} hold {C.esc(disp)} at {w:.2f}% on average, {(gap) * 100:+,.0f} bps vs their index, "
-                    f"net {'bought' if tr > 0 else 'sold' if tr < 0 else 'unchanged'} {(abs(tr)) * 100:,.0f} bps ({FLOW_LABEL}).")
+        nsh = SH.total(g["shares"])
+        sentence = (f"{who} hold {C.esc(disp)} at {w:.2f}% on average" + (f" ({SH.text(nsh)} shares in all)" if C.nz(nsh) else "") + f", {(gap) * 100:+,.0f} bps vs their index, "
+                    f"net {'bought' if tr > 0 else 'sold' if tr < 0 else 'unchanged'} {(abs(tr)) * 100:,.0f} bps{C.moved(SH.total(g["change"]))} ({FLOW_LABEL}).")
     else:
         sk = SKILL[SKILL["Fund"] == name] if level == "fund" else SKILL[SKILL["FM"] == name] if level == "fm" else pd.DataFrame()
         if len(sk):
@@ -3987,14 +4039,15 @@ def portfolio_search(fm, funds):
     if bk.empty:
         return
     n = max(1, len(funds))
-    co_g = bk.groupby("Company").agg(Sector=("Sector", "first"), fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
+    co_g = bk.groupby("Company").agg(Sector=("Sector", "first"), fw=("fund_wt", "sum"), bw=("bench_wt", "sum"), n=("shares", SH.total))
     co_g[["fw", "bw"]] /= n
     sec_g = co_g.groupby("Sector")[["fw", "bw"]].sum()
+    sec_g["n"] = (co_g["fw"] > 0).groupby(co_g["Sector"]).sum()
     opts = [f"SEC::{x}" for x in sec_g.sort_values("fw", ascending=False).index] + \
            list(co_g.sort_values("fw", ascending=False).index)
-    lab = {f"SEC::{x}": f"▦  {x}  ·  sector  ·  {r.fw:.1f}% vs {r.bw:.1f}% ({(r.fw - r.bw) * 100:+,.0f} bps)"
+    lab = {f"SEC::{x}": f"▦  {x}  ·  sector  ·  {r.n:.0f} stocks  ·  {r.fw:.1f}% vs {r.bw:.1f}% ({(r.fw - r.bw) * 100:+,.0f} bps)"
            for x, r in sec_g.iterrows()}
-    lab.update({c: f"{stock_label(c)}  ·  {r.Sector}  ·  {r.fw:.2f}% vs {r.bw:.2f}% ({(r.fw - r.bw) * 100:+,.0f} bps)"
+    lab.update({c: f"{stock_label(c)}  ·  {r.Sector}  ·  {r.fw:.2f}% vs {r.bw:.2f}% ({(r.fw - r.bw) * 100:+,.0f} bps)" + (f"  ·  {SH.text(r.n)} shares" if C.nz(r.n) and r.n else "")
                 for c, r in co_g.iterrows()})
     k = f"pf_search_{fm}"
     st.selectbox(f"Find any sector or stock in {fm}'s portfolio", opts, index=None, key=k,
@@ -4038,7 +4091,7 @@ def _focus_stock(co, funds, bk):
         fw, bw = float(h["fund_wt"].sum()), float(h["bench_wt"].sum())
         stk, _ = _bets(f, start, end)
         r = stk.set_index("Company").loc[co] if len(stk) and co in set(stk["Company"]) else None
-        rows.append(dict(Fund=f, Benchmark=D.bench_of(core, f, BENCH), **{"Fund wt %": round(fw, 2),
+        rows.append(dict(Fund=f, Benchmark=D.bench_of(core, f, BENCH), **{"Fund wt %": round(fw, 2), "Shares": SH.words(SH.total(h["shares"]) if len(h) else 0.0, fw, float(h["via_etf"].sum())),
                     "Benchmark wt %": round(bw, 2), "Gap (bps)": round((fw - bw) * 100),
                     "Relative return %": round(float(r["rel"]), 1) if r is not None else None,
                     "Added (bps)": round(float(r["added"]), 1) if r is not None else None,
@@ -4058,14 +4111,14 @@ def _focus_stock(co, funds, bk):
 
 def _focus_sector(sec, funds, bk):
     g = bk[bk["Sector"] == sec]
-    html(f'<h3 class="pf-h">{C.esc(sec)} <span>sector · {g["Company"].nunique()} stocks held or in the benchmarks</span></h3>')
+    html(f'<h3 class="pf-h">{C.esc(sec)} <span>sector · {g[g["fund_wt"] > 0]["Company"].nunique()} stocks held · {g["Company"].nunique()} with the benchmarks</span></h3>')
     def ser(f):
         h = D.fund_history(core, f, BENCH)
         x = h[h["Sector"] == sec].groupby("Date")["gap_bps"].sum()
         return x.reindex(sorted(core["fund_dates"].get(f, [])))
     _focus_lines(funds, ser, f"{sec}: gap vs each fund's benchmark, month by month", key=f"pf_sec_{sec}")
     n = max(1, len(funds))
-    t = g.groupby("Company").agg(fw=("fund_wt", "sum"), bw=("bench_wt", "sum"))
+    t = g.groupby("Company").agg(fw=("fund_wt", "sum"), bw=("bench_wt", "sum"), n=("shares", SH.total))
     t[["fw", "bw"]] /= n
     t["gap"] = (t["fw"] - t["bw"]) * 100
     added = {}
@@ -4075,7 +4128,7 @@ def _focus_sector(sec, funds, bk):
             added[c_] = added.get(c_, 0.0) + float(a_) / n
     t["added"] = t.index.map(lambda c_: added.get(c_))
     t = t.sort_values("gap", ascending=False)
-    out = pd.DataFrame({"Stock": [short(c_) for c_ in t.index], "Avg fund wt %": t["fw"].round(2).values,
+    out = pd.DataFrame({"Stock": [short(c_) for c_ in t.index], "Avg fund wt %": t["fw"].round(2).values, "Shares": [SH.text(x) for x in t["n"]],
                         "Avg benchmark wt %": t["bw"].round(2).values, "Gap (bps)": t["gap"].round(0).values,
                         "Added over window (bps)": t["added"].round(1).values,
                         "PL rating": [_rating_of(c_) or "—" for c_ in t.index]})
@@ -4272,6 +4325,9 @@ def _ot_tab(tab, pick, bench, h, hp, pdates, d_from, d_to, plabel, psec, pstk):
                 g = h[h["Company"] == pstk[0]].set_index("Date").reindex(pdates)
                 _lines({f"{pick} weight": g["fund_wt"], f"{bench} weight": g["bench_wt"]},
                        f"{short(pstk[0])}: weight in {pick} vs in {bench}", key="hist_stk_wt", ytitle="%")
+                if g["shares"].notna().any():
+                    _lines({"Shares held": g["shares"]}, f"{short(pstk[0])}: number of shares {pick} holds, as filed (a bonus or split raises it)",
+                           key="hist_stk_n", ytitle="")
     if tab == "What each bet earned":
         att = _period_att(pick, d_from, d_to)
         if att.empty:
@@ -4413,6 +4469,24 @@ def _include_managers_hybrids(fm):
         st.rerun()
 
 
+def rest_block(fund, p):
+    """What the fund's sheet lists besides Indian shares: bonds, cash, futures, foreign shares, with rating, yield and maturity as printed."""
+    r = SH.rest(PROVIDER)
+    r = r[r["Fund"] == fund]
+    if r.empty:
+        return
+    direct = p[p["shares"] > 0] if len(p) else p
+    html(C.section("Everything else in the sheet", f"bonds, cash, futures, foreign shares and REITs · {r['Weight'].sum():.1f}% of the fund in {len(r)} lines, "
+                   f"beside {len(direct)} Indian stocks · as filed for {pd.Timestamp(r['Date'].iloc[0] + '-01'):%b %Y}", shut=True))
+    g = r.assign(Section=r["Section"].fillna("Other")).groupby("Section", sort=False).agg(Lines=("Name", "size"), w=("Weight", "sum"), v=("Value_cr", "sum")).reset_index()
+    num = st.column_config.NumberColumn
+    st.dataframe(g.rename(columns={"w": "Weight %", "v": "₹ cr"}), hide_index=True, width="stretch",
+                 column_config={"Weight %": num(format="%.2f"), "₹ cr": num(format="%.2f")})
+    t = r.drop(columns=["Date", "Fund"]).rename(columns={"Rating": "Rating / industry", "Value_cr": "₹ cr", "Weight": "Weight %", "Yield": "Yield %", "Coupon": "Coupon %"})
+    st.dataframe(t.dropna(axis=1, how="all"), hide_index=True, width="stretch", height=min(480, 38 + 35 * len(t)),
+                 column_config={"Quantity": num(format="localized"), "₹ cr": num(format="%.2f"), "Weight %": num(format="%.2f"), "Yield %": num(format="%.2f")})
+
+
 def page_manager():
     _include_managers_hybrids(ss.get("fm"))
     if ss.fm not in MANAGERS:
@@ -4457,6 +4531,10 @@ def page_manager():
         fe, be = v100["Fund"].iloc[-1], v100["Benchmark"].iloc[-1]
         cards.append(C.kpi("₹100 became", f"₹{fe:.1f}", f'vs ₹{be:.1f} in {C.esc(bench)} · '
                            f'<span class="{C.sign_cls(fe - be)}">{C.pp(fe - be, 1)}</span>', cls=C.sign_cls(fe - be)))
+    held_now = D.positions(core, fund, end, BENCH)
+    held_now = held_now[held_now["fund_wt"] > 0] if len(held_now) else held_now
+    if len(held_now):
+        cards.append(C.kpi("Stocks held", f"{len(held_now)}", f"{held_now['fund_wt'].sum():.1f}% of the fund in {held_now['Sector'].nunique()} sectors"))
     cards.append(C.kpi("AUM", C.cr(D.fund_aum(fund)), f"{len(_funds_of(fm))} funds under {C.esc(fm.split()[0])}"))
     html(C.kpi_row(cards))
     gap_note(_funds_of(fm) if ss.get("xray_entity") == "manager" else [fund])
@@ -4484,11 +4562,13 @@ def page_manager():
 
     # Top holdings + sector tilts
     p = D.positions(core, fund, end, BENCH)
-    html(C.section("Top holdings", "their ten biggest positions · weight and gap to the index · click to open"))
+    html(C.section("Top holdings", "their ten biggest positions · weight, number of shares and gap to the index · click to open"))
     if len(p):
         th = p[p["fund_wt"] > 0].sort_values("fund_wt", ascending=False).head(10)
-        nav_pills("xr_hold", [(f"{short(r.Company)} · {r.fund_wt:.1f}% · {(r.active_wt) * 100:+,.0f} bps", "Deep-Dive", "stock",
+        nav_pills("xr_hold", [(f"{short(r.Company)} · {r.fund_wt:.1f}%{n_words(r.shares, r.fund_wt, r.via_etf)} · {(r.active_wt) * 100:+,.0f} bps", "Deep-Dive", "stock",
                                r.Company) for r in th.itertuples(index=False)])
+
+    rest_block(fund, p)
 
     html(C.section("Sector bets", f"vs {bench} · click a bar to open the sector"))
     left, right = st.columns([3, 2], gap="large")
@@ -4499,7 +4579,7 @@ def page_manager():
         fig = pgo.Figure(pgo.Bar(
             y=t["Sector"], x=t["active_pp"] * 100, orientation="h", customdata=[["sector", s] for s in t["Sector"]],
             marker=dict(color=[GREEN if a > 0 else RED for a in t["active_pp"]], line_width=0), opacity=.9,
-            hovertext=[f"<b>{r.Sector}</b><br>Fund {r.fund_wt:.2f}% · Index {r.bench_wt:.2f}%<br>"
+            hovertext=[f"<b>{r.Sector}</b><br>Fund {r.fund_wt:.2f}% in {r.stocks} stocks · Index {r.bench_wt:.2f}%<br>"
                        f"Gap {(r.active_pp) * 100:+,.0f} bps" for r in t.itertuples(index=False)], hoverinfo="text",
             text=[C.pp(a) for a in t["active_pp"]], textposition="outside", textfont=dict(size=11, color=MUTED),
             cliponaxis=False))
@@ -4516,7 +4596,7 @@ def page_manager():
 
         chart(fig, key="tilt", on_select=_on_tilt)
         big = t.reindex(t["active_pp"].abs().sort_values(ascending=False).index).head(6)
-        nav_pills("xr_tilts", [(f"{r.Sector} {(r.active_pp) * 100:+,.0f} bps", "Deep-Dive", "sector", r.Sector)
+        nav_pills("xr_tilts", [(f"{r.Sector} · {r.stocks} stock{'' if r.stocks == 1 else 's'} · {(r.active_pp) * 100:+,.0f} bps", "Deep-Dive", "sector", r.Sector)
                                for r in big.itertuples(index=False)])
     with right:
         mix = D.cap_mix(core, fund, asof)  # always Large, Mid, Small, Unlisted in that order; empty buckets are 0
@@ -4572,7 +4652,8 @@ def page_manager():
     picks = _sector_picks(fund, start, end, BENCH)
     if len(p):
         raw("positions vs benchmark", p.assign(active_wt=p["active_wt"] * 100).rename(columns={"fund_wt": "Fund %", "bench_wt": "Index %",
-                                                         "active_wt": "Gap bps", "via_etf": "Via ETF %"}),
+                                                         "active_wt": "Gap bps", "via_etf": "Via ETF %", "shares": "Shares", "value": "Value ₹ cr",
+                                                         "change": "Shares bought or sold", "isin": "ISIN", "industry": "Industry (as filed)"}),
             f"{fund}_positions.csv")
     if len(picks):
         raw("stock-picking by sector vs each sector's own index", picks.round(2))
@@ -4584,7 +4665,7 @@ def page_manager():
 def _current_book():
     f = core["funds"]
     last = {fd: D.fund_date_at(core, fd, end) for fd in core["fund_bench"]}
-    return f[f["Date"] == f["Fund"].map(last)], last
+    return SH.with_shares(f[f["Date"] == f["Fund"].map(last)], PROVIDER), last
 
 
 def page_deepdive():
@@ -4655,8 +4736,8 @@ def stock_view():
     # Who holds it -> pills to their X-Ray
     holders = cur[cur["Company"] == co].sort_values("Weight", ascending=False)
     if len(holders):
-        nav_pills("dd_funds", [(f"{r.Fund} · {r.Weight:.2f}%", "Manager X-Ray", "fund", r.Fund)
-                               for r in holders.itertuples(index=False)], label=f"Held by {len(holders)} funds")
+        nav_pills("dd_funds", [(f"{r.Fund} · {r.Weight:.2f}%{n_words(r.shares, r.Weight, r.via_etf)}", "Manager X-Ray", "fund", r.Fund)
+                               for r in holders.itertuples(index=False)], label=f"Held by {len(holders)} funds" + (f" · {SH.text(SH.total(holders['shares']))} shares in all" if holders["shares"].notna().any() else ""))
         mg = holders.groupby("FM")["Fund"].nunique().sort_values(ascending=False)
         nav_pills("dd_mgrs", [(f"{m} · {n} fund{'s' if n > 1 else ''}", "Manager X-Ray", "manager", m)
                               for m, n in mg.items()], label="Managers")
@@ -4707,14 +4788,14 @@ def stock_view():
         g = cur[(cur["Fund"] == fd) & (cur["Company"] == co)]
         fw = float(g["Weight"].sum())
         if fw > 0 or bw > 0:
-            rows.append((fd, fw, bw, fw - bw, float(g["via_etf"].sum()), b))
-    o = pd.DataFrame(rows, columns=["Fund", "fund_wt", "bench_wt", "active", "via", "bench"]).sort_values("active")
+            rows.append((fd, fw, bw, fw - bw, float(g["via_etf"].sum()), b, SH.total(g["shares"]) if len(g) else 0.0, SH.total(g["value"]) if len(g) else 0.0))
+    o = pd.DataFrame(rows, columns=["Fund", "fund_wt", "bench_wt", "active", "via", "bench", "shares", "value_cr"]).sort_values("active")
     html(C.section("Who owns this?", "their weight minus their own benchmark's weight · gold = overweight · click a bar"))
     if len(o):
         fig = pgo.Figure(pgo.Bar(
             y=o["Fund"], x=o["active"] * 100, orientation="h", customdata=[["fund", f] for f in o["Fund"]],
             marker=dict(color=[GOLD if a > 0 else "rgba(200,55,61,.85)" for a in o["active"]], line_width=0),
-            hovertext=[f"<b>{r.Fund}</b><br>Gap {(r.active) * 100:+,.0f} bps<br>Fund {r.fund_wt:.2f}% (via ETF {r.via:.2f}%)"
+            hovertext=[f"<b>{r.Fund}</b><br>Gap {(r.active) * 100:+,.0f} bps<br>Fund {r.fund_wt:.2f}% (via ETF {r.via:.2f}%)<br>{n_words(r.shares, r.fund_wt, r.via).removeprefix(' · ')}"
                        f"<br>{r.bench} {r.bench_wt:.2f}%" for r in o.itertuples(index=False)], hoverinfo="text",
             text=[C.pp(a) for a in o["active"]], textposition="outside", textfont=dict(size=11, color=MUTED),
             cliponaxis=False))
@@ -4740,7 +4821,8 @@ def stock_view():
     html(C.kpi_row([
         C.kpi("Funds holding", f"{held_now}", f'<span class="{C.sign_cls(held_now - held_prev)}">{held_now - held_prev:+d}'
               f'</span> vs {C.mon(PREV)}'),
-        C.kpi("Net buying", C.pp(mt.sum()), f"{int((mt > 0).sum())} buying · {int((mt < 0).sum())} selling",
+        shares_kpi(cur[cur["Company"] == co]),
+        C.kpi("Net buying", C.pp(mt.sum()), f"{C.moved(SH.total(FT[FT['Company'] == co]['change'])).removeprefix(' · ') or 'no share count'} · {int((mt > 0).sum())} buying · {int((mt < 0).sum())} selling",
               cls=C.sign_cls(mt.sum())),
     ]))
     if len(o):
@@ -4813,8 +4895,9 @@ def who_to_call_on_stock(co, v):
         fw = float(r["fund_wt"].sum()) if len(r) else 0.0
         bw = float(r["bench_wt"].sum()) if len(r) else 0.0
         x = S.ask_in(core, co, rating, {fd: (fw, bw)})
-        rows.append((fd, core["fund_fm"].get(fd, ""), fw, bw, x["ask"], x["pos"]))
-    df = pd.DataFrame(rows, columns=["Fund", "FM", "fw", "bw", "ask", "pos"])
+        rows.append((fd, core["fund_fm"].get(fd, ""), fw, bw, x["ask"], x["pos"],
+                     n_words(SH.total(r["shares"]), fw, float(r["via_etf"].sum())).removeprefix(" · ") if fw > 0 else ""))
+    df = pd.DataFrame(rows, columns=["Fund", "FM", "fw", "bw", "ask", "pos", "n"])
     df["order"] = df["ask"].map(S.ASK_ORDER).fillna(9)
     df = df.sort_values(["order", "fw"], ascending=[True, False])
     html(C.section("Who to call about this stock",
@@ -4829,7 +4912,7 @@ def who_to_call_on_stock(co, v):
     lim = max(0.5, float((df["fw"] - df["bw"]).abs().max()))
     body = "".join(
         f'<tr><td><div class="cs-co">{C.esc(r.Fund)}</div><div class="cs-sub">{C.esc(r.FM)} · {C.esc(M.label(MAND[r.Fund]))} · vs {C.esc(D.bench_of(core, r.Fund, BENCH))}</div></td>'
-        f'<td class="num">{r.fw:.2f}%</td><td class="num">{r.bw:.2f}%</td><td>{_gapbar(r.fw - r.bw, lim)}</td>'
+        f'<td class="num">{r.fw:.2f}%<div class="cs-sub">{r.n}</div></td><td class="num">{r.bw:.2f}%</td><td>{_gapbar(r.fw - r.bw, lim)}</td>'
         f'<td><span class="ask {ASK_STYLE.get(r.ask, ASK_STYLE[""])[0]}">{ASK_STYLE.get(r.ask, ASK_STYLE[""])[1]}</span>'
         f'<div class="cs-sub">{C.esc(r.pos)}</div></td></tr>' for r in df.itertuples(index=False))
     html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Fund · manager</th><th class="num">Fund</th>'
@@ -4867,6 +4950,7 @@ def sector_view():
         gap = lines[f"{HOUSE} holdings"].iloc[-1] - lines[idx].iloc[-1]
     html(C.kpi_row([
         C.kpi("Avg weight", C.pct(own["fund_wt"].mean()) if len(own) else "n/a", "across funds"),
+        C.kpi("Stocks held", f"{_current_book()[0].query('Sector == @sec')['Company'].nunique()}", f"different names · {own['stocks'].mean():.0f} in the average fund" if len(own) else ""),
         C.kpi("Over / under index", f"{n_ow} / {n_uw}", "funds overweight / underweight"),
         C.kpi("Net buying", C.pp(ft["trade_pp"].sum() / max(1, FT["Fund"].nunique())),
               f"average per fund · {FLOW_LABEL}", cls=C.sign_cls(ft["trade_pp"].sum())),
@@ -4895,7 +4979,7 @@ def sector_view():
         fig = pgo.Figure(pgo.Bar(
             y=o["Fund"], x=o["active"] * 100, orientation="h",
             marker=dict(color=[GOLD if a > 0 else "rgba(200,55,61,.85)" for a in o["active"]], line_width=0),
-            hovertext=[f"<b>{r.Fund}</b> · {r.FM}<br>Fund {r.fund_wt:.2f}% · {r.bench} {r.bench_wt:.2f}%"
+            hovertext=[f"<b>{r.Fund}</b> · {r.FM}<br>Fund {r.fund_wt:.2f}% in {r.stocks} stocks · {r.bench} {r.bench_wt:.2f}%"
                        f"<br>Gap {(r.active) * 100:+,.0f} bps" for r in o.itertuples(index=False)], hoverinfo="text",
             text=[C.pp(a) for a in o["active"]], textposition="outside", textfont=dict(size=11, color=MUTED),
             cliponaxis=False))
@@ -4914,8 +4998,8 @@ def sector_view():
 
     comp, _ = _composition(start, end, LENS, BENCH)
     top = comp[comp["Sector"] == sec].sort_values("Weight", ascending=False).head(14)
-    nav_pills("sec_stocks", [(f"{short(r.Company)} · {r.Weight:.2f}% · {(r.avg_pp) * 100:+,.0f} bps", "Deep-Dive", "stock", r.Company)
-                             for r in top.itertuples(index=False)], label="Biggest names · avg weight · net buying")
+    nav_pills("sec_stocks", [(f"{short(r.Company)} · {r.Weight:.2f}%{n_words(r.shares)} · {(r.avg_pp) * 100:+,.0f} bps", "Deep-Dive", "stock", r.Company)
+                             for r in top.itertuples(index=False)], label="Biggest names · avg weight · shares held by all funds · net buying")
     if len(own):
         mg = own.groupby("FM")["active"].mean().sort_values()
         nav_pills("sec_mgrs", [(f"{m} · {(a) * 100:+,.0f} bps", "Manager X-Ray", "manager", m) for m, a in mg.items()],
@@ -4963,11 +5047,13 @@ def _cmp_cards(mode, name):
              C.kpi("Net buying", _flow_txt(tr), FLOW_LABEL, cls="up" if tr > 0.005 else "dn" if tr < -0.005 else "")]
     if level == "stock":
         rt, up = _pl_calls().get(name, ("", np.nan))
+        cards.append(shares_kpi(_current_book()[0].query("Company == @name")))
         cards.append(C.kpi("PL call", rt or "n/a", f"{up:+.0f}% upside" if C.nz(up) else "not covered",
                            cls="up" if rt in C.POSITIVE else "dn" if rt in C.NEGATIVE else "gd"))
     elif level in ("fm", "fund"):
         sk = SKILL[SKILL[col] == name]
         q = D.quadrant(sk["active_share"].mean(), sk["excess_pp"].mean(), SPLIT)[0] if len(sk) else "n/a"
+        cards.append(C.kpi("Stocks held", f"{_current_book()[0].query(col + ' == @name')['Company'].nunique()}", "different names"))
         cards.append(C.kpi("Quadrant", q, f"active share {sk['active_share'].mean():.0f}%" if len(sk) else "",
                            cls="gd", small=True))
         labs = [M.label(MAND[name])] if level == "fund" else list(M.groups({f: MAND[f] for f in _funds_of(name)}))
@@ -4975,6 +5061,7 @@ def _cmp_cards(mode, name):
                            C.esc(", ".join(labs)) if len(labs) > 1 else C.esc(MAND[name]["allowedUniverse"]) if level == "fund" else "", small=True))
     else:
         own = _sector_own(name, end, BENCH)
+        cards.append(C.kpi("Stocks held", f"{_current_book()[0].query('Sector == @name')['Company'].nunique()}", "different names"))
         cards.append(C.kpi("Funds over index", f"{int((own['active'] > 0.1).sum())} / {len(own)}" if len(own) else "n/a",
                            "overweight / holding"))
     return dates, lines, perf, cards
@@ -5562,6 +5649,15 @@ METHOD = [
         ("Fund weight", "The fund's disclosed % of assets in the stock, as published. ETFs are looked through: an ETF's "
          "weight is spread over the index it tracks (ETF weight × index weight), shown as 'via ETF'.",
          f"{HS} monthly disclosures (icici_data.csv); index weights from the same file"),
+        ("Number of shares", "The Quantity column of the house's own month-end portfolio: the direct holding, all lines of one company "
+         "added. Shares a fund holds only through an ETF are not counted ('held via ETF'). 'Not disclosed' where the house prints "
+         "weights and no quantity (ICICI Pru Life, SBI Life, some months of ICICI Pension and Tata, short futures positions).",
+         "Monthly portfolio files (data/<house>/ratings_shares.csv.gz)"),
+        ("Shares bought or sold", "This month's count minus last month's, after scaling last month's for a bonus or split (found where the "
+         "price in the filing and the adjusted price part by a plain ratio). It can differ in sign from the trade in bps: a fund with "
+         "new money buys more of everything and its weights stay put. Rights, mergers and demergers are not adjusted.", "Our calc"),
+        ("Value (₹ cr), ISIN, industry", "As printed in the same file; the industry is the AMC's own label, so it can differ from the "
+         "sector used on this dashboard.", "Monthly portfolio files"),
         ("Benchmark weight", "The stock's weight in the fund's mandated benchmark on the same month-end. If that month "
          "has no index snapshot, the latest earlier snapshot is used (listed under Number checks).",
          "Index rows of icici_data.csv; mandate from the Summary sheet"),
@@ -5926,7 +6022,7 @@ def best_asks(fm, first, funds, n=6):
     body = "".join(f'<tr><td><div class="cs-co">{C.esc(short(r.Company))}</div><div class="cs-sub">{C.esc(r.Sector)}</div></td>'
                    f'<td><span class="ask {ASK_STYLE.get(r.ask, ASK_STYLE[""])[0]}">{r.ask}</span></td>'
                    f'<td class="num dn">{(r.gap) * 100:+,.0f} bps</td><td class="num up">{r.upside:+.1f}%</td></tr>'
-                   f'<tr><td colspan="4"><div class="cs-sub" style="white-space:normal">{C.esc(fits_words(r))}</div></td></tr>'
+                   f'<tr><td colspan="4"><div class="cs-sub" style="white-space:normal">{f"holds {SH.text(r.shares)} shares · " if C.nz(r.shares) and r.shares else ""}{C.esc(fits_words(r))}</div></td></tr>'
                    for r in c.itertuples(index=False))
     html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Name</th><th>PL</th><th class="num">vs index</th>'
          f'<th class="num">Upside</th></tr></thead><tbody>{body}</tbody></table></div>')
@@ -6023,11 +6119,11 @@ def page_callsheet():
         html(C.kpi_row([
             C.kpi("AUM", C.cr(sum(known)) if known else "n/a", f"disclosed for {len(known)} of {len(funds)} funds"),
             C.kpi("Recent top buy", C.esc(short(buy["Company"])) if buy is not None else "—",
-                  f'<span class="up">{C.pp(buy["avg_pp"])}</span> avg per fund · {FLOW_LABEL}' if buy is not None
+                  f'<span class="up">{C.pp(buy["avg_pp"])}</span> avg per fund{C.moved(buy["change"])} · {FLOW_LABEL}' if buy is not None
                   else "nothing material", small=True,
                   cls=("up" if buy is not None else "") + (" long" if buy is not None and len(short(buy["Company"])) > 16 else "")),
             C.kpi("Recent top sell", C.esc(short(sell["Company"])) if sell is not None else "—",
-                  f'<span class="dn">{C.pp(sell["avg_pp"])}</span> avg per fund · {FLOW_LABEL}' if sell is not None
+                  f'<span class="dn">{C.pp(sell["avg_pp"])}</span> avg per fund{C.moved(sell["change"])} · {FLOW_LABEL}' if sell is not None
                   else "nothing material", small=True,
                   cls=("dn" if sell is not None else "") + (" long" if sell is not None and len(short(sell["Company"])) > 16 else "")),
         ]))
