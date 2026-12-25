@@ -83,14 +83,14 @@ class Import(unittest.TestCase):
         if any(map(os.path.exists, [*self.files, self.dir])):
             self.skipTest("this house has real data here")
         import desk
-        self.D, self.old, self.log = desk, A.INBOX, desk.LOG
+        self.D, self.old, self.log = desk, A.INBOX, (desk.LOG, desk.PRIVATE_LOG)
         A.INBOX = tempfile.mkdtemp()
-        desk.LOG = os.path.join(A.INBOX, "log.csv")
+        desk.LOG = desk.PRIVATE_LOG = os.path.join(A.INBOX, "log.csv")
 
     def tearDown(self):
         if hasattr(self, "D"):
             shutil.rmtree(A.INBOX)
-            A.INBOX, self.D.LOG = self.old, self.log
+            A.INBOX, (self.D.LOG, self.D.PRIVATE_LOG) = self.old, self.log
             shutil.rmtree(self.dir, ignore_errors=True)
             for f in self.files:
                 if os.path.exists(f):

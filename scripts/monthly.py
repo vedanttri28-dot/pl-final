@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)              # first: scripts/mandates.py must not hide the app's mandates.py
 LOG = os.path.join(HERE, "logs", "monthly.log")
 TESTS = [["tests.test_app_providers"], ["tests.test_amc", "tests.test_invesco", "tests.test_one_month_house", "tests.test_season", "tests.test_deals"],
-         ["tests.test_providers", "tests.test_benchmarks", "tests.test_mandates", "tests.test_who", "tests.test_calllog", "tests.test_monthly", "tests.test_names", "tests.test_saving", "tests.test_vault"], ["tests.test_desk", "tests.test_search", "tests.test_upload"]]
+         ["tests.test_providers", "tests.test_benchmarks", "tests.test_mandates", "tests.test_who", "tests.test_calllog", "tests.test_monthly", "tests.test_names", "tests.test_saving", "tests.test_vault", "tests.test_backup"], ["tests.test_desk", "tests.test_search", "tests.test_upload"]]
 TRAILER = "Automatic monthly update (scripts/monthly.py): every check and test passed."
 
 

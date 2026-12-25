@@ -62,7 +62,8 @@ class Live(unittest.TestCase):
             shutil.rmtree(self.disk)
         self.disk = tempfile.mkdtemp()
         os.makedirs(os.path.join(self.disk, "assets"))
-        self.d = [mock.patch.object(m, "HERE", self.disk) for m in (V, DS, DK, L)] + [mock.patch.object(DK, "LOG", os.path.join(self.disk, "assets", "update_log.csv"))]
+        self.d = [mock.patch.object(m, "HERE", self.disk) for m in (V, DS, DK, L)] + [mock.patch.object(DK, "LOG", os.path.join(self.disk, "assets", "update_log.csv")),
+                                                                                    mock.patch.object(DS, "BACKUP_DIR", os.path.join(self.disk, "backups"))]
         [x.start() for x in self.d]
         DS.UNSAVED.clear()
         V._S.update(at=0.0, why="not checked yet", restored=False, waiting={})
@@ -147,11 +148,15 @@ class Live(unittest.TestCase):
             L.add(dict(house="sbi", manager="new"))
             self.assertEqual(h.files, {"state/assets/call_log.csv": b"id,date\n1,x\n"})
 
-    def test_nothing_changes_on_a_computer(self):
-        with mock.patch.object(DS, "LIVE", False), Hub({}, private=True) as h:
+    def test_a_computer_keeps_the_original_once_and_sends_nothing(self):
+        from providers import amc as A
+        with mock.patch.object(DS, "LIVE", False), mock.patch.object(A, "INBOX", self.disk), Hub({}, private=True) as h:
             V.start()
             V.banner()
-            self.assertEqual(V.keep("sbi", [("a", b"1")], need=True), [])
+            for _ in range(2):
+                self.assertEqual(V.keep("sbi", [("a", b"1")], need=True), [])
+            kept = os.path.join(self.disk, "originals", "sbi")
+            self.assertEqual([open(os.path.join(kept, f), "rb").read() for f in os.listdir(kept)], [b"1"])
             self.assertEqual(h.files, {})
 
 

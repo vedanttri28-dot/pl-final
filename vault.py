@@ -8,7 +8,7 @@ be read by anyone, so everything else goes here:
     state/<path in the app>            private files the app works from (the call log, PMS and AIF holdings), put back at start (restore)
     events/<month>/<time>_<id>.json    one receipt for every save on the live app: who, when, which file, before and after
 
-Only the live app uses it: on a computer the disk is already permanent. Secrets: VAULT_REPO (default <owner>/pl-dashboard-vault) and
+Only the live app uses it: on a computer the disk is permanent, and keep() puts the originals in inbox/originals/ instead. Secrets: VAULT_REPO (default <owner>/pl-dashboard-vault) and
 VAULT_TOKEN (default GITHUB_TOKEN). It is never written to unless GitHub says, at that moment, that the repository is private."""
 from __future__ import annotations
 
@@ -142,6 +142,12 @@ def keep(where, files, need=False, wait=False):
     """Store uploaded files, exactly as they came, before anything reads them. need: raise if that is not possible. wait: finish the
     import after a restart. Returns what release() takes."""
     if not DS.LIVE:
+        from providers import amc as A
+        for n, b in files:
+            p = os.path.join(A.INBOX, "originals", where, _name(n, b))          # named by content: the same file twice is one file
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as f:
+                f.write(b)
         return []
     why = why_not()
     if not why:

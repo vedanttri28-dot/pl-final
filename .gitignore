@@ -156,3 +156,21 @@ data/*/added/
 .auto-copy
 # months of PMS and AIF houses: names what was added to a private house
 assets/update_log_private.csv
+
+# secrets, databases and exports
+.env
+.env.*
+.streamlit/secrets*.toml
+credentials*.json
+*.sqlite
+*.db
+*.parquet
+/exports/
+*ClientContact*
+# PL's own estimates, ratings and calls: this repository is public (README, "Hosting, access and backups")
+/pl_coverage*.csv
+assets/calls_log.csv
+assets/research_notes.csv
+assets/pl_rating_log.csv
+assets/update_log.csv
+assets/pl_valuation/
