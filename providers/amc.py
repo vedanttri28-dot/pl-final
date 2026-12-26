@@ -723,7 +723,7 @@ def _download(url, path, manifest):
         if url.startswith("file:"):                     # dropped in inbox/<house>/ by hand
             b = open(urlparse(url).path.lstrip("/") if os.name == "nt" else urlparse(url).path, "rb").read()
         else:
-            b = http_get(url, 180)
+            b = http_get(url.replace(" ", "%20"), 180)          # UTI 2021: spaces in the link
     except Exception as e:
         return f"failed {rel}: {e}"
     os.makedirs(os.path.dirname(path), exist_ok=True)
