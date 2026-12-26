@@ -30,7 +30,8 @@ RENAMED = {"development credit bank": "DCBBANK", "apollo hospitals ent": "APOLLO
            "sterling and wilson solar": "SWSOLAR", "international gemmological institute (india)": "IGIL", "mahindra n mahindra financial services": "M&MFIN",
            "nippon life india assets management": "NAM-INDIA", "sumitomo chemicals": "SUMICHEM", "garden reach shipbuilders engineers": "GRSE",
            "bectors foods specialities": "BECTORFOOD", "archean chemicals": "ACI", "sun pharmaceutical inds": "SUNPHARMA", "tata global beverages": "TATACONSUM",
-           "pvr": "PVRINOX", "shriram transport finance co": "SHRIRAMFIN", "gmr infrastructure": "GMRAIRPORT", "ongc": "ONGC", "shree cements": "SHREECEM", "dr lal pathlab": "LALPATHLAB"}           # old or misspelt names, as insurers print them
+           "pvr": "PVRINOX", "shriram transport finance co": "SHRIRAMFIN", "gmr infrastructure": "GMRAIRPORT", "ongc": "ONGC", "shree cements": "SHREECEM", "dr lal pathlab": "LALPATHLAB",
+           "sequent scientific": "VIYASH", "pcbl": "PCBL", "techno electric and engg. co": "TECHNOE", "navin fluorine": "NAVINFLUOR", "adani ports": "ADANIPORTS"}           # old or misspelt names, as insurers print them
 ROW = re.compile(r"^(.+?)\s+(\d{1,3}\.\d{1,2})\s?%?$")
 
 
@@ -320,6 +321,98 @@ def alchemy(text, as_of):
     named = [(n, _isin(n), float(w)) for n, w in rows]
     return (dict(sfin="", manager=" & ".join(who), benchmark="", as_of=as_of, total=None, rows=[r for r in named if r[1]]),
             [f"{n} {w}%: no ISIN" for n, i, w in named if not i])
+
+
+def abakkus(text):
+    """One Abakkus PMS factsheet: strategy, date, manager, top 10 with weights; the equity total is the sum of its market-cap split."""
+    import pandas as pd
+    text = text.replace("\r", "")
+    day = re.search(r"Details as of (\w+ \d{1,2}, \d{4})", text[text.find("(PMS Strategy)"):])
+    top = re.search(r"Securities Holding\n((?:.+ \d+\.\d+%\n){5,10})", text + "\n")
+    name = re.search(r"Abakkus\s+[A-Z][\w ]+?\s+Approach", text)
+    if not (day and top and name):
+        return None, ["no top 10 in it"]
+    split = {k: float(v) for k, v in re.findall(r"(LARGE|MID|SMALL|MICRO)\s+CAP,?\s+(\d+\.\d+)%", text)}
+    cash = re.search(r"EQUIVALENT,?\s+(\d+\.\d+)%", text)
+    total = round(sum(split.values()), 2)
+    if not cash or abs(total + float(cash[1]) - 100) > 0.1:
+        total = None                                              # the split does not add up to 100 with its cash: not used
+    rows = [re.match(r"(.+) (\d+\.\d+)%", x).groups() for x in top[1].strip().split("\n")]
+    named = [(n, _isin(n), float(w)) for n, w in rows]
+    who = re.search(r"Strategy Manager (?:Mr\.|Ms\.|Mrs\.)?\s*([A-Z]\w+(?: [A-Z]\w+)+)", text)
+    bench = re.search(r"Benchmark ([A-Z][\w ]+?TRI)", text)
+    return (dict(fund=" ".join(name[0].split()), sfin="", manager=who[1] if who else "", benchmark=bench[1] if bench else "",
+                 as_of=pd.to_datetime(day[1]), total=total, rows=[r for r in named if r[1]]), [f"{n} {w}%: no ISIN" for n, i, w in named if not i])
+
+
+def svan(text):
+    """SVAN Velocity PMS: one month's top 5 with weights and its cash. The sheet names only the firm; the manager is the principal officer
+    (in charge of portfolio decisions) of its SEBI disclosure document."""
+    import pandas as pd
+    text = text.replace("\r", "")
+    day = re.search(r"Data as of (\d\d)/(\d\d)/(\d{4})", text)
+    top = re.search(r"Name of the Stock % of Net Assets\n((?:.+ \d+\.\d+%\n){5})", text + "\n")
+    if not (day and top):
+        return None, ["no top 5 in it"]
+    cash = re.search(r"(?i)\ncash\n(\d+\.\d+)%", text)
+    named = [(n, _isin(n), float(w)) for n, w in (re.match(r"(.+) (\d+\.\d+)%", x).groups() for x in top[1].strip().split("\n"))]
+    return (dict(fund="SVAN Velocity", sfin="", manager="Jigar Shah", benchmark="BSE 500 TRI" if "BSE 500 TRI" in text else "",
+                 as_of=pd.Timestamp(int(day[3]), int(day[2]), int(day[1])), total=round(100 - float(cash[1]), 2) if cash else None,
+                 rows=[r for r in named if r[1]]), [f"{n} {w}%: no ISIN" for n, i, w in named if not i])
+
+
+def itus(text):
+    """Itus Fundamental Value Fund: one month's top 10 with weights and its portfolio manager. No equity total is printed, so none is given."""
+    import pandas as pd
+    text = text.replace("\r", "")
+    day = re.search(r"(?i)factsheet\s*[-\u2013]\s*([a-z]+ \d{4})", text)
+    top = re.search(r"Stock Name Exposure\n((?:.+ \d+\.\d+ ?%\n){5,10})", text + "\n")
+    if not (day and top):
+        return None, ["no top 10 in it"]
+    named = [(n, _isin(n), float(w)) for n, w in (re.match(r"(.+?) (\d+\.\d+) ?%", x).groups() for x in top[1].strip().split("\n"))]
+    who = re.search(r"Portfolio Manager: ([A-Z]\w+(?: [A-Z]\w+)+)", text)
+    return (dict(fund="Itus Fundamental Value Fund", sfin="", manager=who[1] if who else "", benchmark="Nifty 50 TRI" if "Nifty 50 TRI" in text else "",
+                 as_of=pd.to_datetime("1 " + day[1]) + pd.offsets.MonthEnd(0), total=None, rows=[r for r in named if r[1]]), [f"{n} {w}%: no ISIN" for n, i, w in named if not i])
+
+
+QUEST = {"RISING LEADER|\\bSARL\\b": "Quest Smart Alpha Rising Leaders", "SASR II|SERIES II|ROTATION II": "Quest Smart Alpha Sector Rotation II",
+         "\\bSASR\\b|SECTOR ROTATION": "Quest Smart Alpha Sector Rotation"}
+
+
+def quest(pages, title=""):
+    """One Quest AIF newsletter (text per page): its page of company weights lists the whole portfolio and its cash, so it must add up to 100."""
+    import pandas as pd
+    pages = [t.replace("\r", "") for t in pages]
+    page = next((t for t in pages if re.search(r"(?i)company name.*weightage", t) and re.search(r"(?i)as on \d", t)), None)
+    if not page:
+        return None, ["no list of holdings in it"]
+    day = re.search(r"(?i)as on (\d{1,2})(?:st|nd|rd|th)? (\w{3})\w* (\d{4})", page)
+    fund = next((v for k, v in QUEST.items() if re.search(k, re.sub("[_-]", " ", title + " " + page).upper())), None)
+    rows, cash, left = [], 0.0, []
+    for x in page.split("\n"):
+        m = re.match(r"^(.*[A-Za-z.)].*?) (\d{1,2}\.\d{1,2})\s?%?$", x.strip())
+        if not m:
+            continue
+        name, w = m[1], float(m[2])
+        if re.match(r"(?i)cash\b", name):
+            cash += w
+        elif re.search(r"(?i)NCRPS|preference|debenture", name):
+            left.append(f"{name} {w}%: not equity")
+            cash += w
+        else:
+            name = re.sub(r"(?i)\b(ltd\.?|limited)\s+\S.*$", r"\1", name)        # older letters print the theme after the name
+            rows.append((name, _isin(name), w))
+    total = round(sum(w for *_, w in rows), 2)
+    if not fund or not rows or abs(total + cash - 100) > 1:
+        return None, [f"{fund}: adds up to {total + cash:.2f}%, not 100"]
+    if abs(total + cash - 100) > 0.1:
+        left.append(f"{fund} {day[0]}: the newsletter's own weights add up to {total + cash:.2f}%")
+    text = "\n".join(pages)
+    who = re.search(r"(?i)fund manager\s*\n\s*(?:mr\.?|ms\.?)\s*([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)+)", text)
+    bench = re.search(r"(?i)benchmark\s*\n?\s*index\s*:?\s*([^\n]+)", text)
+    return (dict(fund=fund, sfin="", manager=who[1].title() if who else "", benchmark=bench[1].strip() if bench else "",
+                 as_of=pd.to_datetime(f"{day[1]} {day[2]} {day[3]}"), total=total, rows=[r for r in rows if r[1]]),
+            left + [f"{n} {w}%: no ISIN" for n, i, w in rows if not i])
 
 
 def workbook(funds):

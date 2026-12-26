@@ -115,6 +115,47 @@ class Factsheets(unittest.TestCase):
         self.assertEqual((f["manager"], f["total"], len(f["rows"]), left), ("Alok Agarwal & Deven Ved", None, 4, ["No Such Company Ltd 3.0%: no ISIN"]))
         self.assertIsNone(P.alchemy(text, pd.Timestamp("2026-10-31"))[0])            # not that month's sheet
 
+    def test_abakkus_top_ten(self):
+        text = "Abakkus Fund\n(Category III AIF Scheme)\nDetails as of September 30, 2026\nAbakkus All Cap Approach\n(PMS Strategy)\nDetails as of November 30, 2026\n" \
+               "Strategy Manager Mr. Aman Chowhan\nBenchmark BSE 500 TRI\nLARGE CAP\n50.00%\nMID CAP,\n30.00%\nSMALL\nCAP,\n10.00%\nCASH & CASH\nEQUIVALENT\n10.00%\n" \
+               "Securities Holding\nHDFC Bank Limited 6.04%\nInfosys Limited 5.60%\nITC Limited 5.44%\nAxis Bank Limited 5.30%\nState Bank Of India 4.65%\n"
+        f, left = P.abakkus(text)
+        self.assertEqual((f["fund"], str(f["as_of"].date()), f["manager"], f["benchmark"], f["total"], len(f["rows"]), left),
+                         ("Abakkus All Cap Approach", "2026-11-30", "Aman Chowhan", "BSE 500 TRI", 90.0, 5, []))
+        self.assertIsNone(P.abakkus(text.replace("30.00%", "20.00%"))[0]["total"])   # split and cash must make 100
+        self.assertIsNone(P.abakkus("Abakkus Diversified Alpha Fund")[0])
+
+    def test_itus_top_ten(self):
+        text = "FACTSHEET - NOVEMBER 2026\nPortfolio Manager: Naveen Chandramohan\nNifty 50 TRI\nTop 10 Holdings\nStock Name Exposure\nICICI Bank 6.1%\nEternal 6.0%\nHDFC Bank 3.0%\nTVS Motor 2.9%\nNavin Fluorine 4.2%\nFees 1\n"
+        f, left = P.itus(text)
+        self.assertEqual((f["manager"], str(f["as_of"].date()), f["total"], len(f["rows"]), left), ("Naveen Chandramohan", "2026-11-30", None, 5, []))
+
+    def test_svan_top_five(self):
+        text = "Others\n5.0%\ncash\n5.0%\nS&P BSE 500 TRI\nName of the Stock % of Net Assets\nIndo Count Industries Ltd 5.73%\nNITIN SPINNERS LIMITED 4.26%\nVarroc Engineering Limited 3.63%\n" \
+               "SG Mart Limited 3.45%\nCeat Ltd 3.30%\nRealty\n2.1%\n*Data as of 30/11/2026\n"
+        f, left = P.svan(text)
+        self.assertEqual((f["manager"], str(f["as_of"].date()), f["total"], len(f["rows"]), left), ("Jigar Shah", "2026-11-30", 95.0, 5, []))
+
+    def test_quest_whole_portfolio(self):
+        cover = "Fund Manager\nMr. RAKESH VYAS\nBenchmark\nIndex: NSE 500\n"
+        page = "Holdings as on 30th September 2026\nCompany Name Weightage (%)\nSEQUENT SCIENTIFIC LTD 40.00%\nICICI Bank Ltd Financial Inclusion 30.5\n" \
+               "TVS HOLDINGS LIMITED NCRPS 0.50%\nCASH AND EQUIVALENT 29.00%\nQUEST AIF SASR-II NEWSLETTER\n"
+        f, left = P.quest([cover, page])
+        self.assertEqual((f["fund"], f["manager"], f["benchmark"], f["total"]), ("Quest Smart Alpha Sector Rotation II", "Rakesh Vyas", "NSE 500", 70.5))
+        self.assertEqual([i for _, i, _ in f["rows"]], ["INE807F01027", "INE090A01021"])   # an old name, and a theme printed after the name
+        self.assertEqual(left, ["TVS HOLDINGS LIMITED NCRPS 0.5%: not equity"])
+        self.assertIsNone(P.quest([cover, page.replace("40.00", "30.00")])[0])       # does not add up to 100
+        for t, want in (("SARL", "Rising Leaders"), ("AIF-Sector-Rotation-1_September2025", "Sector Rotation"), ("SASR", "Sector Rotation")):
+            self.assertEqual(P.quest([cover, page.replace("SASR-II", "")], t)[0]["fund"], "Quest Smart Alpha " + want)
+
+    def test_private_holdings_never_reach_the_public_repo(self):
+        import subprocess
+        for h, c in A.AMCS.items():
+            if c.get("kind") in ("PMS", "AIF"):
+                files = [f"{h}_data.csv", f"{h}_hybrid.csv", f"data/{h}/2026-11/x.csv", f"data/{h}/fund_managers.csv", f"data/{h}/mandates.json", f"data/{h}/ratings.csv"]
+                out = subprocess.run(["git", "check-ignore", "--no-index", *files], capture_output=True, text=True, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).stdout.split()
+                self.assertEqual(sorted(out), sorted(files), h)
+
 
 class Managers(unittest.TestCase):
     def test_every_fund_on_file_here_names_its_manager(self):

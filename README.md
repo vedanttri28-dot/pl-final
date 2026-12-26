@@ -604,6 +604,9 @@ Houses that still have no holdings are in the registry with the reason (`why`). 
 | Aditya Birla Sun Life Insurance, IndiaFirst Life | every share, in the annexure of a PDF factsheet | up to 20 |
 | Bajaj Life, HDFC Life, Axis Max Life, PNB MetLife, Kotak Life, Canara HSBC Life, Aviva Life, Bharti AXA Life, Generali Central Life | the largest holdings of each fund, in a PDF factsheet (`providers/insurer_pdf.py`) | latest only |
 | Alchemy PMS | the top 10 of seven strategies; like every PMS it stays on this computer | latest only |
+| Abakkus PMS, Itus PMS | the top 10 of three strategies and of one, from the managers' own factsheets; stay on this computer | latest only |
+| SVAN PMS | the top 5 of its Velocity strategy, from its own factsheet; stays on this computer | latest only |
+| Quest AIF | every share of three AIFs, from its quarterly newsletters (its terms allow personal use only, so it stays on this computer) | quarter-ends since Sep 2025 (Jun 2025 was not published) |
 
 **Largest holdings only.** Registry flag `partial`. A share missing from such a list may still be held, so the house keeps one month (no buys or
 sells are inferred), its card and pages say so, and compliance with the mandate is not judged. A fund is left out unless its named shares and its
@@ -612,13 +615,14 @@ collector's log and their weight stays in 'not itemised'.
 
 **IndiaFirst Life** puts about a tenth of its equity in bank ETFs, printed without an ISIN. They stay in 'not itemised'.
 
-**Fund managers.** Mutual funds: AMFI's scheme summary documents. Insurers and Alchemy: the factsheet. Pension funds: `assets/manager_history.csv`, from each
+**Fund managers.** Mutual funds: AMFI's scheme summary documents. Insurers, Alchemy, Abakkus, Itus and Quest: the factsheet. SVAN: the principal officer in its SEBI disclosure document. Pension funds: `assets/manager_history.csv`, from each
 fund's own scheme documents. Those name a manager for the newer schemes only; for the others the house's equity head or team is shown, and the Role
 column says that no manager is published for the scheme. For Axis and Tata pension funds only the
 chief investment officer is public, and is shown as that. The documents carry no start dates, so today's names stand against earlier months too.
 
 **Still by hand.** Mahindra Manulife MF, Tata AIA and Bandhan Life (robots.txt forbids it), Kotak Pension (its page fails even after the captcha), and the PMS and
-AIF managers who report holdings to their own investors only. `py scripts/collect_blocked.py --open-manual` opens the pages; Add Excel takes the file.
+AIF managers who report holdings to their own investors only. Checked on 26 Dec 2026: Buoyant and Fyers name five shares without weights, SageOne and 3P
+print only how concentrated they are, the rest show none. PMS AIF Club and Wealthnorth do list some, but their terms forbid collecting it. `py scripts/collect_blocked.py --open-manual` opens the pages; Add Excel takes the file.
 
 `data/trust/reverse_api/api_client.py` is TRUST MF's public file list as a small client, made with Reverse API Engineer. The browser recording beside it stays local.
 

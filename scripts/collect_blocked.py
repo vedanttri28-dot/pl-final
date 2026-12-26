@@ -734,6 +734,79 @@ def alchemy(page, months):
     return 1
 
 
+def _pdf_pages(page, u, source):
+    import pypdfium2
+    r = page.request.get(u, headers={"Referer": source}, timeout=60000)
+    if not r.ok or r.body()[:4] != b"%PDF":
+        return []
+    doc = pypdfium2.PdfDocument(r.body())
+    return [doc[i].get_textpage().get_text_range() for i in range(len(doc))]
+
+
+def abakkus(page, months):
+    """Abakkus PMS: the site links one factsheet a strategy, always the newest, with the manager and a weighted top 10."""
+    from providers import insurer_pdf as P
+    src, funds = "https://www.abakkusinvest.com/en/clients", []
+    page.goto(src, wait_until="domcontentloaded")
+    page.wait_for_timeout(4000)
+    for u in dict.fromkeys(re.findall(r"https://[^\"'\s\\\\]+?/factsheets/[^\"'\s\\\\]+?\.pdf", page.content())):
+        f, left = P.abakkus("\n".join(_pdf_pages(page, u, src)))
+        log(house="abakkusalts", source=u, status="read" if f else "not read", left=left)
+        funds += [f] if f else []
+    return _by_month("abakkusalts", funds, "largest_holdings", newest=True)
+
+
+def itus(page, months):
+    """Itus Capital PMS: its fund page links a factsheet a month; the newest one is read."""
+    from providers import insurer_pdf as P
+    src = "https://ituscapital.com/the-fund/"
+    page.goto(src, wait_until="domcontentloaded")
+    page.wait_for_timeout(3000)
+    u = next(iter(re.findall(r"https://[^\"'\s]+?Factsheet-[A-Za-z]+-\d\d\.pdf", page.content())), None)
+    f, left = P.itus("\n".join(_pdf_pages(page, u, src))) if u else (None, ["no factsheet linked"])
+    log(house="ituspms", source=u or src, status="read" if f else "not read", left=left)
+    return _by_month("ituspms", [f] if f else [], "largest_holdings", newest=True)
+
+
+def svan(page, months):
+    """SVAN Velocity PMS: the newest factsheet on its downloads page."""
+    from providers import insurer_pdf as P
+    src = "https://svaninvestments.com/offerings-related-downloads/"
+    u = _newest(page, src, "a[href*='.pdf']", lambda t, u: "factsheet" in u.lower())
+    f, left = P.svan("\n".join(_pdf_pages(page, u, src))) if u else (None, ["no factsheet linked"])
+    log(house="svanpms", source=u or src, status="read" if f else "not read", left=left)
+    return _by_month("svanpms", [f] if f else [], "largest_holdings", newest=True)
+
+
+def quest(page, months):
+    """Quest AIFs: each quarterly newsletter lists the whole portfolio with weights, and the manager."""
+    from providers import insurer_pdf as P
+    src, funds = "https://questinvest.com/newsletter/", []
+    page.goto(src, wait_until="domcontentloaded")
+    page.wait_for_timeout(3000)
+    for u in dict.fromkeys(re.findall(r"https://[^\"'\s]+\.pdf", page.content())):
+        if re.search(r"(?i)PMS|Multi|Flagship|YEAR-END", os.path.basename(u)):
+            continue                                              # its two PMS letters print no holdings
+        if (up := re.search(r"/uploads/(\d{4})/(\d{2})/", u)) and (int(up[1]), int(up[2])) < min(months):
+            continue
+        f, left = P.quest(_pdf_pages(page, u, src), os.path.basename(u))
+        log(house="questalts", source=u, status="read" if f else "not read", left=left)
+        funds += [f] if f else []
+        pause()
+    return _by_month("questalts", funds, "every_share")
+
+
+def _by_month(house, funds, label, newest=False):
+    """Funds read from single-fund files -> one workbook a month."""
+    from providers import insurer_pdf as P
+    got, days = 0, sorted({f["as_of"] for f in funds}, reverse=True)
+    for d in days[:1] if newest else days:
+        if not os.path.exists(path := target(house, d.year, d.month, label)):
+            open(path, "wb").write(P.workbook([f for f in funds if f["as_of"] == d]))
+            got += 1
+    return got
+
+
 class Captcha(Exception):
     """The site is asking for a captcha: a person solves it, never this script."""
 
@@ -872,7 +945,7 @@ def tatapension(page, months):
 
 
 COLLECTORS = {"absli": absli, "indiafirst": indiafirst, "avivalife": avivalife, "bhartiaxa": bhartiaxa, "canarahsbc": canarahsbc, "generali": generali,
-              "axispension": axispension, "tatapension": tatapension, "abslpension": abslpension, "dsppension": dsppension, "alchemy": alchemy, "bajajlife": bajajlife, "hdfclife": hdfclife, "axismaxlife": axismaxlife, "pnbmetlife": pnbmetlife, "kotaklife": kotaklife,
+              "axispension": axispension, "tatapension": tatapension, "abslpension": abslpension, "dsppension": dsppension, "alchemy": alchemy, "abakkusalts": abakkus, "questalts": quest, "ituspms": itus, "svanpms": svan, "bajajlife": bajajlife, "hdfclife": hdfclife, "axismaxlife": axismaxlife, "pnbmetlife": pnbmetlife, "kotaklife": kotaklife,
               "trust": trust, "jm": jm, "edelweiss": edelweiss, "navi": navi, "sbipension": sbipension, "licpension": licpension, "hdfcpension": hdfcpension,
               "icicimf": icicimf, "axis": axis, "jio": jio, "bajaj": bajaj, "tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
 # a captcha stands before these pages: --with-me opens them, a person solves it, and the collector goes on in the same window
