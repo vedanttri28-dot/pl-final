@@ -93,6 +93,9 @@ class Checked(unittest.TestCase):
         p = A.parse_sheet([["", "Axis Bluechip Fund"], head + ["Market/Fair Value (Rs. in Lakhs)"], *body], "Axis")              # August 2017: the % column headed as the value
         self.assertEqual((p["rows"][0]["value_lakh"], round(p["rows"][0]["weight"], 2)), (50.0, 9.05))
 
+    def test_fund_units_are_not_shares(self):
+        self.assertFalse(HI.good({"holdings": [{"name": "Liquid Fund", "isin": "INF754K01GM4", "weight": 95.97}], "equity_total": 95.97})[0])
+
     def test_a_share_printed_without_its_isin(self):
         s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
         self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])

@@ -556,6 +556,8 @@ def jm(page, months):
         name = unquote(os.path.basename(u)).rsplit(".", 1)
         if m in want and wanted(name[0]):
             got += save_url(page, u, target("jm", *want[m], name[0], name[1]), "jm", url)
+    if undated := [unquote(os.path.basename(u))[:80] for u, m in seen.items() if not m]:
+        log(house="jm", source=url, status="files whose title gives no month", shown=undated[:60])
     for m in sorted(set(want) - set(seen.values())):
         log(house="jm", month=m, source=url, status="not listed")
     return got

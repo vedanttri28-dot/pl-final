@@ -77,7 +77,7 @@ def no_isin(s):
 def good(s):
     """(True, '') when the sheet's shares add up, else (False, why)."""
     w, t = sum(max(h["weight"], 0) for h in s["holdings"]), s.get("equity_total")       # Tata lists short futures under the share's ISIN: not shares held
-    if not s["holdings"]:
+    if not s["holdings"] or all((h.get("isin") or "").startswith("INF") for h in s["holdings"]):          # Edelweiss's maturity plan parked in its liquid fund
         return False, "no shares read"
     if t is not None and abs(w - t) > 1:
         return False, f"shares add to {w:.1f}%, the sheet says {t:.1f}%"
