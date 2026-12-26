@@ -1,0 +1,44 @@
+{
+ "Alchemy Alpha 100": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy Alpha Smallcap": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy High Growth": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy Select Stock": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy Smart Alpha 250": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy Smart Alpha Micro and Small Cap": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Alchemy Win Strategy": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

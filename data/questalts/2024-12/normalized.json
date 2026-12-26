@@ -1,0 +1,680 @@
+{
+ "provider": "questalts",
+ "house": "Quest Investment Managers AIF",
+ "month": "2024-12",
+ "retrieved": "2026-12-26T19:05:17",
+ "source_page": "https://questinvest.com/newsletter/",
+ "files": [
+  "https://questinvest.com/newsletter/"
+ ],
+ "schemes": {
+  "Quest Smart Alpha Sector Rotation": {
+   "scheme": "Quest Smart Alpha Sector Rotation",
+   "fund": "Quest Smart Alpha Sector Rotation",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2024-12-31",
+   "benchmark": null,
+   "equity_total": 99.0,
+   "holdings": [
+    {
+     "name": "Zomato Ltd",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 8.14
+    },
+    {
+     "name": "Trent Ltd",
+     "isin": "INE849A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.9
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "isin": "INE090A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.31
+    },
+    {
+     "name": "Ajmera Realty And Infra India Ltd",
+     "isin": "INE298G01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.9
+    },
+    {
+     "name": "360 One WAM Ltd",
+     "isin": "INE466L01038",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.93
+    },
+    {
+     "name": "ABB India Ltd",
+     "isin": "INE117A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.79
+    },
+    {
+     "name": "HDFC Bank Ltd",
+     "isin": "INE040A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.78
+    },
+    {
+     "name": "Indian Hotels Company Ltd",
+     "isin": "INE053A01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.73
+    },
+    {
+     "name": "Kalpataru Projects International Ltd",
+     "isin": "INE220B01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.45
+    },
+    {
+     "name": "Techno Electric And Engg. Co. Ltd",
+     "isin": "INE285K01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.26
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "isin": "INE397D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.91
+    },
+    {
+     "name": "TVS Holdings Ltd",
+     "isin": "INE105A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.75
+    },
+    {
+     "name": "Indigo Paints Ltd",
+     "isin": "INE09VQ01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.46
+    },
+    {
+     "name": "Vishal Mega Mart Ltd",
+     "isin": "INE01EA01019",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.12
+    },
+    {
+     "name": "Siemens Ltd",
+     "isin": "INE003A01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.02
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.79
+    },
+    {
+     "name": "Voltas Ltd",
+     "isin": "INE226A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.76
+    },
+    {
+     "name": "Kirloskar Ferrous Industries Ltd",
+     "isin": "INE884B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.51
+    },
+    {
+     "name": "Star Health & Allied Insurance Co. Ltd",
+     "isin": "INE575P01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.49
+    },
+    {
+     "name": "IRCON International Ltd",
+     "isin": "INE962Y01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.15
+    },
+    {
+     "name": "Interglobe Aviation Ltd",
+     "isin": "INE646L01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.11
+    },
+    {
+     "name": "Container Corporation Of India Ltd",
+     "isin": "INE111A01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.82
+    },
+    {
+     "name": "Bajaj Housing Finance Ltd",
+     "isin": "INE377Y01014",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.77
+    },
+    {
+     "name": "Home First Finance Co. India Ltd",
+     "isin": "INE481N01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.63
+    },
+    {
+     "name": "ESAB India Ltd",
+     "isin": "INE284A01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.45
+    },
+    {
+     "name": "Indus Towers Ltd",
+     "isin": "INE121J01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.37
+    },
+    {
+     "name": "Huhtamaki India Ltd",
+     "isin": "INE275B01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.44
+    },
+    {
+     "name": "SKF India Ltd",
+     "isin": "INE2J8701016",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.26
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aniruddha Sarkar",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Dec-2024_every_share.xlsx:S1"
+  },
+  "Quest Smart Alpha Rising Leaders": {
+   "scheme": "Quest Smart Alpha Rising Leaders",
+   "fund": "Quest Smart Alpha Rising Leaders",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2024-12-31",
+   "benchmark": null,
+   "equity_total": 85.15,
+   "holdings": [
+    {
+     "name": "Piramal Pharma Ltd",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 8.73
+    },
+    {
+     "name": "S H Kelkar And Co. Ltd",
+     "isin": "INE500L01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.08
+    },
+    {
+     "name": "Ajmera Realty And Infra India Ltd",
+     "isin": "INE298G01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.07
+    },
+    {
+     "name": "Nippon Life India Asset Management Ltd",
+     "isin": "INE298J01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.79
+    },
+    {
+     "name": "Sansera Engineering Ltd",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.1
+    },
+    {
+     "name": "Sequent Scientific Ltd",
+     "isin": "INE807F01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.72
+    },
+    {
+     "name": "Styrenix Performance Materials Ltd",
+     "isin": "INE189B01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.2
+    },
+    {
+     "name": "TVS Holdings Ltd",
+     "isin": "INE105A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.77
+    },
+    {
+     "name": "Kirloskar Ferrous Industries Ltd.",
+     "isin": "INE884B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.6
+    },
+    {
+     "name": "Natco Pharma Ltd",
+     "isin": "INE987B01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.55
+    },
+    {
+     "name": "Gokaldas Exports Ltd",
+     "isin": "INE887G01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.5
+    },
+    {
+     "name": "Indigo Paints Ltd",
+     "isin": "INE09VQ01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.48
+    },
+    {
+     "name": "Home First Finance Company India Ltd",
+     "isin": "INE481N01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.75
+    },
+    {
+     "name": "PCBL Ltd",
+     "isin": "INE602A01031",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.32
+    },
+    {
+     "name": "Samhi Hotels Ltd",
+     "isin": "INE08U801020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.29
+    },
+    {
+     "name": "GMM Pfaudler Ltd",
+     "isin": "INE541A01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.9
+    },
+    {
+     "name": "Huhtamaki India Ltd",
+     "isin": "INE275B01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.3
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aniruddha Sarkar",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Dec-2024_every_share.xlsx:S2"
+  },
+  "Quest Smart Alpha Sector Rotation II": {
+   "scheme": "Quest Smart Alpha Sector Rotation II",
+   "fund": "Quest Smart Alpha Sector Rotation II",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2024-12-31",
+   "benchmark": null,
+   "equity_total": 78.37,
+   "holdings": [
+    {
+     "name": "Hitachi Energy India Ltd",
+     "isin": "INE07Y701011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.21
+    },
+    {
+     "name": "ICICI Bank Ltd",
+     "isin": "INE090A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.46
+    },
+    {
+     "name": "TVS Holdings Ltd",
+     "isin": "INE105A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.37
+    },
+    {
+     "name": "Trent Ltd",
+     "isin": "INE849A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.12
+    },
+    {
+     "name": "Zomato Ltd",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.73
+    },
+    {
+     "name": "BSE Ltd",
+     "isin": "INE118H01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.71
+    },
+    {
+     "name": "ABB India Ltd",
+     "isin": "INE117A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.57
+    },
+    {
+     "name": "EPACK Durable Ltd",
+     "isin": "INE0G5901015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.43
+    },
+    {
+     "name": "Nippon Life India Asset Management Ltd",
+     "isin": "INE298J01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.18
+    },
+    {
+     "name": "Sansera Engineering Ltd",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.08
+    },
+    {
+     "name": "Gokaldas Exports Ltd",
+     "isin": "INE887G01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.92
+    },
+    {
+     "name": "Swiggy Ltd",
+     "isin": "INE00H001014",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.79
+    },
+    {
+     "name": "Vishal Mega Mart Ltd",
+     "isin": "INE01EA01019",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.75
+    },
+    {
+     "name": "Indian Hotels Company Ltd",
+     "isin": "INE053A01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.72
+    },
+    {
+     "name": "NTPC Ltd",
+     "isin": "INE733E01010",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.7
+    },
+    {
+     "name": "Chemplast Sanmar Ltd",
+     "isin": "INE488A01050",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.69
+    },
+    {
+     "name": "Persistent Systems Ltd",
+     "isin": "INE262H01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.67
+    },
+    {
+     "name": "Oracle Financial Services Software Ltd",
+     "isin": "INE881D01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.64
+    },
+    {
+     "name": "PCBL Ltd",
+     "isin": "INE602A01031",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.55
+    },
+    {
+     "name": "United Spirits Ltd",
+     "isin": "INE854D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.52
+    },
+    {
+     "name": "Sequent Scientific Ltd",
+     "isin": "INE807F01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.45
+    },
+    {
+     "name": "S H Kelkar And Co. Ltd.",
+     "isin": "INE500L01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.29
+    },
+    {
+     "name": "Bharti Airtel Ltd",
+     "isin": "INE397D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.25
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.2
+    },
+    {
+     "name": "Piramal Pharma Ltd",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.92
+    },
+    {
+     "name": "Samhi Hotels Ltd",
+     "isin": "INE08U801020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.45
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aniruddha Sarkar",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Dec-2024_every_share.xlsx:S3"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

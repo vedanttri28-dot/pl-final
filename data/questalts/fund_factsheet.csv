@@ -1,0 +1,25 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+Sep 2024,Quest Smart Alpha Rising Leaders,Aniruddha Sarkar,,Quest Smart Alpha Rising Leaders,Equity,,,96.44,3.56,,,,,,,full portfolio,derived: value / % to NAV,,,
+Sep 2024,Quest Smart Alpha Sector Rotation,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation,Equity,,,98.67,1.33,,,,,,,full portfolio,derived: value / % to NAV,,,
+Sep 2024,Quest Smart Alpha Sector Rotation II,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation II,Hybrid,,,48.68,51.32,,,,,,,full portfolio,derived: value / % to NAV,,,
+Dec 2024,Quest Smart Alpha Rising Leaders,Aniruddha Sarkar,,Quest Smart Alpha Rising Leaders,Equity,,,85.15,14.85,,,,,,,full portfolio,derived: value / % to NAV,96.44,3.56,Sep 2024
+Dec 2024,Quest Smart Alpha Sector Rotation,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation,Equity,,,99.0,1.0,,,,,,,full portfolio,derived: value / % to NAV,98.67,1.33,Sep 2024
+Dec 2024,Quest Smart Alpha Sector Rotation II,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation II,Equity,,,78.37,21.63,,,,,,,full portfolio,derived: value / % to NAV,48.68,51.32,Sep 2024
+Mar 2025,Quest Smart Alpha Rising Leaders,Aniruddha Sarkar,,Quest Smart Alpha Rising Leaders,Equity,,,98.09,1.91,,,,,,,full portfolio,derived: value / % to NAV,85.15,14.85,Dec 2024
+Mar 2025,Quest Smart Alpha Sector Rotation,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation,Equity,,,91.48,8.52,,,,,,,full portfolio,derived: value / % to NAV,99.0,1.0,Dec 2024
+Mar 2025,Quest Smart Alpha Sector Rotation II,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation II,Equity,,,90.65,9.35,,,,,,,full portfolio,derived: value / % to NAV,78.37,21.63,Dec 2024
+Sep 2025,Quest Smart Alpha Rising Leaders,Aniruddha Sarkar,,Quest Smart Alpha Rising Leaders,Equity,,,97.51,2.49,,,,,,,full portfolio,derived: value / % to NAV,98.09,1.91,Mar 2025
+Sep 2025,Quest Smart Alpha Sector Rotation,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation,Equity,,,94.17,5.83,,,,,,,full portfolio,derived: value / % to NAV,91.48,8.52,Mar 2025
+Sep 2025,Quest Smart Alpha Sector Rotation II,Aniruddha Sarkar,,Quest Smart Alpha Sector Rotation II,Equity,,,88.19,11.81,,,,,,,full portfolio,derived: value / % to NAV,90.65,9.35,Mar 2025
+Dec 2025,Quest Smart Alpha Rising Leaders,Rakesh Vyas,,Quest Smart Alpha Rising Leaders,Equity,,,97.68,2.32,,,,,,,full portfolio,derived: value / % to NAV,97.51,2.49,Sep 2025
+Dec 2025,Quest Smart Alpha Sector Rotation,Rakesh Vyas,,Quest Smart Alpha Sector Rotation,Equity,,,93.98,6.02,,,,,,,full portfolio,derived: value / % to NAV,94.17,5.83,Sep 2025
+Dec 2025,Quest Smart Alpha Sector Rotation II,Rakesh Vyas,,Quest Smart Alpha Sector Rotation II,Equity,,,87.3,12.7,,,,,,,full portfolio,derived: value / % to NAV,88.19,11.81,Sep 2025
+Mar 2026,Quest Smart Alpha Rising Leaders,Rakesh Vyas,,Quest Smart Alpha Rising Leaders,Equity,,,93.81,6.19,,,,,,,full portfolio,derived: value / % to NAV,97.68,2.32,Dec 2025
+Mar 2026,Quest Smart Alpha Sector Rotation,Rakesh Vyas,,Quest Smart Alpha Sector Rotation,Equity,,,96.25,3.75,,,,,,,full portfolio,derived: value / % to NAV,93.98,6.02,Dec 2025
+Mar 2026,Quest Smart Alpha Sector Rotation II,Rakesh Vyas,,Quest Smart Alpha Sector Rotation II,Equity,,,94.91,5.09,,,,,,,full portfolio,derived: value / % to NAV,87.3,12.7,Dec 2025
+Jun 2026,Quest Smart Alpha Rising Leaders,Rakesh Vyas,,Quest Smart Alpha Rising Leaders,Equity,,,92.52,7.48,,,,,,,full portfolio,derived: value / % to NAV,93.81,6.19,Mar 2026
+Jun 2026,Quest Smart Alpha Sector Rotation,Rakesh Vyas,,Quest Smart Alpha Sector Rotation,Equity,,,83.19,16.81,,,,,,,full portfolio,derived: value / % to NAV,96.25,3.75,Mar 2026
+Jun 2026,Quest Smart Alpha Sector Rotation II,Rakesh Vyas,,Quest Smart Alpha Sector Rotation II,Equity,,,90.99,9.01,,,,,,,full portfolio,derived: value / % to NAV,94.91,5.09,Mar 2026
+Sep 2026,Quest Smart Alpha Rising Leaders,Rakesh Vyas,,Quest Smart Alpha Rising Leaders,Equity,,,96.82,3.18,,,,,,,full portfolio,derived: value / % to NAV,92.52,7.48,Jun 2026
+Sep 2026,Quest Smart Alpha Sector Rotation,Rakesh Vyas,,Quest Smart Alpha Sector Rotation,Equity,,,97.25,2.75,,,,,,,full portfolio,derived: value / % to NAV,83.19,16.81,Jun 2026
+Sep 2026,Quest Smart Alpha Sector Rotation II,Rakesh Vyas,,Quest Smart Alpha Sector Rotation II,Equity,,,86.17,13.83,,,,,,,full portfolio,derived: value / % to NAV,90.99,9.01,Jun 2026

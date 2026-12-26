@@ -1,0 +1,128 @@
+{
+ "provider": "ituspms",
+ "house": "Itus Capital Advisors",
+ "month": "2026-11",
+ "retrieved": "2026-12-26T19:07:27",
+ "source_page": "https://ituscapital.com/the-fund/",
+ "files": [
+  "https://ituscapital.com/the-fund/"
+ ],
+ "schemes": {
+  "Itus Fundamental Value Fund": {
+   "scheme": "Itus Fundamental Value Fund",
+   "fund": "Itus Fundamental Value Fund",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "ICICI Bank",
+     "isin": "INE090A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.1
+    },
+    {
+     "name": "Eternal",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.0
+    },
+    {
+     "name": "Navin Fluorine",
+     "isin": "INE048G01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.2
+    },
+    {
+     "name": "Adani Ports",
+     "isin": "INE742F01042",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.5
+    },
+    {
+     "name": "Indian Hotels Company",
+     "isin": "INE053A01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.5
+    },
+    {
+     "name": "Divis Laboratories",
+     "isin": "INE361B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.5
+    },
+    {
+     "name": "HDFC Bank",
+     "isin": "INE040A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.0
+    },
+    {
+     "name": "Ultratech Cement",
+     "isin": "INE481G01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.0
+    },
+    {
+     "name": "TVS Motor",
+     "isin": "INE494B01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.9
+    },
+    {
+     "name": "Piramal Pharma",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.8
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Naveen Chandramohan",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://ituscapital.com/the-fund/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "ituspms_portfolio_Nov-2026_largest_holdings.xlsx:S1"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

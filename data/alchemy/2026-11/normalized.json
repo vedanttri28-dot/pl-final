@@ -1,0 +1,804 @@
+{
+ "provider": "alchemy",
+ "house": "Alchemy Capital Management",
+ "month": "2026-11",
+ "retrieved": "2026-12-26T14:05:29",
+ "source_page": "https://www.alchemycapital.com/portfolio-management-services",
+ "files": [
+  "https://www.alchemycapital.com/portfolio-management-services"
+ ],
+ "schemes": {
+  "Alchemy Select Stock": {
+   "scheme": "Alchemy Select Stock",
+   "fund": "Alchemy Select Stock",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Multi Commodity Exchange of India Ltd",
+     "isin": "INE745G01043",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 9.8
+    },
+    {
+     "name": "One 97 Communications Ltd",
+     "isin": "INE982J01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 8.7
+    },
+    {
+     "name": "Divis Laboratories Ltd",
+     "isin": "INE361B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.6
+    },
+    {
+     "name": "Bajaj Finance Ltd",
+     "isin": "INE296A01032",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.0
+    },
+    {
+     "name": "Eternal Ltd",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.7
+    },
+    {
+     "name": "CarTrade Tech Ltd",
+     "isin": "INE290S01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.0
+    },
+    {
+     "name": "ABB India Ltd",
+     "isin": "INE117A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.3
+    },
+    {
+     "name": "Dynamatic Technologies Ltd",
+     "isin": "INE221B01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.2
+    },
+    {
+     "name": "Hitachi Energy India Ltd",
+     "isin": "INE07Y701011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.2
+    },
+    {
+     "name": "Navin Fluorine International Ltd",
+     "isin": "INE048G01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.0
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Hiren Ved",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S1"
+  },
+  "Alchemy High Growth": {
+   "scheme": "Alchemy High Growth",
+   "fund": "Alchemy High Growth",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Hindustan Zinc Ltd",
+     "isin": "INE267A01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.2
+    },
+    {
+     "name": "Laurus Labs Ltd",
+     "isin": "INE947Q01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.9
+    },
+    {
+     "name": "Hindustan Copper Ltd",
+     "isin": "INE531E01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.5
+    },
+    {
+     "name": "Divis Laboratories Ltd",
+     "isin": "INE361B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.8
+    },
+    {
+     "name": "Sansera Engineering Ltd",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.8
+    },
+    {
+     "name": "Welspun Corp Ltd",
+     "isin": "INE191B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.7
+    },
+    {
+     "name": "Aditya Infotech Ltd",
+     "isin": "INE819V01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.5
+    },
+    {
+     "name": "Gland Pharma Ltd",
+     "isin": "INE068V01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.3
+    },
+    {
+     "name": "Eternal Ltd",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.3
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S2"
+  },
+  "Alchemy Win Strategy": {
+   "scheme": "Alchemy Win Strategy",
+   "fund": "Alchemy Win Strategy",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Laurus Labs Ltd",
+     "isin": "INE947Q01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 10.4
+    },
+    {
+     "name": "Sansera Engineering Ltd",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 9.7
+    },
+    {
+     "name": "Radico Khaitan Ltd",
+     "isin": "INE944F01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 8.0
+    },
+    {
+     "name": "Hindustan Copper Ltd",
+     "isin": "INE531E01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.8
+    },
+    {
+     "name": "Welspun Corp Ltd",
+     "isin": "INE191B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.8
+    },
+    {
+     "name": "Sterlite Technologies Ltd",
+     "isin": "INE089C01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.7
+    },
+    {
+     "name": "One 97 Communications Ltd",
+     "isin": "INE982J01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.2
+    },
+    {
+     "name": "Hindustan Zinc Ltd",
+     "isin": "INE267A01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.1
+    },
+    {
+     "name": "HFCL Ltd",
+     "isin": "INE548A01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.2
+    },
+    {
+     "name": "Vedanta Aluminium Metal Ltd",
+     "isin": "INE1CDF01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.1
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S3"
+  },
+  "Alchemy Alpha 100": {
+   "scheme": "Alchemy Alpha 100",
+   "fund": "Alchemy Alpha 100",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Bajaj Finance Ltd",
+     "isin": "INE296A01032",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.8
+    },
+    {
+     "name": "Solar Industries India Ltd",
+     "isin": "INE343H01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.4
+    },
+    {
+     "name": "JSW Steel Ltd",
+     "isin": "INE019A01038",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.3
+    },
+    {
+     "name": "ABB India Ltd",
+     "isin": "INE117A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.3
+    },
+    {
+     "name": "Larsen & Toubro Ltd",
+     "isin": "INE018A01030",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.1
+    },
+    {
+     "name": "Shriram Finance Ltd",
+     "isin": "INE721A01047",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.1
+    },
+    {
+     "name": "Apollo Hospitals Enterprises Ltd",
+     "isin": "INE437A01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.9
+    },
+    {
+     "name": "Nestle India Ltd",
+     "isin": "INE239A01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.8
+    },
+    {
+     "name": "Axis Bank Ltd",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.8
+    },
+    {
+     "name": "Samvardhana Motherson International Ltd",
+     "isin": "INE775A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.7
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    },
+    {
+     "name": "Deven Ved",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S4"
+  },
+  "Alchemy Alpha Smallcap": {
+   "scheme": "Alchemy Alpha Smallcap",
+   "fund": "Alchemy Alpha Smallcap",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Finolex Cables Ltd",
+     "isin": "INE235A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.6
+    },
+    {
+     "name": "Aegis Logistics Ltd",
+     "isin": "INE208C01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.3
+    },
+    {
+     "name": "Syrma SGS Technology Ltd",
+     "isin": "INE0DYJ01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.6
+    },
+    {
+     "name": "Granules India Ltd",
+     "isin": "INE101D01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.5
+    },
+    {
+     "name": "Minda Corporation Ltd",
+     "isin": "INE842C01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.5
+    },
+    {
+     "name": "Cemindia Projects Ltd",
+     "isin": "INE686A01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.4
+    },
+    {
+     "name": "Welspun Corp Ltd",
+     "isin": "INE191B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.4
+    },
+    {
+     "name": "Usha Martin Ltd",
+     "isin": "INE228A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.1
+    },
+    {
+     "name": "Gabriel India Ltd",
+     "isin": "INE524A01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.0
+    },
+    {
+     "name": "Engineers India Ltd",
+     "isin": "INE510A01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.6
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    },
+    {
+     "name": "Deven Ved",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S5"
+  },
+  "Alchemy Smart Alpha 250": {
+   "scheme": "Alchemy Smart Alpha 250",
+   "fund": "Alchemy Smart Alpha 250",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Laurus Labs Ltd",
+     "isin": "INE947Q01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.8
+    },
+    {
+     "name": "Divis Laboratories Ltd",
+     "isin": "INE361B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.8
+    },
+    {
+     "name": "Welspun Corp Ltd",
+     "isin": "INE191B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.3
+    },
+    {
+     "name": "Nippon Life India Asset Management Ltd",
+     "isin": "INE298J01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.6
+    },
+    {
+     "name": "Aditya Infotech Ltd",
+     "isin": "INE819V01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.5
+    },
+    {
+     "name": "AU Small Finance Bank Ltd",
+     "isin": "INE949L01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.3
+    },
+    {
+     "name": "Hindustan Copper Ltd",
+     "isin": "INE531E01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.3
+    },
+    {
+     "name": "Lloyds Metals and Energy Ltd",
+     "isin": "INE281B01032",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.2
+    },
+    {
+     "name": "Sona BLW Precision Forgings Ltd",
+     "isin": "INE073K01018",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.2
+    },
+    {
+     "name": "Eternal Ltd",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.1
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S6"
+  },
+  "Alchemy Smart Alpha Micro and Small Cap": {
+   "scheme": "Alchemy Smart Alpha Micro and Small Cap",
+   "fund": "Alchemy Smart Alpha Micro and Small Cap",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": null,
+   "holdings": [
+    {
+     "name": "Craftsman Automation Ltd",
+     "isin": "INE00LO01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.0
+    },
+    {
+     "name": "Sansera Engineering Ltd",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.7
+    },
+    {
+     "name": "Sigma Advanced Systems Ltd",
+     "isin": "INE933B01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.6
+    },
+    {
+     "name": "Krishana Phoschem Ltd",
+     "isin": "INE506W01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.0
+    },
+    {
+     "name": "Bliss GVS Pharma Ltd",
+     "isin": "INE416D01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.9
+    },
+    {
+     "name": "Steel Strips Wheels Ltd",
+     "isin": "INE802C01033",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.8
+    },
+    {
+     "name": "Finolex Cables Ltd",
+     "isin": "INE235A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.7
+    },
+    {
+     "name": "Sky Gold and Diamonds Ltd",
+     "isin": "INE01IU01018",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.4
+    },
+    {
+     "name": "IOL Chemicals and Pharmaceutical Ltd",
+     "isin": "INE485C01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.1
+    },
+    {
+     "name": "Unimech Aerospace and Manufacturing Ltd",
+     "isin": "INE0U3I01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.1
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Alok Agarwal",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.alchemycapital.com/portfolio-management-services",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [],
+   "sheet": "alchemy_portfolio_Nov-2026_largest_holdings.xlsx:S7"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

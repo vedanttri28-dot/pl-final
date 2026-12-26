@@ -1,0 +1,397 @@
+{
+ "provider": "abakkusalts",
+ "house": "Abakkus Asset Manager",
+ "month": "2026-11",
+ "retrieved": "2026-12-26T19:02:08",
+ "source_page": "https://www.abakkusinvest.com/en/clients",
+ "files": [
+  "https://www.abakkusinvest.com/en/clients"
+ ],
+ "schemes": {
+  "Abakkus All Cap Approach": {
+   "scheme": "Abakkus All Cap Approach",
+   "fund": "Abakkus All Cap Approach",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": 86.68,
+   "holdings": [
+    {
+     "name": "Aditya Birla Capital Limited",
+     "isin": "INE674K01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.04
+    },
+    {
+     "name": "Sun Pharmaceutical Industries Limited",
+     "isin": "INE044A01036",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.6
+    },
+    {
+     "name": "HDFC Bank Limited",
+     "isin": "INE040A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.44
+    },
+    {
+     "name": "Axis Bank Limited",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.44
+    },
+    {
+     "name": "Larsen And Toubro Limited",
+     "isin": "INE018A01030",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.3
+    },
+    {
+     "name": "IIFL Finance Limited",
+     "isin": "INE530B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.23
+    },
+    {
+     "name": "Vedanta Aluminium Metal Limited",
+     "isin": "INE1CDF01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.77
+    },
+    {
+     "name": "State Bank Of India",
+     "isin": "INE062A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.65
+    },
+    {
+     "name": "Max Financial Services Limited",
+     "isin": "INE180A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.52
+    },
+    {
+     "name": "Bharti Airtel Limited",
+     "isin": "INE397D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.63
+    }
+   ],
+   "rest": [
+    {
+     "section": "Equity & Equity related",
+     "name": "Others: equity not itemised",
+     "isin": "",
+     "rating": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.0,
+     "maturity": "",
+     "coupon": null,
+     "yield": null
+    }
+   ],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aman Chowhan",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.abakkusinvest.com/en/clients",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [
+    "equity rows add to 50.62%, the sheet's equity total says 86.68%"
+   ],
+   "sheet": "abakkusalts_portfolio_Nov-2026_largest_holdings.xlsx:S1"
+  },
+  "Abakkus Emerging Opportunities Approach": {
+   "scheme": "Abakkus Emerging Opportunities Approach",
+   "fund": "Abakkus Emerging Opportunities Approach",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": 95.53,
+   "holdings": [
+    {
+     "name": "Axis Bank Limited",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.21
+    },
+    {
+     "name": "PNB Housing Finance Limited",
+     "isin": "INE572E01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.13
+    },
+    {
+     "name": "IIFL Finance Limited",
+     "isin": "INE530B01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.92
+    },
+    {
+     "name": "Sarda Energy And Minerals Limited",
+     "isin": "INE385C01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.49
+    },
+    {
+     "name": "Motilal Oswal Financial Services Limited",
+     "isin": "INE338I01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.45
+    },
+    {
+     "name": "Federal Bank Limited",
+     "isin": "INE171A01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.08
+    },
+    {
+     "name": "Time Technoplast Limited",
+     "isin": "INE508G01029",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.83
+    },
+    {
+     "name": "Shilpa Medicare Limited",
+     "isin": "INE790G01031",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.63
+    },
+    {
+     "name": "Stylam Industries Limited",
+     "isin": "INE239C01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.52
+    },
+    {
+     "name": "Canara Bank",
+     "isin": "INE476A01022",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.43
+    }
+   ],
+   "rest": [
+    {
+     "section": "Equity & Equity related",
+     "name": "Others: equity not itemised",
+     "isin": "",
+     "rating": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.0,
+     "maturity": "",
+     "coupon": null,
+     "yield": null
+    }
+   ],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aman Chowhan",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.abakkusinvest.com/en/clients",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [
+    "equity rows add to 42.69%, the sheet's equity total says 95.53%"
+   ],
+   "sheet": "abakkusalts_portfolio_Nov-2026_largest_holdings.xlsx:S2"
+  },
+  "Abakkus Diversified Alpha Approach": {
+   "scheme": "Abakkus Diversified Alpha Approach",
+   "fund": "Abakkus Diversified Alpha Approach",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": 94.01,
+   "holdings": [
+    {
+     "name": "Aditya Birla Capital Limited",
+     "isin": "INE674K01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.91
+    },
+    {
+     "name": "HDFC Bank Limited",
+     "isin": "INE040A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.39
+    },
+    {
+     "name": "State Bank Of India",
+     "isin": "INE062A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.33
+    },
+    {
+     "name": "Vedanta Aluminium Metal Limited",
+     "isin": "INE1CDF01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.23
+    },
+    {
+     "name": "PNB Housing Finance Limited",
+     "isin": "INE572E01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.13
+    },
+    {
+     "name": "Axis Bank Limited",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.08
+    },
+    {
+     "name": "Larsen And Toubro Limited",
+     "isin": "INE018A01030",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.0
+    },
+    {
+     "name": "Motilal Oswal Financial Services Limited",
+     "isin": "INE338I01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.96
+    },
+    {
+     "name": "Bharti Airtel Limited",
+     "isin": "INE397D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.63
+    },
+    {
+     "name": "Shilpa Medicare Limited",
+     "isin": "INE790G01031",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.53
+    }
+   ],
+   "rest": [
+    {
+     "section": "Equity & Equity related",
+     "name": "Others: equity not itemised",
+     "isin": "",
+     "rating": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.0,
+     "maturity": "",
+     "coupon": null,
+     "yield": null
+    }
+   ],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Aman Chowhan",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://www.abakkusinvest.com/en/clients",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [
+    "equity rows add to 41.19%, the sheet's equity total says 94.01%"
+   ],
+   "sheet": "abakkusalts_portfolio_Nov-2026_largest_holdings.xlsx:S3"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

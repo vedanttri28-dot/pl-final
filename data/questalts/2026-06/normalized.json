@@ -1,0 +1,632 @@
+{
+ "provider": "questalts",
+ "house": "Quest Investment Managers AIF",
+ "month": "2026-06",
+ "retrieved": "2026-12-26T19:05:18",
+ "source_page": "https://questinvest.com/newsletter/",
+ "files": [
+  "https://questinvest.com/newsletter/"
+ ],
+ "schemes": {
+  "Quest Smart Alpha Rising Leaders": {
+   "scheme": "Quest Smart Alpha Rising Leaders",
+   "fund": "Quest Smart Alpha Rising Leaders",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-06-30",
+   "benchmark": null,
+   "equity_total": 92.52,
+   "holdings": [
+    {
+     "name": "VIYASH SCIENTIFIC LIMITED",
+     "isin": "INE807F01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 9.85
+    },
+    {
+     "name": "SANSERA ENGINEERING LIMITED",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 9.65
+    },
+    {
+     "name": "PIRAMAL PHARMA LIMITED",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.16
+    },
+    {
+     "name": "UNION BANK OF INDIA",
+     "isin": "INE692A01016",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.23
+    },
+    {
+     "name": "KIRLOSKAR FERROUS INDUSTRIES LTD.",
+     "isin": "INE884B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.24
+    },
+    {
+     "name": "AAVAS FINANCIERS LIMITED",
+     "isin": "INE216P01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.1
+    },
+    {
+     "name": "ORACLE FINANCIAL SERVICES SOFTWARE LIMITED",
+     "isin": "INE881D01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.0
+    },
+    {
+     "name": "SWIGGY LIMITED",
+     "isin": "INE00H001014",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.94
+    },
+    {
+     "name": "AVALON TECHNOLOGIES LIMITED",
+     "isin": "INE0LCL01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.88
+    },
+    {
+     "name": "ONE 97 COMMUNICATIONS LIMITED",
+     "isin": "INE982J01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.86
+    },
+    {
+     "name": "KOLTE-PATIL DEVELOPERS LTD",
+     "isin": "INE094I01018",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.7
+    },
+    {
+     "name": "SUDARSHAN CHEMICAL INDUSTRIES LIMITED",
+     "isin": "INE659A01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.55
+    },
+    {
+     "name": "SAMHI HOTELS LIMITED",
+     "isin": "INE08U801020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.51
+    },
+    {
+     "name": "CITY UNION BANK LIMITED",
+     "isin": "INE491A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.8
+    },
+    {
+     "name": "ORKLA INDIA LIMITED",
+     "isin": "INE16NZ01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.32
+    },
+    {
+     "name": "COFORGE LIMITED",
+     "isin": "INE591G01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.23
+    },
+    {
+     "name": "GMM PFAUDLER LTD",
+     "isin": "INE541A01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.1
+    },
+    {
+     "name": "M & B ENGINEERING LIMITED",
+     "isin": "INE08N601015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.4
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Rakesh Vyas",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Jun-2026_every_share.xlsx:S1"
+  },
+  "Quest Smart Alpha Sector Rotation": {
+   "scheme": "Quest Smart Alpha Sector Rotation",
+   "fund": "Quest Smart Alpha Sector Rotation",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-06-30",
+   "benchmark": null,
+   "equity_total": 83.19,
+   "holdings": [
+    {
+     "name": "VISHAL MEGA MART LTD",
+     "isin": "INE01EA01019",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.55
+    },
+    {
+     "name": "ONE 97 COMMUNICATIONS LIMITED",
+     "isin": "INE982J01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.16
+    },
+    {
+     "name": "TVS HOLDINGS LIMITED",
+     "isin": "INE105A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.51
+    },
+    {
+     "name": "SIEMENS ENERGY INDIA LIMITED",
+     "isin": "INE1NPP01017",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.41
+    },
+    {
+     "name": "TATA CAPITAL LIMITED",
+     "isin": "INE976I01016",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.75
+    },
+    {
+     "name": "TECHNO ELECTRIC AND ENGINEERING COMPANY LIMITED",
+     "isin": "INE285K01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.3
+    },
+    {
+     "name": "AVALON TECHNOLOGIES LIMITED",
+     "isin": "INE0LCL01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.15
+    },
+    {
+     "name": "PIDILITE INDUSTRIES LTD",
+     "isin": "INE318A01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.08
+    },
+    {
+     "name": "ULTRATECH CEMENT LIMITED",
+     "isin": "INE481G01011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.01
+    },
+    {
+     "name": "BIOCON LTD",
+     "isin": "INE376G01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.77
+    },
+    {
+     "name": "COFORGE LIMITED",
+     "isin": "INE591G01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.74
+    },
+    {
+     "name": "SUDARSHAN CHEMICAL INDUSTRIES LIMITED",
+     "isin": "INE659A01023",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.61
+    },
+    {
+     "name": "CITY UNION BANK LIMITED",
+     "isin": "INE491A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.48
+    },
+    {
+     "name": "SAMHI HOTELS LIMITED",
+     "isin": "INE08U801020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.13
+    },
+    {
+     "name": "KIRLOSKAR FERROUS INDUSTRIES LTD.",
+     "isin": "INE884B01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.02
+    },
+    {
+     "name": "PIRAMAL PHARMA LIMITED",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.99
+    },
+    {
+     "name": "SWIGGY LIMITED",
+     "isin": "INE00H001014",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.91
+    },
+    {
+     "name": "AXIS BANK LIMITED",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.45
+    },
+    {
+     "name": "ICICI PRUDENTIAL ASSET MANAGEMENT COMPANY LIMITED",
+     "isin": "INE346A01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.21
+    },
+    {
+     "name": "MAHINDRA AND MAHINDRA LTD",
+     "isin": "INE101A01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.61
+    },
+    {
+     "name": "LG ELECTRONICS INDIA LIMITED",
+     "isin": "INE324D01010",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.35
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Rakesh Vyas",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Jun-2026_every_share.xlsx:S2"
+  },
+  "Quest Smart Alpha Sector Rotation II": {
+   "scheme": "Quest Smart Alpha Sector Rotation II",
+   "fund": "Quest Smart Alpha Sector Rotation II",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-06-30",
+   "benchmark": null,
+   "equity_total": 90.99,
+   "holdings": [
+    {
+     "name": "SANSERA ENGINEERING LIMITED",
+     "isin": "INE953O01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.95
+    },
+    {
+     "name": "VISHAL MEGA MART LTD",
+     "isin": "INE01EA01019",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 7.1
+    },
+    {
+     "name": "HITACHI ENERGY INDIA LIMITED",
+     "isin": "INE07Y701011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 6.46
+    },
+    {
+     "name": "ONE 97 COMMUNICATIONS LIMITED",
+     "isin": "INE982J01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.42
+    },
+    {
+     "name": "TVS HOLDINGS LIMITED",
+     "isin": "INE105A01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.06
+    },
+    {
+     "name": "VIYASH SCIENTIFIC LIMITED",
+     "isin": "INE807F01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.54
+    },
+    {
+     "name": "AVALON TECHNOLOGIES LIMITED",
+     "isin": "INE0LCL01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.52
+    },
+    {
+     "name": "BSE LIMITED",
+     "isin": "INE118H01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.51
+    },
+    {
+     "name": "BIOCON LTD",
+     "isin": "INE376G01013",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.01
+    },
+    {
+     "name": "SWIGGY LIMITED",
+     "isin": "INE00H001014",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.93
+    },
+    {
+     "name": "ETERNAL LIMITED",
+     "isin": "INE758T01015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.86
+    },
+    {
+     "name": "PIRAMAL PHARMA LIMITED",
+     "isin": "INE0DK501011",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.62
+    },
+    {
+     "name": "COFORGE LIMITED",
+     "isin": "INE591G01025",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.42
+    },
+    {
+     "name": "BHARTI AIRTEL LIMITED",
+     "isin": "INE397D01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.0
+    },
+    {
+     "name": "CHEMPLAST SANMAR LIMITED",
+     "isin": "INE488A01050",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.97
+    },
+    {
+     "name": "CITY UNION BANK LIMITED",
+     "isin": "INE491A01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.86
+    },
+    {
+     "name": "TATA CAPITAL LIMITED",
+     "isin": "INE976I01016",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.56
+    },
+    {
+     "name": "SAMHI HOTELS LIMITED",
+     "isin": "INE08U801020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.55
+    },
+    {
+     "name": "AXIS BANK LIMITED",
+     "isin": "INE238A01034",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.48
+    },
+    {
+     "name": "PCBL LIMITED",
+     "isin": "INE602A01031",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.34
+    },
+    {
+     "name": "ORACLE FINANCIAL SERVICES SOFTWARE LIMITED",
+     "isin": "INE881D01027",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 2.2
+    },
+    {
+     "name": "PERSISTENT SYSTEMS LTD",
+     "isin": "INE262H01021",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.99
+    },
+    {
+     "name": "M & B ENGINEERING LIMITED",
+     "isin": "INE08N601015",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.7
+    },
+    {
+     "name": "LG ELECTRONICS INDIA LIMITED",
+     "isin": "INE324D01010",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 1.05
+    },
+    {
+     "name": "S H KELKAR AND CO. LTD.",
+     "isin": "INE500L01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.89
+    },
+    {
+     "name": "ITC HOTELS LIMITED",
+     "isin": "INE379A01028",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.0
+    }
+   ],
+   "rest": [],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Rakesh Vyas",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://questinvest.com/newsletter/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "full",
+   "problems": [],
+   "sheet": "questalts_portfolio_Jun-2026_every_share.xlsx:S3"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

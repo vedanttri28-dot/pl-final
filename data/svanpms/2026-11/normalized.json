@@ -1,0 +1,103 @@
+{
+ "provider": "svanpms",
+ "house": "SVAN Investment Managers",
+ "month": "2026-11",
+ "retrieved": "2026-12-26T19:09:15",
+ "source_page": "https://svaninvestments.com/offerings-related-downloads/",
+ "files": [
+  "https://svaninvestments.com/offerings-related-downloads/"
+ ],
+ "schemes": {
+  "SVAN Velocity": {
+   "scheme": "SVAN Velocity",
+   "fund": "SVAN Velocity",
+   "classification": "Equity",
+   "description": "",
+   "as_of": "2026-11-30",
+   "benchmark": null,
+   "equity_total": 95.0,
+   "holdings": [
+    {
+     "name": "Indo Count Industries Ltd",
+     "isin": "INE483B01026",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 5.73
+    },
+    {
+     "name": "NITIN SPINNERS LIMITED",
+     "isin": "INE229H01012",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 4.26
+    },
+    {
+     "name": "Varroc Engineering Limited",
+     "isin": "INE665L01035",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.63
+    },
+    {
+     "name": "SG Mart Limited",
+     "isin": "INE385F01024",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.45
+    },
+    {
+     "name": "Ceat Ltd",
+     "isin": "INE482A01020",
+     "industry": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 3.3
+    }
+   ],
+   "rest": [
+    {
+     "section": "Equity & Equity related",
+     "name": "Others: equity not itemised",
+     "isin": "",
+     "rating": "",
+     "quantity": null,
+     "value_lakh": null,
+     "weight": 0.0,
+     "maturity": "",
+     "coupon": null,
+     "yield": null
+    }
+   ],
+   "aum_cr": null,
+   "aum_source": "derived: value / % to NAV",
+   "managers": [
+    {
+     "name": "Jigar Shah",
+     "role": null,
+     "since": null,
+     "source": null
+    }
+   ],
+   "portfolio_links": [
+    {
+     "label": "Monthly portfolio",
+     "url": "https://svaninvestments.com/offerings-related-downloads/",
+     "kind": "workbook"
+    }
+   ],
+   "holdings_disclosure": "partial",
+   "problems": [
+    "equity rows add to 20.37%, the sheet's equity total says 95.0%"
+   ],
+   "sheet": "svanpms_portfolio_Nov-2026_largest_holdings.xlsx:S1"
+  }
+ },
+ "excluded": {},
+ "warnings": [
+  "fund managers are not in the portfolio workbook; factsheet not parsed for this house yet"
+ ]
+}

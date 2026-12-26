@@ -1,0 +1,262 @@
+{
+ "Alchemy Alpha 100": {
+  "schemeId": "alchemy:Alchemy Alpha 100",
+  "providerId": "alchemy",
+  "fund": "Alchemy Alpha 100",
+  "sebiCategory": null,
+  "mandateType": "Limited disclosure",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy Alpha Smallcap": {
+  "schemeId": "alchemy:Alchemy Alpha Smallcap",
+  "providerId": "alchemy",
+  "fund": "Alchemy Alpha Smallcap",
+  "sebiCategory": null,
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy High Growth": {
+  "schemeId": "alchemy:Alchemy High Growth",
+  "providerId": "alchemy",
+  "fund": "Alchemy High Growth",
+  "sebiCategory": null,
+  "mandateType": "Limited disclosure",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy Select Stock": {
+  "schemeId": "alchemy:Alchemy Select Stock",
+  "providerId": "alchemy",
+  "fund": "Alchemy Select Stock",
+  "sebiCategory": null,
+  "mandateType": "Limited disclosure",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy Smart Alpha 250": {
+  "schemeId": "alchemy:Alchemy Smart Alpha 250",
+  "providerId": "alchemy",
+  "fund": "Alchemy Smart Alpha 250",
+  "sebiCategory": null,
+  "mandateType": "Limited disclosure",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy Smart Alpha Micro and Small Cap": {
+  "schemeId": "alchemy:Alchemy Smart Alpha Micro and Small Cap",
+  "providerId": "alchemy",
+  "fund": "Alchemy Smart Alpha Micro and Small Cap",
+  "sebiCategory": null,
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ },
+ "Alchemy Win Strategy": {
+  "schemeId": "alchemy:Alchemy Win Strategy",
+  "providerId": "alchemy",
+  "fund": "Alchemy Win Strategy",
+  "sebiCategory": null,
+  "mandateType": "Limited disclosure",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": null,
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": null,
+  "confidence": "low",
+  "basis": "strategy name only",
+  "kind": "PMS",
+  "limited": true,
+  "sleeve": "equity"
+ }
+}
