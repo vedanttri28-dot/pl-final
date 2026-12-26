@@ -67,6 +67,17 @@ class Checked(unittest.TestCase):
                            ["", "Total for Equity & Equity Related", None, .992]], A.prefixes("sundaram"))
         self.assertEqual((p["equity_total"], p["problems"]), (88.3, []))
 
+    def test_a_sheet_from_before_isins(self):
+        from providers import amc as A
+        sheet = [["", "HDFC", "Equity Fund"], ["", "Name of Instrument", "", "Industry +", "Quantity", "Market/", "% to"], ["", "", "", "", "", "Fair Value", "NAV"],
+                 ["", "EQUITY & EQUITY RELATED"], ["", "(a) Listed / awaiting listing"], ["l", "ICICI Bank Ltd.", "", "Banks", 4600000, 35392.4, 58.97],
+                 ["l", "Videsh Sanchar Nigam Ltd.", "", "Telecom - Services", 1978614, 10165.13, 40.34], ["", "Subtotal", "", "", "", "45,557.53", 99.31], ["", "Total", "", "", "", "45,557.53", 99.31],
+                 ["", "MONEY MARKET INSTRUMENTS"], ["", "Net Assets", "", "", "", 1, 100]]
+        p = A.parse_sheet(sheet, "HDFC")
+        self.assertEqual((p["scheme"], p["equity_total"], [(r["name"], r["isin"], r["weight"]) for r in p["rows"]], p["problems"]),
+                         ("HDFC Equity Fund", 99.31, [("ICICI Bank Ltd.", "", 58.97), ("Videsh Sanchar Nigam Ltd.", "", 40.34)], []))
+        self.assertEqual(HI.printed_names()[__import__("providers.sbi_holdings", fromlist=["key"]).key("Videsh Sanchar Nigam Ltd.")], "INE151A01")
+
     def test_a_zip_in_a_zip_and_a_bad_file_beside_it(self):
         import io
         import zipfile

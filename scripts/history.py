@@ -36,6 +36,31 @@ def names():
     return out
 
 
+# names companies carried before September 2012 (sheets printed no ISIN then) -> NSE symbol today. Only the same company renamed, never a merger.
+OLD_NAMES = {"H T Media": "HTMEDIA", "Videsh Sanchar Nigam": "TATACOMM", "Aventis Pharma": "SANOFI", "Solar Explosives": "SOLARINDS", "Zee News": "ZEEMEDIA",
+             "Elecon Engineering Comapny": "ELECON", "Procter & Gamble Hygiene & Healthca": "PGHH", "Savita Chemicals": "SOTL", "Mcdowell & Company": "UNITDSPR",
+             "Coromandel Fertilisers": "COROMANDEL", "Paper Products": "HUHTAMAKI", "Adani Enterprises Limtied": "ADANIENT", "Reliance Communication": "RCOM",
+             "I-Flex Solutions": "OFSS", "Oracle Financial Ser Software": "OFSS", "Hindustan Sanitaryware & Inds": "AGI", "ASC Enterprise": "DISHTV",
+             "Honda Siel Power Products": "HONDAPOWER", "Tanla Solutions": "TANLA", "Hero Honda Motors": "HEROMOTOCO", "Infosys Technologies": "INFY"}
+
+
+def printed_names():
+    """{key of a company's printed name: first 9 characters of its ISIN}, from the first sheets that print both (September 2012 to 2014),
+    for the months before them, which print names only. A name two companies have used is left out."""
+    from providers.sbi_holdings import key
+    got = {}
+    for m in ("2012-09", "2012-10", "2012-12", "2013-03", "2013-09", "2014-03", "2014-12"):
+        for p in glob.glob(os.path.join(HERE, "data", "*", m, "normalized.json")):
+            with open(p, encoding="utf-8") as f:
+                for s in (json.load(f).get("schemes") or {}).values():          # SBI Life has its own shape
+                    for h in s["holdings"]:
+                        if h["isin"][7:9] == "01":                      # HDFC's warrants and shares have one name
+                            got.setdefault(key(h["name"]), set()).add(h["isin"][:9])
+    got = {k: next(iter(v)) for k, v in got.items() if k and len(v) == 1}
+    u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["symbol", "isin"], dtype=str).dropna().set_index("symbol")["isin"]
+    return {**got, **{key(k): u[s][:9] for k, s in OLD_NAMES.items()}}
+
+
 def good(s):
     """(True, '') when the sheet's shares add up, else (False, why)."""
     w, t = sum(max(h["weight"], 0) for h in s["holdings"]), s.get("equity_total")       # Tata lists short futures under the share's ISIN: not shares held
@@ -80,7 +105,7 @@ def old_months(house, name, log):
         from providers import invesco as src
     else:
         src = A.Source(house, old=True)
-    rows = []
+    rows, by_name, same = [], None, []                              # same: what makes two rows one company (ISIN, or the name's ISIN)
     rupees = house in __import__("providers.invesco_holdings", fromlist=["RUPEES"]).RUPEES
     for m in src.months_on_disk():
         for s in src.load_month(m)["schemes"].values():
@@ -88,11 +113,16 @@ def old_months(house, name, log):
             if not ok:
                 log.append(f"{m} {s['fund']}: {why}")
                 continue
-            rows += [(m, s["fund"], name.get(h["isin"][:9]) or h["name"].strip(" *#@^$").strip(), h["isin"], h["industry"] or None, h["weight"], h.get("quantity"),
+            if by_name is None and not all(h["isin"] for h in s["holdings"]):
+                from providers.sbi_holdings import key
+                by_name = printed_names()
+            same += [h["isin"][:9] or by_name.get(key(h["name"])) or key(h["name"]) for h in s["holdings"] if h["weight"] >= 0]
+            rows += [(m, s["fund"], h["name"].strip(" *#@^$£~!").strip(), h["isin"] or None, h["industry"] or None, h["weight"], h.get("quantity"),
                       h["value_lakh"] / (1e7 if rupees else 100) if h.get("value_lakh") else None) for h in s["holdings"] if h["weight"] >= 0]
     d = pd.DataFrame(rows, columns=past.COLS)
-    last = d.sort_values("Month").groupby(d["ISIN"].str[:9])["Company"].last()                    # a delisted company: its latest printed name for every month
-    d["Company"] = d["ISIN"].str[:9].map(last).fillna(d["Company"])
+    same = pd.Series(same, index=d.index, dtype=object)
+    last = d.sort_values("Month").groupby(same)["Company"].last()                                 # a delisted company: its latest printed name for every month
+    d["Company"] = same.map(name).fillna(same.map(last)).fillna(d["Company"])
     return d
 
 

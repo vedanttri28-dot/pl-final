@@ -259,35 +259,45 @@ def tata(page, months):
     return got
 
 
+HDFC_SKIP = re.compile(r"\bFMP|interval|\(debt|\b(ETF|FOF|Index|Liquid|Overnight|Gilt|Debt|Silver|Gold|Duration|Ultra|Bond|Income Fund|Credit|"
+                       r"Money Market|Floating|Funds? of Funds?|Banking and PSU)\b", re.I)
+
+
 def hdfc(page, months):
-    """HDFC: one workbook per scheme for the month picked in the 'Nov - 2026' box."""
-    url = "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio"
+    """HDFC: the page's own list for the year and month picked in its 'Nov - 2026' box: a workbook per scheme from March 2021, and before
+    that one a month for every scheme, listed a year at a time, back to November 2005."""
+    url, api = "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio", "https://cms.hdfcfund.com/en/hdfc/api/v2/disclosures/"
     page.goto(url, wait_until="domcontentloaded")
-    page.wait_for_timeout(9000)
+    page.wait_for_timeout(6000)
+
+    def ask(what, **form):                                # asked by the open page itself, as its month box does
+        return page.evaluate("""async ([u, form]) => {
+            const f = new FormData(); for (const k in form) f.append(k, form[k]);
+            const r = await fetch(u, {method: "POST", body: f}); return r.ok ? ((await r.json()).data || {}) : {}; }""", [api + what, {"type": "monthly", **form}])
     got = 0
-    for y, m in months:
-        want = f"{MONTH_NAMES[m - 1]} {y}"
-        links = page.locator("a[href*='files.hdfcfund.com']").filter(has_text=re.compile(rf"\b{want}", re.I))
-        if not links.count():                          # the 'Nov - 2026' box: pick the year, then the month
-            box = page.locator("button", has_text=re.compile(r"^\s*[A-Z][a-z]{2} - 20\d\d\s*$"))
-            if box.count():
-                press(box.first)
-                page.wait_for_timeout(1500)
-                for want_li in (str(y), MONTH_NAMES[m - 1][:3], MONTH_NAMES[m - 1]):
-                    li = page.locator("li", has_text=re.compile(rf"^\s*{want_li}\s*$"))
-                    if li.count():
-                        press(li.first)
-                        page.wait_for_timeout(2000)
-                page.wait_for_timeout(5000)
-        if not links.count():
-            log(house="hdfc", month=f"{y}-{m:02d}", source=url, status="not on the page as opened")
-            continue
-        for i in range(links.count()):
-            name = re.sub(r"\s+", " ", links.nth(i).inner_text()).strip()
-            scheme = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$", "", name)
-            if NOT_EQUITY.search(scheme) or re.search(r"\b(FMP|ETF|FOF|Index|Liquid|Overnight|Gilt|Debt)\b", scheme, re.I):
-                continue
-            got += save_click(page, links.nth(i), target("hdfc", y, m, scheme), "hdfc", url)
+    for year in sorted({y for y, _ in months} | {min(months)[0] - 1}, reverse=True):          # a year's list can hold the next January to March
+        by_month = ask("portfolioMonths", year=str(year)).get("months") or {}
+        picks = [str(m) for y, m in months if y == year and str(m) in by_month] if by_month else [""]
+        for pick in picks:
+            for f in ask("monthfortportfolio", year=str(year), month=pick).get("files") or []:
+                title, u = f["title"], f["file"]["url"]
+                g = A.month_from(title)
+                whole = re.search(r"portfolio", title, re.I) and not re.search(r"\bfund - \d", title, re.I)         # one workbook for every scheme
+                if not g or (int(g[:4]), int(g[5:])) not in months or (re.search(r"FMP|interval|\(debt", title, re.I) if whole else
+                                                                       HDFC_SKIP.search(title) or NOT_EQUITY.search(title)):
+                    continue
+                name = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$|\.xlsx?$", "", title)
+                path = target("hdfc", int(g[:4]), int(g[5:]), name, "xls" if re.search(r"\.xls(\?|$)", u, re.I) else "xlsx")
+                if os.path.exists(path):
+                    continue
+                r = page.request.get(u, headers={"Referer": url}, timeout=90000)
+                ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+                if ok:
+                    with open(path, "wb") as out:
+                        out.write(r.body())
+                got += ok
+                log(house="hdfc", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+                time.sleep(.4)
     return got
 
 
