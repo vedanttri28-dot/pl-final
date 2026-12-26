@@ -219,23 +219,34 @@ def bandhan(page, months):
 
 
 def sbimf(page, months):
-    """SBI: the page lists one all-schemes workbook a month as plain links."""
-    url = "https://www.sbimf.com/portfolios"
+    """SBI: one workbook a month for every scheme, back to November 2013; the page's 'Select Year' box asks for a year's list. To June 2018 it
+    was titled 'Equity and Debt Scheme Portfolios', beside another for the fixed-maturity plans."""
+    url, got = "https://www.sbimf.com/portfolios", 0
     page.goto(url, wait_until="domcontentloaded")
-    page.wait_for_selector("a[href*='monthly-portfolio']", state="attached", timeout=60000)
-    page.wait_for_timeout(4000)
-    got, links = 0, page.locator("a[href*='all-scheme'][href*='monthly-portfolio']")
-    by_month = {}
-    for i in range(links.count()):
-        m = A.month_from(links.nth(i).text_content() or "")          # its own title: the file name can have an id glued to the year
-        if m:                                                        # (the second link of each pair just says 'Download')
-            by_month.setdefault(m, links.nth(i))
-    for y, m in months:
-        el = by_month.get(f"{y}-{m:02d}")
-        if el is None:
-            log(house="sbimf", month=f"{y}-{m:02d}", source=url, status="not listed")
-            continue
-        got += save_click(page, el, target("sbimf", y, m, "all_schemes"), "sbimf", url)
+    page.wait_for_timeout(8000)
+    for year in sorted({y for y, _ in months}, reverse=True):
+        h = page.evaluate("""async y => (await fetch('/ajaxcall/CMS/GetSchemePortfolioSheets', {method: 'POST', headers: {'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'}, body: JSON.stringify({FundId: '', PSYear: y, PSMonth: '', PSFrequency: 'Monthly'})})).text()""", str(year))
+        by_month = {}
+        for u, t in re.findall(r'<a href="([^"]+)"[^>]*>\s*([^<]+?)\s*</a>', h):
+            m = A.month_from(t.replace("_", " ")) if re.search(r"all.schemes?|equity and debt", t, re.I) else None      # not the file name: it can have an id glued to the year
+            if m:
+                by_month.setdefault(m, u)
+        for y, m in months:
+            path, u = target("sbimf", y, m, "all_schemes"), by_month.get(f"{y}-{m:02d}")
+            if y != year or os.path.exists(path):
+                continue
+            if u is None:
+                log(house="sbimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+                continue
+            r = page.request.get(u, headers={"Referer": url}, timeout=120000)
+            ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+            if ok:
+                with open(path, "wb") as f:
+                    f.write(r.body())
+            got += ok
+            log(house="sbimf", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+            pause()
     return got
 
 
