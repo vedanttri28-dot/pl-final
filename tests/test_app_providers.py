@@ -8,6 +8,9 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from streamlit.testing.v1 import AppTest  # noqa: E402
+import editor  # noqa: E402
+
+editor._address = lambda: None          # these pages are drawn as in a browser on this computer; signing in has its own tests (test_together)
 
 APP = os.path.join(ROOT, "app.py")
 

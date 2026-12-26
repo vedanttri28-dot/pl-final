@@ -46,9 +46,14 @@ def _page():
     return get_script_run_ctx(suppress_warning=True) is not None
 
 
+def _address():
+    """Where the browser is. Streamlit says None for localhost; a blank means it does not know, and that is not localhost."""
+    return st.context.ip_address
+
+
 def _at_home():
-    """The app runs on this very computer and the browser is on it too. Streamlit gives no address for localhost."""
-    return not DS.LIVE and (not _page() or st.context.ip_address in (None, "127.0.0.1", "::1"))
+    """The app runs on this very computer and the browser is on it too."""
+    return not DS.LIVE and (not _page() or _address() is None)
 
 
 def _who():

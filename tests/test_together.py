@@ -240,11 +240,13 @@ class Codes(Shared):
 
     def test_another_computer_must_sign_in(self):
         """The copy on a desk computer answers the whole office network: only the browser on that computer is let in without a password."""
-        ctx = mock.Mock(ip_address="192.168.1.20")
-        with mock.patch.object(DS, "LIVE", False), mock.patch.object(ED, "_page", lambda: True), mock.patch.object(ED.st, "context", ctx), mock.patch.object(DS, "_secret", lambda n, d=None: d):
+        at = mock.Mock(return_value="192.168.1.20")
+        with mock.patch.object(DS, "LIVE", False), mock.patch.object(ED, "_page", lambda: True), mock.patch.object(ED, "_address", at), mock.patch.object(DS, "_secret", lambda n, d=None: d):
             self.assertEqual(ED.person(), "")
             self.assertTrue(ED.refused())
-            ctx.ip_address = None
+            at.return_value = ""                                               # not known: not let in
+            self.assertEqual(ED.person(), "")
+            at.return_value = None
             self.assertEqual((ED.person(), ED.owner()), ("this computer", True))
 
 
