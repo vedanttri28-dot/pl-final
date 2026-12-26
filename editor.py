@@ -1,10 +1,12 @@
-"""Who may change things on the live app. Looking is open to everyone with the link; adding, editing and deleting need a code.
+"""Who may open the app, and who may change things in it. Nobody sees anything before signing in.
 
-Secrets (Streamlit, Settings, Secrets), never in a file here:
-    DESK_PASSWORD = "..."          the owner: everything, also My calls, the list of saved changes and undo
-    [editors]                      one line a person: may add and correct, and every change carries their name
-    "Name" = "their own code"      at least 8 characters
-On a computer nothing is asked. With neither set, the live app is read only."""
+Secrets (Streamlit, Settings, Secrets), never in a file here. Every password is one person's own, at least 8 characters:
+    DESK_PASSWORD = "..."          the owner signs in as Desk: everything, also the list of saved changes and undo
+    [editors]                      look, fetch, upload, download and correct; every change carries their name
+    "Name" = "their password"
+    [viewers]                      look only
+    "Name" = "their password"
+With none of them set the live app stays shut. In a browser on the computer it runs on, nothing is asked; from any other computer it is."""
 from __future__ import annotations
 
 import hmac
@@ -16,18 +18,26 @@ import streamlit as st
 
 import datastore as DS
 
-OWNER, SHORT = "Desk", 8
-_LOCK, _WRONG, _SAVES = threading.Lock(), deque(), {}
+OWNER, SHORT, HERE = "Desk", 8, "this computer"
+KEEP = ("_editor",)                                                            # session keys that outlive a switch of fund house
+_LOCK, _WRONG, _SAVES = threading.Lock(), {}, {}
+TRIES, WAIT = 10, 300                                                          # wrong passwords for one name, in how many seconds
+NO = "That name and password do not match."
 
 
-def codes():
-    e = DS._secret("editors")
-    try:
-        out = {str(k): str(v) for k, v in dict(e or {}).items() if len(str(v)) >= SHORT and str(k) != OWNER}
-    except (TypeError, ValueError):
-        out = {}
+def people():
+    """{name: (password, role)}. A password that is too short does not open anything; a name in both lists is an editor."""
+    out = {}
+    for role in ("viewers", "editors"):
+        try:
+            got = dict(DS._secret(role) or {})
+        except (TypeError, ValueError):
+            got = {}
+        out.update({str(k).strip(): (str(v), role[:-1]) for k, v in got.items() if len(str(v)) >= SHORT and str(k).strip().lower() not in ("", OWNER.lower(), HERE)})
     pw = DS._secret("DESK_PASSWORD")
-    return {**out, OWNER: str(pw)} if pw else out
+    if pw and len(str(pw)) >= SHORT:
+        out[OWNER] = (str(pw), "owner")
+    return out
 
 
 def _page():
@@ -36,58 +46,99 @@ def _page():
     return get_script_run_ctx(suppress_warning=True) is not None
 
 
-def name():
-    """The person signed in here, '' for a reader. A person whose code was taken out of the secrets, or changed, is out at once."""
-    if not DS.LIVE:
-        return "this computer"
+def _at_home():
+    """The app runs on this very computer and the browser is on it too. Streamlit gives no address for localhost."""
+    return not DS.LIVE and (not _page() or st.context.ip_address in (None, "127.0.0.1", "::1"))
+
+
+def _who():
+    """(name, role) of the person signed in here, ('', '') for nobody. Somebody taken out of the secrets, or whose password changed, is out at once."""
+    if _at_home():
+        return HERE, "owner"
     if not _page():
-        return ""
-    n, code = st.session_state.get("_editor") or ("", "")
-    return n if n and codes().get(n) == code else ""
+        return "", ""
+    n, pw = st.session_state.get("_editor") or ("", "")
+    has = people().get(n)
+    return (n, has[1]) if has and hmac.compare_digest(has[0].encode(), pw.encode()) else ("", "")
+
+
+def person():
+    """Whoever is signed in, a viewer too."""
+    return _who()[0]
+
+
+def name():
+    """The person signed in here when they may change things, '' for a viewer or nobody."""
+    n, role = _who()
+    return n if role in ("editor", "owner") else ""
 
 
 def owner():
-    return name() in (OWNER, "this computer")
+    return _who()[1] == "owner"
 
 
-def enter(code):
-    """'' when the code is right, else what to say. After 10 wrong codes in 5 minutes everybody waits: codes cannot be guessed by trying."""
-    now = time.time()
+def enter(who, password):
+    """'' when the two match, else what to say. The same words for a wrong name and a wrong password, so names cannot be found out by trying."""
+    now, who = time.time(), str(who).strip().lower()
+    all_ = people()
+    n = next((k for k in all_ if k.lower() == who), None)
     with _LOCK:
-        while _WRONG and now - _WRONG[0] > 300:
-            _WRONG.popleft()
-        if len(_WRONG) >= 10:
-            return "Too many wrong codes. Try again in five minutes."
-        hit = [n for n, c in codes().items() if hmac.compare_digest(c.encode(), str(code).strip().encode())]
-        if not hit:
-            _WRONG.append(now)
-            return "That code is not right."
-    n = OWNER if OWNER in hit else hit[0]
-    st.session_state["_editor"] = (n, codes()[n])
-    if n == OWNER:
-        st.session_state["desk_open"] = True                                   # My calls asks for the same password
+        for k in [k for k, q in _WRONG.items() if now - q[-1] > WAIT]:
+            del _WRONG[k]
+        q = _WRONG.get(who, ())
+        if len(q) >= TRIES:
+            return "Too many wrong passwords for this name. Try again in five minutes."
+        right = hmac.compare_digest((all_[n][0] if n else "\0").encode(), str(password).strip().encode())
+        if not (n and right):
+            _WRONG.setdefault(who, deque(maxlen=TRIES)).append(now)
+            return NO
+        _WRONG.pop(who, None)
+    st.session_state["_editor"] = (n, all_[n][0])
     return ""
 
 
+def door():
+    """The first thing on every page: a person who is not signed in gets this form and nothing below it runs."""
+    if person():
+        return
+    from ui import theme as T
+    st.markdown('<style>[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display:none; }'
+                ' .stApp .pl-brand { display:block; font-size:1.5rem; margin:12vh 0 14px; } [data-testid="stFormSubmitButton"] button * { color:#fff !important; }</style>', unsafe_allow_html=True)
+    with st.columns([1, 1.2, 1])[1]:
+        st.markdown(T.BRAND, unsafe_allow_html=True)
+        if not people():
+            st.error("This app is shut: no passwords are set yet. The owner adds them in Streamlit, under Settings, Secrets (SAVING.md says how).")
+            st.stop()
+        with st.form("door", border=True):
+            st.markdown("**Sign in**")
+            who = st.text_input("Your name", key="door_name")
+            pw = st.text_input("Password", type="password", key="door_pw")
+            if st.form_submit_button("Sign in", type="primary", width="stretch"):
+                say = enter(who, pw) if who.strip() and pw else "Type your name and your password."
+                if not say:
+                    st.rerun()
+                st.error(say)
+        st.caption("For PL Capital's sales desk. No name or password yet? Ask the person who runs this app.")
+    st.stop()
+
+
+def sign_out(key):
+    """Who is signed in, and the way out. Nothing on the computer the app runs on."""
+    n, role = _who()
+    if n and n != HERE and st.button(f"Sign out {n}", key=key, help={"viewer": "You can look at everything here", "editor": "You can also fetch, upload, download and correct"}.get(role)):
+        st.session_state.clear()
+        st.rerun()
+
+
 def gate(what, key, dialog=False):
-    """True when this person may change things; else the place to type the code is drawn and it is False. dialog=True keeps the dialog it is in open."""
+    """True when this person may change things. A viewer who gets this far is told why not."""
     if name():
         return True
-    if not codes():
-        st.info(f"To {what}, a code is needed, and none is set up yet. The owner adds DESK_PASSWORD or [editors] to the app's secrets in Streamlit (editor.py says how).")
-        return False
-    with st.form(f"ed_{key}", border=False):
-        a, b = st.columns([3, 1], vertical_alignment="bottom")
-        got = a.text_input(f"Your code, to {what}", type="password", key=f"ed_{key}_code", placeholder="Looking needs no code")
-        if b.form_submit_button("Sign in", width="stretch") and got:
-            say = enter(got)
-            if not say:
-                st.rerun(scope="fragment" if dialog else "app")
-            st.error(say)
+    st.info(f"Your sign-in is for looking. To {what}, ask the person who runs this app to make you an editor.")
     return False
 
 
-@st.dialog("Sign in to change something")
+@st.dialog("For editors")
 def ask(what):
     if gate(what, "dialog", True):
         st.rerun()
@@ -96,13 +147,11 @@ def ask(what):
 def refused():
     """Why a save from this page is not taken, or ''. datastore asks before every write, so a button without a gate still changes nothing.
     A background job has no page: it was started by somebody who passed."""
-    if not DS.LIVE:
-        return ""
-    if not _page():
+    if _at_home() or not _page():
         return ""
     n = name()
     if not n:
-        return "Not saved: sign in with your code first."
+        return "Not saved: only an editor can change things."
     now = time.time()
     with _LOCK:
         q = _SAVES.setdefault(n, deque())

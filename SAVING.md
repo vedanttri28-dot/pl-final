@@ -1,15 +1,24 @@
-# Saving on the live app
+# Signing in, and saving on the live app
 
-Looking is open to everyone with the link. Adding, editing and deleting need a code. Without a code in the secrets the live app is read only.
+Nobody sees anything on the live app before signing in. Each person has a name and a password of their own. With no passwords in the secrets the app stays shut.
 
 Streamlit, the app's menu, Settings, Secrets:
 
-    DESK_PASSWORD = "a long password only you know"
+    DESK_PASSWORD = "..."                 # a long password only you know
 
     [editors]
-    "Asha" = "a code for Asha, at least 8 characters"
+    "Asha" = "..."                        # their own, at least 8 characters
 
-`DESK_PASSWORD` is the owner: every change, My calls, the list of saved changes and undo. Each name under `[editors]` may add and correct, and their name is on every change. Take a line out and that person is out at once. Keep `GITHUB_TOKEN` as it is; put `DESK_PASSWORD` above any `[section]`.
+    [viewers]
+    "Ravi" = "..."                        # their own, at least 8 characters
+
+- The owner signs in with the name `Desk` and `DESK_PASSWORD`: everything, also the list of saved changes and undo.
+- `[editors]` may fetch, upload, download and correct, and their name is on every change.
+- `[viewers]` may look. They get no button that changes or downloads anything.
+
+A password shorter than 8 characters opens nothing. Take a line out and that person is out at their next click. After 10 wrong passwords a name waits five minutes. Refreshing the browser page asks for the password again. Keep `GITHUB_TOKEN` as it is, and put it and `DESK_PASSWORD` above any `[section]`.
+
+On the computer the app runs on, nothing is asked. A browser on another computer in the office has to sign in there too.
 
 What happens on a save:
 

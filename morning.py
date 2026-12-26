@@ -120,7 +120,8 @@ def facts(d, x, today):
 def logged(today):
     """Calls made in the last two weeks, when the log may be read here."""
     import calllog
-    if calllog.LIVE and not st.session_state.get("desk_open"):
+    import editor
+    if calllog.LIVE and not editor.owner():
         return set()
     g = calllog.load()
     return set(zip(g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "house"], g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "company"]))

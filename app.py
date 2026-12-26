@@ -53,6 +53,7 @@ from ui.theme import BLUE, GOLD, GREEN, INK, MUTED, NAVY, RED
 st.set_page_config(page_title="PL Capital Dashboard", page_icon="◆",
                    layout="wide", initial_sidebar_state="auto")   # open on a computer, tucked away on a phone
 T.inject()
+ED.door()                               # nobody signed in: the form, and nothing below this line runs
 # On a new screen (another fund house, another tab) Streamlit keeps the previous screen's elements, faded,
 # until the new ones replace them. Hide them instead, for this run only, so two screens never overlap.
 if st.session_state.pop("_fresh", False) or st.session_state.get("_app_provider") != st.session_state.get("provider"):
@@ -136,9 +137,10 @@ if PROVIDER is None and st.query_params.get("page"):   # an old ICICI deep link 
 if PROVIDER not in PC.PROVIDERS:
     import landing
     landing.render()
+    ED.sign_out("out_home")
     st.stop()
 if st.session_state.get("_app_provider") != PROVIDER:   # switching house: start clean, keep nothing of the other one
-    for _k in [k for k in st.session_state if k != "provider"]:
+    for _k in [k for k in st.session_state if k != "provider" and k not in ED.KEEP]:
         del st.session_state[_k]
     st.session_state["_app_provider"] = PROVIDER
 if PROVIDER == "sbi" and st.query_params.get("page") == "archive":   # SBI's newsletter history, 2010 onwards
@@ -973,6 +975,7 @@ with st.sidebar:
         st.toggle("Use saved PL reports", key="w_use_reports", on_change=unbind, args=("use_reports",),
                   help="On: a stock's talking points, PL call and THE ASK use its newest PL report saved on the "
                        "Data tab (labelled with the report date). Off: the PL coverage sheet only.")
+    ED.sign_out("out_side")
 
 start, end = ss.win
 if start >= end:

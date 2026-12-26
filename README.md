@@ -749,7 +749,7 @@ Every holding of the last three months was matched to its printed ISIN, and ever
 - **My calls** (`calllog.py`): who was called, about what, what they said. The result comes from `data/<house>/ratings_trades.csv.gz`: that
   manager's funds' trades, price moves removed, in the first three month-ends after the call. No holdings yet reads "waiting", never "no".
   The log is private: `assets/call_log.csv` is gitignored, `datastore.save_private` asks GitHub whether the repository is private before every
-  write and does not send it otherwise, and on Streamlit's servers the page stays shut until a `DESK_PASSWORD` secret is set.
+  write and does not send it otherwise, and on Streamlit's servers only the owner's sign-in opens the page.
 - **Block and bulk deals** (What changed, `deals.py`): NSE's list since the last portfolios, with the buyer and seller names NSE prints matched to the
   houses here. It shows only deals above 0.5% of a company or done in the block window, so no line is not proof of no trade.
 - **Log** (small button on every house card): every month on file, how many funds and lines, when it was added and from where.

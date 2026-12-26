@@ -141,16 +141,11 @@ def gate():
         H.head("My calls", "closed for now")
         st.error(f"Calls cannot be stored safely right now, so this page is shut rather than lose one: {V.why_not()}.")
         return False
-    if st.session_state.get("desk_open"):
+    import editor
+    if editor.owner():
         return True
     H.head("My calls", "private")
-    got = st.text_input("Password", type="password", key="cl_pw")
-    if got:
-        import editor
-        say = editor.enter(got)
-        if st.session_state.get("desk_open"):
-            st.rerun()
-        st.error(say or "This page needs the owner's password, not an editor's code.")
+    st.info("Only the owner's sign-in opens this page.")
     return False
 
 
