@@ -435,8 +435,13 @@ def parse_sheet(cells, prefix=""):
             out["equity_total"] = (out["equity_total"] or 0) + sum(subs)      # no 'Total' of its own (HDFC, NPS)
             section, subs = "done", []
             continue
+        if section == "equity" and low.startswith("total:(") and num(g(c_pct)) is None:       # UTI: 'TOTAL:(a) Listed', the unlisted follow
+            continue
         if section == "equity" and re.match(r"^total\b", low):
             t = num(g(c_pct))
+            if t is None and low.startswith("total:"):                # UTI prints this total in rupees only
+                v, w = sum(x["value_lakh"] or 0 for x in out["rows"]), sum(x["weight"] for x in out["rows"])
+                t = round(num(g(c_val)) * w / v, 4) if v and num(g(c_val)) else None
             out["equity_total"] = t if out["equity_total"] is None or t is None else out["equity_total"] + t
             section = "done"
             continue
@@ -488,9 +493,18 @@ def _books(data, name):
     import pandas as pd
     if name.lower().endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
+            got, bad = 0, None
             for n in z.namelist():
-                if n.lower().endswith((".xls", ".xlsx", ".xlsm", ".xlsb")):
-                    yield from _books(z.read(n), n)
+                if not n.lower().endswith((".xls", ".xlsx", ".xlsm", ".xlsb", ".zip")) or os.path.basename(n).startswith("._"):    # ._ : a Mac's own notes
+                    continue
+                try:
+                    for x in _books(z.read(n), n):               # UTI 2015-18: a zip in the zip
+                        got += 1
+                        yield x
+                except Exception as e:       # UTI May 2019: a dividend list in a 1990s format beside the portfolio
+                    bad = e
+            if bad and not got:
+                raise bad
         return
     xl = pd.ExcelFile(io.BytesIO(data), **({"engine": "calamine"} if name.lower().endswith(".xlsb") else {}))     # ABSL 2017-18
     for s in xl.sheet_names:
@@ -498,7 +512,11 @@ def _books(data, name):
         rows = df.values.tolist()
         # UTI stacks every scheme in one sheet, each block opening with a 'SCHEME CODE<code>STARTS' row
         cuts = [i for i, r in enumerate(rows) if r and re.match(r"SCHEME CODE\s*\w+\s*STARTS", _txt(r[0]), re.I)]
-        if len(cuts) > 1:
+        old = [i for i, r in enumerate(rows) if r and re.match(r"SCHEME:\s*UTI", _txt(r[0]))]
+        if len(old) > 1 and not cuts:                                 # UTI to 2017: each block opens with 'SCHEME: UTI - Equity Fund'
+            for a, b in zip(old, old[1:] + [len(rows)]):
+                yield f"{s}#{_txt(rows[a][0])[8:]}", rows[a:b]
+        elif len(cuts) > 1:
             for a, b in zip(cuts, cuts[1:] + [len(rows)]):
                 yield f"{s}#{_txt(rows[a][0])[11:-6]}", rows[a:b]
         else:
@@ -525,6 +543,8 @@ def classify(scheme, description="", benchmark=None, equity_total=None, n_rows=N
 
 def _classify_name(scheme, description=""):
     n = scheme
+    if re.search(r"\bequity income\b", n, re.I):
+        return "Equity"                            # Templeton India Equity Income: a dividend yield fund, not an income (debt) fund
     if re.search(r"\b(gold(?!en)|silver|commodit)", n, re.I):
         return "Passive"
     if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe|asian)", n, re.I):
@@ -672,9 +692,9 @@ def process_month(amc_id, month, urls, log=print):
             cls = classify(p["scheme"], p["description"], p["benchmark"], p["equity_total"], len(p["rows"]))
             if cls == "Equity" and re.search(r"conservative|savings plan", p["scheme"], re.I) and (p["equity_total"] or 100) < 50:
                 cls = "Hybrid"                             # SBI Children's Savings Plan, Retirement Conservative: ~20% equity
-            if cls == "Unclassified" and month < FIRST:      # before SEBI's 2018 categories a name often says nothing ('Tax Plan'): what it held decides
-                et = p["equity_total"] or sum(r["weight"] for r in p["rows"])
-                cls = "Equity" if et >= 65 else "Hybrid" if et >= 35 else cls
+            if cls in ("Unclassified", "Debt") and month < FIRST:      # before SEBI's 2018 categories a name often says nothing ('Tax Plan') or
+                et = p["equity_total"] or sum(r["weight"] for r in p["rows"])      # misleads ('Shriram Equity and Debt Opportunities'): what it held decides
+                cls = "Equity" if et >= 65 and cls == "Unclassified" else "Hybrid" if et >= 35 else cls
             if src.cfg.get("classify_by_equity") and cls in ("Unclassified", "Debt", "Hybrid", "Equity"):   # NPS 'Scheme E': the name says no asset class
                 et = p["equity_total"] or sum(r["weight"] for r in p["rows"])
                 cls = "Equity" if et >= 65 or src.cfg.get("partial") and not p["equity_total"] else "Hybrid" if et >= 10 else "Debt"

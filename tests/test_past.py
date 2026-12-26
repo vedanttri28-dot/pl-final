@@ -59,6 +59,20 @@ class Checked(unittest.TestCase):
                            ["Total of all Equity", None, None, None, 900, .9]], A.prefixes("ppfas"))
         self.assertEqual((p["scheme"], [x["weight"] for x in p["rows"]], p["equity_total"], p["problems"]), ("PPFAS Long Term Value Fund", [60], 60, []))
 
+    def test_a_zip_in_a_zip_and_a_bad_file_beside_it(self):
+        import io
+        import zipfile
+        from providers import amc as A
+        x, inner, outer = io.BytesIO(), io.BytesIO(), io.BytesIO()
+        pd.DataFrame([["a", 1]]).to_excel(x, index=False, header=False)
+        with zipfile.ZipFile(inner, "w") as z:
+            z.writestr("book.xlsx", x.getvalue())
+        with zipfile.ZipFile(outer, "w") as z:
+            z.writestr("old.xls", b"not a workbook")
+            z.writestr("__MACOSX/._book.xlsx", b"junk")
+            z.writestr("pf.zip", inner.getvalue())
+        self.assertEqual([r for _, r in A._books(outer.getvalue(), "m.zip")], [[["a", 1]]])
+
     def test_house_pages_do_not_load_the_old_months(self):
         from providers import amc as A
         t = tempfile.mkdtemp()
