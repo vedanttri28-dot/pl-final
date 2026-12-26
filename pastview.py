@@ -33,12 +33,8 @@ def _fund(stamp, h, name):
 
 @st.cache_data(show_spinner=False, max_entries=1)
 def _on_file(stamp):
-    """{month: houses with any fund on file}: a count of holders means little without it."""
-    n = {}
-    for h in past.houses():
-        for m in pd.read_parquet(past.path(h), columns=["Month"])["Month"].unique():
-            n[m] = n.get(m, 0) + 1
-    return n
+    """Funds on file by month (rows) and house (columns): a count of holders means little without it."""
+    return pd.DataFrame({h: pd.read_parquet(past.path(h), columns=["Month", "Fund"]).drop_duplicates()["Month"].value_counts() for h in past.houses()}).sort_index()
 
 
 def days(ms):
@@ -67,11 +63,15 @@ def a_stock(stamp):
     last = d["Month"].max()
     H.stat([("On file since", when(d["Month"].min()), f"{g.shape[0]} months", ""), ("Funds that ever held it", f"{d.groupby(['house', 'Fund']).ngroups}", f"{d['house'].nunique()} houses", ""),
             (f"Holding it in {when(last)}", f"{g['funds'][last]} funds", f"{g['houses'][last]} houses", ""), ("Most funds at once", f"{g['funds'].max()}", when(g["funds"].idxmax()), "")])
-    fig, n = go.Figure(), every_month(g["funds"])
     of = _on_file(stamp)
-    line(fig, n.index, n, "Funds holding it", T.NAVY, customdata=[of.get(m, 0) for m in n.index], hovertemplate="%{x|%b %Y}: %{y} funds<br>%{customdata} houses on file that month<extra></extra>")
-    st.plotly_chart(T.polish(fig, height=300, legend=False, title="Funds holding it, month by month"), width="stretch", key="ph_n", config=T.PLOT_CONFIG)
-    H.html('<p class="mu wh-n">Houses publish back to different years, so part of any rise is more houses on file: point at a month to see how many there were.</p>')
+    of = of[pick] if pick else of
+    fig, n = go.Figure(), every_month(g["funds"])
+    all_funds, hs_on = of.sum(axis=1).reindex(n.index), of.notna().sum(axis=1).reindex(n.index).fillna(0).astype(int)
+    line(fig, n.index, 100 * n / all_funds, "Funds holding it", T.NAVY, customdata=list(zip(n.fillna(0).astype(int), all_funds.fillna(0).astype(int), hs_on)),
+         hovertemplate="%{x|%b %Y}: %{y:.0f}% of funds<br>%{customdata[0]} of %{customdata[1]} funds, %{customdata[2]} houses on file<extra></extra>")
+    fig.update_yaxes(ticksuffix="%", rangemode="tozero")
+    st.plotly_chart(T.polish(fig, height=300, legend=False, title="Share of the funds on file that held it"), width="stretch", key="ph_n", config=T.PLOT_CONFIG)
+    H.html('<p class="mu wh-n">A share, not a count, because houses publish back to different years. The mix of houses still changes: pick one house above for a like-for-like line.</p>')
     d = d.sort_values("Month")
     t = d.groupby(["house", "Fund"]).agg(first=("Month", "first"), last=("Month", "last"), months=("Month", "nunique"), peak=("Weight", "max"), now=("Weight", "last"), shares=("Shares", "last")).reset_index()
     ends = {(h, f): m for h in d["house"].unique() for f, m in past.spans(h)["last"].items()}
@@ -136,6 +136,6 @@ def page():
         H.html('<p class="mu">No old months on file yet.</p>')
         return
     of = _on_file(stamp)
-    H.stat([("Oldest month", when(min(of)), f"{of[min(of)]} house{'s' if of[min(of)] > 1 else ''}", ""), ("Months", f"{len(of)}", f"to {when(max(of))}", ""), ("Houses", f"{len(stamp)}", "life insurers and pension funds too", "")])
+    H.stat([("Oldest month", when(of.index[0]), H.many(int(of.iloc[0].notna().sum()), "house"), ""), ("Months", f"{len(of)}", f"to {when(of.index[-1])}", ""), ("Houses", f"{len(stamp)}", "life insurers and pension funds too", "")])
     st.write("")
     (a_fund if st.segmented_control("Look up", ["A stock", "A fund"], default="A stock", key="ph_kind", label_visibility="collapsed") == "A fund" else a_stock)(stamp)
