@@ -60,6 +60,13 @@ class Checked(unittest.TestCase):
                            ["Total of all Equity", None, None, None, 900, .9]], A.prefixes("ppfas"))
         self.assertEqual((p["scheme"], [x["weight"] for x in p["rows"]], p["equity_total"], p["problems"]), ("PPFAS Long Term Value Fund", [60], 60, []))
 
+    def test_index_options_in_the_equity_total(self):
+        from providers import amc as A
+        p = A.parse_sheet([["SUNDARAM GROWTH FUND"], ["ISIN CODE", "Name of the instrument", "Quantity", "% of Net Asset"], ["", "Equity & Equity Related"],
+                           ["INE238A01026", "Axis Bank Ltd", 10, .883], ["", "Sub Total", None, .883], ["", "NIFTY OPTION DEC2017", 5, .109], ["", "Sub Total", None, .109],
+                           ["", "Total for Equity & Equity Related", None, .992]], A.prefixes("sundaram"))
+        self.assertEqual((p["equity_total"], p["problems"]), (88.3, []))
+
     def test_a_zip_in_a_zip_and_a_bad_file_beside_it(self):
         import io
         import zipfile

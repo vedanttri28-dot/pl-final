@@ -165,9 +165,10 @@ class Managers(unittest.TestCase):
 
     def test_unknown_house_never_borrows_icici(self):
         import provider_ctx as PC
+        import streamlit as st
+        self.addCleanup(lambda: st.session_state.pop("provider", None))         # plain runs share one session: the next test must not find it
         tok = PC._FORCED.set(None)
         try:
-            import streamlit as st
             st.session_state["provider"] = "no-such-house"
             with self.assertRaises(KeyError):
                 PC.current()

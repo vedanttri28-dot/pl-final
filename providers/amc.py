@@ -482,7 +482,10 @@ def parse_sheet(cells, prefix=""):
         for x in out["rows"]:
             x["weight"] = round(x["weight"] * 100, 6)
         out["equity_total"] = None if tot is None else round(tot * 100, 4)
-        s *= 100
+        s, subs = s * 100, [x * 100 for x in subs]
+    if out["equity_total"] is not None and abs(s - out["equity_total"]) > 0.15:
+        import itertools                                    # Sundaram to 2020 counts index options in the total; its subtotals tell the shares apart
+        out["equity_total"] = next((round(x, 4) for x in itertools.accumulate(subs) if s and abs(s - x) <= 0.15), out["equity_total"])
     if out["equity_total"] is not None and abs(s - out["equity_total"]) > 0.15:
         out["problems"].append(f"equity rows add to {s:.2f}%, the sheet's equity total says {out['equity_total']}%")
     return out
