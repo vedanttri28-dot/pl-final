@@ -190,7 +190,7 @@ def _discover_web(amc_id, log=print):
     for href in set(re.findall(r'''["']([^"'\s<>\\]+(?:\.(?:xlsx|xls|zip)(?:\?[^"'\s<>\\]*)?|/portfolios/[^"'\s<>\\.]+fund[^"'\s<>\\.]*))["'\\]''', html, re.I)):
         name = os.path.basename(urlparse(href).path)
         m = month_from(name)
-        if not m or SKIP_LINK.search(name):
+        if not m or SKIP_LINK.search(re.sub(r"with[-_ ]ri\w*ter", "", name, flags=re.I)):       # Nippon 2021: 'Portfolio-Aug-2021-with-riskometer.xls' is the portfolio
             continue
         full = urljoin(url, href.replace("&amp;", "&"))
         if re.search(r"portfolio|portfolo|holding", name, re.I):
@@ -607,6 +607,9 @@ class Source:
             shared = lambda g, n: sum(min(w, book[b][n][i]) for i, w in book[a][g].items() if i in book[b][n])
             for g, best in sorted(((g, n) for g in gone for n in new), key=lambda p: (-shared(*p), p)):
                 x, y = sum(book[a][g].values()), sum(book[b][best].values())
+                plan = lambda n: set(re.findall(r"moderate|progressive|conservative|debt", n.lower()))
+                if self.old and plan(g) and plan(best) and plan(g) != plan(best):      # Tata Retirement: two plans, not one renamed
+                    continue
                 if self.old and min(x, y) < .5 * max(x, y):       # DSP's MIP Fund, a fifth in shares, is not its Large Cap Fund
                     continue
                 if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60:
