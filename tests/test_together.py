@@ -184,7 +184,7 @@ def page():
     import editor as ED
     import streamlit as st
     ED.door()
-    if ED.gate("change it", "t"):
+    if ED.gate("change it"):
         st.write(f"in as {ED.name()}, owner {ED.owner()}")
     if st.button("save", key="go"):
         st.write("said: " + DS.save_text("assets/x.csv", "a\n1\n", "m")[0][1])
@@ -246,6 +246,27 @@ class Codes(Shared):
             self.assertTrue(ED.refused())
             ctx.ip_address = None
             self.assertEqual((ED.person(), ED.owner()), ("this computer", True))
+
+
+class Viewer(unittest.TestCase):
+    """Every way in to a change, tried by somebody who may only look."""
+    def test_a_viewer_can_start_nothing(self):
+        import calllog
+        with mock.patch.object(DS, "LIVE", True), mock.patch.object(ED, "_page", lambda: True), mock.patch.object(ED, "_who", lambda: ("Ravi", "viewer")), \
+                mock.patch.object(DK, "amc_fetch") as fetch, mock.patch.object(DK, "_save") as save, mock.patch.object(V, "keep") as keep, mock.patch.object(ED.st, "download_button") as dl:
+            self.assertFalse(DK.fetch("hdfc"))
+            self.assertFalse(DK.add_sheets("hdfc", [("x.xlsx", b"x")]))
+            for go in (lambda: DK.import_valuation(b"x", "x.xlsx"), lambda: DK.add_report(b"x", "x.pdf"), lambda: DK.delete_reports(["x"]), lambda: DK.delete_calls([("x", "y")])):
+                self.assertRaises(PermissionError, go)
+            self.assertFalse(ED.download("Download", "x", "x.csv"))
+            for m in (fetch, save, keep, dl):
+                m.assert_not_called()
+
+    def test_every_download_button_asks_first(self):
+        import glob
+        for p in glob.glob(os.path.join(ROOT, "*.py")):
+            if os.path.basename(p) not in ("editor.py", "vault.py", "app_legacy.py", "pipeline.py", "github_store.py"):          # the vault's own is behind name(); the last three are not part of the app
+                self.assertNotIn("download_button(", open(p, encoding="utf-8").read(), p)
 
 
 class Door(unittest.TestCase):

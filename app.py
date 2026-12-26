@@ -54,6 +54,8 @@ st.set_page_config(page_title="PL Capital Dashboard", page_icon="◆",
                    layout="wide", initial_sidebar_state="auto")   # open on a computer, tucked away on a phone
 T.inject()
 ED.door()                               # nobody signed in: the form, and nothing below this line runs
+if not ED.name():                       # a viewer: the small download button Streamlit puts on every table goes too
+    st.markdown(ED.NO_CSV, unsafe_allow_html=True)
 # On a new screen (another fund house, another tab) Streamlit keeps the previous screen's elements, faded,
 # until the new ones replace them. Hide them instead, for this run only, so two screens never overlap.
 if st.session_state.pop("_fresh", False) or st.session_state.get("_app_provider") != st.session_state.get("provider"):
@@ -952,7 +954,8 @@ with st.sidebar:
     ss["live"] = True                    # always live: quotes and news refresh themselves
     st.markdown('<p class="rail-live"><span class="live-dot"></span>Live · every 60s</p>',
                 unsafe_allow_html=True)
-    st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
+    if ED.name():
+        st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
               on_click=lambda: ss.__setitem__("_open_rating", True),
               help="Record a new PL rating / target for any company; it replaces the coverage sheet's call "
                    "everywhere until a newer sheet is loaded")
@@ -1036,7 +1039,7 @@ def rating_dialog(co=None):
     and used everywhere in place of the coverage sheet's rating until a newer sheet is loaded."""
     universe = sorted(core["sector_all"], key=lambda c: short(c).lower())
     v_now = val_for(co) if co else None
-    if not ED.gate("add a rating", "rating", True):
+    if not ED.gate("add a rating"):
         return
     with st.form("rating_dialog_form", border=False):
         c1, c2 = st.columns([3, 2])
@@ -1289,7 +1292,7 @@ def chart(fig, key=None, on_select=None, table=None):
             num = df.select_dtypes("number").columns
             st.dataframe(df.style.format({c: "{:,.2f}" for c in num}, na_rep="—"), hide_index=True, width="stretch",
                          height=min(520, 38 + 35 * len(df)))
-            st.download_button("Download CSV", df.to_csv(index=False).encode(), f"{key or 'chart'}.csv",
+            ED.download("Download CSV", df.to_csv(index=False).encode(), f"{key or 'chart'}.csv",
                                key=f"dlc_{key or id(fig)}_{len(df)}", type="tertiary")
 
 
@@ -1938,7 +1941,7 @@ def raw(title, df, filename=None):
     with st.expander(f"Show Raw Data · {title}"):
         st.dataframe(df, hide_index=True, width="stretch", height=380)
         if filename:
-            st.download_button("Download CSV", df.to_csv(index=False).encode(), filename, key=f"dl_{filename}")
+            ED.download("Download CSV", df.to_csv(index=False).encode(), filename, key=f"dl_{filename}")
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -5235,7 +5238,7 @@ def valuation_by_year():
     html(f'<p class="note">{ss.get("vy_metric")} in {unit} · {len(t)} companies · A = reported, E = PL estimate · '
          'click a column header to sort.</p>')
     full = cov.reset_index()
-    st.download_button("Download the whole PL sheet (all {} columns)".format(full.shape[1]),
+    ED.download("Download the whole PL sheet (all {} columns)".format(full.shape[1]),
                        full.to_csv(index=False).encode(), "pl_coverage_full.csv", key="dl_cov_full")
 
 
@@ -5911,7 +5914,6 @@ def page_data():
     ]))
     for lvl, msg in ss.pop("_save_msgs", []):
         (st.success if lvl == "ok" else st.error if lvl == "err" else st.info)(msg)
-    ED.gate("add a month, fix a row or change a source", "data")
     saved_changes()
     number_checks()
     method_section()
@@ -6220,7 +6222,7 @@ def page_callsheet():
                            f"THE ASK: {sentence}", "",
                            "Source: PL coverage sheet, latest holdings" + (", PL report" if rpt is not None else "")
                            + ". Fixed templates; no generated text."])
-        st.download_button("Download call note", note, file_name=f"call_note_{first}_{TICKER_OF.get(co, 'stock')}.txt",
+        ED.download("Download call note", note, file_name=f"call_note_{first}_{TICKER_OF.get(co, 'stock')}.txt",
                            key="cs_note")
 
 

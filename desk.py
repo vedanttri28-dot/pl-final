@@ -171,6 +171,8 @@ def add_call(row):
 @_alone
 def delete_calls(keys):
     """Delete calls by (company, date). The copy written to research_notes.csv goes too. Returns how many went."""
+    import editor
+    editor.must()
     keys = {(str(c), str(d)) for c, d in keys}
     if not keys:
         return 0
@@ -268,6 +270,8 @@ def five_points_rules(text, company=""):
 def add_report(data, filename, company="", fields=None):
     """Save an uploaded equity report and its 5 points. The same file uploaded twice is kept once (by content).
     Returns (report dict, is_new)."""
+    import editor
+    editor.must()
     sha = hashlib.sha256(data).hexdigest()
     reps = load_reports()
     for r in reps:
@@ -302,6 +306,8 @@ def delete_report(sha):
 @_alone
 def delete_reports(shas):
     """Delete reports by file hash, with their stored PDFs. Returns how many went."""
+    import editor
+    editor.must()
     shas, reps = set(shas), load_reports()
     gone = [r for r in reps if r["sha"] in shas]
     if gone:
@@ -419,6 +425,8 @@ def job(house):
 def fetch(house, **kw):
     """Start one house's fetch. A running or failing job never touches another house's job or files."""
     import editor
+    if editor.barred():
+        return False
     _JOBS[house]["by"] = editor.name()                # for the receipt
     if house in _AMCS:
         return amc_fetch(house, **kw)
@@ -707,6 +715,8 @@ def add_sheets(house, files):
     if J["running"]:
         return False
     import editor
+    if editor.barred():
+        return False
     J.update(running=True, log=["checking the file"], done=None, by=editor.name())
     out = [os.path.join(HERE, f"{house}_{k}.csv") for k in ("data", "hybrid")]
 
@@ -1013,6 +1023,8 @@ def import_valuation(data, name):
     """The PL valuation workbook (sheet 'PLValuation', as parse_coverage.py reads it): every rating, TP and estimate
     replaced at once in pl_coverage.csv; what changed goes to the rating logbook and, as this upload's calls, to
     the calls list. The same workbook twice changes nothing. Returns (ok, message, changes DataFrame)."""
+    import editor
+    editor.must()
     import parse_coverage as PCV
     sha = hashlib.sha1(data).hexdigest()[:12]
     log = load_rating_log()

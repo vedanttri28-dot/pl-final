@@ -122,6 +122,9 @@ def door():
     st.stop()
 
 
+NO_CSV = """<style>[data-testid="stDataFrame"] button[aria-label*="ownload"], [data-testid="stElementToolbar"] button[aria-label*="ownload"] { display:none !important; }</style>"""
+
+
 def sign_out(key):
     """Who is signed in, and the way out. Nothing on the computer the app runs on."""
     n, role = _who()
@@ -130,18 +133,28 @@ def sign_out(key):
         st.rerun()
 
 
-def gate(what, key, dialog=False):
-    """True when this person may change things. A viewer who gets this far is told why not."""
+def download(*a, on=None, **kw):
+    """st.download_button for an editor; a viewer gets nothing. on: the column it goes in."""
+    return bool(name()) and (on or st).download_button(*a, **kw)
+
+
+def gate(what):
+    """True when this person may change things. Viewers have no button that leads here; one who gets here anyway is told why not."""
     if name():
         return True
     st.info(f"Your sign-in is for looking. To {what}, ask the person who runs this app to make you an editor.")
     return False
 
 
-@st.dialog("For editors")
-def ask(what):
-    if gate(what, "dialog", True):
-        st.rerun()
+def barred():
+    """A page asks for a change and the person on it is not an editor. A job without a page was started by somebody who passed."""
+    return _page() and not name()
+
+
+def must():
+    """For what cannot be taken back: stops there when the person on the page is not an editor."""
+    if barred():
+        raise PermissionError("only an editor can do this")
 
 
 def refused():

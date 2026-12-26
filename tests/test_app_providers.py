@@ -34,6 +34,22 @@ class Gate(unittest.TestCase):
         for h in ("icici", "sbi", "nippon"):                              # every house: fetch and add a sheet
             self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch", f"dk_{h}_log"}, keys)
 
+    def test_a_viewer_gets_no_button_that_changes_or_takes_data(self):
+        import re
+        from unittest import mock
+        import editor as ED
+        change = re.compile("fetch|excel|upload|download|log$|delete|add |reset|remove|re-read", re.I)
+        for qp in ({}, {"provider": "home", "view": "desk"}, {"provider": "invesco", "page": "data"}):
+            seen = {}
+            for who in (("Ravi", "viewer"), ("Asha", "editor")):
+                with self.subTest(qp, who=who), mock.patch.object(ED, "_who", lambda: who):
+                    at = run(qp)
+                    self.assertFalse(at.exception, at.exception)
+                    seen[who[1]] = [b.label for b in at.button if change.search(b.label)] + [k for k in ("file_uploader", "download_button") for _ in at.get(k)]
+            self.assertEqual(seen["viewer"], [], qp)
+            self.assertTrue(seen["editor"], qp)
+            print(qp, "editor sees", sorted(set(seen["editor"])))
+
     def test_every_home_view(self):
         for view in ("call", "results", "log", "managers", "changes", "markets"):
             with self.subTest(view):

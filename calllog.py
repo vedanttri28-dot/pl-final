@@ -15,6 +15,7 @@ import pandas as pd
 import streamlit as st
 
 import datastore as DS
+import editor
 import mandates as M
 import provider_ctx as PC
 import who as H
@@ -127,26 +128,18 @@ def tell(r):
 
 # ── page ─────────────────────────────────────────────────────────────────────
 def gate():
-    """True when the log may be shown. On this computer always; on the web only with the password."""
-    if not LIVE:
-        return True
-    pw = DS._secret("DESK_PASSWORD")
-    if not pw:
-        H.head("My calls", "closed on the web")
-        st.info("This page holds client names, so it does not open on the web app yet. It works on your own computer. To use it here: set up the private "
-                "vault (vault.py), then add DESK_PASSWORD to the app's secrets in Streamlit.")
+    """True when the log may be shown: to the owner, and on the live app only while the vault can keep it."""
+    if not editor.owner():
+        H.head("My calls", "private")
+        st.info("Only the owner's sign-in opens this page.")
         return False
-    import vault as V
-    if V.why_not():
-        H.head("My calls", "closed for now")
-        st.error(f"Calls cannot be stored safely right now, so this page is shut rather than lose one: {V.why_not()}.")
-        return False
-    import editor
-    if editor.owner():
-        return True
-    H.head("My calls", "private")
-    st.info("Only the owner's sign-in opens this page.")
-    return False
+    if LIVE:
+        import vault as V
+        if V.why_not():
+            H.head("My calls", "closed for now")
+            st.error(f"Calls cannot be stored safely right now, so this page is shut rather than lose one: {V.why_not()}.")
+            return False
+    return True
 
 
 def _save():
@@ -218,7 +211,7 @@ def page():
                       hide_index=True, width="stretch", key="cl_table", on_select="rerun", selection_mode="multi-row", height=min(560, 38 + 35 * len(t)),
                       column_config={"Date": st.column_config.DateColumn(format="D MMM"), "Since then": st.column_config.Column(width=230)})
     x = st.columns([1, 1, 3])
-    x[0].download_button("Download the log", log.to_csv(index=False).encode("utf-8-sig"), "my_calls.csv", key="cl_dl", width="stretch")
+    editor.download("Download the log", log.to_csv(index=False).encode("utf-8-sig"), "my_calls.csv", on=x[0], key="cl_dl", width="stretch")
     sel = [r["id"][i] for i in ev["selection"]["rows"] if i < len(r)]
     if sel:
         x[1].button(f"Delete {H.many(len(sel), 'call')}", key="cl_del", width="stretch", on_click=delete, args=(sel,))

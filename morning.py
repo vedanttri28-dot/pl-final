@@ -9,6 +9,7 @@ import os
 import pandas as pd
 import streamlit as st
 
+import editor as ED
 import provider_ctx as PC
 import webdata as W
 import who as H
@@ -120,8 +121,7 @@ def facts(d, x, today):
 def logged(today):
     """Calls made in the last two weeks, when the log may be read here."""
     import calllog
-    import editor
-    if calllog.LIVE and not editor.owner():
+    if not ED.owner():
         return set()
     g = calllog.load()
     return set(zip(g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "house"], g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "company"]))
@@ -149,4 +149,4 @@ def panel():
     H.table(t.assign(why=t["why"].where(t["why"] != "", "biggest gap at this house")), "mo_ten",
             {"House": "House", "FM": "Who to call", "Call": "The call", "why": "Why today", "rating": "PL says", "upside": "Upside", "Fund": "Scheme"},
             {"Who to call": st.column_config.Column(width=200), "The call": st.column_config.Column(width=210), "Why today": st.column_config.Column(width=330), "Upside": H.num(format="%+.0f%%")})
-    st.download_button("Download as text", text(t, today).encode("utf-8"), f"calls_{today:%Y%m%d}.txt", key="mo_dl")
+    ED.download("Download as text", text(t, today).encode("utf-8"), f"calls_{today:%Y%m%d}.txt", key="mo_dl")

@@ -226,15 +226,14 @@ def _due(last):
 
 
 def month_buttons(key):
-    """Fetch, add the file yourself, or open the month log: the same three under every house."""
+    """Fetch, add the file yourself, or open the month log: the same three under every house, for an editor."""
+    if not ED.name():
+        return
     a, b, c = st.columns([5, 5, 2.4], gap="small")
     if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
                 help="Downloads the newest months from the house's own site and rebuilds its pages"):
-        if ED.name():
-            ss.pop(f"up_seen_{key}", None)
-            DK.fetch(key)
-        else:
-            ED.ask("fetch months")
+        ss.pop(f"up_seen_{key}", None)
+        DK.fetch(key)
     if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
         add_sheet(key)
     if c.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
@@ -419,7 +418,7 @@ def calls_panel():
            else "from the valuation sheet loaded before the logbook started")
     html(f'<div class="dk-st ok">{len(cov)} stocks rated {src}. {_esc(mix)}</div>')
     up = go = None
-    if ED.gate("update ratings, and to add or delete calls and reports", "calls"):
+    if ED.name():
         up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
         up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
         go = go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None)
@@ -438,7 +437,7 @@ def calls_panel():
         else:
             show = log.iloc[::-1]
             st.dataframe(show, hide_index=True, width="stretch", height=360)
-            st.download_button("Download the logbook (CSV)", show.to_csv(index=False).encode(), "pl_rating_log.csv",
+            ED.download("Download the logbook (CSV)", show.to_csv(index=False).encode(), "pl_rating_log.csv",
                                key="dk_log_dl")
     with st.expander(f"All PL ratings now ({len(cov)})"):
         if len(cov):
@@ -485,7 +484,7 @@ def calls_table():
          'and macro headlines from the last 24h, not PL\'s view.</div></div>')
     note = "\n".join(f"{r.date}  {r.company}: {r.rating}" + (f", TP ₹{r.tp}" if r.tp else "") + (f". {r.note}" if r.note else "")
                      for r in calls.itertuples(index=False))
-    st.download_button("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
+    ED.download("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
     delete_calls_box()
 
 
@@ -561,7 +560,7 @@ def reports_panel():
                         html('<p class="mu" style="font-size:13px">Related headlines are loading or none were found.</p>')
             txt = f"{title}\n{meta}\n\n" + "\n".join(f"{i}. {p['point']}\n   {p['detail']}" for i, p in enumerate(rep["points"], 1))
             c = st.columns(2)
-            c[0].download_button("Download the 5 points", txt, file_name=f"{rep['sha'][:8]}_points.txt", key=f"dl_{rep['sha'][:10]}")
+            ED.download("Download the 5 points", txt, on=c[0], file_name=f"{rep['sha'][:8]}_points.txt", key=f"dl_{rep['sha'][:10]}")
             if ED.name() and c[1].button("Delete this report", key=f"del_{rep['sha'][:10]}"):
                 DK.delete_report(rep["sha"])
                 st.rerun()
@@ -640,7 +639,7 @@ def month_log(key):
     st.dataframe(t, hide_index=True, width="stretch", height=min(560, 38 + 35 * len(t)), key=f"ml_{key}",
                  column_config={"Month": st.column_config.DateColumn(format="MMM YYYY"), "Rows": st.column_config.NumberColumn(format="localized", help="holdings lines read that month"),
                                 "How": st.column_config.Column("Where it came from", width=260)})
-    st.download_button("Download", ms.to_csv(index=False).encode("utf-8-sig"), f"{key}_months.csv", key=f"ml_dl_{key}")
+    ED.download("Download", ms.to_csv(index=False).encode("utf-8-sig"), f"{key}_months.csv", key=f"ml_dl_{key}")
     job = DK.job(key)
     if job["log"]:
         st.caption("Last fetch")
@@ -654,7 +653,7 @@ def add_sheet(key):
     from providers.amc import conf, page_url
     c, job = conf(key), DK.job(key)
     st.markdown(f"**{c['name']}**")
-    if not ED.gate("add a month", f"add_{key}", True):
+    if not ED.gate("add a month"):
         return
     ups = st.file_uploader("Monthly holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
                            help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
@@ -662,7 +661,7 @@ def add_sheet(key):
         ss.pop(f"up_seen_{key}", None)
         DK.add_sheets(key, [(f.name, f.getvalue()) for f in ups])
         st.rerun()
-    st.download_button("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
+    ED.download("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
     page = page_url(key)
     st.caption("One row per holding: fund, month, company, weight. The file is checked first; if anything is unclear it is refused with the "
                "reason, and nothing changes." + (f" [Open its page]({page})" if page else ""))
