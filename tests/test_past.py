@@ -78,6 +78,21 @@ class Checked(unittest.TestCase):
                          ("HDFC Equity Fund", 99.31, [("ICICI Bank Ltd.", "", 58.97), ("Videsh Sanchar Nigam Ltd.", "", 40.34)], []))
         self.assertEqual(HI.printed_names()[__import__("providers.sbi_holdings", fromlist=["key"]).key("Videsh Sanchar Nigam Ltd.")], "INE151A01")
 
+    def test_hdfc_units_and_crores(self):
+        from providers import amc as A
+        p = A.parse_sheet([["HDFC Equity Fund"], ["Portfolio as on December 31, 2011"], ["", "Name Of Instrument", "Industry/Rating", "Units", "Market Value (in Crs.)", "% to NAV"],
+                           ["", "Equity & Equity Related"], ["l", "State Bank of India", "Banks", 3593661, 581.83, 6.8], ["", "Total", "", "", "", 6.8]], "HDFC")
+        self.assertEqual([(r["name"], r["quantity"], round(r["value_lakh"]), r["weight"]) for r in p["rows"]], [("State Bank of India", 3593661, 58183, 6.8)])
+
+    def test_axis_title_left_over_from_the_first_sheet(self):
+        from providers import amc as A
+        head = ["", "Name of the Instrument", "ISIN", "Industry", "Quantity", "Market/Fair Value (Rs. in Lakhs)"]
+        body = [["", "Equity & Equity related"], ["X1", "HDFC Bank Limited", "INE040A01026", "Banks", 100, 50.0, 0.0905], ["", "Total", "", "", "", 50.0, 0.0905]]
+        p = A.parse_sheet([["AXIS100", "Axis Short Term Fund"], ["", "Axis Bluechip Fund"], ["", "Monthly Portfolio Statement as on September 30, 2019"], head + ["% to Net Assets"], *body], "Axis")
+        self.assertEqual((p["scheme"], round(p["rows"][0]["weight"], 2)), ("Axis Bluechip Fund", 9.05))
+        p = A.parse_sheet([["", "Axis Bluechip Fund"], head + ["Market/Fair Value (Rs. in Lakhs)"], *body], "Axis")              # August 2017: the % column headed as the value
+        self.assertEqual((p["rows"][0]["value_lakh"], round(p["rows"][0]["weight"], 2)), (50.0, 9.05))
+
     def test_a_share_printed_without_its_isin(self):
         s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
         self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])

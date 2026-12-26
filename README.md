@@ -37,7 +37,7 @@ every page and, on X-Ray, a note listing each affected month for the fund in vie
 
 ## Every month on file (History tab)
 
-`data/<house>/ratings_history.pq` holds one row per fund, month and share, as far back as the house's own site still lists files (some to 2012).
+`data/<house>/ratings_history.pq` holds one row per fund, month and share, as far back as the house's own site still lists files (HDFC to 2005, many of the others to 2012 or 2013).
 The house pages stay on the months since April 2025; the History tab reads the older ones a stock or a fund at a time (`past.py`).
 
     py scripts/history.py --fetch dsp nippon     download the older months the site lists (raw files stay on this computer)
