@@ -12,7 +12,7 @@ nsefeed>=1.0.2
 # Backup source for the live NIFTY 50 quote. The app calls Yahoo's public chart
 # endpoint first and only falls back to yfinance if that fails.
 yfinance>=0.2
-# Reads the PL Model Portfolio table out of PL's India Strategy PDF.
+# Reads tables and text out of PDFs.
 # The parsed result is saved to assets/pl_model_portfolio.csv, so a server
 # without the PDF still shows the model.
 pdfplumber>=0.11

@@ -1,4 +1,4 @@
-"""PL Capital Dashboard: provider landing page and the SBI Life view.
+"""Fund Dashboard: provider landing page and the SBI Life view.
 
 Everything shown for SBI Life comes from data/sbi/timeseries.sqlite, which scripts/refresh.py builds from
 SBI Life's public monthly ULIP newsletters. No number is estimated: what a newsletter does not disclose is
@@ -129,12 +129,12 @@ def house_band_css(provider):
 # ------------------------------------------------------------------ landing
 def landing():
     accent_css("sbi")
-    html('<p class="pl-brand">PL Capital<span class="sep">/</span><span class="sub">Institutional Sales</span></p>')
-    html(C.page_header("PL Capital", "Dashboard", "Choose a fund house. Each one has its own data, filters and history."))
+    html('<p class="pl-brand">Fund Dashboard<span class="sep">/</span><span class="sub">Institutional Sales</span></p>')
+    html(C.page_header("Fund", "Dashboard", "Choose a fund house. Each one has its own data, filters and history."))
     cols = st.columns(2, gap="large")
     blurbs = {
         "icici": ("ICICI Prudential Life", [ICICI_RED, ICICI_BLUE, "#EEEFE2", "#CFDAE5", "#E06336"],
-                  "Full holdings by fund manager, trades net of price moves, PL coverage calls, X-Ray, valuation."),
+                  "Full holdings by fund manager, trades net of price moves, PL ratings, X-Ray, valuation."),
         "sbi": ("SBI Life", [SBI_BLUE, SBI_RED, "#FFFFFF"],
                 "Every ULIP fund from SBI Life's monthly newsletters: top 10 holdings, sectors, asset mix vs "
                 "mandate, returns vs benchmark, managers, products. Snapshot or full history."),
@@ -223,7 +223,7 @@ def render():
     accent_css("sbi")
     d = load(_db_stamp())
     with st.sidebar:
-        html('<p class="pl-brand">PL Capital<span class="sep">/</span><span class="sub">Institutional Sales</span></p>')
+        html('<p class="pl-brand">Fund Dashboard<span class="sep">/</span><span class="sub">Institutional Sales</span></p>')
         html('<span class="pv-chip">SBI Life</span>')
         st.button("← SBI Life dashboard", key="sbi_back", type="primary", width="stretch",
                   on_click=lambda: st.query_params.pop("page", None))

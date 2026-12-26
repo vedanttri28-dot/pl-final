@@ -164,12 +164,12 @@ def form(d, c):
     best = H.best_calls(mine, c)["Company"].drop_duplicates().head(12).tolist() if len(mine) else []
     rest = [x for x in d.groupby("Company")["held_cr"].sum().sort_values(ascending=False).index if x not in set(best)]
     code = d.dropna(subset=["BB"]).drop_duplicates("Company").set_index("Company")["BB"]
-    co = a[2].selectbox("Stock", best + rest, index=None, key="cl_co", placeholder="PL's best calls for them come first", disabled=not fm,
+    co = a[2].selectbox("Stock", best + rest, index=None, key="cl_co", placeholder="The best calls for them come first", disabled=not fm,
                         format_func=lambda x: short(x) + (f" · PL {c['rating'][code[x]]}" if code.get(x) in c.index else ""))
     if co:
         bb, x = code.get(co), mine[mine["Company"] == co]
         st.session_state["_cl_bb"] = bb
-        pl = f"PL says <b>{c['rating'][bb]}</b>, target ₹{c['tp'][bb]:,.0f} ({c['upside'][bb]:+.0f}%). " if bb in c.index else "PL does not cover it. "
+        pl = f"PL rating <b>{c['rating'][bb]}</b>, target ₹{c['tp'][bb]:,.0f} ({c['upside'][bb]:+.0f}%). " if bb in c.index else "It has no PL rating. "
         has = f"Their funds hold ₹{x['held_cr'].sum():,.0f} cr; matching their benchmarks would be ₹{(x['b'] * x['aum'] / 100).sum():,.0f} cr." if len(x) else "None of their funds holds it and it is in none of their benchmarks."
         H.html(f'<p class="mu wh-n">{pl}{has}</p>')
     b = st.columns([1, 2.4, 1], vertical_alignment="bottom")

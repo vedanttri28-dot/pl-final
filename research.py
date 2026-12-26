@@ -1,6 +1,6 @@
-"""PL equity reports -> the talking points.
+"""Company reports -> the talking points.
 
-A broker drops PL company reports (PDFs) into reports/ or uploads them on
+A broker drops company reports (PDFs) into reports/ or uploads them on
 the Data tab. Page 1 is read with pdfplumber and the fields are pre-filled
 by fixed patterns (no AI):
 

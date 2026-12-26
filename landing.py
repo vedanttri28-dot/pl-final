@@ -334,7 +334,7 @@ def _esc(s):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  The desk: weekly PL calls, equity reports, and what was updated when. Shared by both houses
+#  The desk: weekly PL ratings, equity reports, and what was updated when. Shared by both houses
 #  (calls and reports are PL's); holdings months are listed per house and never mixed.
 # ─────────────────────────────────────────────────────────────────────────────
 POOLED = {"Bank": "Financials", "Finance": "Financials", "Insurance": "Financials"}
@@ -369,7 +369,7 @@ DESK_CSS = """<style>
 
 @st.cache_data(show_spinner=False)
 def company_book(mt_i, mt_s):
-    """{company: (bb, sector)} from both houses' holdings, plus PL coverage names no fund holds."""
+    """{company: (bb, sector)} from both houses' holdings, plus PL ratings names no fund holds."""
     out = {}
     for key in PC.PROVIDERS:
         try:
@@ -407,7 +407,7 @@ def _headlines(names):
 
 
 def calls_panel():
-    html('<div class="lp-sec"><h3>PL ratings and calls</h3><span class="m">upload the PL valuation workbook every few '
+    html('<div class="lp-sec"><h3>PL ratings</h3><span class="m">upload the PL ratings workbook every few '
          'weeks · every rating and target price updates at once, on every page of every house · what changed goes to '
          'the logbook</span></div>')
     log = DK.load_rating_log()
@@ -420,7 +420,7 @@ def calls_panel():
     up = go = None
     if ED.name():
         up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
-        up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
+        up = up_c.file_uploader("PL ratings workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
         go = go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None)
     if up and go:
         ok, msg, ch = DK.import_valuation(up.getvalue(), up.name)
@@ -444,7 +444,7 @@ def calls_panel():
             t = cov[["company", "ticker", "pl_sector", "rating", "cmp", "tp", "upside"]].copy()
             for c in ("cmp", "tp", "upside"):
                 t[c] = pd.to_numeric(t[c], errors="coerce").round(1)
-            st.dataframe(t.rename(columns={"company": "Company", "ticker": "BB code", "pl_sector": "PL sector",
+            st.dataframe(t.rename(columns={"company": "Company", "ticker": "BB code", "pl_sector": "Sector",
                                            "rating": "Rating", "cmp": "CMP ₹", "tp": "TP ₹", "upside": "Upside %"}),
                          hide_index=True, width="stretch", height=420)
 
@@ -466,7 +466,7 @@ def calls_table():
         return
     book = _book()
     items = _headlines(tuple(calls["company"]))
-    rows = ['<div class="dk-row h"><div>Date</div><div>Company</div><div>PL call · TP</div><div>Pitch?</div>'
+    rows = ['<div class="dk-row h"><div>Date</div><div>Company</div><div>PL rating · TP</div><div>Pitch?</div>'
             '<div>Why (live, re-checked every minute)</div></div>']
     for r in calls.itertuples(index=False):
         bb, sec = book.get(r.company, ("", None))
@@ -481,7 +481,7 @@ def calls_table():
     now = pd.Timestamp.now(tz="Asia/Kolkata")
     html('<div class="dk-card">' + "".join(rows) + f'<div class="dk-why" style="margin-top:8px">Pitch? is checked at '
          f'{now:%H:%M} IST and again every minute: fixed rules on today\'s tape (stock, its sector index, NIFTY, VIX) '
-         'and macro headlines from the last 24h, not PL\'s view.</div></div>')
+         'and macro headlines from the last 24h.</div></div>')
     note = "\n".join(f"{r.date}  {r.company}: {r.rating}" + (f", TP ₹{r.tp}" if r.tp else "") + (f". {r.note}" if r.note else "")
                      for r in calls.itertuples(index=False))
     ED.download("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
@@ -594,7 +594,7 @@ def updates_panel():
         html('<p class="mu" style="font-size:13px">Nothing logged yet. Every month, call and report added from now on shows here with its time.</p>')
     for r in lg.iloc[::-1].head(14).itertuples(index=False):
         html(f'<div class="dk-log"><span class="w">{_esc(r.when)}</span><span class="dk-tag {r.house}">'
-             f'{"PL" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
+             f'{"PL ratings" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
              f'<b>{_esc(r.kind)}</b> {_esc(r.what)} <span class="mu">{_esc(r.detail)}</span></div>')
     with st.expander("Months on file, every house"):
         t = [(PC.PROVIDERS[k]["name"], s["last"], s["months"], s["funds"], _due(s["last"])) for k in by_size() for s in [house_stats(k, _mtime(k))]]
@@ -712,7 +712,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk", "log": "My calls"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
 
 
 def _view(v):

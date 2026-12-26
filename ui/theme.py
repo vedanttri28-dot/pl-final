@@ -785,7 +785,7 @@ def inject():
         st.html(f"<script>{_FX}</script>", unsafe_allow_javascript=True)
 
 
-BRAND = ('<p class="pl-brand">PL Capital<span class="sep">/</span>'
+BRAND = ('<p class="pl-brand">Fund Dashboard<span class="sep">/</span>'
          '<span class="sub">Institutional Sales</span></p>')
 
 

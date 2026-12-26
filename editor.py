@@ -123,7 +123,7 @@ def door():
                 if not say:
                     st.rerun()
                 st.error(say)
-        st.caption("For PL Capital's sales desk. No name or password yet? Ask the person who runs this app.")
+        st.caption("No name or password yet? Ask the person who runs this app.")
     st.stop()
 
 

@@ -109,7 +109,7 @@ class Gate(unittest.TestCase):
     def test_desk(self):
         at = run({"provider": "home", "view": "desk"})
         self.assertFalse(at.exception, at.exception)
-        self.assertIn("PL ratings and calls", text(at))
+        self.assertIn("PL ratings", text(at))
         self.assertIn("Equity reports", text(at))
 
     def test_sbi_same_app_as_icici(self):

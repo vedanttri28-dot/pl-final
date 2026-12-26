@@ -1,7 +1,7 @@
 """Result season across every fund house: which held companies report next, who holds them against the benchmark, who to call before
 the numbers, house by house; and when the fund houses themselves (or the listed company that owns them) report.
 
-A date is the exchange's own when it has one, else Yahoo's, else last year's (webdata.results_calendar), and always says which. Positions, PL ratings and calls come from who.py."""
+A date is the exchange's own when it has one, else Yahoo's, else last year's (webdata.results_calendar), and always says which. Positions, PL ratings come from who.py."""
 from __future__ import annotations
 
 import os
@@ -18,7 +18,7 @@ from signals import short
 from ui import theme as T
 
 WINDOWS = (7, 14, 30, 45)
-BIGGEST = 400                # the names Yahoo is asked about, by money held; every stock PL covers is asked about too
+BIGGEST = 400                # the names Yahoo is asked about, by money held; every stock PL rated is asked about too
 
 # fund house -> (NSE symbol, True when the house itself is the listed company; False when it is owned by it)
 LISTED = {
@@ -51,7 +51,7 @@ def symbols():
 
 
 def ask_yahoo(d, c, sym):
-    """The symbols worth asking Yahoo about: the biggest holdings, every stock PL covers and the listed fund houses."""
+    """The symbols worth asking Yahoo about: the biggest holdings, every stock PL rated and the listed fund houses."""
     big = d.groupby("Company")["held_cr"].sum().nlargest(BIGGEST).index
     names = set(big) | set(d.loc[d["BB"].isin(c.index), "Company"])
     return tuple(sorted({sym[n] for n in names if n in sym} | {s for s, _ in LISTED.values()}))
@@ -98,7 +98,7 @@ def plan(d, c, ev):
     best = best[who_ + ["ask_cr"]] if len(best) else pd.DataFrame(columns=who_ + ["ask_cr"])
     top = k[k["gap"] > H.NEAR].sort_values("gap_cr", na_position="first").drop_duplicates("Company", keep="last").set_index("Company")[who_]
     top = top[~top.index.isin(best.index)]
-    p = p.join(pd.concat([q for q in (best, top) if len(q)]) if len(best) or len(top) else best)
+    p = p.join(pd.concat([q for q in (best, top) if len(q)]) if len(best) or len(top) else best).reindex(columns=[*p.columns, *who_, "ask_cr"])    # no ratings on file: no ask column to join
     p["call"] = [("Buy " if v > 0 else "Trim ") + f"₹{abs(v):,.0f} cr" if v == v else "biggest overweight" if isinstance(f, str) else "nobody is overweight"
                  for v, f in zip(p["ask_cr"].astype(float), p["Fund"])]
     p["rating"], p["upside"] = p["BB"].map(c["rating"]).fillna("—"), p["BB"].map(c["upside"])
@@ -196,8 +196,8 @@ def season(order=tuple):
         H.stat([(f"Reporting in {days} days", f"{len(p)} companies", f"{int(p['sure'].sum())} announced, {int((~p['sure']).sum())} expected", ""),
                 ("Money riding on them", f"₹{p['held_cr'].sum() / 1e5:,.1f} lakh cr", f"{p['held_cr'].sum() / total * 100:.0f}% of these funds" if total else "", ""),
                 ("Busiest week", f"{wk.index[0]:%d %b}", f"{wk.iloc[0]} held names report", ""),
-                ("PL has a call on", f"{len(pl)} of them", f"{pl['rating'].isin(H.BUY).sum()} buys, {pl['rating'].isin(H.SELL).sum()} sells", ""),
-                ("Next PL call to report", H._esc(short(pl["Company"].iloc[0])) if len(pl) else "—", f"{pl['Date'].iloc[0]:%a %d %b}, PL {pl['rating'].iloc[0]}" if len(pl) else "", ""),
+                ("PL rating on", f"{len(pl)} of them", f"{pl['rating'].isin(H.BUY).sum()} buys, {pl['rating'].isin(H.SELL).sum()} sells", ""),
+                ("Next PL rating to report", H._esc(short(pl["Company"].iloc[0])) if len(pl) else "—", f"{pl['Date'].iloc[0]:%a %d %b}, PL {pl['rating'].iloc[0]}" if len(pl) else "", ""),
                 ("Most exposed house", H._esc(most["House"].iloc[-1]) if len(most) else "—", f"{most['pct'].iloc[-1]:.0f}% of its money reports" if len(most) else "", "")])
         weeks(ours)
         tab = st.segmented_control("Show", ["By company", "By fund house", "Fund houses' own results"], key="rs_tab", default="By company", label_visibility="collapsed") or "By company"
@@ -212,7 +212,7 @@ def season(order=tuple):
         houses(d, c, ev, g, order, key)
     else:
         own(d, c, every, sym)
-    H.html(f'<p class="mu wh-n">Yahoo is asked about the {len(ask)} names that matter most: the {BIGGEST} biggest holdings, every stock PL covers and the listed fund houses. Where it has no date, '
+    H.html(f'<p class="mu wh-n">Yahoo is asked about the {len(ask)} names that matter most: the {BIGGEST} biggest holdings, every stock with a PL rating and the listed fund houses. Where it has no date, '
            "the company is expected on the same weekday as last year. BSE does not let programs read its calendar; a company listed on both exchanges tells NSE too.</p>")
     if not full:
         with slot:
@@ -229,12 +229,12 @@ def companies(d, c, p, sym, key):
         return min(ly.get(norm(sym.get(r.Company, "")), []), key=lambda t: abs(t + pd.Timedelta(days=364) - r.Date), default=pd.NaT)
     p = p.assign(Stock=p["Company"].map(short), gb=(p["gap"] * 100).astype(float).round(), ly=pd.to_datetime([before(r) for r in p.itertuples()]), src=p["src"].map(brief))
     p[["FM", "House"]] = p[["FM", "House"]].fillna("—")
-    r = _pick(p, f"rs_co_{key}", {"Date": "Reports", "Stock": "Company", "rating": "PL says", "upside": "Upside", "FM": "Who to call first", "House": "House", "call": "The call", "gb": "Their gap",
+    r = _pick(p, f"rs_co_{key}", {"Date": "Reports", "Stock": "Company", "rating": "PL rating", "upside": "Upside", "FM": "Who to call first", "House": "House", "call": "The call", "gb": "Their gap",
                                     "houses": "Houses", "over": "Over", "under": "Under", "held_cr": "Held", "ly": "Last year", "src": "Date from"},
               {"Reports": DAY, "Upside": H.num(format="%+.0f%%"), "Their gap": H.BPS, "Held": H.CR, "Last year": DAY, "Who to call first": st.column_config.Column(width=200),
                "Over": H.num(help="funds holding more of it than their benchmark does"), "Under": H.num(help="funds holding less of it than their benchmark does")})
-    H.html('<p class="mu wh-n">"The call" follows PL\'s rating: a Buy goes to the fund furthest short of its index, a Sell to the one furthest over, in rupees and only where the mandate allows. '
-           'Where PL has no such call it names the biggest overweight, who has the most riding on the result. "Last year" is the day the company reported the same quarter a year ago; "Yahoo?" marks a Yahoo estimate more than ten days away from it.</p>')
+    H.html('<p class="mu wh-n">"The call" follows the PL rating: a Buy goes to the fund furthest short of its index, a Sell to the one furthest over, in rupees and only where the mandate allows. '
+           'Where there is no such rating it names the biggest overweight, who has the most riding on the result. "Last year" is the day the company reported the same quarter a year ago; "Yahoo?" marks a Yahoo estimate more than ten days away from it.</p>')
     if r is not None:
         H.head(f"{short(r['Company'])} {'reports on' if r['sure'] else 'is expected to report on'} {r['Date']:%A} {r['Date'].day} {r['Date']:%B}")
         H.one_stock(d, c, r["Company"])
@@ -252,12 +252,12 @@ def houses(d, c, ev, g, order, key):
     H.head(f"{r['House']}: what reports, soonest first", "its own funds only · click a row to open the fund named")
     p = p.assign(Stock=p["Company"].map(short), gb=(p["gap"] * 100).astype(float).round(), src=p["src"].map(brief))
     can = p[p["Fund"].notna()]
-    H.table(can, f"rs_hd_{r['house']}_{key}", {"Date": "Reports", "Stock": "Company", "rating": "PL says", "upside": "Upside", "FM": "Who to call", "Fund": "Scheme", "call": "The call", "gb": "Its gap",
+    H.table(can, f"rs_hd_{r['house']}_{key}", {"Date": "Reports", "Stock": "Company", "rating": "PL rating", "upside": "Upside", "FM": "Who to call", "Fund": "Scheme", "call": "The call", "gb": "Its gap",
                                                "funds": "Funds holding", "held_cr": "Held", "src": "Date from"},
             {"Reports": DAY, "Upside": H.num(format="%+.0f%%"), "Its gap": H.BPS, "Held": H.CR, "Who to call": st.column_config.Column(width=200)})
     rest = p[p["Fund"].isna()]
     if len(rest):
-        H.html(f'<p class="mu wh-n">Also reporting, but no fund here is overweight and PL has no call: {H._esc(", ".join(map(short, rest["Company"])))}.</p>')
+        H.html(f'<p class="mu wh-n">Also reporting, but no fund here is overweight and there is no PL rating: {H._esc(", ".join(map(short, rest["Company"])))}.</p>')
 
 
 def own(d, c, every, sym):
@@ -274,6 +274,6 @@ def own(d, c, every, sym):
         rows.append(dict(house=(PC.PROVIDERS.get(h) or AMCS.get(h) or {}).get("name", h), co=short(n), how="the house itself" if itself else "owns it, or part of it", Date=e["Date"] if e is not None else pd.NaT, day=f"{e['Date']:%a %d %b %Y}" if e is not None else "not known yet",
                          src=e["src"] if e is not None else "", houses=held["houses"].get(n, 0), rating=c["rating"].get(bb, "—") if isinstance(bb, str) else "—"))
     t = pd.DataFrame(rows).sort_values(["Date", "house"], na_position="last")
-    st.dataframe(t.rename(columns={"house": "Fund house", "co": "Reporting company", "how": "Relation", "day": "Reports", "src": "Date from", "houses": "Houses holding it", "rating": "PL says"})
-                 [["Reports", "Fund house", "Reporting company", "Relation", "PL says", "Houses holding it", "Date from"]],
+    st.dataframe(t.rename(columns={"house": "Fund house", "co": "Reporting company", "how": "Relation", "day": "Reports", "src": "Date from", "houses": "Houses holding it", "rating": "PL rating"})
+                 [["Reports", "Fund house", "Reporting company", "Relation", "PL rating", "Houses holding it", "Date from"]],
                  hide_index=True, width="stretch", key="rs_own", height=min(620, 38 + 35 * len(t)))

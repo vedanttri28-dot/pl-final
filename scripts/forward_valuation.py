@@ -1,5 +1,5 @@
 """assets/forward_valuation.csv: forward and trailing multiples of every NSE-listed company, from Yahoo Finance (analyst consensus).
-PL's own estimates win wherever PL covers the stock; this file is for the rest. Run:  py scripts/forward_valuation.py
+PL's own estimates win wherever PL rated the stock; this file is for the rest. Run:  py scripts/forward_valuation.py
 
 A multiple is kept only when it can be checked: forward P/E must equal price / forward EPS, and must be 0-300x (outside that it is a
 bad share count or a near-zero profit, not a valuation). Companies no analyst follows have no forward figure and are left blank."""

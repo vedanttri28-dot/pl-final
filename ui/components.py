@@ -163,7 +163,7 @@ def why_html(text, kind):
     """The factual one-liner under a rating. kind 'note' = analyst's verbatim."""
     if not text:
         return ""
-    label = "PL NOTE" if kind == "note" else "FACTS"
+    label = "NOTE" if kind == "note" else "FACTS"
     return (f'<div class="whyline"><span class="wl">{label}</span>{esc(text)}</div>')
 
 

@@ -1,4 +1,4 @@
-"""Fund-house providers for the PL Capital Dashboard.
+"""Fund-house providers for the Fund Dashboard.
 
 icici: the original dashboard (data.py / engine.py, holdings Excel). Unchanged.
 sbi:   SBI Life ULIP funds, parsed from SBI Life's monthly ULIP newsletters (sbi_life.py).
