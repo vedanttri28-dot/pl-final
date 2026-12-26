@@ -40,7 +40,7 @@ def scan_file(path):
     out = os.path.join(CACHE, f"{house}__{month}__{os.path.basename(path)}.json")
     if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(path):
         return None
-    found, prefix = [], AMCS.get(house, {}).get("prefix", "")
+    found, prefix = [], amc.prefixes(house) if house in AMCS else ""
     try:
         for sheet, cells in amc._books(open(path, "rb").read(), os.path.basename(path)):
             p = amc.parse_sheet(cells, prefix)
@@ -201,9 +201,10 @@ def build(log=print):
 
 
 def scan():
+    from providers.amc import FIRST              # older months are kept for the History tab only, with no index beside them
     os.makedirs(CACHE, exist_ok=True)
     files = [p for p in glob.glob(os.path.join(HERE, "data", "*", "20*", "raw", "*"))
-             if re.search(r"\.(xlsx?|zip)$", p, re.I) and not re.search(r"[\\/]sbi[\\/]", p)]
+             if os.path.basename(os.path.dirname(os.path.dirname(p))) >= FIRST and re.search(r"\.(xlsx?|zip)$", p, re.I) and not re.search(r"[\\/]sbi[\\/]", p)]
     with ProcessPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as ex:
         for msg in ex.map(scan_file, files, chunksize=4):
             if msg:

@@ -1,0 +1,96 @@
+"""Old months: what goes into a house's history file, and the History tab. Run:  py -m unittest tests.test_past -v"""
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [HERE, os.path.join(HERE, "scripts")]
+import history as HI  # noqa: E402
+import past  # noqa: E402
+
+
+def row(m, f, c, w, n=None):
+    return dict(Month=m, Fund=f, Company=c, ISIN="INE000A01010", Industry="Banks", Weight=w, Shares=n, Value_cr=1.0)
+
+
+class File(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.t)
+        p = mock.patch.object(past, "HERE", self.t)
+        p.start()
+        self.addCleanup(p.stop)
+        with open(os.path.join(self.t, "h_hybrid.csv"), "w", encoding="utf-8") as f:
+            f.write("Fund,FM,Company,Sector,Date,Weight\nF1,Asha,Alpha,Banks,30-04-2025,5%\nNIFTY 50,NIFTY 50,Alpha,Banks,30-04-2025,9%\n")
+
+    def test_old_months_stay_and_current_ones_come_from_the_house_file(self):
+        past.write("h", pd.DataFrame([row("2013-06", "F1", "Alpha", 3, 10), row("2025-04", "F1", "Alpha", 99)]))
+        past.write("h", pd.DataFrame([row("2014-01", "F1", "Beta", 2)]))        # a computer that has other old files
+        d = past.write("h")                                                     # a later rebuild has no old months to give
+        self.assertEqual({m: w for m, w in zip(d["Month"], d["Weight"])}, {"2013-06": 3, "2014-01": 2, "2025-04": 5})
+        self.assertEqual(set(past.stock("Alpha")["Fund"]), {"F1"})              # the index is not a holder
+        self.assertEqual(tuple(past.spans("h").loc["F1"]), ("2013-06", "2025-04", 3))
+
+    def test_moves(self):
+        d = pd.DataFrame([row("2013-06", "F1", "Alpha", 3), row("2013-06", "F1", "Beta", 2), row("2014-06", "F1", "Alpha", 4), row("2014-06", "F1", "Gamma", 1)])
+        x = past.moves(d, "2014-06", "2013-06").set_index("Company")
+        self.assertEqual(dict(x["What"]), {"Alpha": "Held", "Beta": "Exited", "Gamma": "New"})
+        self.assertEqual(x.at["Beta", "Weight_now"], 0)
+
+
+class Checked(unittest.TestCase):
+    def test_a_sheet_that_does_not_add_up_is_left_out(self):
+        s = lambda t, *w: dict(equity_total=t, holdings=[dict(weight=x) for x in w])
+        self.assertTrue(HI.good(s(95.2, 50, 45))[0])
+        self.assertTrue(HI.good(s(None, 50, 45))[0])
+        for bad in (s(95, 50, 30), s(None, 60, 50), s(10), s(90, 95, -5)):
+            self.assertFalse(HI.good(bad)[0])
+
+    def test_foreign_shares_inside_the_equity_block(self):
+        from providers import amc as A
+        p = A.parse_sheet([["Name of the Scheme: PPFAS Long Term Value Fund (An Open Ended Scheme)"], ["Portfolio Statement as on June 30, 2014"],
+                           ["Name of Instrument", "ISIN", "Industry", "Quantity", "Market Value", "% to NAV"], ["EQUITY & EQUITY RELATED"],
+                           ["Axis Bank Ltd", "INE238A01026", "Banks", 10, 600, .6], ["Foreign Equity & ADRs"], ["3M CO", "US88579Y1010", "Industrial", 1, 300, .3],
+                           ["Total of all Equity", None, None, None, 900, .9]], A.prefixes("ppfas"))
+        self.assertEqual((p["scheme"], [x["weight"] for x in p["rows"]], p["equity_total"], p["problems"]), ("PPFAS Long Term Value Fund", [60], 60, []))
+
+    def test_house_pages_do_not_load_the_old_months(self):
+        from providers import amc as A
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t)
+        for m in ("2013-06", "2025-04"):
+            os.makedirs(os.path.join(t, m))
+            open(os.path.join(t, m, "normalized.json"), "w").close()
+        self.assertEqual(A.prefixes("navi"), "")                                 # no prefix of its own: an old name must not narrow it
+        self.assertTrue(A.scheme_name("Navi Flexi Cap Fund", A.prefixes("navi")))
+        self.assertEqual(A.Source("absl").short_name("BIRLA SUN LIFE MNC FUND"), "MNC Fund")
+        self.assertEqual(A.Source("absl").short_name("Aditya Birla Sun Life Birla Sunlife Buy India Fund"), "Buy India Fund")
+        self.assertEqual(A.Source("dsp").short_name("DSP BlackRock Top 100 Equity Fund"), "Top 100 Equity Fund")
+        new, old = A.Source("ppfas"), A.Source("ppfas", old=True)
+        new.ROOT = old.ROOT = t
+        self.assertEqual((new.months_on_disk(), old.months_on_disk()), (["2025-04"], ["2013-06", "2025-04"]))
+
+
+class Renames(unittest.TestCase):
+    def test_a_debt_fund_with_a_few_of_the_same_shares_is_not_the_old_name(self):
+        import json
+        from providers import amc as A
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t)
+        hold = lambda k: [dict(isin=f"INE00{i}A01010", weight=w * k) for i, w in enumerate((40, 30, 25))]
+        for m, funds in (("2018-05", {"DSP MIP Fund": .2, "DSP Top 100 Fund": 1}), ("2018-06", {"DSP Large Cap Fund": 1})):
+            os.makedirs(os.path.join(t, m))
+            with open(os.path.join(t, m, "normalized.json"), "w") as f:
+                json.dump(dict(schemes={n: dict(scheme=n, holdings=hold(k)) for n, k in funds.items()}), f)
+        src = A.Source("dsp", old=True)
+        src.ROOT = t
+        self.assertEqual(src.renames(), {"Top 100 Fund": "Large Cap Fund"})
+
+
+if __name__ == "__main__":
+    unittest.main()

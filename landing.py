@@ -712,7 +712,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "history": "History", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
 
 
 def _view(v):
@@ -768,6 +768,9 @@ def render():
         import deals
         deals.show()
         who.changes()
+    elif v == "history":
+        import pastview
+        pastview.page()
     elif v == "markets":
         market_board()
         macro_news()

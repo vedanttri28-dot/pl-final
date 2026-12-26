@@ -4,19 +4,27 @@ and drop debt, ETF and fund-of-fund files before anything is downloaded. Only pu
 with robots.txt checked by discover."""
 import datetime
 import json
+import os
 import re
 import urllib.request
 from urllib.parse import quote
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
+START = os.environ.get("HISTORY_START", "2025-01")      # sites asked month by month: how far back (a backfill sets it earlier)
+
 
 def _post_json(url, body, referer):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"User-Agent": UA, "Content-Type": "application/json;charset=utf-8",
                                           "Referer": referer, "X-Requested-With": "XMLHttpRequest"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+    for left in (2, 1, 0):                         # a list read forty pages long must not be lost to one slow answer
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except OSError:
+            if not left:
+                raise
 
 
 def mirae():
@@ -24,11 +32,11 @@ def mirae():
     base, out, page = "https://www.miraeassetmf.co.in", [], 1
     while True:
         j = _post_json(base + "/AjaxService/GetDownloadsData",
-                       {"request": {"modulename": "portfolio_tab1", "pgno": page, "pgsize": 500}},
+                       {"request": {"modulename": "portfolio_tab1", "pgno": page, "pgsize": 100}},
                        base + "/downloads/portfolio")
         rows = j.get("Data") or []
         out += [(r["Title"], base + r["URL"] if r["URL"].startswith("/") else r["URL"]) for r in rows]
-        if not rows or len(out) >= int(j.get("DataCount") or 0) or page > 40:
+        if not rows or len(out) >= int(j.get("DataCount") or 0) or page > 200:
             return out
         page += 1
 
@@ -55,13 +63,15 @@ def motilal():
     'Scheme Portfolio Details <Month YYYY>' (filed under the next month's folder); fortnightly reports are skipped."""
     from urllib.parse import quote
     base = "https://www.motilaloswalmf.com"
-    j = _get_json(base + "/content/aem-cloud-dept-backend-motilal-oswal/api/search-documents.json"
-                  "?year=&category=month%20end%20portfolio&month=&type=mf", base + "/downloads/scheme-portfolio-details")
-    return [(r["title"], base + quote(r["path"])) for r in j.get("results") or []
-            if "portfolio details" in r.get("title", "").lower()]
+    def one(y):
+        j = _get_json(base + "/content/aem-cloud-dept-backend-motilal-oswal/api/search-documents.json"
+                      f"?year={y}&category=month%20end%20portfolio&month=&type=mf", base + "/downloads/scheme-portfolio-details")
+        return [(r["title"].strip(), base + quote(r["path"])) for r in j.get("results") or []
+                if re.search(r"portfolio details|month end portfolio", r.get("title", ""), re.I)]     # to 2025 'month end portfolio - november 2019'
+    return _each(one, [""] + sorted({y for y, _ in _months()}))
 
 
-def uti(start="2025-01"):
+def uti(start=START):
     """UTI: the consolidated (all scheme) portfolio, one zip a month, asked month by month as the page's filter does."""
     import pandas as pd
     out = []
@@ -106,7 +116,7 @@ def baroda():
     return out
 
 
-def icicipension(start="2025-01"):
+def icicipension(start=START):
     """ICICI Pension Funds (NPS): portfolio_details calls api.icicipension.in/get_check/portfolio/<mon>/<year>, which
     names one workbook a month holding every scheme (E, C, G, Tax Saver, ...). The file URL is a 15-minute S3 link."""
     from providers.amc import http_get
@@ -130,7 +140,7 @@ def _get(url, timeout=90):
     return http_get(url, timeout).decode("utf-8", "ignore").replace("\\u002F", "/").replace('\\"', '"')
 
 
-def _months(start="2025-01"):
+def _months(start=START):
     """(year, month) from start to last month."""
     import pandas as pd
     return [(p.year, p.month) for p in pd.period_range(start, pd.Timestamp.today().to_period("M") - 1, freq="M")]
@@ -275,8 +285,9 @@ def sundaram():
     """Sundaram: the portfolio page's own 'View' call returns every year's monthly files as links with their titles."""
     from providers.amc import UA as ua
     base = "https://www.sundarammutual.com"
-    req = urllib.request.Request(base + "/ajax/Modules_Disclosure_Monthly_Fortnightly_Adhoc_Portfolios,"
-                                 "App_Web_zobwfbif.ashx?_method=GetCategory&_session=no", data=b"Catid=Monthly",
+    page = _get(base + "/Monthly-Fortnightly-Adhoc-Portfolios")
+    call = re.search(r"/ajax/Modules_Disclosure_Monthly_Fortnightly_Adhoc_Portfolios,App_Web_\w+\.ashx", page)[0]     # the id changes with each release of the site
+    req = urllib.request.Request(base + call + "?_method=GetCategory&_session=no", data=b"Catid=Monthly",
                                  headers={"User-Agent": ua, "Content-Type": "text/plain;charset=UTF-8",
                                           "Referer": base + "/Monthly-Fortnightly-Adhoc-Portfolios"})
     with urllib.request.urlopen(req, timeout=60) as r:

@@ -200,6 +200,9 @@ def main():
             bad = [h for h, (ok, o) in zip(stale, ex.map(lambda h: py("scripts/mandates.py", h), stale)) if not ok]
         say(f"ratings: {len(stale) - len(bad)} of {len(stale)} houses rated" + (f", FAILED {', '.join(bad)}" if bad else ""))
         failed += [h for h in bad if h not in failed]
+    ok, o = py("-c", "import glob, os, past; [past.write(os.path.basename(p)[:-9]) for p in glob.glob('*_data.csv')]")
+    say(f"every month on file: {'ok' if ok else 'FAILED ' + o[-200:]}")
+    broken += [] if ok else [("every month on file", False, o)]
     try:
         import deals
         import who

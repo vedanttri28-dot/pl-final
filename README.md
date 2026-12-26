@@ -35,6 +35,19 @@ Rebuild SBI after new PDFs: `py scripts/sbi_portfolios.py --start YYYY-MM --end 
 missing from SBI's archive) go to `data/sbi/data_gaps.csv` and are shown in the app: a banner on
 every page and, on X-Ray, a note listing each affected month for the fund in view.
 
+## Every month on file (History tab)
+
+`data/<house>/ratings_history.pq` holds one row per fund, month and share, as far back as the house's own site still lists files (some to 2012).
+The house pages stay on the months since April 2025; the History tab reads the older ones a stock or a fund at a time (`past.py`).
+
+    py scripts/history.py --fetch dsp nippon     download the older months the site lists (raw files stay on this computer)
+    py scripts/history.py dsp nippon             put the file together
+    py scripts/history.py --reread dsp           after a parser fix: read the saved files again, no download
+
+A fund's month goes in only when its shares add up to the equity total printed on the sheet, within 1% of net assets; the rest are listed in
+`data/<house>/history.log`. Old months have no index comparison and no manager names. `python-calamine` is needed on the computer that reads
+Aditya Birla's 2017-18 `.xlsb` files, not on the server.
+
 ## Run it locally
 
     pip install -r requirements.txt
