@@ -540,7 +540,7 @@ def jm(page, months):
     page.wait_for_timeout(5000)
     got, want, seen = 0, {f"{y}-{m:02d}": (y, m) for y, m in months}, {}
     css = "a[href*='Monthly%20Portfolio%20of%20Schemes'], a[href*='Monthly Portfolio of Schemes']"
-    for n in range(2, 160):
+    for n in range(2, 600):
         hrefs = page.locator(css).evaluate_all("e => e.map(a => a.href)")
         for u in hrefs:
             seen.setdefault(u, A.month_from(unquote(os.path.basename(u))))

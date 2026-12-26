@@ -78,6 +78,11 @@ class Checked(unittest.TestCase):
                          ("HDFC Equity Fund", 99.31, [("ICICI Bank Ltd.", "", 58.97), ("Videsh Sanchar Nigam Ltd.", "", 40.34)], []))
         self.assertEqual(HI.printed_names()[__import__("providers.sbi_holdings", fromlist=["key"]).key("Videsh Sanchar Nigam Ltd.")], "INE151A01")
 
+    def test_series_names_read_alike(self):
+        from providers import amc as A
+        n = A.Source("sbimf", old=True).short_name
+        self.assertEqual({n("SBI TAX ADVANTAGE FUND-SERIES-II"), n("SBI TAX ADVANTAGE FUND - SERIES II"), n("SBI Tax Advantage Fund - Series II")}, {"Tax Advantage Fund - Series II"})
+
     def test_a_zip_in_a_zip_and_a_bad_file_beside_it(self):
         import io
         import zipfile

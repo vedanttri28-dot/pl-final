@@ -666,6 +666,7 @@ class Source:
         if s.isupper():
             keep = {"ELSS", "MNC", "PSU", "ESG", "US", "ETF", "FOF", "IT", "II", "III", "IV", "TRI", "&"}
             s = " ".join(w if w in keep else w.capitalize() for w in s.split())
+            s = re.sub(r"(?i)\s*-?\s*\bseries[\s-]*([ivx]+)$", lambda x: f" - Series {x[1].upper()}", s)          # SBI: 'DUAL ADVANTAGE FUND-SERIES IX'
         return s
 
 
