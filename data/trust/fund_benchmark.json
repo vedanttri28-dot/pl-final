@@ -1,0 +1,32 @@
+{
+ "TRUSTMF Flexi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "TRUSTMF Small Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "TRUSTMF Multi Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "TRUSTMF Mid Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "TRUSTMF Large & Mid Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

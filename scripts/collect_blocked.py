@@ -3,7 +3,7 @@
 A visible Chrome window (not headless) opens each house's official disclosure page, clicks the same tabs and download
 links a person would, waits 2-5 s between clicks, and saves the files to inbox/<house>/. robots.txt is read first: a
 page it disallows is not automated but listed (and opened in your own browser with --open-manual) for a manual click.
-A captcha or login is never solved: the house is reported as manual.
+A captcha or login is never solved by this script. --with-me opens the captcha sites for a person to solve and collects after.
 
 Afterwards every house that received files is imported with the normal pipeline (providers.amc refresh + build), so
 its dashboard card is the same full card as Nippon or UTI. Each download is logged to logs/collect.jsonl.
@@ -20,10 +20,11 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 import time
 import webbrowser
-from urllib.parse import unquote
+from urllib.parse import unquote, urlparse
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
@@ -435,9 +436,348 @@ def bajaj(page, months):
     return got
 
 
-COLLECTORS = {"icicimf": icicimf, "axis": axis, "jio": jio, "bajaj": bajaj, "tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
-# robots.txt forbids scripts on these pages: never automated, listed for one click each
+def save_url(page, u, path, house, source):
+    """Fetch a file the page itself links to, in the same browser session. Returns True if a new file was saved."""
+    if os.path.exists(path):
+        return False
+    r = page.request.get(u, headers={"Referer": source}, timeout=90000)
+    body = r.body() if r.ok else b""
+    good = body[:2] == b"PK" or body[:4] == b"\xd0\xcf\x11\xe0"         # a refusal page can come back as 200: keep only real workbooks
+    if good:
+        open(path, "wb").write(body)
+    log(house=house, file=os.path.basename(path), source=source, status="downloaded" if good else f"not a workbook (HTTP {r.status})")
+    pause()
+    return good
+
+
+def wanted(name):
+    """An equity or hybrid scheme's file, by its title."""
+    return not (NOT_EQUITY.search(name) or A.TITLE_SKIP.search(name))
+
+
+def trust(page, months):
+    """TRUST: Disclosures > Portfolio Disclosures; the page asks its own list for every file, one all-schemes workbook a month."""
+    url, by_month = "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures", {}
+
+    def note(r):
+        if "GetData" in r.url and "portfolio-monthly-disclosure" in (r.request.post_data or ""):
+            for d in r.json().get("resultSetArray") or []:
+                m = re.search(r"as on (\d\d)\.(\d\d)\.(\d{4})", d.get("title", ""))
+                if m and "portfolio-monthly-disclosure" in (d.get("matching_slugs") or ""):
+                    by_month.setdefault((int(m[3]), int(m[2])), d["fileurl"])
+    page.on("response", note)
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(9000)
+    page.remove_listener("response", note)
+    got = 0
+    for y, m in months:
+        if (y, m) not in by_month:
+            log(house="trust", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_url(page, by_month[y, m].replace(" ", "%20"), target("trust", y, m, "all_schemes"), "trust", url)
+    return got
+
+
+def jm(page, months):
+    """JM: Downloads > Portfolio Disclosure > Monthly Portfolio of Schemes: a file per scheme, five to a page, newest first."""
+    url = "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(8000)
+    page.locator("select").filter(has=page.locator("option", has_text="Monthly Portfolio of Schemes")).first.select_option(label="Monthly Portfolio of Schemes")
+    page.wait_for_timeout(5000)
+    got, want, seen = 0, {f"{y}-{m:02d}": (y, m) for y, m in months}, {}
+    css = "a[href*='Monthly%20Portfolio%20of%20Schemes'], a[href*='Monthly Portfolio of Schemes']"
+    for n in range(2, 160):
+        hrefs = page.locator(css).evaluate_all("e => e.map(a => a.href)")
+        for u in hrefs:
+            seen.setdefault(u, A.month_from(unquote(os.path.basename(u))))
+        dated = [seen[u] for u in hrefs if seen[u]]
+        if dated and max(dated) < min(want):
+            break
+        nxt = page.locator(f"li.ant-pagination-item-{n}")
+        if not nxt.count():
+            break
+        press(nxt.first)
+        for _ in range(24):                                       # until the next five are really on the page: a slow page was once skipped
+            page.wait_for_timeout(500)
+            if page.locator(css).evaluate_all("e => e.map(a => a.href)") != hrefs:
+                break
+    for u, m in seen.items():
+        name = unquote(os.path.basename(u)).rsplit(".", 1)
+        if m in want and wanted(name[0]):
+            got += save_url(page, u, target("jm", *want[m], name[0], name[1]), "jm", url)
+    for m in sorted(set(want) - set(seen.values())):
+        log(house="jm", month=m, source=url, status="not listed")
+    return got
+
+
+def edelweiss(page, months):
+    """Edelweiss: Statutory > Portfolio of scheme(s): year, month, Submit; the month-end file is one all-schemes workbook."""
+    url = "https://www.edelweissmf.com/statutory/portfolio-of-schemes"
+    got = 0
+    for y, m in months:
+        page.goto(url, wait_until="domcontentloaded")              # afresh: a second Submit leaves the first month's files on the page
+        page.wait_for_timeout(8000)
+        head = page.get_by_text("Monthly Portfolio and Risk-o-Meter", exact=True)       # opened first: opening it sets the month back
+        if head.count():
+            press(head.last)
+            page.wait_for_timeout(3000)
+        for i, want in ((1, str(y)), (2, MONTH_NAMES[m - 1][:3])):
+            page.locator("mat-select").nth(i).click()
+            page.wait_for_timeout(900)
+            page.locator("mat-option", has_text=want).first.click()
+            page.wait_for_timeout(900)
+        page.locator("button.submit").first.evaluate("e => e.click()")
+        page.wait_for_timeout(5000)
+        links = page.locator("a[href*='/Files/']").evaluate_all("e => e.map(a => [a.innerText.trim(), a.href])")
+        hits = [(t, u) for t, u in links if re.search(r"month", t, re.I) and re.search(r"portfolio", t, re.I) and re.search(r"\.(xlsx?|zip)$", u, re.I)
+                and A.month_from(t) == f"{y}-{m:02d}" and not re.search(r"weekly|fortnight|half", t, re.I)]
+        if not hits:
+            log(house="edelweiss", month=f"{y}-{m:02d}", source=url, status="not listed", shown=[t[:70] for t, u in links if "ortfolio" in t][:6])
+        for i, (t, u) in enumerate(dict((u, (t, u)) for t, u in hits).values()):
+            got += save_url(page, u, target("edelweiss", y, m, f"all_schemes_{i}" if i else "all_schemes", u.rsplit(".", 1)[-1]), "edelweiss", url)
+    return got
+
+
+def navi(page, months):
+    """Navi: Downloads > Portfolio > Monthly: financial year and month; a file per scheme."""
+    url = "https://navi.com/mutual-fund/downloads/portfolio/"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(6000)
+    got = 0
+    for y, m in months:
+        with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000):
+            page.evaluate("""([fy, mon]) => { const s = document.querySelectorAll('select'); s[0].value = fy; s[1].value = mon;
+                             s[1].dispatchEvent(new Event('change', {bubbles: true})); }""", [f"{fiscal(y, m)}-{fiscal(y, m) + 1}", MONTH_NAMES[m - 1]])
+        page.wait_for_timeout(3000)
+        links = page.locator("a[href*='.xls']").evaluate_all("e => e.map(a => a.href)")
+        mine = [u for u in dict.fromkeys(links) if A.month_from(unquote(os.path.basename(u))) == f"{y}-{m:02d}"]
+        if not mine:
+            log(house="navi", month=f"{y}-{m:02d}", source=url, status="not listed")
+        for u in mine:
+            name = unquote(os.path.basename(u)).rsplit(".", 1)
+            if wanted(name[0].replace("_", " ")) and not re.search(r"index|nifty|nasdaq|sensex", name[0], re.I):
+                got += save_url(page, u, target("navi", y, m, name[0], name[1]), "navi", url)
+    return got
+
+
+def sbipension(page, months):
+    """SBI Pension: Disclosures > Portfolio Details; the page's own data names one all-schemes workbook a month."""
+    url = "https://www.sbipensionfunds.co.in/disclosures/portfolio-details/"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(4000)
+    text = page.request.get("https://www.sbipensionfunds.co.in/page-data/disclosures/portfolio-details/page-data.json").text()
+    by_month = {}
+    for t, u in re.findall(r'"name":"(Portfolio Details[^"]*)","pdf":\{"data":\{.{0,400}?"url":"(/uploads/[^"]+\.xlsx?)"', text):
+        by_month.setdefault(A.month_from(t), u)
+    got = 0
+    for y, m in months:
+        u = by_month.get(f"{y}-{m:02d}")
+        if not u:
+            log(house="sbipension", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_url(page, "https://www.sbipensionfunds.co.in" + u, target("sbipension", y, m, "all_schemes", u.rsplit(".", 1)[-1]), "sbipension", url)
+    return got
+
+
+def licpension(page, months):
+    """LIC Pension: Public Disclosures > Portfolio Disclosures, filtered by year and month: a file per scheme, ten to a page."""
+    url, got = "https://www.licpensionfund.in/public-disclosures/portfolio-disclosures", 0
+    for y, m in months:
+        seen = set()
+        for n in (1, 2, 3):
+            page.goto(f"{url}?year={y}&month={m}&page={n}", wait_until="domcontentloaded")
+            page.wait_for_timeout(1500)
+            rows = page.locator("a[href*='PageContentPdf']").evaluate_all("e => e.map(a => [a.closest('tr') ? a.closest('tr').cells[1].innerText.trim() : '', a.href])")
+            new = [(t, u) for t, u in dict((u, (t, u)) for t, u in rows).values() if u not in seen]
+            if not new:
+                break
+            for t, u in new:
+                seen.add(u)
+                path = target("licpension", y, m, t, u.rsplit(".", 1)[-1])
+                if re.search(r"\.xlsx?$", u, re.I) and not re.search(r"^[CG] TIER", t, re.I) and not os.path.exists(path):      # the bond and gilt schemes hold no shares
+                    # clicked, not fetched: Chrome completes the site's certificate chain
+                    got += save_click(page, page.locator(f"a[href$='{u.rsplit('/', 1)[-1]}']").first, path, "licpension", url)
+        if not seen:
+            log(house="licpension", month=f"{y}-{m:02d}", source=url, status="not listed")
+    return got
+
+
+def _factsheet(page, house, u, source):
+    """One insurer factsheet PDF -> inbox/<house>/ as a workbook, under the month printed inside it (PNB MetLife's file name is a month ahead)."""
+    from providers import insurer_pdf as P
+    r = page.request.get(u, headers={"Referer": source}, timeout=90000)
+    body = r.body() if r.ok else b""
+    if body[:4] != b"%PDF":
+        log(house=house, source=u, status=f"not a PDF (HTTP {r.status})")
+        return 0
+    funds, left = P.read(house, body)
+    if not funds:
+        log(house=house, source=u, status="no fund could be read", left=left[:5])
+        return 0
+    when = max(f["as_of"] for f in funds)
+    path = target(house, when.year, when.month, "largest_holdings")
+    log(house=house, source=u, status=f"{len(funds)} funds read, {len(left)} notes", left=[x for x in left if "no ISIN" not in x][:20])
+    if os.path.exists(path):
+        return 0
+    open(path, "wb").write(P.workbook([f for f in funds if f["as_of"] == when]))
+    return 1
+
+
+def _newest(page, url, css, pick=lambda t, u: True):
+    """The newest PDF a page links to, by the month in its name."""
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(8000)
+    links = page.locator(css).evaluate_all("e => e.map(a => [a.innerText.trim(), a.href])")
+    dated = [(m, u) for t, u in links if pick(t, u) and (m := A.month_from(unquote(os.path.basename(u))) or A.month_from(t))]
+    return max(dated)[1] if dated else None
+
+
+def bajajlife(page, months):
+    """Bajaj Life: its fund page asks balic/ri-new/pdfs for the month's factsheets; 'Investment Insights' is the individual funds'."""
+    src = "https://www.bajajlifeinsurance.com/fund-performance.html"
+    for y, m in months[:3]:
+        r = page.request.get(f"https://www.bajajlifeinsurance.com/bin/balic/ri-new/pdfs?section=fund-factsheet&year=FY-{fiscal(y, m)}&month={MONTH_NAMES[m - 1].lower()}")
+        hit = next((d["path"] for d in (r.json().get("pdfs") or [] if r.ok else []) if re.match(r"Investment Insights (?!Group)", d["name"])), None)
+        if hit:
+            return _factsheet(page, "bajajlife", "https://www.bajajlifeinsurance.com" + hit, src)
+    return 0
+
+
+def hdfclife(page, months):
+    """HDFC Life: one address, always the latest month."""
+    return _factsheet(page, "hdfclife", "https://www.hdfclife.com/content/dam/hdfclifeinsurancecompany/fund-performance/pdf/fund-factsheets-individual.pdf",
+                      "https://www.hdfclife.com/fund-performance")
+
+
+def _insurer(house, url, css="a[href*='.pdf']", pick=lambda t, u: True):
+    def go(page, months):
+        u = _newest(page, url, css, pick)
+        if not u:
+            log(house=house, source=url, status="not listed")
+        return _factsheet(page, house, u, url) if u else 0
+    return go
+
+
+axismaxlife = _insurer("axismaxlife", "https://www.axismaxlife.com/fund-performance/monthly-factsheets", pick=lambda t, u: "actsheet" in u)
+pnbmetlife = _insurer("pnbmetlife", "https://www.pnbmetlife.com/investments/fund-update/2026.html", "a[href*='Met_Invest_ULIP']")
+kotaklife = _insurer("kotaklife", "https://www.kotaklife.com/how-do-i/fund-update", "a[href*='fund-performance/pdfs']", lambda t, u: "Individual" in u)
+
+
+def alchemy(page, months):
+    """Alchemy PMS: every strategy page links its factsheet, with the manager and a weighted top 10. The file is named for the month after its data."""
+    import pandas as pd
+    import pypdfium2
+    from providers import insurer_pdf as P
+    site, funds, stamp = "https://www.alchemycapital.com", {}, None
+    for n in ("select-stock", "high-growth", "win-strategy", "ascent", "alpha-100", "alpha-smallcap", "smart-alpha-250", "smart-alpha-micro-&-small-cap"):
+        src = f"{site}/portfolio-management-services/alchemy-{n}"
+        page.goto(src, wait_until="domcontentloaded")
+        page.wait_for_timeout(1500)
+        for u in dict.fromkeys(re.findall(r"/media/[^\"'\s]+\.pdf", page.content())):
+            m = re.search(r"-([a-z]{3})(\d\d)\.pdf$", u)
+            if not m or n in funds:
+                continue
+            when = pd.to_datetime(f"01 {m[1]} 20{m[2]}") - pd.Timedelta(days=1)
+            r = page.request.get(site + u, headers={"Referer": src})
+            doc = pypdfium2.PdfDocument(r.body()) if r.ok and r.body()[:4] == b"%PDF" else []
+            f, left = P.alchemy("\n".join(doc[i].get_textpage().get_text_range() for i in range(len(doc))), when)
+            log(house="alchemy", source=site + u, status="read" if f else "no top 10 in it", left=left)
+            if f and when == (stamp := stamp or when):
+                funds[n] = dict(f, fund="Alchemy " + n.replace("-", " ").title().replace("&", "and"))
+    if not funds or os.path.exists(path := target("alchemy", stamp.year, stamp.month, "largest_holdings")):
+        return 0
+    open(path, "wb").write(P.workbook(list(funds.values())))
+    return 1
+
+
+class Captcha(Exception):
+    """The site is asking for a captcha: a person solves it, never this script."""
+
+
+def cleared(page):
+    if re.search(r"captcha", page.title(), re.I) or "perfdrive.com" in page.url:
+        raise Captcha("captcha showing: solve it in the window and run again")
+
+
+def kotak(page, months):
+    """Kotak: Forms and Downloads > Portfolios > Consolidated & Fortnightly: one all-schemes workbook a month. Assisted: see ASSISTED."""
+    url, want, got = "https://www.kotakmf.com/Information/forms-and-downloads", {f"{y}-{m:02d}": (y, m) for y, m in months}, 0
+    cleared(page)
+    sel = page.locator("select").filter(has=page.locator("option", has_text="Consolidated & Fortnightly Portfolio")).first
+    sel.select_option(label="Please select")
+    sel.select_option(label="Consolidated & Fortnightly Portfolio")
+    page.wait_for_timeout(5000)
+    for n in range(2, 14):
+        cleared(page)
+        rows = page.locator("div.subheaderdesc").filter(has_text=re.compile(r"Consolidated.*Portfolio.*as on", re.I))
+        titles = [t.replace("Download", "").strip() for t in rows.all_inner_texts()]
+        for i, t in enumerate(titles):
+            m = A.month_from(t)
+            if m in want:
+                got += save_click(page, rows.nth(i).locator("span[role=button]"), target("kotak", *want.pop(m), "all_schemes"), "kotak", url)
+                cleared(page)
+        nxt = page.locator("pagination-template a, .ngx-pagination a").filter(has_text=re.compile(rf"^\s*(page)?\s*{n}\s*$"))
+        if not want or not nxt.count():
+            break
+        press(nxt.first)
+        page.wait_for_timeout(4000)
+    for m in want:
+        log(house="kotak", month=m, source=url, status="not listed")
+    return got
+
+
+def utipension(page, months):
+    """UTI Pension: Public Disclosures > Portfolio: under each month's heading one workbook, or (to April 2026) one per scheme. Assisted."""
+    url, got = "https://www.utipension.com/retirement-solutions?ID=3", 0
+    cleared(page)
+    links = page.evaluate("""() => { let h = ''; const o = []; for (const e of document.querySelectorAll('body *')) {
+        const t = (e.innerText || '').trim().replace(/\\s+/g, ' ');
+        if (e.tagName != 'A' && /^Portfolio Holding for \\w+ 20\\d\\d$/i.test(t)) h = t;
+        if (e.tagName == 'A' && /\\.xlsx?$/i.test(e.href)) o.push([h, t, e.href]); } return o; }""")
+    for y, m in months:
+        mine = [(t, u) for h, t, u in links if A.month_from(h) == f"{y}-{m:02d}"]
+        if not mine:
+            log(house="utipension", month=f"{y}-{m:02d}", source=url, status="not listed")
+        for t, u in mine:
+            if not re.search(r"SCHEME [CGA]\b(?! *-? *CG)", t):          # the bond and gilt schemes hold no shares
+                cleared(page)
+                label = "all_schemes" if len(mine) == 1 else re.sub(r"(?i)NPS TRUST|A/?C\b|UTI PENSION FUND", "", t)
+                got += save_url(page, u, target("utipension", y, m, label, u.rsplit(".", 1)[-1]), "utipension", url)
+    return got
+
+
+def hdfcpension(page, months):
+    """HDFC Pension: Public Disclosures > Our Portfolio: one 'Monthly Update' workbook a month."""
+    url = "https://www.hdfcpension.com/public-disclosures/"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(8000)
+    by_month = {}
+    for u in page.locator("a[href*='onthly-']").evaluate_all("e => e.map(a => a.href)") + page.locator("a[href*='onthly-Website']").evaluate_all("e => e.map(a => a.href)"):
+        if re.search(r"website-forms.*\.xlsx?$", u, re.I):
+            by_month.setdefault(A.month_from(os.path.basename(u)), u)
+    got = 0
+    for y, m in months:
+        u = by_month.get(f"{y}-{m:02d}")
+        if not u:
+            log(house="hdfcpension", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_url(page, u, target("hdfcpension", y, m, "all_schemes", u.rsplit(".", 1)[-1]), "hdfcpension", url)
+    return got
+
+
+COLLECTORS = {"alchemy": alchemy, "bajajlife": bajajlife, "hdfclife": hdfclife, "axismaxlife": axismaxlife, "pnbmetlife": pnbmetlife, "kotaklife": kotaklife,
+              "trust": trust, "jm": jm, "edelweiss": edelweiss, "navi": navi, "sbipension": sbipension, "licpension": licpension, "hdfcpension": hdfcpension,
+              "icicimf": icicimf, "axis": axis, "jio": jio, "bajaj": bajaj, "tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
+# a captcha stands before these pages: --with-me opens them, a person solves it, and the collector goes on in the same window
+PORT = 9333
+ASSISTED = {"kotak": (kotak, "https://www.kotakmf.com/Information/forms-and-downloads"),
+            "utipension": (utipension, "https://www.utipension.com/retirement-solutions.aspx?ID=3")}
+
+# robots.txt forbids scripts on these pages, or the site answers with a captcha: never automated, listed for one click each
 MANUAL = {
+    "kotakpension": "https://www.kotakpensionfund.com",
+    "tataaia": "https://www.tataaia.com",
     "mahindra": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
     "bandhanlife": "https://www.bandhanlife.com/fund-performance",
 }
@@ -478,6 +818,41 @@ def collect(houses, n, headless=False):
     return changed
 
 
+def with_me(houses, n, wait=30):
+    """Open each captcha page in its own window of an ordinary Chrome (own profile, logs/chrome), wait up to `wait` minutes for
+    a person to solve it, then collect in that window. Windows left open by an earlier run are used as they are."""
+    from playwright.sync_api import sync_playwright
+    at, changed = f"http://127.0.0.1:{PORT}", []
+    host = lambda u: urlparse(u).netloc.replace("www.", "")
+    with sync_playwright() as p:
+        try:
+            b = p.chromium.connect_over_cdp(at, timeout=120000)
+        except Exception:
+            exe = next(f for f in (os.path.join(os.environ.get(v, ""), r"Google\Chrome\Application\chrome.exe") for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")) if os.path.exists(f))
+            for h in houses:
+                subprocess.Popen([exe, f"--remote-debugging-port={PORT}", "--user-data-dir=" + os.path.join(HERE, "logs", "chrome"),
+                                  "--no-first-run", "--no-default-browser-check", "--new-window", ASSISTED[h][1]])
+                time.sleep(4)
+            b = p.chromium.connect_over_cdp(at, timeout=120000)
+        ctx = b.contexts[0]
+        for h in houses:
+            fn, url = ASSISTED[h]
+            print(f"{h}: solve the captcha in its window if there is one")
+            try:
+                for _ in range(wait * 12):
+                    page = next((q for q in ctx.pages if host(url) == host(q.url)), None)
+                    if page and not re.search("captcha", page.title(), re.I):
+                        break
+                    time.sleep(5)
+                else:
+                    raise Captcha("not solved in time")
+                if fn(page, last_months(n)):
+                    changed.append(h)
+            except Exception as e:
+                log(house=h, status=f"collector failed: {type(e).__name__}: {str(e)[:160]}")
+    return changed
+
+
 def watch(every=60):
     """Import a house whenever its inbox/<house>/ folder changes."""
     seen = {}
@@ -496,16 +871,23 @@ def watch(every=60):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--house", action="append", choices=sorted(COLLECTORS))
+    ap.add_argument("--house", action="append", choices=sorted([*COLLECTORS, *ASSISTED]))
     ap.add_argument("--months", type=int, default=6)
     ap.add_argument("--watch", action="store_true")
+    ap.add_argument("--with-me", action="store_true", help="the captcha sites: you solve, this collects")
+    ap.add_argument("--no-import", action="store_true", help="with --with-me: only save the files to inbox/")
     ap.add_argument("--open-manual", action="store_true", help="open the robots-disallowed pages in your browser")
     a = ap.parse_args()
     if a.watch:
         watch()
+    elif a.with_me:
+        mine = [h for h in a.house or ASSISTED if h in ASSISTED]
+        with_me(mine, a.months)
+        for h in mine if not a.no_import else []:
+            import_house(h)
     else:
-        collect(a.house or sorted(COLLECTORS), a.months)
-        print("\nManual (robots.txt forbids automation):")
+        collect([h for h in a.house or sorted(COLLECTORS) if h in COLLECTORS], a.months)
+        print("\nManual (robots.txt forbids automation, or a captcha):")
         for h, u in MANUAL.items():
             print(f"  {h}: {u}  -> save into inbox/{h}/")
             if a.open_manual:

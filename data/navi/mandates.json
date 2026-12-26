@@ -1,0 +1,152 @@
+{
+ "Navi Aggressive Hybrid Fund": {
+  "schemeId": "navi:Navi Aggressive Hybrid Fund",
+  "providerId": "navi",
+  "fund": "Navi Aggressive Hybrid Fund",
+  "sebiCategory": "Hybrid Schemes",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "riskProfile": "VERY HIGH RISK",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the scheme is to provide periodic returns and capital appreciation over a long period of time, investing predominantly in equity and equity related instruments.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_11169.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid"
+ },
+ "Navi ELSS Tax Saver Fund": {
+  "schemeId": "navi:Navi ELSS Tax Saver Fund",
+  "providerId": "navi",
+  "fund": "Navi ELSS Tax Saver Fund",
+  "sebiCategory": "Growth/Equity Oriented Schemes",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "Nifty 500 Index",
+  "riskProfile": "VERY HIGH RISK",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The Scheme will seek to invest predominantly in a diversified portfolio of equity and equity related instruments with the objective to provide investors with opportunities for capital appreciation and income generation along with the benefit of income tax deduction (under Section 80 C of the Income Tax Act, 1961) on their investments. Specified Investors in the Scheme are entitled to deductions of the amount invested in Units of the Scheme, subject to a maximum of Rs 1,50,000/- under and in terms of Section 80 C (2) (xiii) of the Income Tax Act, 1961. Investment in this scheme would be subject",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9464.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "Navi Flexi Cap Fund": {
+  "schemeId": "navi:Navi Flexi Cap Fund",
+  "providerId": "navi",
+  "fund": "Navi Flexi Cap Fund",
+  "sebiCategory": "Growth/Equity Oriented Schemes",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500",
+  "riskProfile": "VERY HIGH RISK",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To generate capital appreciation in the long term through equity investments by investing in a diversified portfolio of large cap, mid cap and small cap companies as defined by SEBI from time to time. However, there is no assurance or guarantee that the investment objective of the Scheme will be achieved. The Scheme does not assure or guarantee any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_11277.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "Navi Large & Midcap Fund": {
+  "schemeId": "navi:Navi Large & Midcap Fund",
+  "providerId": "navi",
+  "fund": "Navi Large & Midcap Fund",
+  "sebiCategory": "Growth/Equity Oriented Schemes",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty LargeMidcap 250",
+  "riskProfile": "VERY HIGH RISK",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The investment objective of the scheme is to generate capital appreciation over medium to long-term by investing predominantly in equity and equity related securities of mid cap companies & large cap companies.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_9468.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ }
+}

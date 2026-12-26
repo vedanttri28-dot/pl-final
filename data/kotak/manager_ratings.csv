@@ -1,0 +1,50 @@
+Manager,Mandate,Funds,n,Excess_12m_bps,Months,Track,Conviction_pp,Worst_compliance
+Abhishek Bisen,Dividend Yield,Dividend Yield Fund,1,-9.5,6,In line,49.31,pass
+Abhishek Bisen,Hybrid,Aggressive Hybrid Fund; Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,4,-239.61,6,Behind,48.94,pass
+Abhishek Bisen,Multi Cap,Multi Cap Fund,1,120.54,6,Ahead,76.99,warning
+Abhishek Bisen,Quant / Factor,Active Momentum Fund; Quant Fund,2,-483.98,6,Behind,87.53,pass
+Abhishek Bisen,Thematic · Banking & Financial Services,Banking & Financial Services Fund,1,-151.24,6,Behind,33.52,pass
+Abhishek Bisen,Thematic · Consumption,Consumption Fund; Rural Opportunities Fund,2,-396.31,6,Behind,27.09,fail
+Abhishek Bisen,Thematic · Energy & Resources,Energy Opportunities Fund,1,195.08,6,Ahead,38.8,pass
+Abhishek Bisen,Thematic · Manufacturing,Manufacture In India Fund,1,610.51,6,Ahead,54.96,pass
+Abhishek Bisen,Thematic · Sector-agnostic,Business Cycle Fund; Special Opportunities Fund,2,571.05,6,Ahead,83.06,pass
+Abhishek Bisen,Thematic · Services,Services Fund,1,-212.49,6,Behind,40.15,pass
+Abhishek Bisen,Thematic · Technology,Technology Fund,1,182.92,6,Ahead,32.88,pass
+Abhishek Bisen,Thematic · Transport & Logistics,Transportation & Logistics Fund,1,,0,No matching index,4.45,pass
+Arjun Khanna,Thematic · Consumption,Consumption Fund; Rural Opportunities Fund,2,-396.31,6,Behind,27.09,fail
+Atul Bhole,Hybrid,Aggressive Hybrid Fund,1,-404.5,6,Behind,58.15,pass
+Atul Bhole,Mid Cap,Mid Cap Fund,1,39.54,6,In line,37.49,pass
+Atul Bhole,Thematic · Sector-agnostic,Business Cycle Fund,1,571.05,6,Ahead,73.59,pass
+Devender Singhal,Hybrid,Equity Savings Fund; Multi Asset Allocation Fund,2,-200.38,6,Behind,51.13,pass
+Devender Singhal,Multi Cap,Multi Cap Fund,1,120.54,6,Ahead,76.99,warning
+Devender Singhal,Small Cap,Small Cap Fund,1,229.96,6,Ahead,60.16,pass
+Devender Singhal,Thematic · Consumption,Consumption Fund,1,-396.31,6,Behind,51.53,pass
+Devender Singhal,Thematic · Sector-agnostic,Special Opportunities Fund,1,,0,Too short to rate,92.54,pass
+Harsha Upadhyaya,ELSS,ELSS Tax Saver Fund,1,444.05,6,Ahead,62.75,pass
+Harsha Upadhyaya,Flexi Cap,Flexi Cap Fund,1,51.6,6,In line,57.12,pass
+Harsha Upadhyaya,Large & Mid Cap,Large & Mid Cap Fund,1,299.43,6,Ahead,50.69,pass
+Harsha Upadhyaya,Quant / Factor,Quant Fund,1,-887.06,6,Behind,91.76,pass
+Harsha Upadhyaya,Thematic · Manufacturing,Manufacture In India Fund,1,610.51,6,Ahead,54.96,pass
+Hiten Shah,Hybrid,Balanced Advantage Fund; Equity Savings Fund; Multi Asset Allocation Fund,3,-184.65,6,Behind,45.87,pass
+Jeetu Valechha Sonar,Hybrid,Multi Asset Allocation Fund,1,-203.62,6,Behind,56.62,pass
+Mandar Pawar,Dividend Yield,Dividend Yield Fund,1,-9.5,6,In line,49.31,pass
+Mandar Pawar,Thematic · Consumption,Consumption Fund,1,-396.31,6,Behind,51.53,pass
+Mandar Pawar,Thematic · ESG,ESG Exclusionary Strategy Fund,1,93.4,6,In line,52.03,warning
+Mandar Pawar,Thematic · Energy & Resources,Energy Opportunities Fund,1,195.08,6,Ahead,38.8,pass
+Nalin Rasik,Thematic · Infrastructure,Infrastructure & Economic Reform Fund,1,-114.19,6,Behind,54.05,pass
+Nalin Rasik,Thematic · Transport & Logistics,Transportation & Logistics Fund,1,,0,No matching index,4.45,pass
+Rohit Tandon,Hybrid,Balanced Advantage Fund; Equity Savings Fund,2,-175.16,6,Behind,40.5,pass
+Rohit Tandon,Large Cap,Large Cap Fund,1,41.92,6,In line,18.8,pass
+Rohit Tandon,Quant / Factor,Active Momentum Fund; Quant Fund,2,-483.98,6,Behind,87.53,pass
+Rohit Tandon,Thematic · Services,Services Fund,1,-212.49,6,Behind,40.15,pass
+Saumil Mehta,Thematic · Sector-agnostic,Special Opportunities Fund,1,,0,Too short to rate,92.54,pass
+Shibani Kurian,Contra,Contra Fund,1,-101.47,6,Behind,59.34,pass
+Shibani Kurian,Dividend Yield,Dividend Yield Fund,1,-9.5,6,In line,49.31,pass
+Shibani Kurian,Focused,Focused Fund,1,539.38,6,Ahead,66.29,pass
+Shibani Kurian,Thematic · Banking & Financial Services,Banking & Financial Services Fund,1,-151.24,6,Behind,33.52,pass
+Shibani Kurian,Thematic · Technology,Technology Fund,1,182.92,6,Ahead,32.88,pass
+Shibani Kurian,Thematic · Theme not identified,Pioneer Fund,1,539.78,6,Ahead,67.23,warning
+Umang Shah,Thematic · Banking & Financial Services,Banking & Financial Services Fund,1,-151.24,6,Behind,33.52,pass
+Umang Shah,Thematic · Services,Services Fund,1,-212.49,6,Behind,40.15,pass
+Venkata Sudheer Guntupalli,Thematic · Services,Services Fund,1,-212.49,6,Behind,40.15,pass
+Venkata Sudheer Guntupalli,Thematic · Technology,Technology Fund,1,182.92,6,Ahead,32.88,pass

@@ -1,0 +1,382 @@
+{
+ "JM Aggressive Hybrid Fund": {
+  "schemeId": "jm:JM Aggressive Hybrid Fund",
+  "providerId": "jm",
+  "fund": "JM Aggressive Hybrid Fund",
+  "sebiCategory": "Aggressive Hybrid Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "CRISIL Hybrid 35+65 - Aggressive Index",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective is to provide steady current income as well as long term growth of capital.There can be no assurance that the investment objective of the scheme will be realized. The scheme does not guarantee/ indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_89.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid"
+ },
+ "JM ELSS - Tax Saver Fund": {
+  "schemeId": "jm:JM ELSS - Tax Saver Fund",
+  "providerId": "jm",
+  "fund": "JM ELSS - Tax Saver Fund",
+  "sebiCategory": "ELSS – Tax Saver Fund",
+  "mandateType": "ELSS",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": "3 years",
+  "benchmark": "BSE 500",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective is to generate long-term capital growth from a diversified and actively managed portfolio of equity and equity related securities and to enable investors a deduction from total income, as permitted under the Income Tax Act, 1961 from time to time,There can be no assurance that the investment objective of the scheme will be realized. The scheme does not guarantee/ indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_3091.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Flexi cap Fund": {
+  "schemeId": "jm:JM Flexi cap Fund",
+  "providerId": "jm",
+  "fund": "JM Flexi cap Fund",
+  "sebiCategory": "Flexi Cap Fund",
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "JM Flexi Cap Fund is an open-ended diversified equity fund which aims to provide capital appreciation by investing primarily in equity and equity related securities of various market capitalisation.There can be no assurance that the investment objective of the scheme will be realized. The scheme does not guarantee/ indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_3792.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Focused Fund": {
+  "schemeId": "jm:JM Focused Fund",
+  "providerId": "jm",
+  "fund": "JM Focused Fund",
+  "sebiCategory": "Focused Fund",
+  "mandateType": "Focused",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": 30,
+  "lockIn": null,
+  "benchmark": "BSE 500",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "The investment objective of the Scheme is to generate long-term capital appreciation/income by investing in equity and equity related instruments across market capitalization of up to 30 companies. However there can be no assurance that the investment objective of the Scheme will be realized. The Scheme does not guarantee/indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_3128.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Large Cap Fund": {
+  "schemeId": "jm:JM Large Cap Fund",
+  "providerId": "jm",
+  "fund": "JM Large Cap Fund",
+  "sebiCategory": "Large Cap Fund",
+  "mandateType": "Large Cap",
+  "capBandRules": {
+   "Large": 80
+  },
+  "band": [
+   "Large"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   80,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 100",
+  "riskProfile": "Very High Risk",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large cap",
+  "description": "The investment objective of the scheme is to provide optimum capital growth and appreciation.There can be no assurance that the investment objective of the scheme will be realized. The scheme does not guarantee/ indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1175.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Large and Midcap Fund": {
+  "schemeId": "jm:JM Large and Midcap Fund",
+  "providerId": "jm",
+  "fund": "JM Large and Midcap Fund",
+  "sebiCategory": "Large & Mid Cap Fund",
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty LargeMidcap 250",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": "The investment objective of the Scheme is to seek long term capital growth through investments in equity and equity related securities of predominantly large cap and mid cap stocks. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14230.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Mid cap Fund": {
+  "schemeId": "jm:JM Mid cap Fund",
+  "providerId": "jm",
+  "fund": "JM Mid cap Fund",
+  "sebiCategory": "Mid Cap Fund",
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Midcap 150",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": "To provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies. There is no assurance that the investment objective of the Scheme will be realized",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13203.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Multi Asset Allocation Fund": {
+  "schemeId": "jm:JM Multi Asset Allocation Fund",
+  "providerId": "jm",
+  "fund": "JM Multi Asset Allocation Fund",
+  "sebiCategory": "Multi Asset Allocation",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "55% Nifty 500 + 30% CRISIL Short term bond Index + 10% Domestic Price of Gold + 5% Domestic Price of silver",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide long term capital appreciation and generate income by investing in instruments across multiple asset classes viz. Equity, Debt, Gold/silver related instruments and other exchange traded commodity derivatives. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14494.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid"
+ },
+ "JM Small Cap Fund": {
+  "schemeId": "jm:JM Small Cap Fund",
+  "providerId": "jm",
+  "fund": "JM Small Cap Fund",
+  "sebiCategory": "Small Cap Fund",
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Smallcap 250",
+  "riskProfile": "Very High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": "The primary objective of the Scheme is to generate long-term capital appreciation by investing predominantly in equity and equity related securities of small cap companies, as defined by SEBI. However, there is no assurance that the investment objective of the Scheme will be achieved. The Scheme does not guarantee/indicate any returns.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13915.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "JM Value Fund": {
+  "schemeId": "jm:JM Value Fund",
+  "providerId": "jm",
+  "fund": "JM Value Fund",
+  "sebiCategory": "Value Fund",
+  "mandateType": "Value",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "BSE 500",
+  "riskProfile": "Very High Risk",
+  "styleTags": [
+   "Value"
+  ],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "JM Value Fund is an open-ended diversified equity scheme which aims to provide long term capital growth by investing primarily in a well-diversified portfolio of undervalued securities. However, there can be no assurance that the investment objectives of the Scheme will be realized. The Scheme does not guarantee/ indicate any returns. Investors are required to read all the scheme related information set out in this document carefully.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_93.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ }
+}

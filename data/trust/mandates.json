@@ -1,0 +1,200 @@
+{
+ "TRUSTMF Flexi Cap Fund": {
+  "schemeId": "trust:TRUSTMF Flexi Cap Fund",
+  "providerId": "trust",
+  "fund": "TRUSTMF Flexi Cap Fund",
+  "sebiCategory": null,
+  "mandateType": "Flexi Cap",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty 500",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_13908.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "TRUSTMF Large & Mid Cap Fund": {
+  "schemeId": "trust:TRUSTMF Large & Mid Cap Fund",
+  "providerId": "trust",
+  "fund": "TRUSTMF Large & Mid Cap Fund",
+  "sebiCategory": null,
+  "mandateType": "Large & Mid Cap",
+  "capBandRules": {
+   "Large": 35,
+   "Mid": 35
+  },
+  "band": [
+   "Large",
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   70,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty LargeMidcap 250",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "large/mid cap",
+  "description": null,
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14496.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "TRUSTMF Mid Cap Fund": {
+  "schemeId": "trust:TRUSTMF Mid Cap Fund",
+  "providerId": "trust",
+  "fund": "TRUSTMF Mid Cap Fund",
+  "sebiCategory": null,
+  "mandateType": "Mid Cap",
+  "capBandRules": {
+   "Mid": 65
+  },
+  "band": [
+   "Mid"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Midcap 150",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "mid cap",
+  "description": null,
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14427.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "TRUSTMF Multi Cap Fund": {
+  "schemeId": "trust:TRUSTMF Multi Cap Fund",
+  "providerId": "trust",
+  "fund": "TRUSTMF Multi Cap Fund",
+  "sebiCategory": null,
+  "mandateType": "Multi Cap",
+  "capBandRules": {
+   "Large": 25,
+   "Mid": 25,
+   "Small": 25
+  },
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   75,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "NIFTY 500 Multicap 50:25:25",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": null,
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14234.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ },
+ "TRUSTMF Small Cap Fund": {
+  "schemeId": "trust:TRUSTMF Small Cap Fund",
+  "providerId": "trust",
+  "fund": "TRUSTMF Small Cap Fund",
+  "sebiCategory": null,
+  "mandateType": "Small Cap",
+  "capBandRules": {
+   "Small": 65
+  },
+  "band": [
+   "Small"
+  ],
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   65,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Smallcap 250",
+  "riskProfile": null,
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "small cap",
+  "description": null,
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_14019.xml",
+  "confidence": "medium",
+  "basis": "scheme name",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "equity"
+ }
+}

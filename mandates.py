@@ -236,6 +236,12 @@ def theme_of(name):
     return [], None, set(), True
 
 
+def _partial(house):
+    """The house publishes only each fund's largest holdings."""
+    from providers.amc_registry import AMCS
+    return bool(AMCS.get(house, {}).get("partial"))
+
+
 def profile(house, fund, category=None, benchmark=None, description=None, risk=None, url=None, equity=None, kind=None):
     """The mandate of one scheme. kind: 'AMC' | 'Life insurer' | 'PMS' | 'AIF' ...; equity: (min, max) when the house prints it."""
     insurer = kind == "Life insurer"
@@ -282,7 +288,7 @@ def profile(house, fund, category=None, benchmark=None, description=None, risk=N
                 stockCountLimit=None if insurer else R.get("stocks"), lockIn=lock, benchmark=benchmark, riskProfile=risk,
                 styleTags=[typ] if typ in ("Value", "Contra", "Dividend Yield", "Quant / Factor") else [], psuFlag=psu,
                 allowedUniverse=universe, description=description, sourceUrl=url, confidence=conf, basis=basis,
-                kind=kind, limited=limited, sleeve="hybrid" if typ == "Hybrid" else "passive" if typ == "Index / Passive" else "equity")
+                kind=kind, limited=limited or _partial(house), sleeve="hybrid" if typ == "Hybrid" else "passive" if typ == "Index / Passive" else "equity")
 
 
 def label(p):

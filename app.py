@@ -929,6 +929,9 @@ with st.sidebar:
     PV.accent_css(PROVIDER)
     PV.switch_button(st)
     _u = PC.info().get("unit", "fund")
+    if DK._AMCS.get(PROVIDER, {}).get("partial"):
+        st.warning("Largest holdings only. This house names just its biggest shares, so a share missing here may still be held, "
+                   "and weights do not add up to the whole fund.")
     st.toggle(f"Equity {_u}s", value=True, disabled=True, key=f"{PROVIDER}_equity_on",
               help=f"Pure equity {_u}s are always in. Debt, liquid, money market, arbitrage, index funds, ETFs and "
                    "fund-of-funds are never included.")

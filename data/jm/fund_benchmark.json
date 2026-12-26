@@ -1,0 +1,62 @@
+{
+ "JM Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": "of the scheme - Crisil Hybrid 35+65 Aggressive Index",
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "JM ELSS - Tax Saver Fund": {
+  "index": "S&P Bse 500",
+  "printed": "of the Scheme - BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Flexi cap Fund": {
+  "index": "S&P Bse 500",
+  "printed": "of the scheme - BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Focused Fund": {
+  "index": "S&P Bse 500",
+  "printed": "of the scheme - BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Large Cap Fund": {
+  "index": "S&P Bse 100",
+  "printed": "of the scheme - BSE 100 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Mid cap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "of the Scheme - Nifty Midcap 150 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Small Cap Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "of the Scheme - Nifty Smallcap 250 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Value Fund": {
+  "index": "S&P Bse 500",
+  "printed": "of the scheme - BSE 500 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "JM Large and Midcap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "JM Multi Asset Allocation Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

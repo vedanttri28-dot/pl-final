@@ -95,7 +95,7 @@ AMCS = {
                      aliases=["Mahindra Manulife", "Mahindra MF"], accent=["#C8102E", "#00A758", "#FFFFFF"]),
     "edelweiss": dict(amfi="Edelweiss Asset Management Limited", name="Edelweiss MF", short="Edelweiss MF",
                       house="Edelweiss Mutual Fund", prefix="Edelweiss", inbox_only=True,
-                      page="https://www.edelweissmf.com/statutory#Portfolio-of-Schemes",
+                      page="https://www.edelweissmf.com/statutory/portfolio-of-schemes",
                       aliases=["Edelweiss MF", "Edelweiss AMC"], accent=["#1A3E72", "#5BC2E7", "#FFFFFF"]),
     # houses that publish no stock-level holdings we can read. "why" is shown instead of "site blocks download"; the
     # funds and managers in data/<id>/amfi_roster.csv come from "roster_from". A holdings file in inbox/<id>/ still imports.
@@ -180,11 +180,11 @@ for _id, _n, _s, _h, _k, _p, _w, _al, _ac in [
     ("sbigeneral", "SBI General", "SBI General", "SBI General Insurance", "General insurer", "https://www.sbigeneral.in", _PDF, ["SBI General"], ("#24135F", "#00A3E0")),
     ("newindia", "New India Assurance", "New India", "The New India Assurance Company", "General insurer", "https://www.newindia.co.in", _PDF, ["NIACL"], ("#7A1F2B", "#C8963E")),
     ("gicre", "GIC Re", "GIC Re", "General Insurance Corporation of India", "General insurer", "https://www.gicre.in", _PDF, ["GIC"], ("#003B71", "#C8963E")),
-    ("sbipension", "SBI Pension Funds", "SBI Pension", "SBI Pension Funds (NPS)", "Pension fund (NPS)", "", "its site's secure connection fails for scripts", ["SBI PFM"], ("#24135F", "#00A3E0")),
-    ("licpension", "LIC Pension Fund", "LIC Pension", "LIC Pension Fund (NPS)", "Pension fund (NPS)", "", "its site's secure connection fails for scripts", ["LIC PFM"], ("#1D4F91", "#F2B700")),
-    ("hdfcpension", "HDFC Pension", "HDFC Pension", "HDFC Pension Fund Management (NPS)", "Pension fund (NPS)", "https://www.hdfcpension.com", "its site refuses scripts (HTTP 403)", ["HDFC PFM"], ("#004C8F", "#ED232A")),
-    ("utipension", "UTI Pension Fund", "UTI Pension", "UTI Pension Fund (NPS)", "Pension fund (NPS)", "https://www.utipension.com", "its site asks for a captcha", ["UTI PFM", "UTI Retirement Solutions"], ("#1B3F8B", "#E2231A")),
-    ("kotakpension", "Kotak Pension Fund", "Kotak Pension", "Kotak Mahindra Pension Fund (NPS)", "Pension fund (NPS)", "", _PDF, ["Kotak PFM"], ("#003974", "#ED1C24")),
+    ("sbipension", "SBI Pension Funds", "SBI Pension", "SBI Pension Funds (NPS)", "Pension fund (NPS)", "https://www.sbipensionfunds.co.in/disclosures/portfolio-details/", "", ["SBI PFM"], ("#24135F", "#00A3E0")),
+    ("licpension", "LIC Pension Fund", "LIC Pension", "LIC Pension Fund (NPS)", "Pension fund (NPS)", "https://www.licpensionfund.in/public-disclosures/portfolio-disclosures", "", ["LIC PFM"], ("#1D4F91", "#F2B700")),
+    ("hdfcpension", "HDFC Pension", "HDFC Pension", "HDFC Pension Fund Management (NPS)", "Pension fund (NPS)", "https://www.hdfcpension.com/public-disclosures/", "", ["HDFC PFM"], ("#004C8F", "#ED232A")),
+    ("utipension", "UTI Pension Fund", "UTI Pension", "UTI Pension Fund (NPS)", "Pension fund (NPS)", "https://www.utipension.com/retirement-solutions?ID=3", "", ["UTI PFM", "UTI Retirement Solutions"], ("#1B3F8B", "#E2231A")),
+    ("kotakpension", "Kotak Pension Fund", "Kotak Pension", "Kotak Mahindra Pension Fund (NPS)", "Pension fund (NPS)", "https://www.kotakpensionfund.com/Kotak/Portfolio", "its portfolio page answers with an error even after its captcha", ["Kotak PFM"], ("#003974", "#ED1C24")),
     ("360alts", "360 ONE Alternates", "360 ONE Alts", "360 ONE Alternates Asset Management", "AIF", "https://www.360.one", _PRIVATE, ["360 ONE PMS", "IIFL PMS"], ("#1A1A1A", "#C49A6C")),
     ("abakkusalts", "Abakkus PMS / AIF", "Abakkus PMS", "Abakkus Asset Manager", "PMS", "https://www.abakkusinvest.com", _PRIVATE, ["Abakkus AIF"], ("#1B2A49", "#C8963E")),
     ("alchemy", "Alchemy Capital", "Alchemy", "Alchemy Capital Management", "PMS", "https://www.alchemycapital.com", _PRIVATE, ["Alchemy PMS"], ("#7A1F2B", "#C8963E")),
@@ -202,13 +202,22 @@ for _id, _n, _s, _h, _k, _p, _w, _al, _ac in [
     AMCS[_id] = dict(name=_n, short=_s, house=_h, prefix="", inbox_only=True, classify_by_equity=True, kind=_k, page=_p, why=_w,
                      aliases=_al, accent=[*_ac, "#FFFFFF"])
 for _id, _amfi, _n, _s, _h, _p, _w, _al, _ac in [
-    ("trust", "Trust Asset Management Private Limited", "TRUST MF", "TRUST MF", "TRUST Mutual Fund", "https://www.trustmf.com", "its site refuses scripts (HTTP 406)", ["TrustMF"], ("#0B3D91", "#E4572E")),
-    ("jm", "JM Financial Asset Management Limited", "JM Financial MF", "JM MF", "JM Financial Mutual Fund", "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure", "its site refuses scripts (HTTP 406)", ["JM MF"], ("#6A1B3A", "#C8963E")),
+    ("trust", "Trust Asset Management Private Limited", "TRUST MF", "TRUST MF", "TRUST Mutual Fund", "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures", "", ["TrustMF"], ("#0B3D91", "#E4572E")),
+    ("jm", "JM Financial Asset Management Limited", "JM Financial MF", "JM MF", "JM Financial Mutual Fund", "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure", "", ["JM MF"], ("#6A1B3A", "#C8963E")),
     ("jio", "Jio BlackRock Asset Management Private Limited", "Jio BlackRock MF", "Jio BlackRock", "Jio BlackRock Mutual Fund", "https://www.jioblackrockamc.com/statutory-disclosure/disclosures", "", ["JioBlackRock"], ("#0F3CC9", "#111111")),
-    ("navi", "Navi AMC Limited", "Navi MF", "Navi MF", "Navi Mutual Fund", "https://navi.com/mutual-fund", "its site refuses scripts (HTTP 403)", ["Navi AMC"], ("#1F002A", "#1BB157")),
+    ("navi", "Navi AMC Limited", "Navi MF", "Navi MF", "Navi Mutual Fund", "https://navi.com/mutual-fund/downloads/portfolio/", "", ["Navi AMC"], ("#1F002A", "#1BB157")),
 ]:
     AMCS[_id] = dict(amfi=_amfi, name=_n, short=_s, house=_h, prefix="", inbox_only=True, page=_p, why=_w, aliases=_al, accent=[*_ac, "#FFFFFF"])
 for _id, _r in {"axismaxlife": "its ULIP factsheet of 30 Nov 2026", "pnbmetlife": "its ULIP fund update of Nov 2026",
                 "kotaklife": "its fund update of 30 Nov 2026", "hdfclife": "its annual fund factsheet of 31 Mar 2026"}.items():
     AMCS[_id]["roster_from"] = _r          # equity managers per fund, as printed
 AMCS["jio"]["prefix"] = "JioBlackRock"
+for _id in ("sbipension", "licpension", "hdfcpension", "utipension"):
+    AMCS[_id]["value_per_lakh"] = 100000   # their Market value column is in rupees
+# the factsheet names only the largest shares; the rest of the equity is one 'Others' line (providers/insurer_pdf.py)
+PARTIAL = {"hdfclife": "https://www.hdfclife.com/fund-performance", "bajajlife": "https://www.bajajlifeinsurance.com/fund-performance.html",
+           "axismaxlife": "https://www.axismaxlife.com/fund-performance/monthly-factsheets",
+           "pnbmetlife": "https://www.pnbmetlife.com/investments/fund-update/2026.html", "kotaklife": "https://www.kotaklife.com/how-do-i/fund-update",
+           "alchemy": "https://www.alchemycapital.com/portfolio-management-services"}
+for _id, _p in PARTIAL.items():
+    AMCS[_id].update(partial=True, page=_p, why="")

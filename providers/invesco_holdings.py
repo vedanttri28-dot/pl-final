@@ -42,7 +42,7 @@ MANAGERS = os.path.join(I.ROOT, "fund_managers.csv")
 LINKS = os.path.join(I.ROOT, "portfolio_links.csv")
 GAPS = os.path.join(I.ROOT, "data_gaps.csv")
 LOG = os.path.join(I.ROOT, "warnings", "holdings_build.log")
-RUPEES = {"icicipension"}             # its Market value column is in rupees, every other house prints lakhs
+RUPEES = {"icicipension", "sbipension", "licpension", "hdfcpension", "utipension"}             # their Market value column is in rupees, every other house prints lakhs
 COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector", "BB code", "Date", "Weight"]
 
 # The index each Invesco benchmark names -> that index's name in the holdings file. A benchmark with no index on
@@ -240,17 +240,18 @@ def build(log=print, src=None):
             b = _bench(bench_printed)
             bmap[fund] = dict(index=b or "NIFTY 500", printed=bench_printed, classification=cls,
                               note=None if b else "no index on file for the printed benchmark; NIFTY 500 used")
-            eq = sum(h["weight"] for h in s.get("holdings") or [])
+            part = s.get("holdings_disclosure") == "partial"
+            eq = s.get("equity_total") if part else sum(h["weight"] for h in s.get("holdings") or [])
             fact.append(dict(Month=pd.Timestamp(month + "-01").strftime("%b %Y"), Fund=fund, FM=fm, SFIN=None,
                              Scheme=scheme, Classification=cls,
                              AUM_mn=round(s["aum_cr"] * 10, 1) if s.get("aum_cr") else None,
-                             AAUM_cr=s.get("aaum_cr"), Equity_pct=round(eq, 2) if s.get("holdings") else None,
-                             Debt_pct=round(100 - eq, 2) if s.get("holdings") else None, Benchmark_name=bench_printed,
+                             AAUM_cr=s.get("aaum_cr"), Equity_pct=round(eq, 2) if s.get("holdings") and eq else None,
+                             Debt_pct=round(100 - eq, 2) if s.get("holdings") and eq else None, Benchmark_name=bench_printed,
                              Expense_regular=s.get("expense_regular"), Expense_direct=s.get("expense_direct"),
                              Riskometer=s.get("riskometer"), Allotment=s.get("allotment"),
                              NAV_regular_growth=next((v for k, v in (s.get("nav") or {}).items()
                                                       if re.search(r"regular.*growth", k, re.I)), None),
-                             Disclosure="full portfolio", AUM_source=s.get("aum_source", "factsheet"), _month=month))
+                             Disclosure="largest holdings only" if part else "full portfolio", AUM_source=s.get("aum_source", "factsheet"), _month=month))
             if month not in snap:
                 continue                     # no index snapshot that month: nothing to judge it against
             date = snap[month].strftime("%d-%m-%Y")

@@ -593,6 +593,29 @@ page pick it up once `<id>_data.csv` exists.
 Twelve more houses were added on 22 Dec 2026 by reading each page's own public file list (`providers/amc_listers.py`).
 Houses that still have no holdings are in the registry with the reason (`why`). None of the refusals is worked around.
 
+### Fifteen houses added on 26 Dec 2026
+
+| Houses | What they publish | Months |
+|---|---|---|
+| Edelweiss MF, TRUST MF, JM Financial MF, Navi MF | full monthly portfolio | up to 20 (Navi 17) |
+| Kotak MF | full monthly portfolio, behind a captcha a person solves (`--with-me`) | from May 2026: its site's page of older files times out |
+| SBI, HDFC, UTI and LIC pension funds | full monthly portfolio (UTI: `--with-me`) | up to 20 |
+| Bajaj Life, HDFC Life, Axis Max Life, PNB MetLife, Kotak Life | the largest holdings of each fund, in a PDF factsheet (`providers/insurer_pdf.py`) | latest only |
+| Alchemy PMS | the top 10 of seven strategies; like every PMS it stays on this computer | latest only |
+
+**Largest holdings only.** Registry flag `partial`. A share missing from such a list may still be held, so the house keeps one month (no buys or
+sells are inferred), its card and pages say so, and compliance with the mandate is not judged. A fund is left out unless its named shares and its
+'Others' line add up to the equity total printed beside them.
+
+**Fund managers.** Mutual funds: AMFI's scheme summary documents. Insurers and Alchemy: the factsheet. Pension funds: `assets/manager_history.csv`, from each
+fund's own scheme documents. Those name a manager for the newer schemes only; for the others the house's equity head or team is shown, and the Role
+column says that no manager is published for the scheme. The documents carry no start dates, so today's names stand against earlier months too.
+
+**Still by hand.** Mahindra Manulife MF, Tata AIA and Bandhan Life (robots.txt forbids it), Kotak Pension (its page fails even after the captcha), and the PMS and
+AIF managers who report holdings to their own investors only. `py scripts/collect_blocked.py --open-manual` opens the pages; Add Excel takes the file.
+
+`data/trust/reverse_api/api_client.py` is TRUST MF's public file list as a small client, made with Reverse API Engineer. The browser recording beside it stays local.
+
 ### Adding a sheet by hand
 
 The home page lists every house with no data under "No data yet", on the same card, with **Add Excel sheet**. It takes the
