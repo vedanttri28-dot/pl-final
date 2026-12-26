@@ -119,6 +119,22 @@ class Renames(unittest.TestCase):
         src.ROOT = t
         self.assertEqual(src.renames(), {"Top 100 Fund": "Large Cap Fund"})
 
+    def test_a_new_fund_under_an_old_name_is_not_the_old_fund(self):
+        import json
+        from providers import amc as A
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t)
+        hold = lambda s: [dict(isin=f"INE00{c}A01010", weight=w) for c, w in zip(s, (40, 30, 25))]
+        for m, funds in (("2018-03", {"Balanced Advantage Fund": "123"}), ("2018-04", {"Hybrid Equity Fund": "123"}),
+                         ("2021-02", {"Hybrid Equity Fund": "123", "Balanced Advantage Fund": "456"}), ("2021-03", {"Aggressive Hybrid Fund": "123", "Balanced Advantage Fund": "456"})):
+            os.makedirs(os.path.join(t, m))
+            with open(os.path.join(t, m, "normalized.json"), "w") as f:
+                json.dump(dict(schemes={n: dict(scheme=n, holdings=hold(k)) for n, k in funds.items()}), f)
+        src = A.Source("pgim", old=True)
+        src.ROOT = t
+        self.assertEqual([sorted(v["fund"] for v in src.load_month(m)["schemes"].values()) for m in ("2018-03", "2018-04", "2021-02", "2021-03")],
+                         [["Aggressive Hybrid Fund"]] * 2 + [["Aggressive Hybrid Fund", "Balanced Advantage Fund"]] * 2)
+
 
 if __name__ == "__main__":
     unittest.main()

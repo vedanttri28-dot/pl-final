@@ -286,14 +286,17 @@ def quantmf():
 
 
 def franklin():
-    """Franklin Templeton: the reports page's public document list; the month-end 'ISIN as on ...' file holds every scheme."""
+    """Franklin Templeton: the reports page's public document list; the month-end 'ISIN as on ...' file holds every scheme.
+    To 2021 it was titled 'ISIN Report - November 2012 (Uploaded on 10-Dec-12)'."""
+    from providers.amc import month_from
     base, out = "https://www.franklintempletonindia.com", []
 
     def walk(o):
         if isinstance(o, dict):
             if o.get("id") == "MONTHLY-PORTFOLIO-DSCLR" and re.search(r"\.xlsx?$", o.get("literatureHref") or "") \
-                    and str(o.get("dctermsTitle")).startswith("ISIN as on"):
-                out.append((f"Monthly portfolio {o['dctermsTitle']}", base + "/download" + quote(o["literatureHref"])))
+                    and re.match(r"ISIN (as on|report)", str(o.get("dctermsTitle")), re.I):
+                own = month_from(os.path.basename(o["literatureHref"]))             # three titles name the wrong month; their files do not
+                out.append((f"Monthly portfolio {own or re.sub(r'[(].*', '', o['dctermsTitle'])}", base + "/download" + quote(o["literatureHref"])))
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):

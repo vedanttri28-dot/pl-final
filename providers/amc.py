@@ -395,6 +395,10 @@ def parse_sheet(cells, prefix=""):
         if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE| NUMBER)?", _txt(v).upper()) for v in r):
             hdr = i
             cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
+    if hdr is not None and not out["scheme"] and prefix:         # Canara 2012: 'CANARA ROBECO LARGE CAP PLUS', without the word fund
+        top = next((_txt(v) for r in cells[:3] for v in r if _txt(v)), "")
+        if top.lower().startswith(tuple(p.lower() + " " for p in prefix.split("|"))) and "mutual fund" not in top.lower():
+            out["scheme"] = top
     if hdr is None or not out["scheme"]:
         return None
     pick = lambda *keys: next((j for k, j in cols.items() if any(x in k for x in keys)), None)
@@ -423,7 +427,7 @@ def parse_sheet(cells, prefix=""):
         if section in (None, "other") and EQUITY_NPS.match(head):     # LIC: 'Government Securities ...' stands right above 'Equity'
             section = "equity"
             continue
-        if re.match(r"^(\(?[a-z]\)\s*)?equity (&|and) equity|^equity shares|^equity instruments$", low):   # Sundaram: 'A) Equity & ...'
+        if re.match(r"^(\(?[a-z]\)\s*)?equity (&|and) equity|^equity shares|^equity instruments$|^(a\.)?equit(ies|ites)$", low):   # Sundaram: 'A) Equity & ...'
             # foreign equity (PPFAS, DSP) carries non-Indian ISINs: not part of the Indian equity book
             section = "other" if re.search(r"foreign|overseas|international", low) else "equity"
             continue
@@ -445,7 +449,7 @@ def parse_sheet(cells, prefix=""):
             out["equity_total"] = t if out["equity_total"] is None or t is None else out["equity_total"] + t
             section = "done"
             continue
-        if re.match(r"^(debt instruments|money market|treps|tri-party|reverse repo|mutual fund units|derivatives|"
+        if re.match(r"^([b-z]\.)?(debt instruments|money market|treps|tri-party|reverse repo|mutual fund units|derivatives|"
                     r"futures|options|others|net receivables|net current|cash|government securities|"
                     r"certificate of deposit|commercial paper|units of|reits|invits)", low):
             section = "other" if section != "done" else "done"
@@ -581,10 +585,12 @@ class Source:
 
     def load_month(self, month):
         doc = json.load(open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8"))
-        ren = self.renames()
+        self.renames()
         for v in doc["schemes"].values():
-            f = self.short_name(v["scheme"])
-            v["fund"] = ren.get(f, f)
+            f = v["fund"] = self.short_name(v["scheme"])
+            for when, was, now in self._steps:             # only renames from this month on: PGIM's Balanced Advantage Fund became Hybrid
+                if when >= month and v["fund"] == was:     # Equity in 2018, and a new fund took the name in 2021
+                    v["fund"] = now
             if v["fund"] != f:
                 v.setdefault("problems", []).append(f"renamed: '{f}' is now '{v['fund']}' (same holdings)")
         doc["schemes"] = one_book(doc["schemes"])
@@ -602,7 +608,7 @@ class Source:
             d = json.load(open(os.path.join(self.ROOT, m, "normalized.json"), encoding="utf-8"))
             book[m] = {self.short_name(v["scheme"]): {h["isin"]: h["weight"] for h in v["holdings"]}
                        for v in d["schemes"].values()}
-        ren = {}
+        ren, self._steps = {}, []                          # _steps: (last month of the old name, old name, new name), in order
         for a, b in zip(months, months[1:]):
             gone, new = set(book[a]) - set(book[b]), set(book[b]) - set(book[a])
             # most weight in common first: when two funds stop and one name starts, the one that shares most of it is the
@@ -620,6 +626,7 @@ class Source:
                     ren.pop(best, None)         # a name that comes back (A -> B -> A) is the current one again
                     ren.update({k: best for k, v in ren.items() if v == g})      # chains: A -> B -> C all become C
                     ren[g] = best
+                    self._steps.append((a, g, best))
                     new.discard(best)
         self._ren = ren
         return ren
