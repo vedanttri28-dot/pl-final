@@ -48,6 +48,7 @@ class Checked(unittest.TestCase):
         s = lambda t, *w: dict(equity_total=t, holdings=[dict(weight=x) for x in w])
         self.assertTrue(HI.good(s(95.2, 50, 45))[0])
         self.assertTrue(HI.good(s(None, 50, 45))[0])
+        self.assertTrue(HI.good(s(95, 50, 45, -20))[0])                         # shares match the printed total; the short future is left out
         for bad in (s(95, 50, 30), s(None, 60, 50), s(10), s(90, 95, -5)):
             self.assertFalse(HI.good(bad)[0])
 

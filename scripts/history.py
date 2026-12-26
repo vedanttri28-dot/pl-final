@@ -38,11 +38,9 @@ def names():
 
 def good(s):
     """(True, '') when the sheet's shares add up, else (False, why)."""
-    w, t = sum(h["weight"] for h in s["holdings"]), s.get("equity_total")
+    w, t = sum(max(h["weight"], 0) for h in s["holdings"]), s.get("equity_total")       # Tata lists short futures under the share's ISIN: not shares held
     if not s["holdings"]:
         return False, "no shares read"
-    if min(h["weight"] for h in s["holdings"]) < -.5:
-        return False, "a negative weight"
     if t is not None and abs(w - t) > 1:
         return False, f"shares add to {w:.1f}%, the sheet says {t:.1f}%"
     return (w <= 101, "" if w <= 101 else f"shares add to {w:.1f}%")
@@ -54,7 +52,7 @@ def old_sbi(log):
     from providers import sbi_holdings as H
     from providers import sbi_life as S
     from providers import sbi_portfolio as P
-    name, rows = index_weights.namer(), []
+    name, rows, seen = index_weights.namer(), [], set()
     alias = {**H.ALIAS, H.key("Hdfc Standard Life Insurance Company Limited"): "HDFC Life Insurance Co Ltd."}
     newest = {f["sfin"]: f for m in S.months_on_disk() if m >= "2024-12" for f in S.load_month(m)["funds"] if f.get("sfin")}
     for p in sorted(glob.glob(os.path.join(S.ROOT, "2025-0[123]", "portfolio", "ULIF*.pdf"))):
@@ -62,6 +60,9 @@ def old_sbi(log):
         m, f = f"{pd.Timestamp(d['as_of']):%Y-%m}" if d["as_of"] else "", newest.get(d["sfin"]) or {}
         if not m or m >= A.FIRST or f.get("classification") not in ("Pure Equity", "Hybrid"):
             continue
+        if (m, d["sfin"]) in seen:                                # the same fund's PDF listed twice
+            continue
+        seen.add((m, d["sfin"]))
         if any("section Equity" in x for x in d["problems"]):
             log.append(f"{m} {f['fund_name']}: {next(x for x in d['problems'] if 'section Equity' in x)}")
             continue
@@ -88,7 +89,7 @@ def old_months(house, name, log):
                 log.append(f"{m} {s['fund']}: {why}")
                 continue
             rows += [(m, s["fund"], name.get(h["isin"][:9]) or h["name"].strip(" *#@^$").strip(), h["isin"], h["industry"] or None, h["weight"], h.get("quantity"),
-                      h["value_lakh"] / (1e7 if rupees else 100) if h.get("value_lakh") else None) for h in s["holdings"]]
+                      h["value_lakh"] / (1e7 if rupees else 100) if h.get("value_lakh") else None) for h in s["holdings"] if h["weight"] >= 0]
     d = pd.DataFrame(rows, columns=past.COLS)
     last = d.sort_values("Month").groupby(d["ISIN"].str[:9])["Company"].last()                    # a delisted company: its latest printed name for every month
     d["Company"] = d["ISIN"].str[:9].map(last).fillna(d["Company"])

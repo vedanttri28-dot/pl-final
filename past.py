@@ -35,6 +35,11 @@ def current(house):
     src = next((p for p in (os.path.join(HERE, f"{house}_{k}.csv") for k in ("hybrid", "data")) if os.path.exists(p)), None)
     if not src:
         return pd.DataFrame(columns=COLS)
+    if house == "icici":                                     # its workbook needs the app's repairs: two books filed under one name, among others
+        import engine as E
+        d = E.load_holdings(src)
+        d = d[~d["is_index"]]
+        return d.assign(Month=d["Date"].dt.strftime("%Y-%m"), Weight=d["Weight"] * (1 if d["Weight"].max() > 1.5 else 100)).reindex(columns=COLS)
     d = pd.read_csv(src, encoding="utf-8-sig", dtype=str, usecols=["Fund", "FM", "Company", "Sector", "Date", "Weight"])
     d = d[(d["Fund"].str.strip() != d["FM"].str.strip()) & (d["Date"] != "Date")]                # an index's rows carry its name twice
     day = pd.to_datetime(d["Date"], format="mixed", dayfirst=True, errors="coerce")
