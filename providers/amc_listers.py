@@ -86,13 +86,14 @@ def uti(start=START):
 
 
 def pgim():
-    """PGIM India: the disclosures API (section 'Monthly Portfolio'); one file per scheme a month, Equity tab only."""
+    """PGIM India: the disclosures API (section 'Monthly Portfolio'); one file per scheme a month, Equity tab only, and to
+    June 2021 one workbook a month for every scheme."""
     from urllib.parse import quote
     j = _post_json("https://www.pgimindia.com/api/v1/brochure/published/disclosure", {"sectionId": "SECTION_747960037"},
                    "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio")
     out = []
     for tab in j.get("data") or []:
-        if tab.get("tabName", "").lower() != "equity":
+        if tab.get("tabName", "").lower() not in ("equity", *(["prior to june 2021"] if START < "2021-07" else [])):
             continue
         out += [(r.get("title") or "", quote(r["pdfPath"], safe=":/")) for r in tab.get("content") or [] if r.get("pdfPath")]
     return out
@@ -113,6 +114,38 @@ def baroda():
         t = re.findall(r"Monthly Portfolio[^<>]{0,160}?as on \w+ \w+ \d{4}", txt)
         if t and "all funds" in t[-1].lower():      # one workbook holds every scheme; the per-scheme files repeat it
             out.append((t[-1], u))
+    return out + (baroda_archive() if START < "2022-03" else [])
+
+
+def baroda_archive():
+    """The same site's archive: BNP Paribas MF's monthly portfolios, September 2012 to February 2022, before the two houses
+    merged (Baroda MF's own are not there). The year menu posts the page's own form; the month is in the title, spelt many ways,
+    and the year is that of the upload date."""
+    import http.cookiejar
+    from urllib.parse import urlencode
+    base = "https://www.barodabnpparibasmf.in/"
+    web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    web.addheaders = [("User-Agent", UA)]
+    h = web.open(base + "archivedownload/monthly-portfolio-scheme", timeout=60).read().decode("utf-8", "ignore")
+    form = {n: re.search(rf'<input[^>]*"{n}"[^>]*>', h)[0] for n in ("csrf_test_name", "category", "total_cnt")}
+    form = {n: re.search(r'value="([^"]*)"', t)[1] for n, t in form.items()}
+    out = []
+    for y in range(max(2012, int(START[:4])), 2023):
+        page, count, left = 0, form["total_cnt"], 0
+        while True:
+            d = urlencode(dict(csrf_test_name=form["csrf_test_name"], send_category=form["category"], send_year=y,
+                               cnt=count, pagination=page, remaining_cnt=left)).encode()
+            j = json.loads(web.open(urllib.request.Request(base + "archive-ajax-load-more-documents", d, {"X-Requested-With": "XMLHttpRequest"}), timeout=60).read())
+            found = re.findall(r'href="([^"]+)"[^>]*class="(\w+)".*?<span>\s*\d+/(\d+)/(\d{4})\s*</span>\s*<p>([^<]*)</p>', j.get("data") or "", re.S)
+            for u, kind, m, up, t in found:
+                mon = re.findall(r"(?i)(?<![a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", t)
+                if mon and re.search(r"(?i)monthly|isin", t) and not re.search(r"(?i)fortnight", t) and kind != "pdfLink":
+                    k = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(mon[-1].lower()) + 1
+                    when = datetime.date(int(up) - (k > int(m)), k, 1)
+                    out.append((f"{t.split(' - ')[0].strip()} Monthly portfolio {when:%B %Y}", u if "." in u.rsplit("/", 1)[-1] else f"{u}#={u.rsplit('/', 1)[-1]}.xls"))   # view-document/5524 has no file name
+            page, count, left = j.get("pagination"), j.get("total_row"), j.get("remaining_cnt")
+            if j.get("status") == "N" or not found:
+                break
     return out
 
 
@@ -147,10 +180,13 @@ def _months(start=START):
 
 
 def quantum():
-    """Quantum: one workbook a month for all funds, named by a random id; the month is in the link's own text."""
-    h = _get("https://www.quantumamc.com/portfolio/combined/-1/1/0/0")
-    return [(f"Monthly portfolio {t.strip()}", u) for u, t in
-            re.findall(r'<a href="([^"]+\.xlsx?)"[^>]*>.*?</span>\s*(\w+ 20\d\d - All Funds)', h, re.S)]
+    """Quantum: one workbook a month for all funds, named by a random id; the month is in the link's own text. A page a year."""
+    out = []
+    for y in [0] + list(range(int(START[:4]), datetime.date.today().year)):          # 0 = the latest twenty months
+        h = _get(f"https://www.quantumamc.com/portfolio/combined/-1/1/{y}/0")
+        out += [(f"Monthly portfolio {t.strip()}", u) for u, t in
+                re.findall(r'<a href="([^"]+\.xlsx?)"[^>]*>.*?</span>\s*(\w+ 20\d\d - All Funds)', h, re.S)]
+    return list(dict.fromkeys(out))
 
 
 def three60():

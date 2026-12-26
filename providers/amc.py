@@ -220,7 +220,7 @@ def _discover_listed(amc_id, page):
     out = {}
     for title, href in LISTERS[AMCS[amc_id]["lister"]]():
         m = month_from(title) or month_from(os.path.basename(urlparse(href).path))
-        if not m or TITLE_SKIP.search(title) or not re.search(r"\.(xlsx|xls|zip)(\?|$)", href, re.I):
+        if not m or TITLE_SKIP.search(title) or not re.search(r"\.(xls[xmb]?|zip)(\?|$)", href, re.I):
             continue
         out.setdefault(m, set()).add(href)
     if not out:

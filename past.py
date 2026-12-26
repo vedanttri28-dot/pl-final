@@ -52,6 +52,31 @@ def current(house):
     return d.reindex(columns=COLS)
 
 
+def _join_names(d, first):
+    """A fund renamed just as the house's own files begin (first): its older months take today's name. Same test as
+    providers.amc.Source.renames, which sees only the months whose sheets are on this computer: 60% of the weight in common."""
+    before = d.loc[d["Month"] < first, "Month"].max()
+    if pd.isna(before):
+        return d
+    book = lambda m: {f: g.groupby("Company")["Weight"].sum() for f, g in d[d["Month"] == m].groupby("Fund")}
+    a, b = book(before), book(first)
+    pairs = []
+    for g in set(a) - set(b):
+        for n in set(b) - set(a):
+            x, y = a[g].sum(), b[n].sum()
+            common = a[g].combine(b[n], min, fill_value=0).sum()
+            if min(x, y) >= .5 * max(x, y) and common >= .6 * min(x, y):
+                pairs.append((-common, g, n))
+    done = set()
+    for _, g, n in sorted(pairs):
+        old = (d["Month"] < first) & (d["Fund"] == g)
+        if {g, n} & done or set(d.loc[old, "Month"]) & set(d.loc[d["Fund"] == n, "Month"]):       # both names in one month: two funds
+            continue
+        done |= {g, n}
+        d.loc[old, "Fund"] = n
+    return d
+
+
 def write(house, old=None):
     """Rows for months the house's current files carry come from those files; every other month is kept. Returns the frame written."""
     if os.path.exists(path(house)):                          # a computer without the old files must not lose the old months
@@ -68,6 +93,8 @@ def write(house, old=None):
     d["Company"] = [names.get(c, (c,))[0] for c in d["Company"]]
     for c in ("Weight", "Shares", "Value_cr"):
         d[c] = pd.to_numeric(d[c], errors="coerce").astype("float64")
+    if len(now):
+        d = _join_names(d, now["Month"].min())
     d = (d.groupby(["Month", "Fund", "Company"], as_index=False, sort=False)
           .agg(ISIN=("ISIN", "first"), Industry=("Industry", "first"), Weight=("Weight", "sum"), Shares=("Shares", lambda x: x.sum(min_count=len(x))),
                Value_cr=("Value_cr", lambda x: x.sum(min_count=len(x)))))

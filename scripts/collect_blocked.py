@@ -291,21 +291,49 @@ def hdfc(page, months):
     return got
 
 
+ICICI_TITLE = re.compile(r"Monthly Portfolio(?: Disclosure)?\s*-?\s*(?:Equity |Hybrid |MYF )?([A-Z][a-z]{2})[a-z]*\s*(?:20)?(\d\d)")
+
+
 def icicimf(page, months):
-    """ICICI Prudential MF: Downloads > Other Scheme Disclosures > Monthly Portfolio Disclosures, one zip a month."""
+    """ICICI Prudential MF: Downloads > Other Scheme Disclosures > Monthly Portfolio Disclosures. Twenty files at a time as the list is
+    scrolled, back to January 2013: a zip a month, or in 2018-19 a workbook for each kind of fund."""
+    from urllib.parse import quote
     url = ("https://www.icicipruamc.com/media-center/downloads?currentTabFilter=OtherSchemeDisclosures"
            "&&subCatTabFilter=MonthlyPortfolioDisclosures")
+    files, more = {}, [True]
+
+    def note(r):
+        if "downloads/files" in r.url and r.request.method == "POST":
+            d = (r.json().get("success") or {}).get("data") or {}
+            files.update({x["url"]: x["title"]["text"].strip() for x in d.get("files") or []})
+            more[0] = str(d.get("isNext")) == "True"
+    page.on("response", note)
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_timeout(12000)
-    got = 0
-    for y, m in months:
-        title = page.get_by_text(f"Monthly Portfolio Disclosure {MONTH_NAMES[m - 1]} {y}", exact=True)
-        if not title.count():
-            log(house="icicimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+    page.mouse.move(800, 700)
+    want, got = set(months), 0
+    for _ in range(60):
+        if not more[0]:
+            break
+        page.mouse.wheel(0, 6000)
+        page.wait_for_timeout(900)
+    for u, t in files.items():
+        g = ICICI_TITLE.fullmatch(t)
+        ym = g and (2000 + int(g[2]), [m[:3] for m in MONTH_NAMES].index(g[1]) + 1)
+        if ym not in want:
             continue
-        card = title.first.locator("xpath=ancestor::div[contains(@class,'learning-card')][.//text()[translate(.,'DOWNLA','downla')='download']][1]")
-        got += save_click(page, card.get_by_text(re.compile("^download$", re.I)).first,
-                          target("icicimf", y, m, "all_schemes", "zip"), "icicimf", url)
+        path = target("icicimf", *ym, os.path.basename(u).rsplit(".", 1)[0], u.rsplit(".", 1)[-1].lower())
+        if os.path.exists(path):
+            continue
+        r = page.request.get("https://www.icicipruamc.com/blob" + quote(u), timeout=180000)       # where the page's own Download button goes
+        ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+        if ok:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "wb") as f:
+                f.write(r.body())
+        got += ok
+        log(house="icicimf", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+        pause()
     return got
 
 
@@ -316,7 +344,11 @@ def axis(page, months):
     def note(r):                                    # the page's own list of the month picked
         if "get-scheme-documents" in r.url and "sdMonthSchemePortfolio" in (r.request.post_data or ""):
             q = json.loads(r.request.post_data)
-            for d in ((r.json().get("data") or {}).get("documentList") or []):
+            try:
+                docs = (r.json().get("data") or {}).get("documentList") or []
+            except Exception:                       # a late answer after the tab was closed
+                return
+            for d in docs:
                 listed.setdefault((q.get("year"), q.get("month")), set()).add((d["documentName"], d["docuementURL"]))
     page.on("response", note)
     page.goto(url, wait_until="domcontentloaded")

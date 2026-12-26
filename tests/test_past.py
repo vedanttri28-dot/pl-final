@@ -99,6 +99,12 @@ class Checked(unittest.TestCase):
 
 
 class Renames(unittest.TestCase):
+    def test_a_rename_where_the_old_files_meet_the_new(self):
+        rows = [(m, f, c, w) for m, f, s in [("2025-02", "Top 100 Fund", "AB"), ("2025-03", "Top 100 Fund", "AB"), ("2025-03", "Value Fund", "CD"), ("2025-03", "Closed Fund", "XY"),
+                                             ("2025-04", "Large Cap Fund", "AB"), ("2025-04", "Value Fund", "CD"), ("2025-04", "New Fund", "CX")] for c, w in zip(s, (60, 30))]
+        d = past._join_names(pd.DataFrame(rows, columns=["Month", "Fund", "Company", "Weight"]), "2025-04")
+        self.assertEqual(sorted(d.groupby("Fund")["Month"].nunique().items()), [("Closed Fund", 1), ("Large Cap Fund", 3), ("New Fund", 1), ("Value Fund", 2)])
+
     def test_a_debt_fund_with_a_few_of_the_same_shares_is_not_the_old_name(self):
         import json
         from providers import amc as A
