@@ -1,0 +1,68 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+Apr 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,12340.2,,90.8,9.2,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,366.0,,85.81,14.19,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,15653.2,,92.65,7.35,,,,,,,full portfolio,derived: value / % to NAV,90.8,9.2,Apr 2025
+May 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,475.6,,88.41,11.59,,,,,,,full portfolio,derived: value / % to NAV,85.81,14.19,Apr 2025
+Jun 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,20005.8,,90.16,9.84,,,,,,,full portfolio,derived: value / % to NAV,92.65,7.35,May 2025
+Jun 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,564.2,,88.0,12.0,,,,,,,full portfolio,derived: value / % to NAV,88.41,11.59,May 2025
+Jul 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,24062.4,,89.34,10.66,,,,,,,full portfolio,derived: value / % to NAV,90.16,9.84,Jun 2025
+Jul 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,671.1,,86.63,13.37,,,,,,,full portfolio,derived: value / % to NAV,88.0,12.0,Jun 2025
+Aug 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,25846.2,,90.22,9.78,,,,,,,full portfolio,derived: value / % to NAV,89.34,10.66,Jul 2025
+Aug 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,739.7,,87.98,12.02,,,,,,,full portfolio,derived: value / % to NAV,86.63,13.37,Jul 2025
+Sep 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,28937.8,,91.62,8.38,,,,,,,full portfolio,derived: value / % to NAV,90.22,9.78,Aug 2025
+Sep 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,795.3,,90.12,9.88,,,,,,,full portfolio,derived: value / % to NAV,87.98,12.02,Aug 2025
+Oct 2025,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Hybrid,1.6,,43.3,56.7,,,,,,,full portfolio,derived: value / % to NAV,,,
+Oct 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,32483.7,,91.7,8.3,,,,,,,full portfolio,derived: value / % to NAV,91.62,8.38,Sep 2025
+Oct 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,873.5,,91.71,8.29,,,,,,,full portfolio,derived: value / % to NAV,90.12,9.88,Sep 2025
+Nov 2025,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,9.3,,66.59,33.41,,,,,,,full portfolio,derived: value / % to NAV,43.3,56.7,Oct 2025
+Nov 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,34626.2,,90.17,9.83,,,,,,,full portfolio,derived: value / % to NAV,91.7,8.3,Oct 2025
+Nov 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,890.9,,92.74,7.26,,,,,,,full portfolio,derived: value / % to NAV,91.71,8.29,Oct 2025
+Dec 2025,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,24.2,,89.8,10.2,,,,,,,full portfolio,derived: value / % to NAV,66.59,33.41,Nov 2025
+Dec 2025,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,36831.9,,92.64,7.36,,,,,,,full portfolio,derived: value / % to NAV,90.17,9.83,Nov 2025
+Dec 2025,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,907.0,,97.5,2.5,,,,,,,full portfolio,derived: value / % to NAV,92.74,7.26,Nov 2025
+Jan 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,44.5,,80.3,19.7,,,,,,,full portfolio,derived: value / % to NAV,89.8,10.2,Dec 2025
+Jan 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,58.3,,68.73,31.27,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jan 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,36401.0,,92.94,7.06,,,,,,,full portfolio,derived: value / % to NAV,92.64,7.36,Dec 2025
+Jan 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,857.6,,98.6,1.4,,,,,,,full portfolio,derived: value / % to NAV,97.5,2.5,Dec 2025
+Feb 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,59.6,,86.48,13.52,,,,,,,full portfolio,derived: value / % to NAV,80.3,19.7,Jan 2026
+Feb 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,65.7,,73.3,26.7,,,,,,,full portfolio,derived: value / % to NAV,68.73,31.27,Jan 2026
+Feb 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,37118.0,,93.38,6.62,,,,,,,full portfolio,derived: value / % to NAV,92.94,7.06,Jan 2026
+Feb 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,830.9,,99.72,0.28,,,,,,,full portfolio,derived: value / % to NAV,98.6,1.4,Jan 2026
+Mar 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,80.4,,84.16,15.84,,,,,,,full portfolio,derived: value / % to NAV,86.48,13.52,Feb 2026
+Mar 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,64.7,,71.53,28.47,,,,,,,full portfolio,derived: value / % to NAV,73.3,26.7,Feb 2026
+Mar 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,33751.9,,93.35,6.65,,,,,,,full portfolio,derived: value / % to NAV,93.38,6.62,Feb 2026
+Mar 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,737.0,,95.84,4.16,,,,,,,full portfolio,derived: value / % to NAV,99.72,0.28,Feb 2026
+Apr 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,106.9,,82.49,17.51,,,,,,,full portfolio,derived: value / % to NAV,84.16,15.84,Mar 2026
+Apr 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,76.2,,66.14,33.86,,,,,,,full portfolio,derived: value / % to NAV,71.53,28.47,Mar 2026
+Apr 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,35007.6,,89.08,10.92,,,,,,,full portfolio,derived: value / % to NAV,93.35,6.65,Mar 2026
+Apr 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,717.9,,93.83,6.17,,,,,,,full portfolio,derived: value / % to NAV,95.84,4.16,Mar 2026
+May 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,119.8,,75.01,24.99,,,,,,,full portfolio,derived: value / % to NAV,82.49,17.51,Apr 2026
+May 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Hybrid,79.1,,62.36,37.64,,,,,,,full portfolio,derived: value / % to NAV,66.14,33.86,Apr 2026
+May 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,34499.5,,89.14,10.86,,,,,,,full portfolio,derived: value / % to NAV,89.08,10.92,Apr 2026
+May 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,695.8,,94.82,5.18,,,,,,,full portfolio,derived: value / % to NAV,93.83,6.17,Apr 2026
+Jun 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,138.1,,70.84,29.16,,,,,,,full portfolio,derived: value / % to NAV,75.01,24.99,May 2026
+Jun 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Hybrid,85.5,,61.12,38.88,,,,,,,full portfolio,derived: value / % to NAV,62.36,37.64,May 2026
+Jun 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,34994.7,,89.99,10.01,,,,,,,full portfolio,derived: value / % to NAV,89.14,10.86,May 2026
+Jun 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,668.2,,95.24,4.76,,,,,,,full portfolio,derived: value / % to NAV,94.82,5.18,May 2026
+Jul 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,161.6,,74.4,25.6,,,,,,,full portfolio,derived: value / % to NAV,70.84,29.16,Jun 2026
+Jul 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Hybrid,91.9,,61.16,38.84,,,,,,,full portfolio,derived: value / % to NAV,61.12,38.88,Jun 2026
+Jul 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,35800.8,,89.14,10.86,,,,,,,full portfolio,derived: value / % to NAV,89.99,10.01,Jun 2026
+Jul 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,652.1,,92.57,7.43,,,,,,,full portfolio,derived: value / % to NAV,95.24,4.76,Jun 2026
+Aug 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,180.2,,73.82,26.18,,,,,,,full portfolio,derived: value / % to NAV,74.4,25.6,Jul 2026
+Aug 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Hybrid,95.0,,62.8,37.2,,,,,,,full portfolio,derived: value / % to NAV,61.16,38.84,Jul 2026
+Aug 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,35623.9,,90.63,9.37,,,,,,,full portfolio,derived: value / % to NAV,89.14,10.86,Jul 2026
+Aug 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,604.8,,96.37,3.63,,,,,,,full portfolio,derived: value / % to NAV,92.57,7.43,Jul 2026
+Sep 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,189.5,,73.87,26.13,,,,,,,full portfolio,derived: value / % to NAV,73.82,26.18,Aug 2026
+Sep 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Hybrid,94.7,,59.61,40.39,,,,,,,full portfolio,derived: value / % to NAV,62.8,37.2,Aug 2026
+Sep 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,34666.0,,89.92,10.08,,,,,,,full portfolio,derived: value / % to NAV,90.63,9.37,Aug 2026
+Sep 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,569.5,,92.18,7.82,,,,,,,full portfolio,derived: value / % to NAV,96.37,3.63,Aug 2026
+Oct 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,209.0,,84.23,15.77,,,,,,,full portfolio,derived: value / % to NAV,73.87,26.13,Sep 2026
+Oct 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,99.3,,68.66,31.34,,,,,,,full portfolio,derived: value / % to NAV,59.61,40.39,Sep 2026
+Oct 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,35943.2,,92.07,7.93,,,,,,,full portfolio,derived: value / % to NAV,89.92,10.08,Sep 2026
+Oct 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,586.6,,91.97,8.03,,,,,,,full portfolio,derived: value / % to NAV,92.18,7.82,Sep 2026
+Oct 2026,Scheme Tax Saver - Tier II,Ramneek Kundra,,Scheme Tax Saver - Tier II,Equity,0.6,,82.64,17.36,,,,,,,full portfolio,derived: value / % to NAV,,,
+Nov 2026,NPS Long Term Equity Fund Tier I,Ramneek Kundra,,NPS Long Term Equity Fund Tier I,Equity,249.8,,82.6,17.4,,,,,,,full portfolio,derived: value / % to NAV,84.23,15.77,Oct 2026
+Nov 2026,NPS Vatsalya Scheme,Ramneek Kundra,,NPS Vatsalya Scheme,Equity,112.3,,68.15,31.85,,,,,,,full portfolio,derived: value / % to NAV,68.66,31.34,Oct 2026
+Nov 2026,Scheme E - Tier I,Ramneek Kundra,,Scheme E - Tier I,Equity,41271.1,,88.24,11.76,,,,,,,full portfolio,derived: value / % to NAV,92.07,7.93,Oct 2026
+Nov 2026,Scheme E - Tier II,Ramneek Kundra,,Scheme E - Tier II,Equity,633.8,,93.81,6.19,,,,,,,full portfolio,derived: value / % to NAV,91.97,8.03,Oct 2026
+Nov 2026,Scheme Tax Saver - Tier II,Ramneek Kundra,,Scheme Tax Saver - Tier II,Equity,0.6,,84.21,15.79,,,,,,,full portfolio,derived: value / % to NAV,82.64,17.36,Oct 2026

@@ -172,11 +172,15 @@ for _id, _n, _s, _h, _k, _p, _w, _al, _ac in [
     ("hdfclife", "HDFC Life", "HDFC Life", "HDFC Life Insurance", "Life insurer", "https://www.hdfclife.com/fund-performance", _PDF, ["HDFC Life ULIP", "HDFC Standard Life"], ("#ED232A", "#004C8F")),
     ("axismaxlife", "Axis Max Life", "Axis Max Life", "Axis Max Life Insurance", "Life insurer", "https://www.axismaxlife.com/customer-servicing/fund-portfolio-data", _PDF, ["Max Life"], ("#00458B", "#F58220")),
     ("bajajlife", "Bajaj Life", "Bajaj Life", "Bajaj Life Insurance", "Life insurer", "https://www.bajajlifeinsurance.com/fund-performance.html", _PDF, ["Bajaj Allianz Life", "BALIC"], ("#005DAC", "#00A3E0")),
-    ("tataaia", "Tata AIA Life", "Tata AIA", "Tata AIA Life Insurance", "Life insurer", "https://www.tataaia.com", _PDF, ["Tata AIA"], ("#D31145", "#5B2C83")),
+    ("tataaia", "Tata AIA Life", "Tata AIA", "Tata AIA Life Insurance", "Life insurer", "https://www.tataaia.com", "its robots.txt forbids downloading its PDF factsheets", ["Tata AIA"], ("#D31145", "#5B2C83")),
     ("kotaklife", "Kotak Life", "Kotak Life", "Kotak Mahindra Life Insurance", "Life insurer", "https://www.kotaklife.com", _PDF, ["Kotak Life"], ("#ED1C24", "#003974")),
     ("absli", "ABSL Insurance", "ABSLI", "Aditya Birla Sun Life Insurance", "Life insurer", "https://lifeinsurance.adityabirlacapital.com", _PDF, ["ABSLI", "Birla Sun Life Insurance"], ("#C7222A", "#F9A01B")),
     ("pnbmetlife", "PNB MetLife", "PNB MetLife", "PNB MetLife India Insurance", "Life insurer", "https://www.pnbmetlife.com", _PDF, ["PNB Met", "MetLife India"], ("#0061A0", "#7AB800")),
     ("canarahsbc", "Canara HSBC Life", "Canara HSBC Life", "Canara HSBC Life Insurance", "Life insurer", "https://www.canarahsbclife.com/funds-navs/fund-performance", _PDF, ["Canara HSBC OBC"], ("#0072BC", "#DB0011")),
+    ("indiafirst", "IndiaFirst Life", "IndiaFirst Life", "IndiaFirst Life Insurance", "Life insurer", "https://www.indiafirstlife.com/funds-and-nav/composite-factsheets", "", ["IndiaFirst"], ("#F26522", "#00529B")),
+    ("avivalife", "Aviva Life", "Aviva Life", "Aviva Life Insurance India", "Life insurer", "https://www.avivaindia.com/fundsinvestments.html", "", ["Aviva India"], ("#004FB6", "#FFD900")),
+    ("bhartiaxa", "Bharti AXA Life", "Bharti AXA", "Bharti AXA Life Insurance", "Life insurer", "https://www.bhartiaxa.com/manage-funds/newsletter-and-fund-factsheet", "", ["Bharti AXA"], ("#00008F", "#E31B23")),
+    ("generali", "Generali Central Life", "Generali Central", "Generali Central Life Insurance", "Life insurer", "https://www.generalicentrallife.com/fund-performance/fund-fact-sheet", "", ["Future Generali Life"], ("#C5281C", "#7A1712")),
     ("sbigeneral", "SBI General", "SBI General", "SBI General Insurance", "General insurer", "https://www.sbigeneral.in", _PDF, ["SBI General"], ("#24135F", "#00A3E0")),
     ("newindia", "New India Assurance", "New India", "The New India Assurance Company", "General insurer", "https://www.newindia.co.in", _PDF, ["NIACL"], ("#7A1F2B", "#C8963E")),
     ("gicre", "GIC Re", "GIC Re", "General Insurance Corporation of India", "General insurer", "https://www.gicre.in", _PDF, ["GIC"], ("#003B71", "#C8963E")),
@@ -184,6 +188,10 @@ for _id, _n, _s, _h, _k, _p, _w, _al, _ac in [
     ("licpension", "LIC Pension Fund", "LIC Pension", "LIC Pension Fund (NPS)", "Pension fund (NPS)", "https://www.licpensionfund.in/public-disclosures/portfolio-disclosures", "", ["LIC PFM"], ("#1D4F91", "#F2B700")),
     ("hdfcpension", "HDFC Pension", "HDFC Pension", "HDFC Pension Fund Management (NPS)", "Pension fund (NPS)", "https://www.hdfcpension.com/public-disclosures/", "", ["HDFC PFM"], ("#004C8F", "#ED232A")),
     ("utipension", "UTI Pension Fund", "UTI Pension", "UTI Pension Fund (NPS)", "Pension fund (NPS)", "https://www.utipension.com/retirement-solutions?ID=3", "", ["UTI PFM", "UTI Retirement Solutions"], ("#1B3F8B", "#E2231A")),
+    ("axispension", "Axis Pension Fund", "Axis Pension", "Axis Pension Fund Management (NPS)", "Pension fund (NPS)", "https://www.axispensionfund.com/public-disclosures/portfolio-details", "", ["Axis PFM"], ("#97144D", "#F2A900")),
+    ("tatapension", "Tata Pension Fund", "Tata Pension", "Tata Pension Fund Management (NPS)", "Pension fund (NPS)", "https://www.tatapensionfund.com/public-disclosure-and-nav", "", ["Tata PFM"], ("#486AAE", "#1B2A49")),
+    ("abslpension", "ABSL Pension Fund", "ABSL Pension", "Aditya Birla Sun Life Pension Fund (NPS)", "Pension fund (NPS)", "https://pensionfund.adityabirlacapital.com/public-disclosure", "", ["Aditya Birla Pension", "ABSL PFM"], ("#C7222A", "#F5A800")),
+    ("dsppension", "DSP Pension Fund", "DSP Pension", "DSP Pension Fund Managers (NPS)", "Pension fund (NPS)", "https://www.dsppension.com/public-disclosures", "", ["DSP PFM"], ("#1D1D1B", "#E30613")),
     ("kotakpension", "Kotak Pension Fund", "Kotak Pension", "Kotak Mahindra Pension Fund (NPS)", "Pension fund (NPS)", "https://www.kotakpensionfund.com/Kotak/Portfolio", "its portfolio page answers with an error even after its captcha", ["Kotak PFM"], ("#003974", "#ED1C24")),
     ("360alts", "360 ONE Alternates", "360 ONE Alts", "360 ONE Alternates Asset Management", "AIF", "https://www.360.one", _PRIVATE, ["360 ONE PMS", "IIFL PMS"], ("#1A1A1A", "#C49A6C")),
     ("abakkusalts", "Abakkus PMS / AIF", "Abakkus PMS", "Abakkus Asset Manager", "PMS", "https://www.abakkusinvest.com", _PRIVATE, ["Abakkus AIF"], ("#1B2A49", "#C8963E")),
@@ -212,12 +220,15 @@ for _id, _r in {"axismaxlife": "its ULIP factsheet of 30 Nov 2026", "pnbmetlife"
                 "kotaklife": "its fund update of 30 Nov 2026", "hdfclife": "its annual fund factsheet of 31 Mar 2026"}.items():
     AMCS[_id]["roster_from"] = _r          # equity managers per fund, as printed
 AMCS["jio"]["prefix"] = "JioBlackRock"
-for _id in ("sbipension", "licpension", "hdfcpension", "utipension"):
+for _id in ("sbipension", "licpension", "hdfcpension", "utipension", "axispension", "tatapension", "abslpension", "dsppension"):
     AMCS[_id]["value_per_lakh"] = 100000   # their Market value column is in rupees
 # the factsheet names only the largest shares; the rest of the equity is one 'Others' line (providers/insurer_pdf.py)
 PARTIAL = {"hdfclife": "https://www.hdfclife.com/fund-performance", "bajajlife": "https://www.bajajlifeinsurance.com/fund-performance.html",
            "axismaxlife": "https://www.axismaxlife.com/fund-performance/monthly-factsheets",
            "pnbmetlife": "https://www.pnbmetlife.com/investments/fund-update/2026.html", "kotaklife": "https://www.kotaklife.com/how-do-i/fund-update",
-           "alchemy": "https://www.alchemycapital.com/portfolio-management-services"}
+           "alchemy": "https://www.alchemycapital.com/portfolio-management-services",
+           "avivalife": "https://www.avivaindia.com/fundsinvestments.html", "bhartiaxa": "https://www.bhartiaxa.com/manage-funds/newsletter-and-fund-factsheet",
+           "canarahsbc": "https://www.canarahsbclife.com/funds-navs/investment-newsletter", "generali": "https://www.generalicentrallife.com/fund-performance/fund-fact-sheet"}
 for _id, _p in PARTIAL.items():
     AMCS[_id].update(partial=True, page=_p, why="")
+AMCS["absli"].update(page="https://lifeinsurance.adityabirlacapital.com/forms-and-downloads/investment-factsheets/", why="")      # its annexure prints every share

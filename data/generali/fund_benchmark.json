@@ -1,0 +1,62 @@
+{
+ "Apex Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Balance Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Dynamic Growth Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Maximiser Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Midcap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Multicap Equity Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Opportunity Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Pension Active Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Pension Balance Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Pension Growth Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ }
+}

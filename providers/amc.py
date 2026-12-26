@@ -336,7 +336,7 @@ def nps_name(t):
     m = NPS_NAME.match(t)
     if not m:
         return None
-    n = re.sub(r"(?i)^NPS TRUST\s*-?\s*(?:A/?C\b)?\s*-?\s*(?:(?:SBI|LIC|HDFC|UTI|KOTAK)\s+)?(?:PENSION FUNDS?\b\s*)?(?:(?:PVT|LTD|LIMITED)\b\.?\s*)*", "", m[1])
+    n = re.sub(r"(?i)^NPS TRUST\s*-?\s*(?:A/?C\b)?\s*-?\s*(?:(?:SBI|LIC|HDFC|UTI|KOTAK|DSP|TATA|AXIS)\s+)?(?:PENSION FUNDS?\b\s*-?\s*(?:(?:MANAGERS?|MANAGEMENT)\b\s*)?|PF\b\s*)?(?:(?:PVT|LTD|LIMITED|PRIVATE)\b\.?\s*)*", "", m[1])
     n = re.sub(r"(?i)^(?:LIC )?(?:PFL|PF LTD\.?)\s+", "", n)               # LIC: 'LIC PFL NPS GROWTH PLUS', 'PF LTD. NPS LITE SCHEME'
     n = re.sub(r"\s+", " ", re.sub(r"\s*-+\s*", " - ", n)).strip(" -")
     return re.sub(r"\b(Nps|Cg|Ups|Ii|Iii)\b", lambda x: x[0].upper(), n.title())
@@ -347,14 +347,20 @@ def parse_sheet(cells, prefix=""):
     rows [dict(name, isin, industry, quantity, value_lakh, weight)], problems []) or None if it is not a portfolio."""
     out = dict(scheme=None, description="", as_of=None, benchmark=None, equity_total=None, rows=[], problems=[])
     hdr = section = None
+    by_isin = False                                         # a sheet with no 'Equity' heading: an INE....01... ISIN is a share
     for i, r in enumerate(cells[:30]):
         lab = [_txt(v) for v in r if _txt(v)]
         if len(lab) >= 2 and re.fullmatch(r"(?i)name of the scheme", lab[0]) and not out["scheme"]:
-            out["scheme"] = lab[1]                          # NPS: 'Name of the scheme | Scheme E- Tier I'
+            out["scheme"] = nps_name("Name of the scheme : " + lab[1]) if re.match(r"(?i)NPS TRUST\b.*\bDSP\b", lab[1]) else lab[1]      # NPS: 'Name of the scheme | Scheme E- Tier I'
         if len(lab) >= 2 and hdr is None and re.fullmatch(r"(?i)fund managers?", lab[0]):   # providers/upload.py's own sheets
             out["managers"] = [x.strip() for x in re.split(r"[&;]", lab[1]) if x.strip()]
         if len(lab) >= 2 and re.search(r"(?i)as (on|at|of)\s*:?$", lab[0]) and not out["as_of"]:
-            out["as_of"] = _as_of(f"as on {lab[1].split(' ')[0]}")   # NPS: 'Portfolio Statement as on | 2026-11-30'
+            out["as_of"] = _as_of("as on " + (lab[1] if re.match(r"[A-Za-z]{3}", lab[1]) else lab[1].split(" ")[0]))   # NPS: 'Portfolio Statement as on | 2026-11-30'; Axis writes 'Nov 30,2026'
+        if len(lab) >= 3 and lab[1].upper() == "SCHEME NAME":   # ABSL Pension: 'E-TIER I | SCHEME NAME | Scheme E TIER I'; its Sanchay sheet carries Vatsalya's name
+            out["scheme"] = "NPS Sanchay Scheme" if lab[0].upper().startswith("SANCH") else re.sub(r"(?i)\s+tier (i+)$", lambda m: " - Tier " + m[1].upper(), lab[2]).replace("Retriement", "Retirement")
+            by_isin = True
+        if by_isin and len(lab) >= 2 and lab[0].upper() == "MONTH":
+            out["as_of"] = _as_of(f"as on {lab[1].split(' ')[0]}")
         if lab and hdr is None and EQUITY_NPS.match(lab[0]):
             section = "equity"
         if lab and not out["scheme"]:
@@ -395,6 +401,9 @@ def parse_sheet(cells, prefix=""):
             name = next((_txt(v) for v in r[c_name + 1:c_isin] if len(_txt(v)) > 2), "")
         head = name or next((_txt(v) for v in r if len(_txt(v)) > 2), "")   # HDFC: headings sit left of the name column
         low = head.lower()
+        if "industry code" in cols and "mkt value" in cols and re.match(r"^(gold and silver etf|real estate investment trusts?|grand total)$", low):   # Tata Pension: not shares; a summary follows the grand total
+            section = "done"
+            continue
         if section == "equity" and re.match(r"^equity (&|and) equity.*\btotal$", low):     # Tata: 'EQUITY & EQUITY RELATED TOTAL'
             low = "total"
         if section in (None, "other") and EQUITY_NPS.match(head):     # LIC: 'Government Securities ...' stands right above 'Equity'
@@ -410,7 +419,7 @@ def parse_sheet(cells, prefix=""):
         if section == "equity" and subs and re.match(r"^(\([a-z]\)\s*)?(units issued by (reit|invit)|real estate investment|"
                                                      r"infrastructure investment|debt instruments|money market)", low):
             out["equity_total"] = (out["equity_total"] or 0) + sum(subs)      # no 'Total' of its own (HDFC, NPS)
-            section = "done"
+            section, subs = "done", []
             continue
         if section == "equity" and re.match(r"^total\b", low):
             t = num(g(c_pct))
@@ -422,6 +431,8 @@ def parse_sheet(cells, prefix=""):
                     r"certificate of deposit|commercial paper|units of|reits|invits)", low):
             section = "other" if section != "done" else "done"
         isin = _txt(g(c_isin)).rstrip("/* ") if c_isin is not None else ""            # ABSL: 'INE296A01032/'
+        if by_isin:
+            section = "equity" if re.fullmatch(r"INE\w{4}01\d{3}", isin) else "other"
         if re.fullmatch(TEMP_ISIN, isin):                # HDFC: shares allotted in an IPO, not yet listed: 'OnEMI Technology Solutions Limited**'
             name = name.rstrip("*@#^$ ")
         elif section == "equity" and name and not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin) and not re.match(r"^(sub|grand)?[\s-]*total|^nil$|^(\([a-z]\)\s*)?(un)?listed", low):

@@ -616,7 +616,7 @@ def _factsheet(page, house, u, source):
         log(house=house, source=u, status="no fund could be read", left=left[:5])
         return 0
     when = max(f["as_of"] for f in funds)
-    path = target(house, when.year, when.month, "largest_holdings")
+    path = target(house, when.year, when.month, "largest_holdings" if A.AMCS[house].get("partial") else "every_share")
     log(house=house, source=u, status=f"{len(funds)} funds read, {len(left)} notes", left=[x for x in left if "no ISIN" not in x][:20])
     if os.path.exists(path):
         return 0
@@ -662,6 +662,49 @@ def _insurer(house, url, css="a[href*='.pdf']", pick=lambda t, u: True):
 axismaxlife = _insurer("axismaxlife", "https://www.axismaxlife.com/fund-performance/monthly-factsheets", pick=lambda t, u: "actsheet" in u)
 pnbmetlife = _insurer("pnbmetlife", "https://www.pnbmetlife.com/investments/fund-update/2026.html", "a[href*='Met_Invest_ULIP']")
 kotaklife = _insurer("kotaklife", "https://www.kotaklife.com/how-do-i/fund-update", "a[href*='fund-performance/pdfs']", lambda t, u: "Individual" in u)
+
+avivalife = _insurer("avivalife", "https://www.avivaindia.com/fundsinvestments.html", "a[href*='Factsheet']", lambda t, u: "Investor" in u)
+bhartiaxa = _insurer("bhartiaxa", "https://www.bhartiaxa.com/manage-funds/newsletter-and-fund-factsheet", "a[href*='newsletter_factsheet/monthly']")
+canarahsbc = _insurer("canarahsbc", "https://www.canarahsbclife.com/funds-navs/investment-newsletter", "a[href*='investment-newsletter/']")
+generali = _insurer("generali", "https://www.generalicentrallife.com/fund-performance/fund-fact-sheet", "a[href*='Newsletter_']", lambda t, u: "Individual" in u)
+
+
+def absli(page, months):
+    """Aditya Birla Sun Life Insurance: the page's own list has every month's factsheet; its annexure prints every share."""
+    url, got = "https://lifeinsurance.adityabirlacapital.com/forms-and-downloads/investment-factsheets/", 0
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(4000)
+    listed = {(int(y), m): u for m, y, u in reversed(re.findall(r'"Title":"Individual[^"]*","Month":"(\w{3})\w*","Year":(\d{4}),"Language":"English","Download_URL":"([^"]+\.pdf)"', page.content()))}
+    for y, m in months:
+        if os.path.exists(target("absli", y, m, "every_share")):
+            continue
+        if (u := listed.get((y, MONTH_NAMES[m - 1][:3]))):
+            got += _factsheet(page, "absli", "https://lifeinsurance.adityabirlacapital.com" + u, url)
+            pause()
+        else:
+            log(house="absli", month=f"{y}-{m:02d}", source=url, status="not listed")
+    return got
+
+
+def indiafirst(page, months):
+    """IndiaFirst Life: Composite Fund Factsheets asks its own list for every PDF; 'Annexure 1' prints the shares outside the top 10."""
+    url, got, site = "https://www.indiafirstlife.com/funds-and-nav/composite-factsheets", 0, "https://www.indiafirstlife.com"
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(4000)
+    r = page.request.get(site + "/content/ifliwebsite/in/fetchassets.json?path=/content/dam/ifliwebsite/in/en/composite-fund-factsheet", headers={"Referer": url})
+    listed = {}                                                    # '05-april-2026' holds March: every file of a name's month is read, and filed by the date inside
+    for d in (r.json() if r.ok else []):
+        if d.get("cat") == "individual":
+            listed.setdefault(A.month_from(d["file_name"]), []).append(d["url"])
+    for y, m in months:
+        if os.path.exists(target("indiafirst", y, m, "every_share")):
+            continue
+        for u in listed.get(f"{y}-{m:02d}", []):
+            got += _factsheet(page, "indiafirst", site + u, url)
+            pause()
+        if f"{y}-{m:02d}" not in listed:
+            log(house="indiafirst", month=f"{y}-{m:02d}", source=url, status="not listed")
+    return got
 
 
 def alchemy(page, months):
@@ -766,7 +809,70 @@ def hdfcpension(page, months):
     return got
 
 
-COLLECTORS = {"alchemy": alchemy, "bajajlife": bajajlife, "hdfclife": hdfclife, "axismaxlife": axismaxlife, "pnbmetlife": pnbmetlife, "kotaklife": kotaklife,
+def _monthly(house, url, css, book=r"portfolio", wait=6000):
+    """A page that links one all-schemes workbook a month, the month in the link's text or its file name."""
+    def go(page, months):
+        page.goto(url, wait_until="domcontentloaded")
+        page.wait_for_timeout(wait)
+        by_month = {}
+        for t, u in page.locator(css).evaluate_all("e => e.map(a => [a.textContent.trim(), a.href])"):
+            if re.search(book, t + u, re.I) and re.search(r"\.xlsx?$", u, re.I):
+                by_month.setdefault(A.month_from(t) or A.month_from(os.path.basename(u)), u)
+        got = 0
+        for y, m in months:
+            u = by_month.get(f"{y}-{m:02d}")
+            if not u:
+                log(house=house, month=f"{y}-{m:02d}", source=url, status="not listed")
+                continue
+            got += save_url(page, u, target(house, y, m, "all_schemes", u.rsplit(".", 1)[-1]), house, url)
+        return got
+    return go
+
+
+dsppension = _monthly("dsppension", "https://www.dsppension.com/public-disclosures", "a[href*='upload_disclosure']")
+abslpension = _monthly("abslpension", "https://pensionfund.adityabirlacapital.com/public-disclosure", "a[href*='/uploads/']", r"monthly portfolio report")
+
+
+def axispension(page, months):
+    """Axis Pension: Public Disclosures > Portfolio Details asks its own list for the year and month picked; one workbook a month."""
+    url, got = "https://www.axispensionfund.com/public-disclosures/portfolio-details", 0
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(4000)
+    for y, m in months:
+        r = page.request.get(f"https://www.axispensionfund.com/wordpress/wp-json/wp/v2/portfolio_reports/?month={m}&year={y}")
+        hits = [d["acf"]["pdf_report"] for d in (r.json() if r.ok else []) if str(d["acf"].get("year")) == str(y) and int(d["acf"].get("month") or 0) == m
+                and re.search(r"\.xlsx?$", str(d["acf"].get("pdf_report")), re.I)]
+        if not hits:
+            log(house="axispension", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_url(page, hits[0], target("axispension", y, m, "all_schemes", hits[0].rsplit(".", 1)[-1]), "axispension", url)
+    return got
+
+
+def tatapension(page, months):
+    """Tata Pension: Public disclosure & NAV > Portfolio: a Download button beside each month's report."""
+    url, got = "https://www.tatapensionfund.com/public-disclosure-and-nav", 0
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_timeout(5000)
+    page.get_by_text("Portfolio", exact=True).first.click()                             # a real click: the tab ignores a scripted one
+    buttons = page.get_by_text("Download", exact=True)
+    buttons.first.wait_for(timeout=30000)
+    page.wait_for_timeout(1500)
+    lines = [l.strip() for l in page.locator("body").inner_text().split("\n")]
+    names = [lines[i - 1] for i, l in enumerate(lines) if l == "Download" and i]       # the line over each button names its file
+    if len(names) != buttons.count():
+        raise RuntimeError(f"{len(names)} names for {buttons.count()} buttons")
+    for y, m in months:
+        hit = next((i for i, n in enumerate(names) if A.month_from(n) == f"{y}-{m:02d}" and re.match(r"(?i)website report|monthly update", n)), None)
+        if hit is None:
+            log(house="tatapension", month=f"{y}-{m:02d}", source=url, status="not listed")
+            continue
+        got += save_click(page, buttons.nth(hit), target("tatapension", y, m, "all_schemes"), "tatapension", url)
+    return got
+
+
+COLLECTORS = {"absli": absli, "indiafirst": indiafirst, "avivalife": avivalife, "bhartiaxa": bhartiaxa, "canarahsbc": canarahsbc, "generali": generali,
+              "axispension": axispension, "tatapension": tatapension, "abslpension": abslpension, "dsppension": dsppension, "alchemy": alchemy, "bajajlife": bajajlife, "hdfclife": hdfclife, "axismaxlife": axismaxlife, "pnbmetlife": pnbmetlife, "kotaklife": kotaklife,
               "trust": trust, "jm": jm, "edelweiss": edelweiss, "navi": navi, "sbipension": sbipension, "licpension": licpension, "hdfcpension": hdfcpension,
               "icicimf": icicimf, "axis": axis, "jio": jio, "bajaj": bajaj, "tata": tata, "hdfc": hdfc, "sbimf": sbimf, "bandhan": bandhan, "iti": iti, "boi": boi}
 # a captcha stands before these pages: --with-me opens them, a person solves it, and the collector goes on in the same window

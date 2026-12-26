@@ -14,11 +14,33 @@ import os
 import re
 from collections import Counter
 
-SFIN = re.compile(r"\bUL[A-Z]{2}-?\d{3,6}[-\w/.]{8,16}\w{4,}-?\d{3}\b")
-RENAMED = {"apollo hospitals enterprises": "APOLLOHOSP", "sun pharmaceuticals": "SUNPHARMA", "sun pharmaceuticals industries": "SUNPHARMA", "rural electrification corporation": "RECLTD",
+SFIN = re.compile(r"\bUL[A-Z]{2}-?\d{3,6}[-\w/.]{8,16}\w{4,}-?(?:II)?\d{3}\b")
+RENAMED = {"development credit bank": "DCBBANK", "apollo hospitals ent": "APOLLOHOSP", "larsen & toubro infotech": "LTM", "hdfc standard life insurance company": "HDFCLIFE",
+           "motherson sumi systems": "MOTHERSON", "manganese ore india": "MOIL", "amara raja batteries": "ARE&M", "nippon life india asset mana": "NAM-INDIA", "tvs motors": "TVSMOTOR",
+           "mahindra & mahindra fin. serv": "M&MFIN", "glaxosmithkline pharma": "GLAXO", "minda industries": "UNOMINDA", "rural electrification corp": "RECLTD", "epll": "EPL",
+           "bajaj holdings & invst": "BAJAJHLDNG", "coromandel fertilizers": "COROMANDEL", "interglobe eviation": "INDIGO", "mahindra and mahindra": "M&M", "mahindra and mahindra ltds": "M&M",
+           "garden reach shipb uilders engineers": "GRSE", "tml commercial vehicles": "TMCV", "skf india industrial": "SKFINDUS",
+           "ltimindtree": "LTM", "macrotech developers": "LODHA", "ami organics": "ACUTAAS", "schloss bangalore": "THELEELA", "gmr airports infrastructure": "GMRAIRPORT", "affle (india)": "AFFLE",
+           "astral poly technik": "ASTRAL", "sbi cards and payments services": "SBICARD", "prince pipes": "PRINCEPIPE",
+           "bajaj holdings and investments": "BAJAJHLDNG", "mahindra n mahindra financial services": "M&MFIN", "bharat forge limited fv 2": "BHARATFORG", "hdb financial services": "HDBFS",
+           "westlife foodworld": "WESTLIFE", "clean science technologies": "CLEAN", "apollo hospitals enterprises": "APOLLOHOSP", "sun pharmaceuticals": "SUNPHARMA", "sun pharmaceuticals industries": "SUNPHARMA", "rural electrification corporation": "RECLTD",
            "jindal steel & power": "JINDALSTEL", "jindal steel and power": "JINDALSTEL",
-           "housing development finance corp bank": "HDFCBANK", "titan industries": "TITAN", "dr lal pathlab": "LALPATHLAB"}           # old or misspelt names, as insurers print them
+           "housing development finance corp bank": "HDFCBANK", "titan industries": "TITAN", "infosys technologies": "INFY", "zomato": "ETERNAL", "jk cements": "JKCEMENT", "idfc bank": "IDFCFIRSTB",
+           "cholamadalam investment & finance co": "CHOLAFIN", "nhpc": "NHPC", "nhpcltd": "NHPC", "fine organics": "FINEORG", "clean science technologies": "CLEAN",
+           "sterling and wilson solar": "SWSOLAR", "international gemmological institute (india)": "IGIL", "mahindra n mahindra financial services": "M&MFIN",
+           "nippon life india assets management": "NAM-INDIA", "sumitomo chemicals": "SUMICHEM", "garden reach shipbuilders engineers": "GRSE",
+           "bectors foods specialities": "BECTORFOOD", "archean chemicals": "ACI", "sun pharmaceutical inds": "SUNPHARMA", "tata global beverages": "TATACONSUM",
+           "pvr": "PVRINOX", "shriram transport finance co": "SHRIRAMFIN", "gmr infrastructure": "GMRAIRPORT", "ongc": "ONGC", "shree cements": "SHREECEM", "dr lal pathlab": "LALPATHLAB"}           # old or misspelt names, as insurers print them
 ROW = re.compile(r"^(.+?)\s+(\d{1,3}\.\d{1,2})\s?%?$")
+
+
+def _canara(text):
+    """'BISWARUP MOHAPATRA ... Equity- 13 Debt- 0', 'RUHI PABARI ... Equity- 0 Debt- 6': who runs equity, by the counts printed in the same order."""
+    names = [n for n in re.findall(r"(?m)^([A-Z]{3,} [A-Z]{3,})(?= Number| *\r?$)", text) if not re.search(r"FUND|BENCH|INSTRUMENT|EQUITY|DEBT|INDUSTRY|MARKET|SECURIT|RELATED|PROFILE|MATURITY|OTHERS", n)]
+    counts = re.findall(r"Equity- ?(\d+) Debt", text)
+    return ", ".join(n.title() for n, c in zip(names, counts) if int(c)) if len(names) == len(counts) else None
+
+
 # head: the caption over the holdings column; name: the fund's name in the page's text, or size: the smallest type its title is set in; who: the equity manager; asof: the date
 LAYOUT = {
     "bajajlife": dict(head=("Company/Issuer", "(%)"), size=11,
@@ -31,11 +53,20 @@ LAYOUT = {
                        bench=r"\*Benchmark is (.+)", asof=r"(?m)^(\w+ \d+, \d{4})$"),
     "kotaklife": dict(head=("Holdings", "Fund"), size=12, who=r"Equity ?: ?([A-Z][a-z]+ [A-Z][a-z]+)",
                       bench=r"Equity - [\d.]+% \(([^)]+)\)", asof=r"AS ON (\d+)\w\w (\w+ \d{4})"),
+    "avivalife": dict(head=("Security", "(%)"), name=r"^\w+ Unit Linked\n(.+)", who=r"Fund Manager: ([A-Z][a-z]+ [A-Z][a-z]+(?:, [A-Z][a-z]+ [A-Z][a-z]+)*)",
+                      bench=r"weightages? on (.+)", asof=r"NAV as on (\w+ \d+), ?(\d{4})"),
+    "bhartiaxa": dict(head=("Security", "Fund"), pad=.11, name=r"^(.+)\nSFIN", who=r"Name of Fund Manager ?- ?(?:Debt: .+? Equity: )?([A-Z]\w+ [A-Z][a-z]+)(?: Co Fund Manager: ([A-Z]\w+ [A-Z][a-z]+))?", bench=r"Benchmark: ?(.+?),\*Inception",
+                      month=r"(?i)Equity Roundup\W+(\w+ \d{4})"),
+    "generali": dict(title=True, head=("SECURITIES", "HOLDINGS"), pad=.014, name=r"(?m)^(GENERALI CENTRAL .+?) SFIN", who=r"([A-Z][a-z]+ [A-Z][a-z]+) [1-9]\d* (?:-|\d+) (?:-|\d+)\b", bench=r"Benchmark ?: ?(.+)",
+                     asof=r"PORTFOLIO AS ON (\d+-\w{3}-\d{4})"),
+    "canarahsbc": dict(text=r"(?m)^(?=EQUITY \d)", name=r"The SFIN for (.+?) is\b", who=_canara, bench=r"(?m)^BENCHMARK: ?(.+?)\r?$", asof=r"TOP 10 HOLDINGS AS ON (\d+)\w\w (\w+ \d{4})"),
 }
 
 
 def find_name(L, text):
     m = re.search(L["name"], text)
+    if m and L.get("title"):  # 'GENERALI CENTRAL APEX FUND'
+        return re.sub(r"\b(Ii|Bse|Psu)\b", lambda x: x[0].upper(), m[1].title()).replace("Generali Central ", "")
     return m[1] if m else ""
 
 
@@ -43,14 +74,14 @@ def _words(page):
     return page.extract_words(extra_attrs=["size"], y_tolerance=1.5)
 
 
-def _column(ws, width, first, last, between=None):
+def _column(ws, width, first, last, between=None, pad=.035):
     """Lines of the column under the caption '<first> ... <last>', so the charts and tables beside it never mix in.
     between: a word that must stand between them (HDFC Life has 'Equity Fund ... Hybrid Fund' higher up)."""
     for a in (w for w in ws if w["text"] == first):
         b = next((w for w in ws if abs(w["top"] - a["top"]) < 3 and a["x1"] + 40 < w["x0"] < a["x0"] + .5 * width and w["text"] == last), None)
         if b and (not between or any(abs(w["top"] - a["top"]) < 3 and a["x1"] < w["x0"] < b["x0"] and w["text"] == between for w in ws)):
             lines = []
-            for w in sorted((w for w in ws if w["top"] > a["top"] - 2 and w["x0"] > a["x0"] - 6 and w["x1"] < b["x1"] + .035 * width), key=lambda w: w["top"]):
+            for w in sorted((w for w in ws if w["top"] > a["top"] - 2 and w["x0"] > a["x0"] - 6 and w["x1"] < b["x1"] + pad * width), key=lambda w: w["top"]):
                 if not lines or w["top"] - lines[-1][0]["top"] > 1.8:
                     lines.append([])
                 lines[-1].append(w)
@@ -62,12 +93,12 @@ def _holdings(lines, on=False):
     """([(company, weight)], equity total or None, others or None, whether the list ended) from the column's lines."""
     rows, total, others = [], None, None
     for t in lines:
-        if re.match(r"(?i)^(money market|g-?sec|government|corporate|debt\b|deposits|grand|top 10|mmi|nca|portfolio total|cash)", t):
+        if re.match(r"(?i)^(money market|g-?sec|government|goverment|corporate|debt\b|deposits|grand|top 10|mmi|nca|portfolio total|cash)", t):
             if on:
                 return rows, total, others, True
             continue
-        m = ROW.match(t)
-        if re.match(r"(?i)^(equity|security name|holdings)\b", t) and (not m or re.fullmatch(r"(?i)equity", m[1])):
+        m = ROW.match(re.sub(r"(\.\d\d%)\d+%$", r"\1", t))         # Generali: a chart label printed over a weight
+        if re.match(r"(?i)^(equity|equities|security name|holdings)\b", t) and (not m or re.fullmatch(r"(?i)equity|equities( \(AT 1 Bond\))?", m[1])):
             on, total = True, float(m[2]) if m else total
             continue
         if not on or not m:
@@ -86,6 +117,8 @@ def _holdings(lines, on=False):
 
 def _isin(name):
     from providers import upload as U
+    if (m := re.match(r"(3[4-9]|4\d) (?=[A-Z])(.+)", name)):         # ABSL Insurance: the page number printed before a page's first row
+        return _isin(m[2])
     old = RENAMED.get(re.sub(r"(?i)[\s.]*(ltd|limited)[\s.]*$", "", name).lower())
     code = U._isins().get(old) if old else U._isin(name)
     if code or len(name) < 34:
@@ -100,16 +133,25 @@ def read(house, data):
     """([dict(fund, sfin, manager, benchmark, as_of, total, others, rows [(company, isin, weight)])], [left out])."""
     import pandas as pd
     import pdfplumber
-    L, out, left, seen = LAYOUT[house], [], [], {}
+    if house in FULL:
+        return FULL[house](data)
+    L, out, left, seen, month = LAYOUT[house], [], [], {}, None
     with pdfplumber.open(io.BytesIO(data)) as doc:
         for n, page in enumerate(doc.pages):
             text = page.extract_text() or ""
+            if "text" in L:                                       # Canara: only the plain text layer keeps the list in order
+                text = _plain(data)[n]
+            if "month" in L and not month and re.search(L["month"], text):
+                month = pd.to_datetime(re.search(L["month"], text)[1], errors="coerce") + pd.offsets.MonthEnd(0)
             codes = set(SFIN.findall(text))
             if len(codes) != 1:                                   # a summary page lists many funds
                 page.close()
                 continue
             ws = _words(page)
-            rows, total, others, ended = _holdings(_column(ws, page.width, *L["head"]))
+            lines = re.split(L["text"], text)[-1].splitlines() if "text" in L else _column(ws, page.width, *L["head"], pad=L.get("pad", .035))
+            rows, total, others, ended = _holdings(lines)
+            mark = [i for i, t in enumerate(lines) if re.match(r"EQUITY \d|Others \d", t)]
+            unread = [t for t in lines[mark[0] + 1:mark[-1]] if not ROW.match(t) and "%" not in t] if house == "generali" and len(mark) > 1 else []
             if rows and not ended and n + 1 < len(doc.pages) and not SFIN.search(doc.pages[n + 1].extract_text() or ""):   # Bajaj: a long list runs on to the next page
                 more, _, others, _ = _holdings(_column(_words(doc.pages[n + 1]), page.width, *L["head"]), on=True)
                 rows += more
@@ -118,17 +160,20 @@ def read(house, data):
             page.close()
             if not rows:                                          # a debt or cash fund
                 continue
-            find = lambda k: next((" ".join(m.groups()).strip() for m in [re.search(L[k], text)] if m), None) if k in L else None
-            fund, sfin, when = title, codes.pop(), pd.to_datetime(find("asof"), errors="coerce", dayfirst=True)
+            find = lambda k: L[k](text) if callable(L.get(k)) else next(((", " if k == "who" else " ").join(g for g in m.groups() if g).strip() for m in [re.search(L[k], text)] if m), None) if k in L else None
+            fund, sfin, when = title, codes.pop(), month if "month" in L else pd.to_datetime(find("asof"), errors="coerce", dayfirst=True)
             if total is None and "total" in L:
                 m = re.search(L["total"], text, re.M)
                 total = float(m[1]) if m else None
             named = sum(w for _, w in rows)
+            if unread and others is not None and 0 < total - named - others < 5 * len(unread):      # a chart is printed over these weights: named here, never guessed
+                left.append(f"{fund}: weight not readable for {', '.join(unread)}; {total - named - others:.2f}% left in 'not itemised'")
+                others = total - named
             if not fund or pd.isna(when):
                 left.append(f"{sfin}: no fund name or date on its page")
             elif sfin in seen:
                 left.append(f"{fund}: {sfin} is already {seen[sfin]}'s")
-            elif total is None or any("%" in c for c, _ in rows) or named > total + .15 or (others is None and "total" not in L and total - named > .15) or (others is not None and abs(named + others - total) > .15 + .05 * len(rows) * (house == "pnbmetlife")):
+            elif total is None or any("%" in c for c, _ in rows) or named > total + .15 or (others is None and "total" not in L and total - named > .15) or (others is not None and abs(named + others - total) > .15 + .05 * len(rows) * (house in ("pnbmetlife", "canarahsbc"))):     # shares printed to 0.1
                 left.append(f"{fund}: " + "".join(f"[{c}] " for c, _ in rows if "%" in c)[:90] + f"named {named:.2f}% + others {others} is not the printed equity of {total}")
             else:
                 seen[sfin] = fund
@@ -138,6 +183,130 @@ def read(house, data):
                 out.append(dict(fund=fund, sfin=sfin, manager=find("who"), benchmark=find("bench"), as_of=when, total=total,
                                 rows=[r for r in known if r[1] and r[1] not in twice]))
     return out, left
+
+
+def _plain(data):
+    import pypdfium2
+    doc = pypdfium2.PdfDocument(data)
+    try:
+        return [doc[i].get_textpage().get_text_range() for i in range(len(doc))]
+    finally:
+        doc.close()
+
+
+def _split(page, cuts, top=0, foot=0):
+    """The page's lines, column by column: [text]. cuts: where each column starts."""
+    ws, out = [w for w in _words(page) if top < w["top"] < page.height - foot], []
+    for a, b in zip(cuts, [*cuts[1:], page.width]):
+        lines = []
+        for w in sorted((w for w in ws if a <= w["x0"] < b), key=lambda w: w["top"]):
+            if not lines or w["top"] - lines[-1][0]["top"] > 1.8:
+                lines.append([])
+            lines[-1].append(w)
+        out += [" ".join(w["text"] for w in sorted(l, key=lambda w: w["x0"])) for l in lines]
+    return out
+
+
+def _key(t):
+    return re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def _full(funds):
+    """Funds whose every share is printed -> the same shape as read(). funds: dicts with total and pairs [(company, weight)]."""
+    out, left = [], []
+    for f in funds:
+        pairs, total = f.pop("pairs"), f["total"]
+        if not pairs or not total:
+            if pairs:
+                left.append(f"{f['fund']}: no equity total could be read")
+            continue
+        named = sum(w for _, w in pairs)
+        if abs(named - total) > .02 + .006 * len(pairs):             # every weight is rounded to 0.01
+            left.append(f"{f['fund']}: its shares add up to {named:.2f}%, not the printed equity of {total}")
+            continue
+        known = [(n, _isin(n), w) for n, w in pairs]
+        twice = {i for i, c in Counter(i for _, i, _ in known if i).items() if c > 1}
+        left += [f"{f['fund']}: {n} {w}% has no ISIN on file, left in 'not itemised'" for n, i, w in known if not i or i in twice]
+        out.append(dict(f, rows=[r for r in known if r[1] and r[1] not in twice]))
+    return out, left
+
+
+def absli(data):
+    """Aditya Birla Sun Life Insurance: a page a fund (SFIN, managers, benchmark), then an annexure with every holding, three columns a page."""
+    import pandas as pd
+    import pdfplumber
+    funds, cur, section, held = {}, None, None, ""
+    with pdfplumber.open(io.BytesIO(data)) as doc:
+        for page, text in zip(doc.pages, _plain(data)):
+            m = re.search(r"(?m)^(.+?) SFIN No\.\s*(UL\S+)", text)
+            if m:
+                who = re.search(r"FUND MANAGER: ?(.+)", text)
+                names = re.findall(r"(?:M[rs]+\.? )?\b([A-Z][\w']+(?: [A-Z][\w']+)+) ?(\([^)]*\)|[–-] ?\w+)?", who[1]) if who else []
+                when, bench = re.search(r"NAV as on (\d+)\w\w (\w+ \d{4})", text), re.search(r"BENCHMARK: ?(.+)", text)
+                funds[_key(m[1])] = dict(fund=m[1].strip(), sfin=m[2], manager=", ".join(n for n, r in names if "Equity" in r or not re.search("Debt|Fixed", r)) or None,
+                                         benchmark=bench[1].strip() if bench else None, as_of=pd.to_datetime(" ".join(when.groups()), dayfirst=True) if when else None, total=None, pairs=[])
+            elif text.startswith("Annexure as on"):
+                for t in _split(page, (0, 208, 396), top=45, foot=60):
+                    row = ROW.match(t)
+                    if not row:
+                        hit = next((k for k in (_key(held + t), _key(t)) if k in funds), None)
+                        if hit:
+                            cur, section, held = funds[hit], None, ""
+                        else:
+                            held = "" if "adityabirla" in t else t       # a name that runs over two lines
+                        continue
+                    name, held = (held + " " + row[1]).strip(), ""
+                    if re.match(r"(?i)^(equity|government securities|corporate debt|MMI, Deposits)", row[1]):
+                        section = row[1].lower()
+                        if cur and section == "equity":
+                            cur["total"] = float(row[2])
+                        elif section.startswith("mmi"):
+                            cur = None                                   # a fund's last section: what follows needs its own heading
+                    elif cur and section == "equity":
+                        cur["pairs"].append((name, float(row[2])))
+            page.close()
+    return _full(funds.values())
+
+
+def indiafirst(data):
+    """IndiaFirst Life: a page a fund with its largest shares, and 'Annexure 1' with the rest of them, two columns a page."""
+    import pandas as pd
+    import pdfplumber
+    funds, cur, annex, held = {}, None, False, ""
+    with pdfplumber.open(io.BytesIO(data)) as doc:
+        for page in doc.pages:
+            text = page.extract_text() or ""
+            m = re.search(r"^(.+?) \(SFIN: ?(UL\w+)\)", text)
+            if m:
+                rows, total = [], None
+                for t in _column(sorted(_words(page), key=lambda w: w["top"]), page.width, "Nature", "Percentage", pad=.05):
+                    row = ROW.match(t)
+                    if row and re.match(r"Total . Equity", t):
+                        total = float(row[2])
+                        break
+                    if row and not re.match(r"(?i)others\b", t):
+                        rows.append((row[1].strip(), float(row[2])))
+                sheet = re.search(r"Fact Sheet for ([A-Z][a-z]+ \d{4})", text)      # Dec 2025: one page lacks the exact date
+                when = re.search(r"based on portfolio as on (\d\d)\.(\d\d)\.(\d{4})", text)
+                who = [n for n, e, b in re.findall(r"([A-Z][a-z]+ [A-Z][a-z]+) Equity - ?(\d+), Debt - ?\d+, Balanced - ?(\d+)", text) if int(e)]
+                bench = re.search(r"\*Benchmark \(?(.+?)\)?$", text, re.M)
+                funds[_key(m[1])] = dict(fund=m[1].strip(), sfin=m[2], manager=", ".join(dict.fromkeys(who)) or None, benchmark=bench[1] if bench else None,
+                                         as_of=pd.Timestamp(int(when[3]), int(when[2]), int(when[1])) if when else sheet and pd.to_datetime(sheet[1]) + pd.offsets.MonthEnd(0), total=total, pairs=rows)
+            elif re.match(r"Annexure\b", text):
+                for t in _split(page, (0, 300)):
+                    row, head = ROW.match(t), re.sub(r"\s*\(Continued\)$", "", t)
+                    if not row:
+                        cur = funds.get(_key(held + head)) or funds.get(_key(head)) or (None if re.search(r"(?i)\bfund\b", head) else cur)
+                        held = head if not re.match(r"(?i)security name|equity\b", head) else ""
+                    elif re.match(r"(?i)^total\b", row[1]):
+                        cur = None
+                    elif cur is not None:
+                        cur["pairs"].append((row[1].strip(), float(row[2])))
+            page.close()
+    return _full(funds.values())
+
+
+FULL = {"absli": absli, "indiafirst": indiafirst}                        # these print every share they hold
 
 
 def alchemy(text, as_of):
@@ -159,7 +328,7 @@ def workbook(funds):
     b = io.BytesIO()
     with pd.ExcelWriter(b) as xw:
         for i, f in enumerate(funds):
-            end = [["Total", None, None, None, None, f["total"]], ["Others: equity the insurer does not itemise", None, None, None, None,
+            end = [["Total", None, None, None, None, f["total"]], ["Others: equity not itemised", None, None, None, None,
                    round(f["total"] - sum(w for *_, w in f["rows"]), 2)]] if f["total"] else []
             pd.DataFrame([["Name of the scheme", f["fund"]], ["Portfolio as on " + f["as_of"].strftime("%d %B %Y")], ["SFIN", f["sfin"]],
                           ["Fund manager", f["manager"]] if f["manager"] else [None], ["Benchmark: " + f["benchmark"]] if f["benchmark"] else [None],

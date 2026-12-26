@@ -52,6 +52,26 @@ class Nps(unittest.TestCase):
                            ["Equity Instruments -"], ["Shares"], ["1. ICICI BANK EQUITY", ICICI, "64191", "BANKING", 10, 6e9, 60.0]])
         self.assertEqual((p["rows"][0]["name"], p["rows"][0]["industry"]), ("ICICI BANK EQUITY", "BANKING"))
 
+    def test_axis_pension_date_and_etf_subtotal(self):
+        p = A.parse_sheet([["Portfolio Statement as on", "Nov 30,2026", "AXIS-E-T-I"], ["Name of the scheme", "Scheme E - Tier I"], ["Particulars", "ISIN No", "Industry", "Quantity", "Market Value", "% of Portfolio"],
+                           ["Equity Instruments"], ["Shares"], ["ICICI Bank Ltd", ICICI, "Banks", 10, 6e9, .6], ["Subtotal", None, None, None, 6e9, .6], ["Equity Exchange Traded Funds"],
+                           ["An ETF", "INF740KA1CL0", "Funds", 10, 3e9, .3], ["Subtotal", None, None, None, 3e9, .3], ["Real Estate Investment Trusts"], ["Subtotal", None, None, None, 5e8, .05],
+                           ["Money Market Instruments"], ["Subtotal", None, None, None, 5e8, .05]])
+        self.assertEqual((p["as_of"], p["equity_total"], len(p["rows"]), p["problems"]), ("2026-11-30", 90.0, 2, []))
+
+    def test_absl_pension_has_no_equity_heading(self):
+        p = A.parse_sheet([["NAME OF PENSION FUND", "ABSL"], ["TAX SAVER2", "SCHEME NAME", "Scheme Tax Saver Tier II"], ["MONTH", "2026-11-30 00:00:00"],
+                           ["ISIN No.", "Name of the Instrument", "Industry", "Quantity", "Market Value", "% of Portfolio"], ["IN0020250117", "07.43% GOVT.STOCK 2076", "CGS", 10, 5e9, .5],
+                           [ICICI, "ICICI BANK", "Banks", 10, 3e9, .3], ["INE090A08UG0", "ICICI BANK 8% BOND", "Banks", 10, 1e9, .1]])
+        self.assertEqual((p["scheme"], p["as_of"], [(r["name"], r["weight"]) for r in p["rows"]]), ("Scheme Tax Saver - Tier II", "2026-11-30", [("ICICI BANK", 30.0)]))
+
+    def test_tata_pension_gold_and_reits_are_not_shares(self):
+        p = A.parse_sheet([["Name of the Scheme : NPS TRUST - A/C TATA PENSION FUND MANAGEMENT PRIVATE LIMITED SCHEME E - TIER I"],
+                           ["Name of the Instrument", "ISIN No.", "Industry Code", "Industry Name", "Quantity", "Mkt Value", "% of Portfolio"], ["Equity Instruments -"], ["Shares"],
+                           ["ICICI BANK", ICICI, "64191", "Banks", 10, 6e9, 96.0], ["Gold and Silver ETF"], ["TATA GOLD ETF", "INF277KA1976", "66301", "Funds", 10, 1e8, 1.0],
+                           ["GRAND TOTAL", None, None, None, None, 6e9, 100], ["Equity", None, None, None, None, 6e9, 96.0], ["Gold and Silver ETF", None, None, None, None, 1e8, 1.0]])
+        self.assertEqual((p["scheme"], [r["name"] for r in p["rows"]], p["problems"]), ("Scheme E - Tier I", ["ICICI BANK"], []))
+
     def test_golden_is_not_gold(self):
         self.assertNotEqual(A.classify("NPS Jeevan Swarna - Lifes Golden Plan", "", None, 90, 80), "Passive")
         self.assertEqual(A.classify("X Gold ETF FOF", "", None, 97, 1), "Passive")
@@ -75,6 +95,11 @@ class Factsheets(unittest.TestCase):
         self.assertEqual((p["scheme"], p["as_of"], p["equity_total"], [r["weight"] for r in p["rows"]]), ("X Equity Fund", "2026-11-30", 95.0, [9.0, 6.0]))
         self.assertTrue(any("add to 15.00%" in q for q in p["problems"]))
 
+    def test_canara_names_only_those_who_run_equity(self):
+        t = "ASHA RAO Number of Funds Managed\nEquity- 13 Debt- 0 Hybrid- 5\nRUHI SHAH Number of Funds Managed\nEquity- 0 Debt- 6 Hybrid- 5\n"
+        self.assertEqual(P._canara(t), "Asha Rao")
+        self.assertIsNone(P._canara(t + "Equity- 2 Debt- 0"))            # counts and names that do not pair up are not guessed
+
     def test_partial_books_are_never_judged_as_whole_ones(self):
         self.assertTrue(M.profile("axismaxlife", "High Growth Fund", kind="Life insurer")["limited"])
         self.assertFalse(M.profile("sbipension", "Scheme E - Tier I", kind="Pension fund (NPS)")["limited"])
@@ -93,7 +118,9 @@ class Factsheets(unittest.TestCase):
 
 class Managers(unittest.TestCase):
     def test_every_fund_on_file_here_names_its_manager(self):
-        for h in ("kotak", "edelweiss", "trust", "jm", "navi", "bajajlife", "hdfclife", "axismaxlife", "pnbmetlife", "kotaklife", "sbipension", "hdfcpension", "utipension", "licpension"):
+        for h in ("kotak", "edelweiss", "trust", "jm", "navi", "bajajlife", "hdfclife", "axismaxlife", "pnbmetlife", "kotaklife", "sbipension", "hdfcpension", "utipension", "licpension",
+                  "axispension", "tatapension", "abslpension", "dsppension",
+                  "absli", "indiafirst", "canarahsbc", "avivalife", "bhartiaxa", "generali"):
             f = pd.read_csv(os.path.join(HERE, "data", h, "fund_managers.csv"))
             fs = pd.read_csv(os.path.join(HERE, "data", h, "fund_factsheet.csv"))
             self.assertFalse(fs["FM"].str.contains("not parsed").any(), h)

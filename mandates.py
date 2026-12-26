@@ -110,7 +110,8 @@ GROUP = {"icici": r"^icici", "icicipension": r"^icici", "sbi": r"^sbi |^state ba
          "hdfclife": r"^hdfc", "lic": r"^life insurance corp|^lic |^idbi", "axismaxlife": r"^axis bank|^max financial", "kotaklife": r"^kotak",
          "bajajlife": r"^bajaj (finserv|finance|auto|housing|holdings)|^maharashtra scooters", "tataaia": r"^tata |^titan|^trent|^voltas|^indian hotels",
          "absli": r"^aditya birla|^grasim|^hindalco|^ultratech|^vodafone idea", "pnbmetlife": r"^punjab national bank|^pnb ",
-         "canarahsbc": r"^canara", "bandhanlife": r"^bandhan"}
+         "canarahsbc": r"^canara", "indiafirst": r"^bank of baroda", "bhartiaxa": r"^bharti |^bharti$", "generali": r"^central bank of india",
+         "axispension": r"^axis bank", "tatapension": r"^tata |^titan|^trent|^voltas|^indian hotels", "abslpension": r"^aditya birla|^grasim|^hindalco|^ultratech|^vodafone idea", "bandhanlife": r"^bandhan"}
 INSURERS = {"icici", "sbi"}
 
 

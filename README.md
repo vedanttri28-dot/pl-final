@@ -593,23 +593,29 @@ page pick it up once `<id>_data.csv` exists.
 Twelve more houses were added on 22 Dec 2026 by reading each page's own public file list (`providers/amc_listers.py`).
 Houses that still have no holdings are in the registry with the reason (`why`). None of the refusals is worked around.
 
-### Fifteen houses added on 26 Dec 2026
+### Houses added on 26 Dec 2026
 
 | Houses | What they publish | Months |
 |---|---|---|
 | Edelweiss MF, TRUST MF, JM Financial MF, Navi MF | full monthly portfolio | up to 20 (Navi 17) |
 | Kotak MF | full monthly portfolio, behind a captcha a person solves (`--with-me`) | from May 2026: its site's page of older files times out |
 | SBI, HDFC, UTI and LIC pension funds | full monthly portfolio (UTI: `--with-me`) | up to 20 |
-| Bajaj Life, HDFC Life, Axis Max Life, PNB MetLife, Kotak Life | the largest holdings of each fund, in a PDF factsheet (`providers/insurer_pdf.py`) | latest only |
+| Axis, DSP, Aditya Birla and Tata pension funds | full monthly portfolio | Axis and DSP 20, Aditya Birla 8, Tata 1 (its list of older files does not load) |
+| Aditya Birla Sun Life Insurance, IndiaFirst Life | every share, in the annexure of a PDF factsheet | up to 20 |
+| Bajaj Life, HDFC Life, Axis Max Life, PNB MetLife, Kotak Life, Canara HSBC Life, Aviva Life, Bharti AXA Life, Generali Central Life | the largest holdings of each fund, in a PDF factsheet (`providers/insurer_pdf.py`) | latest only |
 | Alchemy PMS | the top 10 of seven strategies; like every PMS it stays on this computer | latest only |
 
 **Largest holdings only.** Registry flag `partial`. A share missing from such a list may still be held, so the house keeps one month (no buys or
 sells are inferred), its card and pages say so, and compliance with the mandate is not judged. A fund is left out unless its named shares and its
-'Others' line add up to the equity total printed beside them.
+'Others' line add up to the equity total printed beside them. In four Generali funds a chart covers one or two weights: those shares are named in the
+collector's log and their weight stays in 'not itemised'.
+
+**IndiaFirst Life** puts about a tenth of its equity in bank ETFs, printed without an ISIN. They stay in 'not itemised'.
 
 **Fund managers.** Mutual funds: AMFI's scheme summary documents. Insurers and Alchemy: the factsheet. Pension funds: `assets/manager_history.csv`, from each
 fund's own scheme documents. Those name a manager for the newer schemes only; for the others the house's equity head or team is shown, and the Role
-column says that no manager is published for the scheme. The documents carry no start dates, so today's names stand against earlier months too.
+column says that no manager is published for the scheme. For Axis and Tata pension funds only the
+chief investment officer is public, and is shown as that. The documents carry no start dates, so today's names stand against earlier months too.
 
 **Still by hand.** Mahindra Manulife MF, Tata AIA and Bandhan Life (robots.txt forbids it), Kotak Pension (its page fails even after the captcha), and the PMS and
 AIF managers who report holdings to their own investors only. `py scripts/collect_blocked.py --open-manual` opens the pages; Add Excel takes the file.

@@ -42,7 +42,7 @@ MANAGERS = os.path.join(I.ROOT, "fund_managers.csv")
 LINKS = os.path.join(I.ROOT, "portfolio_links.csv")
 GAPS = os.path.join(I.ROOT, "data_gaps.csv")
 LOG = os.path.join(I.ROOT, "warnings", "holdings_build.log")
-RUPEES = {"icicipension", "sbipension", "licpension", "hdfcpension", "utipension"}             # their Market value column is in rupees, every other house prints lakhs
+RUPEES = {"icicipension", "sbipension", "licpension", "hdfcpension", "utipension", "axispension", "tatapension", "abslpension", "dsppension"}             # their Market value column is in rupees, every other house prints lakhs
 COLS = ["Fund", "FM", "Company_icici format", "Company", "Sector", "BB code", "Date", "Weight"]
 
 # The index each Invesco benchmark names -> that index's name in the holdings file. A benchmark with no index on

@@ -1,0 +1,49 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+Apr 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,25612.2,,96.65,3.35,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,541.1,,95.26,4.74,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,31.4,,35.55,64.45,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,61.6,,92.04,7.96,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.5,,22.82,77.18,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,60.5,,71.05,28.95,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,26139.9,,96.7,3.3,,,,,,,full portfolio,derived: value / % to NAV,96.65,3.35,Apr 2026
+May 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,530.7,,98.57,1.43,,,,,,,full portfolio,derived: value / % to NAV,95.26,4.74,Apr 2026
+May 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,38.3,,48.03,51.97,,,,,,,full portfolio,derived: value / % to NAV,35.55,64.45,Apr 2026
+May 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,74.2,,89.86,10.14,,,,,,,full portfolio,derived: value / % to NAV,92.04,7.96,Apr 2026
+May 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.5,,23.39,76.61,,,,,,,full portfolio,derived: value / % to NAV,22.82,77.18,Apr 2026
+May 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,63.6,,72.32,27.68,,,,,,,full portfolio,derived: value / % to NAV,71.05,28.95,Apr 2026
+Jun 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,27459.7,,97.07,2.93,,,,,,,full portfolio,derived: value / % to NAV,96.7,3.3,May 2026
+Jun 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,550.8,,94.49,5.51,,,,,,,full portfolio,derived: value / % to NAV,98.57,1.43,May 2026
+Jun 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,51.6,,54.78,45.22,,,,,,,full portfolio,derived: value / % to NAV,48.03,51.97,May 2026
+Jun 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,89.5,,90.02,9.98,,,,,,,full portfolio,derived: value / % to NAV,89.86,10.14,May 2026
+Jun 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.7,,23.5,76.5,,,,,,,full portfolio,derived: value / % to NAV,23.39,76.61,May 2026
+Jun 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,67.8,,72.12,27.88,,,,,,,full portfolio,derived: value / % to NAV,72.32,27.68,May 2026
+Jul 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,29429.6,,96.51,3.49,,,,,,,full portfolio,derived: value / % to NAV,97.07,2.93,Jun 2026
+Jul 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,559.2,,98.69,1.31,,,,,,,full portfolio,derived: value / % to NAV,94.49,5.51,Jun 2026
+Jul 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,59.5,,58.51,41.49,,,,,,,full portfolio,derived: value / % to NAV,54.78,45.22,Jun 2026
+Jul 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,112.7,,92.09,7.91,,,,,,,full portfolio,derived: value / % to NAV,90.02,9.98,Jun 2026
+Jul 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.7,,25.86,74.14,,,,,,,full portfolio,derived: value / % to NAV,23.5,76.5,Jun 2026
+Jul 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,73.4,,76.25,23.75,,,,,,,full portfolio,derived: value / % to NAV,72.12,27.88,Jun 2026
+Aug 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,30684.5,,97.96,2.04,,,,,,,full portfolio,derived: value / % to NAV,96.51,3.49,Jul 2026
+Aug 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,555.5,,99.35,0.65,,,,,,,full portfolio,derived: value / % to NAV,98.69,1.31,Jul 2026
+Aug 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,72.7,,59.16,40.84,,,,,,,full portfolio,derived: value / % to NAV,58.51,41.49,Jul 2026
+Aug 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,128.4,,91.84,8.16,,,,,,,full portfolio,derived: value / % to NAV,92.09,7.91,Jul 2026
+Aug 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.6,,27.04,72.96,,,,,,,full portfolio,derived: value / % to NAV,25.86,74.14,Jul 2026
+Aug 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,77.2,,81.64,18.36,,,,,,,full portfolio,derived: value / % to NAV,76.25,23.75,Jul 2026
+Sep 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,30195.7,,95.91,4.09,,,,,,,full portfolio,derived: value / % to NAV,97.96,2.04,Aug 2026
+Sep 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,514.6,,99.57,0.43,,,,,,,full portfolio,derived: value / % to NAV,99.35,0.65,Aug 2026
+Sep 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,79.3,,55.98,44.02,,,,,,,full portfolio,derived: value / % to NAV,59.16,40.84,Aug 2026
+Sep 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,139.1,,91.41,8.59,,,,,,,full portfolio,derived: value / % to NAV,91.84,8.16,Aug 2026
+Sep 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.2,,25.0,75.0,,,,,,,full portfolio,derived: value / % to NAV,27.04,72.96,Aug 2026
+Sep 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,76.4,,82.95,17.05,,,,,,,full portfolio,derived: value / % to NAV,81.64,18.36,Aug 2026
+Oct 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,31562.4,,96.9,3.1,,,,,,,full portfolio,derived: value / % to NAV,95.91,4.09,Sep 2026
+Oct 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,524.1,,97.4,2.6,,,,,,,full portfolio,derived: value / % to NAV,99.57,0.43,Sep 2026
+Oct 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,94.5,,54.96,45.04,,,,,,,full portfolio,derived: value / % to NAV,55.98,44.02,Sep 2026
+Oct 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,167.9,,94.97,5.03,,,,,,,full portfolio,derived: value / % to NAV,91.41,8.59,Sep 2026
+Oct 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.2,,25.14,74.86,,,,,,,full portfolio,derived: value / % to NAV,25.0,75.0,Sep 2026
+Oct 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,79.8,,82.84,17.16,,,,,,,full portfolio,derived: value / % to NAV,82.95,17.05,Sep 2026
+Nov 2026,Scheme E - Tier I,Anil Kini,,Scheme E - Tier I,Equity,36640.0,,95.83,4.17,,,,,,,full portfolio,derived: value / % to NAV,96.9,3.1,Oct 2026
+Nov 2026,Scheme E - Tier II,Anil Kini,,Scheme E - Tier II,Equity,586.7,,98.19,1.81,,,,,,,full portfolio,derived: value / % to NAV,97.4,2.6,Oct 2026
+Nov 2026,Scheme Secure Fund,Anil Kini,,Scheme Secure Fund,Hybrid,117.3,,58.08,41.92,,,,,,,full portfolio,derived: value / % to NAV,54.96,45.04,Oct 2026
+Nov 2026,Scheme Secure Retirement Equity,Anil Kini,,Scheme Secure Retirement Equity,Equity,208.0,,93.12,6.88,,,,,,,full portfolio,derived: value / % to NAV,94.97,5.03,Oct 2026
+Nov 2026,Scheme Tax Saver - Tier II,Anil Kini,,Scheme Tax Saver - Tier II,Hybrid,9.4,,27.06,72.94,,,,,,,full portfolio,derived: value / % to NAV,25.14,74.86,Oct 2026
+Nov 2026,Vatsalya Scheme,Anil Kini,,Vatsalya Scheme,Equity,90.4,,82.01,17.99,,,,,,,full portfolio,derived: value / % to NAV,82.84,17.16,Oct 2026

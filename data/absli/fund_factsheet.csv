@@ -1,0 +1,362 @@
+Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
+Apr 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.65,20.35,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.88,75.12,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.19,80.81,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,48.85,51.15,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,98.83,1.17,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Enhancer Fund,"Sameer Mistry, Shivraj Gupta",,Enhancer Fund,Hybrid,,,30.18,69.82,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.93,0.07,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,88.09,11.91,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.23,2.77,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.35,1.65,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,96.99,3.01,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.43,65.57,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.86,80.14,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.56,0.44,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.28,1.72,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.6,11.4,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.68,1.32,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,78.02,21.98,,,,,,,full portfolio,derived: value / % to NAV,79.65,20.35,Apr 2025
+May 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,23.12,76.88,,,,,,,full portfolio,derived: value / % to NAV,24.88,75.12,Apr 2025
+May 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,18.22,81.78,,,,,,,full portfolio,derived: value / % to NAV,19.19,80.81,Apr 2025
+May 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,44.7,55.3,,,,,,,full portfolio,derived: value / % to NAV,48.85,51.15,Apr 2025
+May 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,92.13,7.87,,,,,,,full portfolio,derived: value / % to NAV,98.83,1.17,Apr 2025
+May 2025,Enhancer Fund,"Sameer Mistry, Shivraj Gupta",,Enhancer Fund,Hybrid,,,30.17,69.83,,,,,,,full portfolio,derived: value / % to NAV,30.18,69.82,Apr 2025
+May 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.82,0.18,,,,,,,full portfolio,derived: value / % to NAV,99.93,0.07,Apr 2025
+May 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.27,10.73,,,,,,,full portfolio,derived: value / % to NAV,88.09,11.91,Apr 2025
+May 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,96.64,3.36,,,,,,,full portfolio,derived: value / % to NAV,97.23,2.77,Apr 2025
+May 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,97.68,2.32,,,,,,,full portfolio,derived: value / % to NAV,98.35,1.65,Apr 2025
+May 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,97.59,2.41,,,,,,,full portfolio,derived: value / % to NAV,96.99,3.01,Apr 2025
+May 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,32.95,67.05,,,,,,,full portfolio,derived: value / % to NAV,34.43,65.57,Apr 2025
+May 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.19,80.81,,,,,,,full portfolio,derived: value / % to NAV,19.86,80.14,Apr 2025
+May 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.63,0.37,,,,,,,full portfolio,derived: value / % to NAV,99.56,0.44,Apr 2025
+May 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,96.79,3.21,,,,,,,full portfolio,derived: value / % to NAV,98.28,1.72,Apr 2025
+May 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.53,11.47,,,,,,,full portfolio,derived: value / % to NAV,88.6,11.4,Apr 2025
+May 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,99.15,0.85,,,,,,,full portfolio,derived: value / % to NAV,98.68,1.32,Apr 2025
+Jun 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,78.54,21.46,,,,,,,full portfolio,derived: value / % to NAV,78.02,21.98,May 2025
+Jun 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.1,75.9,,,,,,,full portfolio,derived: value / % to NAV,23.12,76.88,May 2025
+Jun 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.29,80.71,,,,,,,full portfolio,derived: value / % to NAV,18.22,81.78,May 2025
+Jun 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.12,50.88,,,,,,,full portfolio,derived: value / % to NAV,44.7,55.3,May 2025
+Jun 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.42,3.58,,,,,,,full portfolio,derived: value / % to NAV,92.13,7.87,May 2025
+Jun 2025,Enhancer Fund,"Sameer Mistry, Shivraj Gupta",,Enhancer Fund,Hybrid,,,30.29,69.71,,,,,,,full portfolio,derived: value / % to NAV,30.17,69.83,May 2025
+Jun 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,98.28,1.72,,,,,,,full portfolio,derived: value / % to NAV,99.82,0.18,May 2025
+Jun 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.56,10.44,,,,,,,full portfolio,derived: value / % to NAV,89.27,10.73,May 2025
+Jun 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.09,2.91,,,,,,,full portfolio,derived: value / % to NAV,96.64,3.36,May 2025
+Jun 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,96.19,3.81,,,,,,,full portfolio,derived: value / % to NAV,97.68,2.32,May 2025
+Jun 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,97.87,2.13,,,,,,,full portfolio,derived: value / % to NAV,97.59,2.41,May 2025
+Jun 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.36,65.64,,,,,,,full portfolio,derived: value / % to NAV,32.95,67.05,May 2025
+Jun 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.23,80.77,,,,,,,full portfolio,derived: value / % to NAV,19.19,80.81,May 2025
+Jun 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,98.94,1.06,,,,,,,full portfolio,derived: value / % to NAV,99.63,0.37,May 2025
+Jun 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.1,1.9,,,,,,,full portfolio,derived: value / % to NAV,96.79,3.21,May 2025
+Jun 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.29,11.71,,,,,,,full portfolio,derived: value / % to NAV,88.53,11.47,May 2025
+Jun 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,97.91,2.09,,,,,,,full portfolio,derived: value / % to NAV,99.15,0.85,May 2025
+Jul 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,77.78,22.22,,,,,,,full portfolio,derived: value / % to NAV,78.54,21.46,Jun 2025
+Jul 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.03,75.97,,,,,,,full portfolio,derived: value / % to NAV,24.1,75.9,Jun 2025
+Jul 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,18.46,81.54,,,,,,,full portfolio,derived: value / % to NAV,19.29,80.71,Jun 2025
+Jul 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,48.54,51.46,,,,,,,full portfolio,derived: value / % to NAV,49.12,50.88,Jun 2025
+Jul 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.09,3.91,,,,,,,full portfolio,derived: value / % to NAV,96.42,3.58,Jun 2025
+Jul 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,29.76,70.24,,,,,,,full portfolio,derived: value / % to NAV,30.29,69.71,Jun 2025
+Jul 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.62,0.38,,,,,,,full portfolio,derived: value / % to NAV,98.28,1.72,Jun 2025
+Jul 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.94,10.06,,,,,,,full portfolio,derived: value / % to NAV,89.56,10.44,Jun 2025
+Jul 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.1,2.9,,,,,,,full portfolio,derived: value / % to NAV,97.09,2.91,Jun 2025
+Jul 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.81,0.19,,,,,,,full portfolio,derived: value / % to NAV,96.19,3.81,Jun 2025
+Jul 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,99.16,0.84,,,,,,,full portfolio,derived: value / % to NAV,97.87,2.13,Jun 2025
+Jul 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,33.61,66.39,,,,,,,full portfolio,derived: value / % to NAV,34.36,65.64,Jun 2025
+Jul 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.62,80.38,,,,,,,full portfolio,derived: value / % to NAV,19.23,80.77,Jun 2025
+Jul 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.67,0.33,,,,,,,full portfolio,derived: value / % to NAV,98.94,1.06,Jun 2025
+Jul 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,97.15,2.85,,,,,,,full portfolio,derived: value / % to NAV,98.1,1.9,Jun 2025
+Jul 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.22,10.78,,,,,,,full portfolio,derived: value / % to NAV,88.29,11.71,Jun 2025
+Jul 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,99.47,0.53,,,,,,,full portfolio,derived: value / % to NAV,97.91,2.09,Jun 2025
+Aug 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,77.94,22.06,,,,,,,full portfolio,derived: value / % to NAV,77.78,22.22,Jul 2025
+Aug 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.18,75.82,,,,,,,full portfolio,derived: value / % to NAV,24.03,75.97,Jul 2025
+Aug 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,18.55,81.45,,,,,,,full portfolio,derived: value / % to NAV,18.46,81.54,Jul 2025
+Aug 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,48.21,51.79,,,,,,,full portfolio,derived: value / % to NAV,48.54,51.46,Jul 2025
+Aug 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,95.27,4.73,,,,,,,full portfolio,derived: value / % to NAV,96.09,3.91,Jul 2025
+Aug 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.0,70.0,,,,,,,full portfolio,derived: value / % to NAV,29.76,70.24,Jul 2025
+Aug 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,97.8,2.2,,,,,,,full portfolio,derived: value / % to NAV,99.62,0.38,Jul 2025
+Aug 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.73,10.27,,,,,,,full portfolio,derived: value / % to NAV,89.94,10.06,Jul 2025
+Aug 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.16,2.84,,,,,,,full portfolio,derived: value / % to NAV,97.1,2.9,Jul 2025
+Aug 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.53,0.47,,,,,,,full portfolio,derived: value / % to NAV,99.81,0.19,Jul 2025
+Aug 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.3,1.7,,,,,,,full portfolio,derived: value / % to NAV,99.16,0.84,Jul 2025
+Aug 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,33.76,66.24,,,,,,,full portfolio,derived: value / % to NAV,33.61,66.39,Jul 2025
+Aug 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.63,80.37,,,,,,,full portfolio,derived: value / % to NAV,19.62,80.38,Jul 2025
+Aug 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.15,0.85,,,,,,,full portfolio,derived: value / % to NAV,99.67,0.33,Jul 2025
+Aug 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.25,1.75,,,,,,,full portfolio,derived: value / % to NAV,97.15,2.85,Jul 2025
+Aug 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.52,10.48,,,,,,,full portfolio,derived: value / % to NAV,89.22,10.78,Jul 2025
+Sep 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,78.69,21.31,,,,,,,full portfolio,derived: value / % to NAV,77.94,22.06,Aug 2025
+Sep 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.63,75.37,,,,,,,full portfolio,derived: value / % to NAV,24.18,75.82,Aug 2025
+Sep 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.38,80.62,,,,,,,full portfolio,derived: value / % to NAV,18.55,81.45,Aug 2025
+Sep 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.02,50.98,,,,,,,full portfolio,derived: value / % to NAV,48.21,51.79,Aug 2025
+Sep 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,93.97,6.03,,,,,,,full portfolio,derived: value / % to NAV,95.27,4.73,Aug 2025
+Sep 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.44,69.56,,,,,,,full portfolio,derived: value / % to NAV,30.0,70.0,Aug 2025
+Sep 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,95.3,4.7,,,,,,,full portfolio,derived: value / % to NAV,97.8,2.2,Aug 2025
+Sep 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,90.0,10.0,,,,,,,full portfolio,derived: value / % to NAV,89.73,10.27,Aug 2025
+Sep 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.21,2.79,,,,,,,full portfolio,derived: value / % to NAV,97.16,2.84,Aug 2025
+Sep 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.37,0.63,,,,,,,full portfolio,derived: value / % to NAV,99.53,0.47,Aug 2025
+Sep 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.81,1.19,,,,,,,full portfolio,derived: value / % to NAV,98.3,1.7,Aug 2025
+Sep 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.21,65.79,,,,,,,full portfolio,derived: value / % to NAV,33.76,66.24,Aug 2025
+Sep 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.41,80.59,,,,,,,full portfolio,derived: value / % to NAV,19.63,80.37,Aug 2025
+Sep 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.71,0.29,,,,,,,full portfolio,derived: value / % to NAV,99.15,0.85,Aug 2025
+Sep 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.91,1.09,,,,,,,full portfolio,derived: value / % to NAV,98.25,1.75,Aug 2025
+Sep 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.41,10.59,,,,,,,full portfolio,derived: value / % to NAV,89.52,10.48,Aug 2025
+Sep 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.05,1.95,,,,,,,full portfolio,derived: value / % to NAV,99.47,0.53,Jul 2025
+Oct 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,80.25,19.75,,,,,,,full portfolio,derived: value / % to NAV,78.69,21.31,Sep 2025
+Oct 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.01,75.99,,,,,,,full portfolio,derived: value / % to NAV,24.63,75.37,Sep 2025
+Oct 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.39,80.61,,,,,,,full portfolio,derived: value / % to NAV,19.38,80.62,Sep 2025
+Oct 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,47.99,52.01,,,,,,,full portfolio,derived: value / % to NAV,49.02,50.98,Sep 2025
+Oct 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,93.74,6.26,,,,,,,full portfolio,derived: value / % to NAV,93.97,6.03,Sep 2025
+Oct 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.69,69.31,,,,,,,full portfolio,derived: value / % to NAV,30.44,69.56,Sep 2025
+Oct 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,96.62,3.38,,,,,,,full portfolio,derived: value / % to NAV,95.3,4.7,Sep 2025
+Oct 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.89,10.11,,,,,,,full portfolio,derived: value / % to NAV,90.0,10.0,Sep 2025
+Oct 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.13,2.87,,,,,,,full portfolio,derived: value / % to NAV,97.21,2.79,Sep 2025
+Oct 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.4,1.6,,,,,,,full portfolio,derived: value / % to NAV,99.37,0.63,Sep 2025
+Oct 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,99.31,0.69,,,,,,,full portfolio,derived: value / % to NAV,98.81,1.19,Sep 2025
+Oct 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.15,65.85,,,,,,,full portfolio,derived: value / % to NAV,34.21,65.79,Sep 2025
+Oct 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.75,80.25,,,,,,,full portfolio,derived: value / % to NAV,19.41,80.59,Sep 2025
+Oct 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.83,0.17,,,,,,,full portfolio,derived: value / % to NAV,99.71,0.29,Sep 2025
+Oct 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.02,0.98,,,,,,,full portfolio,derived: value / % to NAV,98.91,1.09,Sep 2025
+Oct 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.22,10.78,,,,,,,full portfolio,derived: value / % to NAV,89.41,10.59,Sep 2025
+Oct 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.97,1.03,,,,,,,full portfolio,derived: value / % to NAV,98.05,1.95,Sep 2025
+Nov 2025,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.65,20.35,,,,,,,full portfolio,derived: value / % to NAV,80.25,19.75,Oct 2025
+Nov 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.62,75.38,,,,,,,full portfolio,derived: value / % to NAV,24.01,75.99,Oct 2025
+Nov 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.19,80.81,,,,,,,full portfolio,derived: value / % to NAV,19.39,80.61,Oct 2025
+Nov 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,48.84,51.16,,,,,,,full portfolio,derived: value / % to NAV,47.99,52.01,Oct 2025
+Nov 2025,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,96.48,3.52,,,,,,,full portfolio,derived: value / % to NAV,,,
+Nov 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.37,3.63,,,,,,,full portfolio,derived: value / % to NAV,93.74,6.26,Oct 2025
+Nov 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.96,69.04,,,,,,,full portfolio,derived: value / % to NAV,30.69,69.31,Oct 2025
+Nov 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,98.57,1.43,,,,,,,full portfolio,derived: value / % to NAV,96.62,3.38,Oct 2025
+Nov 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.54,10.46,,,,,,,full portfolio,derived: value / % to NAV,89.89,10.11,Oct 2025
+Nov 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.08,2.92,,,,,,,full portfolio,derived: value / % to NAV,97.13,2.87,Oct 2025
+Nov 2025,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,97.44,2.56,,,,,,,full portfolio,derived: value / % to NAV,98.4,1.6,Oct 2025
+Nov 2025,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,99.19,0.81,,,,,,,full portfolio,derived: value / % to NAV,99.31,0.69,Oct 2025
+Nov 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,33.53,66.47,,,,,,,full portfolio,derived: value / % to NAV,34.15,65.85,Oct 2025
+Nov 2025,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.3,80.7,,,,,,,full portfolio,derived: value / % to NAV,19.75,80.25,Oct 2025
+Nov 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.65,0.35,,,,,,,full portfolio,derived: value / % to NAV,99.83,0.17,Oct 2025
+Nov 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.34,10.66,,,,,,,full portfolio,derived: value / % to NAV,89.22,10.78,Oct 2025
+Dec 2025,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,25.04,74.96,,,,,,,full portfolio,derived: value / % to NAV,24.62,75.38,Nov 2025
+Dec 2025,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.79,80.21,,,,,,,full portfolio,derived: value / % to NAV,19.19,80.81,Nov 2025
+Dec 2025,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.91,50.09,,,,,,,full portfolio,derived: value / % to NAV,48.84,51.16,Nov 2025
+Dec 2025,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,88.03,11.97,,,,,,,full portfolio,derived: value / % to NAV,96.48,3.52,Nov 2025
+Dec 2025,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,93.87,6.13,,,,,,,full portfolio,derived: value / % to NAV,96.37,3.63,Nov 2025
+Dec 2025,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,31.01,68.99,,,,,,,full portfolio,derived: value / % to NAV,30.96,69.04,Nov 2025
+Dec 2025,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,97.77,2.23,,,,,,,full portfolio,derived: value / % to NAV,98.57,1.43,Nov 2025
+Dec 2025,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.99,10.01,,,,,,,full portfolio,derived: value / % to NAV,89.54,10.46,Nov 2025
+Dec 2025,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.54,2.46,,,,,,,full portfolio,derived: value / % to NAV,97.08,2.92,Nov 2025
+Dec 2025,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.82,65.18,,,,,,,full portfolio,derived: value / % to NAV,33.53,66.47,Nov 2025
+Dec 2025,Pension Growth Fund,Shivraj Gupta,,Pension Nourish Fund,Hybrid,,,10.03,89.97,,,,,,,full portfolio,derived: value / % to NAV,19.3,80.7,Nov 2025
+Dec 2025,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.76,0.24,,,,,,,full portfolio,derived: value / % to NAV,99.65,0.35,Nov 2025
+Dec 2025,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.54,1.46,,,,,,,full portfolio,derived: value / % to NAV,99.02,0.98,Oct 2025
+Dec 2025,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.21,10.79,,,,,,,full portfolio,derived: value / % to NAV,89.34,10.66,Nov 2025
+Dec 2025,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,99.72,0.28,,,,,,,full portfolio,derived: value / % to NAV,98.97,1.03,Oct 2025
+Jan 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,80.88,19.12,,,,,,,full portfolio,derived: value / % to NAV,79.65,20.35,Nov 2025
+Jan 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.71,75.29,,,,,,,full portfolio,derived: value / % to NAV,25.04,74.96,Dec 2025
+Jan 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.56,80.44,,,,,,,full portfolio,derived: value / % to NAV,19.79,80.21,Dec 2025
+Jan 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.41,50.59,,,,,,,full portfolio,derived: value / % to NAV,49.91,50.09,Dec 2025
+Jan 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,89.17,10.83,,,,,,,full portfolio,derived: value / % to NAV,88.03,11.97,Dec 2025
+Jan 2026,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.34,3.66,,,,,,,full portfolio,derived: value / % to NAV,93.87,6.13,Dec 2025
+Jan 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.71,69.29,,,,,,,full portfolio,derived: value / % to NAV,31.01,68.99,Dec 2025
+Jan 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,94.41,5.59,,,,,,,full portfolio,derived: value / % to NAV,97.77,2.23,Dec 2025
+Jan 2026,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.88,10.12,,,,,,,full portfolio,derived: value / % to NAV,89.99,10.01,Dec 2025
+Jan 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.53,2.47,,,,,,,full portfolio,derived: value / % to NAV,97.54,2.46,Dec 2025
+Jan 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.37,1.63,,,,,,,full portfolio,derived: value / % to NAV,97.44,2.56,Nov 2025
+Jan 2026,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.82,1.18,,,,,,,full portfolio,derived: value / % to NAV,99.19,0.81,Nov 2025
+Jan 2026,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.84,65.16,,,,,,,full portfolio,derived: value / % to NAV,34.82,65.18,Dec 2025
+Jan 2026,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.49,80.51,,,,,,,full portfolio,derived: value / % to NAV,10.03,89.97,Dec 2025
+Jan 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.73,0.27,,,,,,,full portfolio,derived: value / % to NAV,99.76,0.24,Dec 2025
+Jan 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.34,0.66,,,,,,,full portfolio,derived: value / % to NAV,98.54,1.46,Dec 2025
+Jan 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.81,11.19,,,,,,,full portfolio,derived: value / % to NAV,89.21,10.79,Dec 2025
+Jan 2026,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.96,1.04,,,,,,,full portfolio,derived: value / % to NAV,99.72,0.28,Dec 2025
+Feb 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.31,20.69,,,,,,,full portfolio,derived: value / % to NAV,80.88,19.12,Jan 2026
+Feb 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.21,75.79,,,,,,,full portfolio,derived: value / % to NAV,24.71,75.29,Jan 2026
+Feb 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.39,80.61,,,,,,,full portfolio,derived: value / % to NAV,19.56,80.44,Jan 2026
+Feb 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.22,50.78,,,,,,,full portfolio,derived: value / % to NAV,49.41,50.59,Jan 2026
+Feb 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,86.81,13.19,,,,,,,full portfolio,derived: value / % to NAV,89.17,10.83,Jan 2026
+Feb 2026,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,95.42,4.58,,,,,,,full portfolio,derived: value / % to NAV,96.34,3.66,Jan 2026
+Feb 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.63,69.37,,,,,,,full portfolio,derived: value / % to NAV,30.71,69.29,Jan 2026
+Feb 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,87.36,12.64,,,,,,,full portfolio,derived: value / % to NAV,,,
+Feb 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,97.28,2.72,,,,,,,full portfolio,derived: value / % to NAV,94.41,5.59,Jan 2026
+Feb 2026,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.87,10.13,,,,,,,full portfolio,derived: value / % to NAV,89.88,10.12,Jan 2026
+Feb 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.44,2.56,,,,,,,full portfolio,derived: value / % to NAV,97.53,2.47,Jan 2026
+Feb 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.3,1.7,,,,,,,full portfolio,derived: value / % to NAV,98.37,1.63,Jan 2026
+Feb 2026,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.96,1.04,,,,,,,full portfolio,derived: value / % to NAV,98.82,1.18,Jan 2026
+Feb 2026,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,34.24,65.76,,,,,,,full portfolio,derived: value / % to NAV,34.84,65.16,Jan 2026
+Feb 2026,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.66,80.34,,,,,,,full portfolio,derived: value / % to NAV,19.49,80.51,Jan 2026
+Feb 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.19,0.81,,,,,,,full portfolio,derived: value / % to NAV,99.73,0.27,Jan 2026
+Feb 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.8,0.2,,,,,,,full portfolio,derived: value / % to NAV,99.34,0.66,Jan 2026
+Feb 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.19,11.81,,,,,,,full portfolio,derived: value / % to NAV,88.81,11.19,Jan 2026
+Feb 2026,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.81,1.19,,,,,,,full portfolio,derived: value / % to NAV,98.96,1.04,Jan 2026
+Mar 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.73,20.27,,,,,,,full portfolio,derived: value / % to NAV,79.31,20.69,Feb 2026
+Mar 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.32,75.68,,,,,,,full portfolio,derived: value / % to NAV,24.21,75.79,Feb 2026
+Mar 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.78,80.22,,,,,,,full portfolio,derived: value / % to NAV,19.39,80.61,Feb 2026
+Mar 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.54,50.46,,,,,,,full portfolio,derived: value / % to NAV,49.22,50.78,Feb 2026
+Mar 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,85.68,14.32,,,,,,,full portfolio,derived: value / % to NAV,86.81,13.19,Feb 2026
+Mar 2026,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,94.79,5.21,,,,,,,full portfolio,derived: value / % to NAV,95.42,4.58,Feb 2026
+Mar 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,29.95,70.05,,,,,,,full portfolio,derived: value / % to NAV,30.63,69.37,Feb 2026
+Mar 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,81.05,18.95,,,,,,,full portfolio,derived: value / % to NAV,87.36,12.64,Feb 2026
+Mar 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.64,0.36,,,,,,,full portfolio,derived: value / % to NAV,97.28,2.72,Feb 2026
+Mar 2026,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,89.26,10.74,,,,,,,full portfolio,derived: value / % to NAV,89.87,10.13,Feb 2026
+Mar 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.32,2.68,,,,,,,full portfolio,derived: value / % to NAV,97.44,2.56,Feb 2026
+Mar 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.38,0.62,,,,,,,full portfolio,derived: value / % to NAV,98.3,1.7,Feb 2026
+Mar 2026,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,99.51,0.49,,,,,,,full portfolio,derived: value / % to NAV,98.96,1.04,Feb 2026
+Mar 2026,Pension Enrich Fund,Shivraj Gupta,,Pension Enrich Fund,Hybrid,,,35.3,64.7,,,,,,,full portfolio,derived: value / % to NAV,34.24,65.76,Feb 2026
+Mar 2026,Pension Growth Fund,Shivraj Gupta,,Pension Growth Fund,Hybrid,,,19.9,80.1,,,,,,,full portfolio,derived: value / % to NAV,19.66,80.34,Feb 2026
+Mar 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.51,0.49,,,,,,,full portfolio,derived: value / % to NAV,99.19,0.81,Feb 2026
+Mar 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.52,1.48,,,,,,,full portfolio,derived: value / % to NAV,99.8,0.2,Feb 2026
+Mar 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.81,11.19,,,,,,,full portfolio,derived: value / % to NAV,88.19,11.81,Feb 2026
+Mar 2026,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,99.47,0.53,,,,,,,full portfolio,derived: value / % to NAV,98.81,1.19,Feb 2026
+Apr 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.29,20.71,,,,,,,full portfolio,derived: value / % to NAV,79.73,20.27,Mar 2026
+Apr 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.35,75.65,,,,,,,full portfolio,derived: value / % to NAV,24.32,75.68,Mar 2026
+Apr 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.78,80.22,,,,,,,full portfolio,derived: value / % to NAV,19.78,80.22,Mar 2026
+Apr 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,48.5,51.5,,,,,,,full portfolio,derived: value / % to NAV,49.54,50.46,Mar 2026
+Apr 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,86.08,13.92,,,,,,,full portfolio,derived: value / % to NAV,85.68,14.32,Mar 2026
+Apr 2026,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.22,3.78,,,,,,,full portfolio,derived: value / % to NAV,94.79,5.21,Mar 2026
+Apr 2026,Enhancer Fund,"Sameer Mistry, Shivraj Gupta",,Enhancer Fund,Hybrid,,,31.12,68.88,,,,,,,full portfolio,derived: value / % to NAV,29.95,70.05,Mar 2026
+Apr 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,84.2,15.8,,,,,,,full portfolio,derived: value / % to NAV,81.05,18.95,Mar 2026
+Apr 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,92.74,7.26,,,,,,,full portfolio,derived: value / % to NAV,99.64,0.36,Mar 2026
+Apr 2026,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,88.89,11.11,,,,,,,full portfolio,derived: value / % to NAV,89.26,10.74,Mar 2026
+Apr 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.26,2.74,,,,,,,full portfolio,derived: value / % to NAV,97.32,2.68,Mar 2026
+Apr 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.32,1.68,,,,,,,full portfolio,derived: value / % to NAV,99.38,0.62,Mar 2026
+Apr 2026,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.59,1.41,,,,,,,full portfolio,derived: value / % to NAV,99.51,0.49,Mar 2026
+Apr 2026,Pension Enrich Fund,Bhaumik Bhatia,,Pension Enrich Fund,Hybrid,,,33.92,66.08,,,,,,,full portfolio,derived: value / % to NAV,35.3,64.7,Mar 2026
+Apr 2026,Pension Growth Fund,Bhaumik Bhatia,,Pension Growth Fund,Hybrid,,,19.46,80.54,,,,,,,full portfolio,derived: value / % to NAV,19.9,80.1,Mar 2026
+Apr 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.16,0.84,,,,,,,full portfolio,derived: value / % to NAV,99.51,0.49,Mar 2026
+Apr 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.08,0.92,,,,,,,full portfolio,derived: value / % to NAV,98.52,1.48,Mar 2026
+Apr 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,88.91,11.09,,,,,,,full portfolio,derived: value / % to NAV,88.81,11.19,Mar 2026
+Apr 2026,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,98.2,1.8,,,,,,,full portfolio,derived: value / % to NAV,99.47,0.53,Mar 2026
+May 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,78.97,21.03,,,,,,,full portfolio,derived: value / % to NAV,79.29,20.71,Apr 2026
+May 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.51,75.49,,,,,,,full portfolio,derived: value / % to NAV,24.35,75.65,Apr 2026
+May 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.55,80.45,,,,,,,full portfolio,derived: value / % to NAV,19.78,80.22,Apr 2026
+May 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.22,50.78,,,,,,,full portfolio,derived: value / % to NAV,48.5,51.5,Apr 2026
+May 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,85.25,14.75,,,,,,,full portfolio,derived: value / % to NAV,86.08,13.92,Apr 2026
+May 2026,ESG Fund,Bhaumik Bhatia,,ESG Fund,Equity,,,96.71,3.29,,,,,,,full portfolio,derived: value / % to NAV,96.22,3.78,Apr 2026
+May 2026,Enhancer Fund,"Sameer Mistry, Shivraj Gupta",,Enhancer Fund,Hybrid,,,30.75,69.25,,,,,,,full portfolio,derived: value / % to NAV,31.12,68.88,Apr 2026
+May 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,84.1,15.9,,,,,,,full portfolio,derived: value / % to NAV,84.2,15.8,Apr 2026
+May 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,93.06,6.94,,,,,,,full portfolio,derived: value / % to NAV,92.74,7.26,Apr 2026
+May 2026,Magnifier Fund,Bhaumik Bhatia,,Magnifier Fund,Equity,,,88.83,11.17,,,,,,,full portfolio,derived: value / % to NAV,88.89,11.11,Apr 2026
+May 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.3,2.7,,,,,,,full portfolio,derived: value / % to NAV,97.26,2.74,Apr 2026
+May 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,97.57,2.43,,,,,,,full portfolio,derived: value / % to NAV,98.32,1.68,Apr 2026
+May 2026,Multiplier Fund,Bhaumik Bhatia,,Multiplier Fund,Equity,,,98.92,1.08,,,,,,,full portfolio,derived: value / % to NAV,98.59,1.41,Apr 2026
+May 2026,Pension Enrich Fund,Bhaumik Bhatia,,Pension Enrich Fund,Hybrid,,,34.29,65.71,,,,,,,full portfolio,derived: value / % to NAV,33.92,66.08,Apr 2026
+May 2026,Pension Growth Fund,Bhaumik Bhatia,,Pension Growth Fund,Hybrid,,,19.24,80.76,,,,,,,full portfolio,derived: value / % to NAV,19.46,80.54,Apr 2026
+May 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.57,0.43,,,,,,,full portfolio,derived: value / % to NAV,99.16,0.84,Apr 2026
+May 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.51,0.49,,,,,,,full portfolio,derived: value / % to NAV,99.08,0.92,Apr 2026
+May 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.0,10.0,,,,,,,full portfolio,derived: value / % to NAV,88.91,11.09,Apr 2026
+May 2026,Value & Momentum Fund,Bhaumik Bhatia,,Value & Momentum Fund,Equity,,,97.45,2.55,,,,,,,full portfolio,derived: value / % to NAV,98.2,1.8,Apr 2026
+Jun 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,80.06,19.94,,,,,,,full portfolio,derived: value / % to NAV,78.97,21.03,May 2026
+Jun 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.64,75.36,,,,,,,full portfolio,derived: value / % to NAV,24.51,75.49,May 2026
+Jun 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.77,80.23,,,,,,,full portfolio,derived: value / % to NAV,19.55,80.45,May 2026
+Jun 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.5,50.5,,,,,,,full portfolio,derived: value / % to NAV,49.22,50.78,May 2026
+Jun 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,83.73,16.27,,,,,,,full portfolio,derived: value / % to NAV,85.25,14.75,May 2026
+Jun 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,98.04,1.96,,,,,,,full portfolio,derived: value / % to NAV,96.71,3.29,May 2026
+Jun 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.62,69.38,,,,,,,full portfolio,derived: value / % to NAV,30.75,69.25,May 2026
+Jun 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,82.59,17.41,,,,,,,full portfolio,derived: value / % to NAV,84.1,15.9,May 2026
+Jun 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,97.53,2.47,,,,,,,full portfolio,derived: value / % to NAV,93.06,6.94,May 2026
+Jun 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,88.42,11.58,,,,,,,full portfolio,derived: value / % to NAV,88.83,11.17,May 2026
+Jun 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.33,2.67,,,,,,,full portfolio,derived: value / % to NAV,97.3,2.7,May 2026
+Jun 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,98.35,1.65,,,,,,,full portfolio,derived: value / % to NAV,97.57,2.43,May 2026
+Jun 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,98.15,1.85,,,,,,,full portfolio,derived: value / % to NAV,98.92,1.08,May 2026
+Jun 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.63,65.37,,,,,,,full portfolio,derived: value / % to NAV,34.29,65.71,May 2026
+Jun 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,19.23,80.77,,,,,,,full portfolio,derived: value / % to NAV,19.24,80.76,May 2026
+Jun 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.87,0.13,,,,,,,full portfolio,derived: value / % to NAV,99.57,0.43,May 2026
+Jun 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,98.53,1.47,,,,,,,full portfolio,derived: value / % to NAV,99.51,0.49,May 2026
+Jun 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,89.56,10.44,,,,,,,full portfolio,derived: value / % to NAV,90.0,10.0,May 2026
+Jun 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,98.98,1.02,,,,,,,full portfolio,derived: value / % to NAV,97.45,2.55,May 2026
+Jul 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.96,20.04,,,,,,,full portfolio,derived: value / % to NAV,80.06,19.94,Jun 2026
+Jul 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,25.18,74.82,,,,,,,full portfolio,derived: value / % to NAV,24.64,75.36,Jun 2026
+Jul 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,20.11,79.89,,,,,,,full portfolio,derived: value / % to NAV,19.77,80.23,Jun 2026
+Jul 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,50.01,49.99,,,,,,,full portfolio,derived: value / % to NAV,49.5,50.5,Jun 2026
+Jul 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,83.22,16.78,,,,,,,full portfolio,derived: value / % to NAV,83.73,16.27,Jun 2026
+Jul 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,97.07,2.93,,,,,,,full portfolio,derived: value / % to NAV,98.04,1.96,Jun 2026
+Jul 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,31.35,68.65,,,,,,,full portfolio,derived: value / % to NAV,30.62,69.38,Jun 2026
+Jul 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,85.43,14.57,,,,,,,full portfolio,derived: value / % to NAV,82.59,17.41,Jun 2026
+Jul 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,96.2,3.8,,,,,,,full portfolio,derived: value / % to NAV,97.53,2.47,Jun 2026
+Jul 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,87.41,12.59,,,,,,,full portfolio,derived: value / % to NAV,88.42,11.58,Jun 2026
+Jul 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.42,2.58,,,,,,,full portfolio,derived: value / % to NAV,97.33,2.67,Jun 2026
+Jul 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.34,0.66,,,,,,,full portfolio,derived: value / % to NAV,98.35,1.65,Jun 2026
+Jul 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,99.22,0.78,,,,,,,full portfolio,derived: value / % to NAV,98.15,1.85,Jun 2026
+Jul 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.56,65.44,,,,,,,full portfolio,derived: value / % to NAV,34.63,65.37,Jun 2026
+Jul 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,20.02,79.98,,,,,,,full portfolio,derived: value / % to NAV,19.23,80.77,Jun 2026
+Jul 2026,Protector Fund,Shivraj Gupta,,Protector Fund,Hybrid,,,9.76,90.24,,,,,,,full portfolio,derived: value / % to NAV,,,
+Jul 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.02,0.98,,,,,,,full portfolio,derived: value / % to NAV,99.87,0.13,Jun 2026
+Jul 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.65,0.35,,,,,,,full portfolio,derived: value / % to NAV,98.53,1.47,Jun 2026
+Jul 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.19,9.81,,,,,,,full portfolio,derived: value / % to NAV,89.56,10.44,Jun 2026
+Jul 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,93.07,6.93,,,,,,,full portfolio,derived: value / % to NAV,98.98,1.02,Jun 2026
+Aug 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.91,20.09,,,,,,,full portfolio,derived: value / % to NAV,79.96,20.04,Jul 2026
+Aug 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.61,75.39,,,,,,,full portfolio,derived: value / % to NAV,25.18,74.82,Jul 2026
+Aug 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.78,80.22,,,,,,,full portfolio,derived: value / % to NAV,20.11,79.89,Jul 2026
+Aug 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.93,50.07,,,,,,,full portfolio,derived: value / % to NAV,50.01,49.99,Jul 2026
+Aug 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,84.75,15.25,,,,,,,full portfolio,derived: value / % to NAV,83.22,16.78,Jul 2026
+Aug 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,94.22,5.78,,,,,,,full portfolio,derived: value / % to NAV,97.07,2.93,Jul 2026
+Aug 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,31.37,68.63,,,,,,,full portfolio,derived: value / % to NAV,31.35,68.65,Jul 2026
+Aug 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,85.77,14.23,,,,,,,full portfolio,derived: value / % to NAV,85.43,14.57,Jul 2026
+Aug 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,94.04,5.96,,,,,,,full portfolio,derived: value / % to NAV,96.2,3.8,Jul 2026
+Aug 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,87.32,12.68,,,,,,,full portfolio,derived: value / % to NAV,87.41,12.59,Jul 2026
+Aug 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.15,2.85,,,,,,,full portfolio,derived: value / % to NAV,97.42,2.58,Jul 2026
+Aug 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.8,0.2,,,,,,,full portfolio,derived: value / % to NAV,99.34,0.66,Jul 2026
+Aug 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,98.69,1.31,,,,,,,full portfolio,derived: value / % to NAV,99.22,0.78,Jul 2026
+Aug 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.88,65.12,,,,,,,full portfolio,derived: value / % to NAV,34.56,65.44,Jul 2026
+Aug 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,19.65,80.35,,,,,,,full portfolio,derived: value / % to NAV,20.02,79.98,Jul 2026
+Aug 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,98.73,1.27,,,,,,,full portfolio,derived: value / % to NAV,99.02,0.98,Jul 2026
+Aug 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,97.73,2.27,,,,,,,full portfolio,derived: value / % to NAV,99.65,0.35,Jul 2026
+Aug 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.39,9.61,,,,,,,full portfolio,derived: value / % to NAV,90.19,9.81,Jul 2026
+Aug 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,89.86,10.14,,,,,,,full portfolio,derived: value / % to NAV,93.07,6.93,Jul 2026
+Sep 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.9,20.1,,,,,,,full portfolio,derived: value / % to NAV,79.91,20.09,Aug 2026
+Sep 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,24.72,75.28,,,,,,,full portfolio,derived: value / % to NAV,24.61,75.39,Aug 2026
+Sep 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,19.75,80.25,,,,,,,full portfolio,derived: value / % to NAV,19.78,80.22,Aug 2026
+Sep 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,49.55,50.45,,,,,,,full portfolio,derived: value / % to NAV,49.93,50.07,Aug 2026
+Sep 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,85.28,14.72,,,,,,,full portfolio,derived: value / % to NAV,84.75,15.25,Aug 2026
+Sep 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,93.66,6.34,,,,,,,full portfolio,derived: value / % to NAV,94.22,5.78,Aug 2026
+Sep 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,30.44,69.56,,,,,,,full portfolio,derived: value / % to NAV,31.37,68.63,Aug 2026
+Sep 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,87.37,12.63,,,,,,,full portfolio,derived: value / % to NAV,85.77,14.23,Aug 2026
+Sep 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.23,0.77,,,,,,,full portfolio,derived: value / % to NAV,94.04,5.96,Aug 2026
+Sep 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,87.54,12.46,,,,,,,full portfolio,derived: value / % to NAV,87.32,12.68,Aug 2026
+Sep 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.8,2.2,,,,,,,full portfolio,derived: value / % to NAV,97.15,2.85,Aug 2026
+Sep 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.29,0.71,,,,,,,full portfolio,derived: value / % to NAV,99.8,0.2,Aug 2026
+Sep 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,99.63,0.37,,,,,,,full portfolio,derived: value / % to NAV,98.69,1.31,Aug 2026
+Sep 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.04,65.96,,,,,,,full portfolio,derived: value / % to NAV,34.88,65.12,Aug 2026
+Sep 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,18.48,81.52,,,,,,,full portfolio,derived: value / % to NAV,19.65,80.35,Aug 2026
+Sep 2026,Pension Maximiser Fund,Shivraj Gupta,,Pension Maximiser Fund,Equity,,,99.1,0.9,,,,,,,full portfolio,derived: value / % to NAV,,,
+Sep 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.75,0.25,,,,,,,full portfolio,derived: value / % to NAV,98.73,1.27,Aug 2026
+Sep 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.61,0.39,,,,,,,full portfolio,derived: value / % to NAV,97.73,2.27,Aug 2026
+Sep 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.78,9.22,,,,,,,full portfolio,derived: value / % to NAV,90.39,9.61,Aug 2026
+Sep 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,89.28,10.72,,,,,,,full portfolio,derived: value / % to NAV,89.86,10.14,Aug 2026
+Oct 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,80.36,19.64,,,,,,,full portfolio,derived: value / % to NAV,79.9,20.1,Sep 2026
+Oct 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,25.37,74.63,,,,,,,full portfolio,derived: value / % to NAV,24.72,75.28,Sep 2026
+Oct 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,20.2,79.8,,,,,,,full portfolio,derived: value / % to NAV,19.75,80.25,Sep 2026
+Oct 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,50.28,49.72,,,,,,,full portfolio,derived: value / % to NAV,49.55,50.45,Sep 2026
+Oct 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,95.44,4.56,,,,,,,full portfolio,derived: value / % to NAV,93.66,6.34,Sep 2026
+Oct 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,31.88,68.12,,,,,,,full portfolio,derived: value / % to NAV,30.44,69.56,Sep 2026
+Oct 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,88.41,11.59,,,,,,,full portfolio,derived: value / % to NAV,87.37,12.63,Sep 2026
+Oct 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,99.05,0.95,,,,,,,full portfolio,derived: value / % to NAV,99.23,0.77,Sep 2026
+Oct 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,87.48,12.52,,,,,,,full portfolio,derived: value / % to NAV,87.54,12.46,Sep 2026
+Oct 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,97.56,2.44,,,,,,,full portfolio,derived: value / % to NAV,97.8,2.2,Sep 2026
+Oct 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,99.55,0.45,,,,,,,full portfolio,derived: value / % to NAV,99.29,0.71,Sep 2026
+Oct 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,99.22,0.78,,,,,,,full portfolio,derived: value / % to NAV,99.63,0.37,Sep 2026
+Oct 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.25,65.75,,,,,,,full portfolio,derived: value / % to NAV,34.04,65.96,Sep 2026
+Oct 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,18.94,81.06,,,,,,,full portfolio,derived: value / % to NAV,18.48,81.52,Sep 2026
+Oct 2026,Pension Maximiser Fund,Shivraj Gupta,,Pension Maximiser Fund,Equity,,,88.65,11.35,,,,,,,full portfolio,derived: value / % to NAV,99.1,0.9,Sep 2026
+Oct 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.78,0.22,,,,,,,full portfolio,derived: value / % to NAV,99.75,0.25,Sep 2026
+Oct 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.19,0.81,,,,,,,full portfolio,derived: value / % to NAV,99.61,0.39,Sep 2026
+Oct 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.75,9.25,,,,,,,full portfolio,derived: value / % to NAV,90.78,9.22,Sep 2026
+Oct 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,89.08,10.92,,,,,,,full portfolio,derived: value / % to NAV,89.28,10.72,Sep 2026
+Nov 2026,Asset Allocation Fund,Sameer Mistry,,Asset Allocation Fund,Equity,,,79.8,20.2,,,,,,,full portfolio,derived: value / % to NAV,80.36,19.64,Oct 2026
+Nov 2026,Balancer Fund,Shivraj Gupta,,Balancer Fund,Hybrid,,,25.27,74.73,,,,,,,full portfolio,derived: value / % to NAV,25.37,74.63,Oct 2026
+Nov 2026,Builder Fund,Shivraj Gupta,,Builder Fund,Hybrid,,,20.17,79.83,,,,,,,full portfolio,derived: value / % to NAV,20.2,79.8,Oct 2026
+Nov 2026,Creator Fund,Shivraj Gupta,,Creator Fund,Hybrid,,,50.43,49.57,,,,,,,full portfolio,derived: value / % to NAV,50.28,49.72,Oct 2026
+Nov 2026,Dividend Yield Fund,Shivraj Gupta,,Dividend Yield Fund,Equity,,,84.84,15.16,,,,,,,full portfolio,derived: value / % to NAV,85.28,14.72,Sep 2026
+Nov 2026,ESG Fund,Nirav Rajiv,,ESG Fund,Equity,,,94.81,5.19,,,,,,,full portfolio,derived: value / % to NAV,95.44,4.56,Oct 2026
+Nov 2026,Enhancer Fund,Sameer Mistry,,Enhancer Fund,Hybrid,,,34.3,65.7,,,,,,,full portfolio,derived: value / % to NAV,31.88,68.12,Oct 2026
+Nov 2026,Flexicap Fund,Shivraj Gupta,,Flexicap Fund,Equity,,,88.99,11.01,,,,,,,full portfolio,derived: value / % to NAV,88.41,11.59,Oct 2026
+Nov 2026,MNC Fund,Shivraj Gupta,,MNC Fund,Equity,,,98.27,1.73,,,,,,,full portfolio,derived: value / % to NAV,99.05,0.95,Oct 2026
+Nov 2026,Magnifier Fund,Shivraj Gupta,,Magnifier Fund,Equity,,,87.39,12.61,,,,,,,full portfolio,derived: value / % to NAV,87.48,12.52,Oct 2026
+Nov 2026,Maximiser Fund,Sameer Mistry,,Maximiser Fund,Equity,,,96.97,3.03,,,,,,,full portfolio,derived: value / % to NAV,97.56,2.44,Oct 2026
+Nov 2026,Maximiser Guaranteed Fund,Sameer Mistry,,Maximiser Guaranteed Fund,Equity,,,97.97,2.03,,,,,,,full portfolio,derived: value / % to NAV,99.55,0.45,Oct 2026
+Nov 2026,Multiplier Fund,Sameer Mistry,,Multiplier Fund,Equity,,,99.31,0.69,,,,,,,full portfolio,derived: value / % to NAV,99.22,0.78,Oct 2026
+Nov 2026,Pension Enrich Fund,Nirav Rajiv,,Pension Enrich Fund,Hybrid,,,34.78,65.22,,,,,,,full portfolio,derived: value / % to NAV,34.25,65.75,Oct 2026
+Nov 2026,Pension Growth Fund,Nirav Rajiv,,Pension Growth Fund,Hybrid,,,19.52,80.48,,,,,,,full portfolio,derived: value / % to NAV,18.94,81.06,Oct 2026
+Nov 2026,Pension Maximiser Fund,Shivraj Gupta,,Pension Maximiser Fund,Equity,,,89.36,10.64,,,,,,,full portfolio,derived: value / % to NAV,88.65,11.35,Oct 2026
+Nov 2026,Protector Fund,Shivraj Gupta,,Protector Fund,Hybrid,,,10.15,89.85,,,,,,,full portfolio,derived: value / % to NAV,9.76,90.24,Jul 2026
+Nov 2026,Pure Equity Fund,Sameer Mistry,,Pure Equity Fund,Equity,,,99.3,0.7,,,,,,,full portfolio,derived: value / % to NAV,99.78,0.22,Oct 2026
+Nov 2026,SMALL CAP Fund,Sameer Mistry,,SMALL CAP Fund,Equity,,,99.16,0.84,,,,,,,full portfolio,derived: value / % to NAV,99.19,0.81,Oct 2026
+Nov 2026,Super 20 Fund,Sameer Mistry,,Super 20 Fund,Equity,,,90.65,9.35,,,,,,,full portfolio,derived: value / % to NAV,90.75,9.25,Oct 2026
+Nov 2026,Value & Momentum Fund,Shivraj Gupta,,Value & Momentum Fund,Equity,,,87.0,13.0,,,,,,,full portfolio,derived: value / % to NAV,89.08,10.92,Oct 2026
