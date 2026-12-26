@@ -26,6 +26,8 @@ import time
 import webbrowser
 from urllib.parse import unquote, urlparse
 
+import pandas as pd
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from providers import amc as A                       # noqa: E402
@@ -118,32 +120,27 @@ def choose(page, current, wanted):
 
 # ── one function per house: (page, months) -> number of new files ───────────────
 def boi(page, months):
-    url = "https://www.boimf.in/investor-corner#t2"
+    """Bank of India: Investor Corner > Monthly Portfolio: one all-schemes workbook a month, among weekly PDFs of the liquid fund."""
+    url, by_month, got, prev = "https://www.boimf.in/investor-corner#t2", {}, 0, None
     page.goto(url, wait_until="domcontentloaded")
     time.sleep(6)
     vis_text(page, re.compile(r"^\s*monthly portfolio\s*$", re.I), exact=False)[0].click()
     time.sleep(4)
-    got = 0
+    # read once: asked for month by month, the page's list came back half empty after a few downloads
+    for t, u in page.locator("a[href*='monthly-portfolio']").evaluate_all("e => e.map(a => [a.textContent, a.href])"):
+        if re.search(r"\.(xls[xb]?|zip)(\?|$)", u, re.I) and not re.search(r"liquid|fortnight", t, re.I):
+            m = A.month_from(re.sub(r"\s+", " ", t).strip())
+            if m and prev and f"{pd.Period(prev) - 12}" == f"{pd.Period(m) + 1}":      # January 2021 is titled '31-JAN-2020', between February 2021 and December 2020
+                m = f"{pd.Period(prev) - 1}"
+            if m:
+                by_month.setdefault(m, u)
+                prev = m
     for y, m in months:
-        mon = MONTH_NAMES[m - 1].upper()
-        links = page.locator("a[href*='monthly-portfolio']")
-        hit = [links.nth(i) for i in range(links.count())
-               if re.search(rf"\b({mon}|{mon[:3]})\b.*{y}", links.nth(i).inner_text().upper())]
-        if not hit:
+        u = by_month.get(f"{y}-{m:02d}")
+        if u is None:
             log(house="boi", month=f"{y}-{m:02d}", source=url, status="not listed")
             continue
-        href = hit[0].get_attribute("href")
-        path = target("boi", y, m, "all_schemes")
-        if os.path.exists(path):
-            continue
-        r = page.request.get(href if href.startswith("http") else "https://www.boimf.in" + href)  # same browser session
-        if r.ok:
-            open(path, "wb").write(r.body())
-            log(house="boi", file=os.path.basename(path), source=href, status="downloaded")
-            got += 1
-        else:
-            log(house="boi", month=f"{y}-{m:02d}", source=href, status=f"HTTP {r.status}")
-        pause()
+        got += save_url(page, u, target("boi", y, m, "all_schemes", re.search(r"\.(xls[xb]?|zip)(\?|$)", u, re.I)[1].lower()), "boi", url)
     return got
 
 
@@ -153,8 +150,8 @@ def iti(page, months):
     time.sleep(7)
     got = 0
     for y, m in months:
-        label = f"Monthly Portfolio - {MONTH_NAMES[m - 1]} {y}"
-        dl = page.get_by_label(f"Download {label}", exact=True)
+        name = MONTH_NAMES[m - 1]                                   # 'Monthly Portfolio - January 2024', 'Monthly Portfolio-May 2024', 'Monthly Portfolio - Dec 2022'
+        dl = page.get_by_label(re.compile(rf"^Download Monthly Portfolio\s*-\s*({name}|{name[:3]})\s+{y}$", re.I))
         rows = [dl.nth(i) for i in range(dl.count()) if dl.nth(i).is_visible()]
         if not rows:
             log(house="iti", month=f"{y}-{m:02d}", source=url, status="not listed")
@@ -295,7 +292,7 @@ def hdfc(page, months):
                 g = A.month_from(title)
                 whole = re.search(r"portfolio", title, re.I) and not re.search(r"\bfund - \d", title, re.I)         # one workbook for every scheme
                 if not g or (int(g[:4]), int(g[5:])) not in months or (re.search(r"FMP|interval|\(debt", title, re.I) if whole else
-                                                                       HDFC_SKIP.search(title) or NOT_EQUITY.search(title)):
+                                                                       HDFC_SKIP.search(title) or NOT_EQUITY.search(title) and not re.search(r"Equity Savings|Retirement Savings", title, re.I)):
                     continue
                 name = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$|\.xlsx?$", "", title)
                 path = target("hdfc", int(g[:4]), int(g[5:]), name, "xls" if re.search(r"\.xls(\?|$)", u, re.I) else "xlsx")

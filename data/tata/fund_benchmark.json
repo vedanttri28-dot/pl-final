@@ -1,10 +1,4 @@
 {
- "Aggressive Hybrid Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Hybrid",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Balanced Advantage Fund": {
   "index": "NIFTY 500",
   "printed": null,
@@ -23,12 +17,6 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Childrens Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Digital India Fund": {
   "index": "NIFTY 500",
   "printed": null,
@@ -42,6 +30,12 @@
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "ELSS - Tax Saver Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Value Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
@@ -75,6 +69,12 @@
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Aggressive Hybrid Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "India Consumer Fund": {
@@ -161,7 +161,7 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Value Fund": {
+ "Childrens Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",

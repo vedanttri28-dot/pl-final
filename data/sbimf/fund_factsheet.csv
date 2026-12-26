@@ -1,42 +1,116 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
-Jun 2025,Automotive Opportunities Fund,Tanmaya Desai,,SBI Automotive Opportunities Fund,Equity,54495.0,,97.5,2.5,NIFTY AUTO TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Balanced Advantage Fund,Dinesh Balachandran & Rajeev Radhakrishnan & Mansi Sajeja,,SBI Balanced Advantage Fund,Hybrid,366562.3,,68.84,31.16,NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Banking And Financial Services Fund,Milind Agrawal,,SBI Banking And Financial Services Fund,Equity,85393.3,,93.64,6.36,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Comma Fund,Dinesh Balachandran,,SBI Comma Fund,Equity,7006.4,,96.62,3.38,NIFTY COMMODITIES TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Consumption Opportunities Fund,Ashit Desai,,SBI Consumption Opportunities Fund,Equity,31839.5,,95.39,4.61,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Contra Fund,Dinesh Balachandran,,SBI Contra Fund,Equity,473958.8,,78.14,21.86,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Dividend Yield Fund,Rohit Shimpi,,SBI Dividend Yield Fund,Equity,93223.8,,91.6,8.4,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,ELSS Tax Saver Fund,Dinesh Balachandran,,SBI ELSS Tax Saver Fund,Equity,306077.9,,93.91,6.09,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,ESG Exclusionary Strategy Fund,Rohit Shimpi,,SBI ESG Exclusionary Strategy Fund,Equity,58305.5,,96.41,3.59,NIFTY100 ESG TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Energy Opportunities Fund,Raj Gandhi,,SBI Energy Opportunities Fund,Equity,104600.3,,95.89,4.11,NIFTY ENERGY TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Aggressive Hybrid Fund,R Srinivasan & Rajeev Radhakrishnan,,SBI Equity Hybrid Fund,Hybrid,786755.7,,73.08,26.92,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Equity Minimum Variance Fund,Raviprakash Sharma,,SBI Equity Minimum Variance Fund,Equity,2252.0,,99.68,0.32,NIFTY 50 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Equity Savings Fund,Neeraj Kumar & Nidhi Chawla & Vandna Soni & Mohit Jain,,SBI Equity Savings Fund,Hybrid,55866.9,,65.74,34.26,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Flexicap Fund,Anup Upadhyay,,SBI Flexicap Fund,Equity,225095.2,,91.92,8.08,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Focused Fund,R Srinivasan,,SBI Focused Fund,Equity,386000.0,,83.75,16.25,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Healthcare Opportunities Fund,Tanmaya Desai,,SBI Healthcare Opportunities Fund,Equity,38491.4,,92.22,7.78,BSE HC TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Infrastructure Fund,Bhavin Vithlani,,SBI Infrastructure Fund,Equity,51972.4,,95.14,4.86,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Innovative Opportunities Fund,Prasad Padala,,SBI Innovative Opportunities Fund,Equity,75631.7,,96.7,3.3,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Large Cap Fund,Saurabh Pant,,SBI Large Cap Fund,Equity,539577.1,,94.71,5.29,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Large and Midcap Fund,Saurabh Pant,,SBI Large and Midcap Fund,Equity,330410.7,,94.91,5.09,NIFTY LARGE MIDCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Long Term Advantage Fund - Series III,R Srinivasan,,SBI Long Term Advantage Fund - Series III,Equity,728.0,,95.76,4.24,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Long Term Advantage Fund - Series IV,R Srinivasan,,SBI Long Term Advantage Fund - Series IV,Equity,2117.4,,96.34,3.66,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Long Term Advantage Fund - Series V,Mohan Lal,,SBI Long Term Advantage Fund - Series V,Equity,3938.0,,96.77,3.23,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Long Term Advantage Fund - Series VI,Anup Upadhyay,,SBI Long Term Advantage Fund - Series VI,Equity,2880.9,,98.08,1.92,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Automotive Opportunities Fund,Tanmaya Desai,,SBI Automotive Opportunities Fund,Equity,53158.0,,93.16,6.84,NIFTY AUTO TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Balanced Advantage Fund,Dinesh Balachandran & Rajeev Radhakrishnan & Mansi Sajeja,,SBI Balanced Advantage Fund,Hybrid,349068.3,,67.96,32.04,NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Banking And Financial Services Fund,Milind Agrawal,,SBI Banking And Financial Services Fund,Equity,76493.0,,96.12,3.88,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large Cap Fund,Saurabh Pant,,SBI Blue Chip Fund,Equity,510058.9,,93.26,6.74,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Consumption Opportunities Fund,Ashit Desai,,SBI Consumption Opportunities Fund,Equity,30275.1,,96.39,3.61,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Contra Fund,Dinesh Balachandran,,SBI Contra Fund,Equity,440677.9,,74.65,25.35,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Dividend Yield Fund,Rohit Shimpi,,SBI Dividend Yield Fund,Equity,89607.1,,91.27,8.73,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ESG Exclusionary Strategy Fund,Rohit Shimpi,,SBI ESG Exclusionary Strategy Fund,Equity,55531.6,,96.06,3.94,NIFTY100 ESG TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Energy Opportunities Fund,Raj Gandhi,,SBI Energy Opportunities Fund,Equity,103059.5,,93.36,6.64,NIFTY ENERGY TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Aggressive Hybrid Fund,R Srinivasan & Rajeev Radhakrishnan,,SBI Equity Hybrid Fund,Hybrid,740346.3,,69.94,30.06,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Equity Minimum Variance Fund,Raviprakash Sharma,,SBI Equity Minimum Variance Fund,Equity,2169.4,,100.02,-0.02,NIFTY 50 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Equity Savings Fund,Neeraj Kumar & Nidhi Chawla & Vandna Soni,,SBI Equity Savings Fund,Hybrid,54441.5,,66.24,33.76,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Flexicap Fund,Anup Upadhyay,,SBI Flexicap Fund,Equity,216727.6,,89.17,10.83,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Focused Fund,R Srinivasan,,SBI Focused Equity Fund,Equity,360475.7,,82.53,17.47,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Healthcare Opportunities Fund,Tanmaya Desai,,SBI Healthcare Opportunities Fund,Equity,36698.4,,92.44,7.56,BSE HC TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Infrastructure Fund,Bhavin Vithlani,,SBI Infrastructure Fund,Equity,48691.2,,92.76,7.24,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Innovative Opportunities Fund,Prasad Padala,,SBI Innovative Opportunities Fund,Equity,69812.6,,93.04,6.96,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large and Midcap Fund,Saurabh Pant,,SBI Large and Midcap Fund,Equity,301199.0,,94.32,5.68,NIFTY LARGE MIDCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Long Term Advantage Fund - Series III,R Srinivasan,,SBI Long Term Advantage Fund - Series III,Equity,699.1,,97.41,2.59,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Long Term Advantage Fund - Series IV,R Srinivasan,,SBI Long Term Advantage Fund - Series IV,Equity,2023.7,,95.26,4.74,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Long Term Advantage Fund - Series V,Mohan Lal,,SBI Long Term Advantage Fund - Series V,Equity,3620.8,,93.48,6.52,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Long Term Advantage Fund - Series VI,Anup Upadhyay,,SBI Long Term Advantage Fund - Series VI,Equity,2684.4,,93.28,6.72,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ELSS Tax Saver Fund,Dinesh Balachandran,,SBI Long Term Equity Fund,Equity,284946.7,,90.86,9.14,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Children's Fund - Savings Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund - Savings Plan,Hybrid,1247.4,,21.43,78.57,NIFTY 50 HYBRID COMPOSITE DEBT 15:85 INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Children's Fund - Investment Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund- Investment Plan,Hybrid,33588.5,,66.92,33.08,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Comma Fund,Dinesh Balachandran,,SBI Magnum Comma Fund,Equity,6356.0,,99.17,0.83,NIFTY COMMODITIES TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Midcap Fund,Bhavin Vithlani,,SBI Magnum Midcap Fund,Equity,215026.7,,94.71,5.29,NIFTY MIDCAP 150 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Asset Allocation Fund,Mansi Sajeja & Dinesh Balachandran & Vandna Soni,,SBI Multi Asset Allocation Fund,Hybrid,79710.5,,40.07,59.93,45% BSE 500 TRI + 40% CRISIL COMPOSITE BOND FUND INDEX + 10% DOMESTIC PRICES OF GOLD + 5% DOMESTIC PRICES OF SILVER,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,MultiCap Fund,R Srinivasan & Saurabh Pant,,SBI MultiCap Fund,Equity,200876.7,,92.0,8.0,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,PSU Fund,Rohit Shimpi,,SBI PSU Fund,Equity,50355.4,,96.3,3.7,BSE PSU TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Quant Fund,Sukanya Ghosh,,SBI Quant Fund,Equity,36992.9,,97.98,2.02,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Retirement Benefit Fund - Aggressive Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE HYBRID PLAN,Hybrid,15070.1,,79.21,20.79,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Retirement Benefit Fund - Aggressive Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE PLAN,Equity,27540.7,,97.9,2.1,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Retirement Benefit Fund - Conservative Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE HYBRID PLAN,Hybrid,2777.2,,37.74,62.26,CRISIL HYBRID 65+35 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Retirement Benefit Fund - Conservative Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE PLAN,Hybrid,1780.0,,18.87,81.13,CRISIL HYBRID 85+15 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Smallcap Fund,R Srinivasan,,SBI Smallcap Fund,Equity,317966.6,,79.74,20.26,BSE 250 SMALL CAP TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Technology Opportunities Fund,Vivek Gedda,,SBI Technology Opportunities Fund,Equity,42225.2,,86.27,13.73,BSE TECK TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Automotive Opportunities Fund,Tanmaya Desai,,SBI Automotive Opportunities Fund,Equity,56529.0,,97.79,2.21,NIFTY AUTO TRI,,,,,,full portfolio,derived: value / % to NAV,93.16,6.84,Apr 2025
+May 2025,Balanced Advantage Fund,Dinesh Balachandran & Rajeev Radhakrishnan & Mansi Sajeja,,SBI Balanced Advantage Fund,Hybrid,355893.3,,68.44,31.56,NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX,,,,,,full portfolio,derived: value / % to NAV,67.96,32.04,Apr 2025
+May 2025,Banking And Financial Services Fund,Milind Agrawal,,SBI Banking And Financial Services Fund,Equity,80016.1,,96.81,3.19,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,96.12,3.88,Apr 2025
+May 2025,Large Cap Fund,Saurabh Pant,,SBI Blue Chip Fund,Equity,522795.5,,97.49,2.51,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,93.26,6.74,Apr 2025
+May 2025,Consumption Opportunities Fund,Ashit Desai,,SBI Consumption Opportunities Fund,Equity,30507.8,,93.55,6.45,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,96.39,3.61,Apr 2025
+May 2025,Contra Fund,Dinesh Balachandran,,SBI Contra Fund,Equity,454730.5,,75.67,24.33,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,74.65,25.35,Apr 2025
+May 2025,Dividend Yield Fund,Rohit Shimpi,,SBI Dividend Yield Fund,Equity,91507.6,,89.82,10.18,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,91.27,8.73,Apr 2025
+May 2025,ESG Exclusionary Strategy Fund,Rohit Shimpi,,SBI ESG Exclusionary Strategy Fund,Equity,57131.9,,96.2,3.8,NIFTY100 ESG TRI,,,,,,full portfolio,derived: value / % to NAV,96.06,3.94,Apr 2025
+May 2025,Energy Opportunities Fund,Raj Gandhi,,SBI Energy Opportunities Fund,Equity,104489.8,,93.37,6.63,NIFTY ENERGY TRI,,,,,,full portfolio,derived: value / % to NAV,93.36,6.64,Apr 2025
+May 2025,Aggressive Hybrid Fund,R Srinivasan & Rajeev Radhakrishnan,,SBI Equity Hybrid Fund,Hybrid,756661.4,,72.53,27.47,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,69.94,30.06,Apr 2025
+May 2025,Equity Minimum Variance Fund,Raviprakash Sharma,,SBI Equity Minimum Variance Fund,Equity,2160.9,,99.8,0.2,NIFTY 50 TRI,,,,,,full portfolio,derived: value / % to NAV,100.02,-0.02,Apr 2025
+May 2025,Equity Savings Fund,Neeraj Kumar & Nidhi Chawla & Vandna Soni & Mohit Jain,,SBI Equity Savings Fund,Hybrid,54320.8,,65.84,34.16,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,66.24,33.76,Apr 2025
+May 2025,Flexicap Fund,Anup Upadhyay,,SBI Flexicap Fund,Equity,217528.4,,91.44,8.56,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,89.17,10.83,Apr 2025
+May 2025,Focused Fund,R Srinivasan,,SBI Focused Equity Fund,Equity,371218.7,,81.96,18.04,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,82.53,17.47,Apr 2025
+May 2025,Healthcare Opportunities Fund,Tanmaya Desai,,SBI Healthcare Opportunities Fund,Equity,36882.4,,91.28,8.72,BSE HC TRI,,,,,,full portfolio,derived: value / % to NAV,92.44,7.56,Apr 2025
+May 2025,Infrastructure Fund,Bhavin Vithlani,,SBI Infrastructure Fund,Equity,50589.7,,91.82,8.18,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,92.76,7.24,Apr 2025
+May 2025,Innovative Opportunities Fund,Prasad Padala,,SBI Innovative Opportunities Fund,Equity,73646.4,,95.27,4.73,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.04,6.96,Apr 2025
+May 2025,Large and Midcap Fund,Saurabh Pant,,SBI Large and Midcap Fund,Equity,312634.5,,95.71,4.29,NIFTY LARGE MIDCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,94.32,5.68,Apr 2025
+May 2025,Long Term Advantage Fund - Series III,R Srinivasan,,SBI Long Term Advantage Fund - Series III,Equity,713.6,,95.38,4.62,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.41,2.59,Apr 2025
+May 2025,Long Term Advantage Fund - Series IV,R Srinivasan,,SBI Long Term Advantage Fund - Series IV,Equity,2060.1,,95.66,4.34,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.26,4.74,Apr 2025
+May 2025,Long Term Advantage Fund - Series V,Mohan Lal,,SBI Long Term Advantage Fund - Series V,Equity,3814.1,,91.44,8.56,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.48,6.52,Apr 2025
+May 2025,Long Term Advantage Fund - Series VI,Anup Upadhyay,,SBI Long Term Advantage Fund - Series VI,Equity,2807.3,,97.63,2.37,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.28,6.72,Apr 2025
+May 2025,ELSS Tax Saver Fund,Dinesh Balachandran,,SBI Long Term Equity Fund,Equity,296827.2,,91.86,8.14,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,90.86,9.14,Apr 2025
+May 2025,Children's Fund - Savings Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund - Savings Plan,Hybrid,1271.9,,21.93,78.07,NIFTY 50 HYBRID COMPOSITE DEBT 15:85 INDEX,,,,,,full portfolio,derived: value / % to NAV,21.43,78.57,Apr 2025
+May 2025,Children's Fund - Investment Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund- Investment Plan,Hybrid,35923.8,,70.8,29.2,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,66.92,33.08,Apr 2025
+May 2025,Comma Fund,Dinesh Balachandran,,SBI Magnum Comma Fund,Equity,6777.5,,97.28,2.72,NIFTY COMMODITIES TRI,,,,,,full portfolio,derived: value / % to NAV,99.17,0.83,Apr 2025
+May 2025,Midcap Fund,Bhavin Vithlani,,SBI Magnum Midcap Fund,Equity,224229.2,,93.47,6.53,NIFTY MIDCAP 150 TRI,,,,,,full portfolio,derived: value / % to NAV,94.71,5.29,Apr 2025
+May 2025,Multi Asset Allocation Fund,Mansi Sajeja & Dinesh Balachandran & Vandna Soni,,SBI Multi Asset Allocation Fund,Hybrid,83841.2,,42.47,57.53,45% BSE 500 TRI + 40% CRISIL COMPOSITE BOND FUND INDEX + 10% DOMESTIC PRICES OF GOLD + 5% DOMESTIC PRICES OF SILVER,,,,,,full portfolio,derived: value / % to NAV,40.07,59.93,Apr 2025
+May 2025,MultiCap Fund,R Srinivasan & Saurabh Pant,,SBI MultiCap Fund,Equity,205558.6,,94.1,5.9,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,92.0,8.0,Apr 2025
+May 2025,PSU Fund,Rohit Shimpi,,SBI PSU Fund,Equity,52584.3,,95.41,4.59,BSE PSU TRI,,,,,,full portfolio,derived: value / % to NAV,96.3,3.7,Apr 2025
+May 2025,Quant Fund,Sukanya Ghosh,,SBI Quant Fund,Equity,37511.8,,98.45,1.55,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,97.98,2.02,Apr 2025
+May 2025,Retirement Benefit Fund - Aggressive Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE HYBRID PLAN,Hybrid,15671.1,,79.38,20.62,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,79.21,20.79,Apr 2025
+May 2025,Retirement Benefit Fund - Aggressive Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE PLAN,Equity,28928.1,,97.8,2.2,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.9,2.1,Apr 2025
+May 2025,Retirement Benefit Fund - Conservative Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE HYBRID PLAN,Hybrid,2842.0,,38.7,61.3,CRISIL HYBRID 65+35 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,37.74,62.26,Apr 2025
+May 2025,Retirement Benefit Fund - Conservative Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE PLAN,Hybrid,1788.8,,19.65,80.35,CRISIL HYBRID 85+15 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,18.87,81.13,Apr 2025
+May 2025,Smallcap Fund,R Srinivasan,,SBI Smallcap Fund,Equity,340227.1,,81.75,18.25,BSE 250 SMALL CAP TRI,,,,,,full portfolio,derived: value / % to NAV,79.74,20.26,Apr 2025
+May 2025,Technology Opportunities Fund,Vivek Gedda,,SBI Technology Opportunities Fund,Equity,45298.9,,84.39,15.61,BSE TECK TRI,,,,,,full portfolio,derived: value / % to NAV,86.27,13.73,Apr 2025
+Jun 2025,Automotive Opportunities Fund,Tanmaya Desai,,SBI Automotive Opportunities Fund,Equity,54495.0,,97.5,2.5,NIFTY AUTO TRI,,,,,,full portfolio,derived: value / % to NAV,97.79,2.21,May 2025
+Jun 2025,Balanced Advantage Fund,Dinesh Balachandran & Rajeev Radhakrishnan & Mansi Sajeja,,SBI Balanced Advantage Fund,Hybrid,366562.3,,68.84,31.16,NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX,,,,,,full portfolio,derived: value / % to NAV,68.44,31.56,May 2025
+Jun 2025,Banking And Financial Services Fund,Milind Agrawal,,SBI Banking And Financial Services Fund,Equity,85393.3,,93.64,6.36,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,96.81,3.19,May 2025
+Jun 2025,Comma Fund,Dinesh Balachandran,,SBI Comma Fund,Equity,7006.4,,96.62,3.38,NIFTY COMMODITIES TRI,,,,,,full portfolio,derived: value / % to NAV,97.28,2.72,May 2025
+Jun 2025,Consumption Opportunities Fund,Ashit Desai,,SBI Consumption Opportunities Fund,Equity,31839.5,,95.39,4.61,NIFTY INDIA CONSUMPTION TRI,,,,,,full portfolio,derived: value / % to NAV,93.55,6.45,May 2025
+Jun 2025,Contra Fund,Dinesh Balachandran,,SBI Contra Fund,Equity,473958.8,,78.14,21.86,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,75.67,24.33,May 2025
+Jun 2025,Dividend Yield Fund,Rohit Shimpi,,SBI Dividend Yield Fund,Equity,93223.8,,91.6,8.4,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,89.82,10.18,May 2025
+Jun 2025,ELSS Tax Saver Fund,Dinesh Balachandran,,SBI ELSS Tax Saver Fund,Equity,306077.9,,93.91,6.09,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,91.86,8.14,May 2025
+Jun 2025,ESG Exclusionary Strategy Fund,Rohit Shimpi,,SBI ESG Exclusionary Strategy Fund,Equity,58305.5,,96.41,3.59,NIFTY100 ESG TRI,,,,,,full portfolio,derived: value / % to NAV,96.2,3.8,May 2025
+Jun 2025,Energy Opportunities Fund,Raj Gandhi,,SBI Energy Opportunities Fund,Equity,104600.3,,95.89,4.11,NIFTY ENERGY TRI,,,,,,full portfolio,derived: value / % to NAV,93.37,6.63,May 2025
+Jun 2025,Aggressive Hybrid Fund,R Srinivasan & Rajeev Radhakrishnan,,SBI Equity Hybrid Fund,Hybrid,786755.7,,73.08,26.92,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,72.53,27.47,May 2025
+Jun 2025,Equity Minimum Variance Fund,Raviprakash Sharma,,SBI Equity Minimum Variance Fund,Equity,2252.0,,99.68,0.32,NIFTY 50 TRI,,,,,,full portfolio,derived: value / % to NAV,99.8,0.2,May 2025
+Jun 2025,Equity Savings Fund,Neeraj Kumar & Nidhi Chawla & Vandna Soni & Mohit Jain,,SBI Equity Savings Fund,Hybrid,55866.9,,65.74,34.26,NIFTY EQUITY SAVINGS INDEX,,,,,,full portfolio,derived: value / % to NAV,65.84,34.16,May 2025
+Jun 2025,Flexicap Fund,Anup Upadhyay,,SBI Flexicap Fund,Equity,225095.2,,91.92,8.08,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,91.44,8.56,May 2025
+Jun 2025,Focused Fund,R Srinivasan,,SBI Focused Fund,Equity,386000.0,,83.75,16.25,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,81.96,18.04,May 2025
+Jun 2025,Healthcare Opportunities Fund,Tanmaya Desai,,SBI Healthcare Opportunities Fund,Equity,38491.4,,92.22,7.78,BSE HC TRI,,,,,,full portfolio,derived: value / % to NAV,91.28,8.72,May 2025
+Jun 2025,Infrastructure Fund,Bhavin Vithlani,,SBI Infrastructure Fund,Equity,51972.4,,95.14,4.86,NIFTY INFRASTRUCTURE TRI,,,,,,full portfolio,derived: value / % to NAV,91.82,8.18,May 2025
+Jun 2025,Innovative Opportunities Fund,Prasad Padala,,SBI Innovative Opportunities Fund,Equity,75631.7,,96.7,3.3,NIFTY 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.27,4.73,May 2025
+Jun 2025,Large Cap Fund,Saurabh Pant,,SBI Large Cap Fund,Equity,539577.1,,94.71,5.29,BSE 100 TRI,,,,,,full portfolio,derived: value / % to NAV,97.49,2.51,May 2025
+Jun 2025,Large and Midcap Fund,Saurabh Pant,,SBI Large and Midcap Fund,Equity,330410.7,,94.91,5.09,NIFTY LARGE MIDCAP 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.71,4.29,May 2025
+Jun 2025,Long Term Advantage Fund - Series III,R Srinivasan,,SBI Long Term Advantage Fund - Series III,Equity,728.0,,95.76,4.24,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.38,4.62,May 2025
+Jun 2025,Long Term Advantage Fund - Series IV,R Srinivasan,,SBI Long Term Advantage Fund - Series IV,Equity,2117.4,,96.34,3.66,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.66,4.34,May 2025
+Jun 2025,Long Term Advantage Fund - Series V,Mohan Lal,,SBI Long Term Advantage Fund - Series V,Equity,3938.0,,96.77,3.23,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,91.44,8.56,May 2025
+Jun 2025,Long Term Advantage Fund - Series VI,Anup Upadhyay,,SBI Long Term Advantage Fund - Series VI,Equity,2880.9,,98.08,1.92,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.63,2.37,May 2025
 Jun 2025,MNC Fund,Tanmaya Desai,,SBI MNC Fund,Equity,63108.6,,97.35,2.65,NIFTY MNC TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Children's Fund - Savings Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund - Savings Plan,Hybrid,1278.2,,18.08,81.92,NIFTY 50 HYBRID COMPOSITE DEBT 15:85 INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Children's Fund - Investment Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund- Investment Plan,Hybrid,38264.5,,80.39,19.61,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Midcap Fund,Bhavin Vithlani,,SBI Midcap Fund,Equity,232725.0,,94.09,5.91,NIFTY MIDCAP 150 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Multi Asset Allocation Fund,Mansi Sajeja & Dinesh Balachandran & Vandna Soni,,SBI Multi Asset Allocation Fund,Hybrid,89407.3,,44.83,55.17,45% BSE 500 TRI + 40% CRISIL COMPOSITE BOND FUND INDEX + 10% DOMESTIC PRICES OF GOLD + 5% DOMESTIC PRICES OF SILVER,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,MultiCap Fund,R Srinivasan & Saurabh Pant,,SBI MultiCap Fund,Equity,217404.0,,94.45,5.55,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,PSU Fund,Rohit Shimpi,,SBI PSU Fund,Equity,54267.0,,95.33,4.67,BSE PSU TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Quant Fund,Sukanya Ghosh,,SBI Quant Fund,Equity,39486.8,,99.1,0.9,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Benefit Fund - Aggressive Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE HYBRID PLAN,Hybrid,16157.7,,78.65,21.35,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Benefit Fund - Aggressive Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE PLAN,Equity,30085.3,,95.93,4.07,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Benefit Fund - Conservative Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE HYBRID PLAN,Hybrid,2867.0,,39.18,60.82,CRISIL HYBRID 65+35 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Retirement Benefit Fund - Conservative Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE PLAN,Hybrid,1788.4,,19.65,80.35,CRISIL HYBRID 85+15 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Smallcap Fund,R Srinivasan,,SBI Smallcap Fund,Equity,356973.0,,82.56,17.44,BSE 250 SMALL CAP TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Jun 2025,Technology Opportunities Fund,Vivek Gedda,,SBI Technology Opportunities Fund,Equity,48295.5,,83.64,16.36,BSE TECK TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Jun 2025,Children's Fund - Savings Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund - Savings Plan,Hybrid,1278.2,,18.08,81.92,NIFTY 50 HYBRID COMPOSITE DEBT 15:85 INDEX,,,,,,full portfolio,derived: value / % to NAV,21.93,78.07,May 2025
+Jun 2025,Children's Fund - Investment Plan,R Srinivasan,,SBI Magnum Children's Benefit Fund- Investment Plan,Hybrid,38264.5,,80.39,19.61,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,70.8,29.2,May 2025
+Jun 2025,Midcap Fund,Bhavin Vithlani,,SBI Midcap Fund,Equity,232725.0,,94.09,5.91,NIFTY MIDCAP 150 TRI,,,,,,full portfolio,derived: value / % to NAV,93.47,6.53,May 2025
+Jun 2025,Multi Asset Allocation Fund,Mansi Sajeja & Dinesh Balachandran & Vandna Soni,,SBI Multi Asset Allocation Fund,Hybrid,89407.3,,44.83,55.17,45% BSE 500 TRI + 40% CRISIL COMPOSITE BOND FUND INDEX + 10% DOMESTIC PRICES OF GOLD + 5% DOMESTIC PRICES OF SILVER,,,,,,full portfolio,derived: value / % to NAV,42.47,57.53,May 2025
+Jun 2025,MultiCap Fund,R Srinivasan & Saurabh Pant,,SBI MultiCap Fund,Equity,217404.0,,94.45,5.55,NIFTY 500 MULTICAP 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,94.1,5.9,May 2025
+Jun 2025,PSU Fund,Rohit Shimpi,,SBI PSU Fund,Equity,54267.0,,95.33,4.67,BSE PSU TRI,,,,,,full portfolio,derived: value / % to NAV,95.41,4.59,May 2025
+Jun 2025,Quant Fund,Sukanya Ghosh,,SBI Quant Fund,Equity,39486.8,,99.1,0.9,BSE 200 TRI,,,,,,full portfolio,derived: value / % to NAV,98.45,1.55,May 2025
+Jun 2025,Retirement Benefit Fund - Aggressive Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE HYBRID PLAN,Hybrid,16157.7,,78.65,21.35,CRISIL HYBRID 35+65 - AGGRESSIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,79.38,20.62,May 2025
+Jun 2025,Retirement Benefit Fund - Aggressive Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - AGGRESSIVE PLAN,Equity,30085.3,,95.93,4.07,BSE 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.8,2.2,May 2025
+Jun 2025,Retirement Benefit Fund - Conservative Hybrid Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE HYBRID PLAN,Hybrid,2867.0,,39.18,60.82,CRISIL HYBRID 65+35 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,38.7,61.3,May 2025
+Jun 2025,Retirement Benefit Fund - Conservative Plan,Ardhendu Bhattacharya & Rohit Shimpi,,SBI RETIREMENT BENEFIT FUND - CONSERVATIVE PLAN,Hybrid,1788.4,,19.65,80.35,CRISIL HYBRID 85+15 - CONSERVATIVE INDEX,,,,,,full portfolio,derived: value / % to NAV,19.65,80.35,May 2025
+Jun 2025,Smallcap Fund,R Srinivasan,,SBI Smallcap Fund,Equity,356973.0,,82.56,17.44,BSE 250 SMALL CAP TRI,,,,,,full portfolio,derived: value / % to NAV,81.75,18.25,May 2025
+Jun 2025,Technology Opportunities Fund,Vivek Gedda,,SBI Technology Opportunities Fund,Equity,48295.5,,83.64,16.36,BSE TECK TRI,,,,,,full portfolio,derived: value / % to NAV,84.39,15.61,May 2025
 Jul 2025,Automotive Opportunities Fund,Tanmaya Desai,,SBI Automotive Opportunities Fund,Equity,52382.4,,96.74,3.26,NIFTY AUTO TRI,,,,,,full portfolio,derived: value / % to NAV,97.5,2.5,Jun 2025
 Jul 2025,Balanced Advantage Fund,Dinesh Balachandran & Rajeev Radhakrishnan & Mansi Sajeja,,SBI Balanced Advantage Fund,Hybrid,365427.9,,66.65,33.35,NIFTY 50 HYBRID COMPOSITE DEBT 50:50 INDEX,,,,,,full portfolio,derived: value / % to NAV,68.84,31.16,Jun 2025
 Jul 2025,Banking And Financial Services Fund,Milind Agrawal,,SBI Banking And Financial Services Fund,Equity,84447.9,,92.51,7.49,NIFTY FINANCIAL SERVICES TRI,,,,,,full portfolio,derived: value / % to NAV,93.64,6.36,Jun 2025

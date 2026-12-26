@@ -17,11 +17,11 @@
   "classification": "Equity",
   "note": null
  },
- "Comma Fund": {
-  "index": "NIFTY 500",
-  "printed": "NIFTY COMMODITIES TRI",
+ "Large Cap Fund": {
+  "index": "S&P Bse 100",
+  "printed": "BSE 100 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Consumption Opportunities Fund": {
   "index": "Nifty India Consumption",
@@ -38,12 +38,6 @@
  "Dividend Yield Fund": {
   "index": "NIFTY 500",
   "printed": "NIFTY 500 TRI",
-  "classification": "Equity",
-  "note": null
- },
- "ELSS Tax Saver Fund": {
-  "index": "S&P Bse 500",
-  "printed": "BSE 500 TRI",
   "classification": "Equity",
   "note": null
  },
@@ -107,12 +101,6 @@
   "classification": "Equity",
   "note": null
  },
- "Large Cap Fund": {
-  "index": "S&P Bse 100",
-  "printed": "BSE 100 TRI",
-  "classification": "Equity",
-  "note": null
- },
  "Large and Midcap Fund": {
   "index": "NIFTY LargeMidcap 250",
   "printed": "NIFTY LARGE MIDCAP 250 TRI",
@@ -143,11 +131,11 @@
   "classification": "Equity",
   "note": null
  },
- "MNC Fund": {
-  "index": "NIFTY 500",
-  "printed": "NIFTY MNC TRI",
+ "ELSS Tax Saver Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+  "note": null
  },
  "Children's Fund - Savings Plan": {
   "index": "NIFTY 50",
@@ -159,6 +147,12 @@
   "index": "NIFTY 500",
   "printed": "CRISIL HYBRID 35+65 - AGGRESSIVE INDEX",
   "classification": "Hybrid",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Comma Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY COMMODITIES TRI",
+  "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Midcap Fund": {
@@ -226,6 +220,12 @@
   "printed": "BSE TECK TRI",
   "classification": "Equity",
   "note": null
+ },
+ "MNC Fund": {
+  "index": "NIFTY 500",
+  "printed": "NIFTY MNC TRI",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Quality Fund": {
   "index": "S&P Bse 200",

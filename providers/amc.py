@@ -358,13 +358,15 @@ def nps_name(t):
 
 def _before_isin(cells):
     """HDFC to August 2012 printed no ISINs: 'HDFC | Equity Fund', then name, industry, quantity, value, % (its heading over two rows).
-    The same rows with an empty ISIN column and the name in one cell, or None when the sheet is not of that kind."""
+    From October 2011 it wrote 'Units' for the quantity and gave values in crores. The same rows with an empty ISIN column and the name in one cell, or None when the sheet is not of that kind."""
     top = [[_txt(v).lower() for v in r] for r in cells[:30]]
     if any(re.fullmatch(r"isin( no\.?| code| number)?", t) for r in top for t in r):
         return None
-    h = next((i for i, r in enumerate(top) if any(re.match(r"name of (the )?instrument", t) for t in r) and "quantity" in r and any("%" in t for t in r)), None)
+    h = next((i for i, r in enumerate(top) if any(re.match(r"name of (the )?instrument", t) for t in r) and {"quantity", "units"} & set(r) and any("%" in t for t in r)), None)
     if h is None:
         return None
+    crore = next((j for j, t in enumerate(top[h]) if "value" in t and "crs" in t), None)
+    cells = [["Quantity" if i == h and _txt(v).lower() == "units" else v * 100 if j == crore and isinstance(v, (int, float)) else v for j, v in enumerate(r)] for i, r in enumerate(cells)]
     n = max(len(r) for r in cells)
     out = [list(r) + [None] * (n - len(r)) + ["ISIN" if i == h else None] for i, r in enumerate(cells)]
     first = next((i for i, r in enumerate(cells[:h]) if any(_txt(v) for v in r)), None)
@@ -379,6 +381,8 @@ def parse_sheet(cells, prefix=""):
     rows [dict(name, isin, industry, quantity, value_lakh, weight)], problems []) or None if it is not a portfolio."""
     out = dict(scheme=None, description="", as_of=None, benchmark=None, equity_total=None, rows=[], problems=[])
     hdr = section = None
+    if len(cells) > 1 and [_txt(v) for v in cells[0] if _txt(v)] == ["AXIS100", "Axis Short Term Fund"] and scheme_name(next((_txt(v) for v in cells[1] if _txt(v)), ""), prefix):
+        cells = cells[1:]                                   # Axis, March and September 2019: the first sheet's title left on top of every sheet
     by_name = _before_isin(cells)
     cells = by_name or cells
     by_isin = False                                         # a sheet with no 'Equity' heading: an INE....01... ISIN is a share
@@ -414,7 +418,11 @@ def parse_sheet(cells, prefix=""):
                 out["description"] = g[1] if g else ""
         if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE| NUMBER)?", _txt(v).upper()) for v in r):
             hdr = i
-            cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
+            cols = {}
+            for j, v in enumerate(r):
+                if _txt(v):
+                    twice = _txt(v).lower() in cols and "value" in _txt(v).lower() and not any("%" in _txt(x) for x in r)       # Axis, August 2017: the % column headed as the value again
+                    cols["% to nav" if twice else _txt(v).lower()] = j
     if hdr is not None and not out["scheme"] and prefix:         # Canara 2012: 'CANARA ROBECO LARGE CAP PLUS', without the word fund
         top = next((_txt(v) for r in cells[:3] for v in r if _txt(v)), "")
         if top.lower().startswith(tuple(p.lower() + " " for p in prefix.split("|"))) and "mutual fund" not in top.lower():

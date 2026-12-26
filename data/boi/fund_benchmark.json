@@ -1,4 +1,10 @@
 {
+ "Large Cap Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
  "Balanced Advantage Fund": {
   "index": "NIFTY 500",
   "printed": null,
@@ -71,22 +77,16 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Large Cap Fund": {
+ "Multi Asset Allocation Fund": {
   "index": "NIFTY 500",
   "printed": null,
-  "classification": "Equity",
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Mid Cap Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Multi Asset Allocation Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Banking & Financial Services Fund": {

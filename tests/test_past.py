@@ -78,6 +78,11 @@ class Checked(unittest.TestCase):
                          ("HDFC Equity Fund", 99.31, [("ICICI Bank Ltd.", "", 58.97), ("Videsh Sanchar Nigam Ltd.", "", 40.34)], []))
         self.assertEqual(HI.printed_names()[__import__("providers.sbi_holdings", fromlist=["key"]).key("Videsh Sanchar Nigam Ltd.")], "INE151A01")
 
+    def test_a_share_printed_without_its_isin(self):
+        s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
+        self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])
+        self.assertEqual(HI.no_isin({**s, "equity_total": 90.0}), [])                                       # the sheet's total does not count it: neither do we
+
     def test_series_names_read_alike(self):
         from providers import amc as A
         n = A.Source("sbimf", old=True).short_name

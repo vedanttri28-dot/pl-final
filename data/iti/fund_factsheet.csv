@@ -1,17 +1,121 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
-Dec 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3970.2,,66.02,33.98,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3558.6,,96.1,3.9,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3670.0,,99.22,0.78,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4398.4,,98.91,1.09,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,12989.1,,94.97,5.03,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5732.0,,95.07,4.93,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8231.7,,98.72,1.28,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5289.0,,98.31,1.69,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,13295.5,,98.86,1.14,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,13489.5,,97.5,2.5,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2237.6,,97.89,2.11,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,27930.0,,96.33,3.67,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3539.1,,99.26,0.74,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3911.3,,61.83,38.17,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3007.7,,96.34,3.66,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,1836.0,,94.27,5.73,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,3849.4,,97.43,2.57,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,10524.0,,97.08,2.92,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Equity Fund,Equity,4921.7,,97.23,2.77,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8040.1,,96.96,3.04,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5183.4,,98.05,1.95,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,11206.6,,94.94,5.06,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,11648.2,,96.92,3.08,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2190.1,,97.5,2.5,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,22943.3,,95.48,4.52,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3011.6,,97.45,2.55,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3955.9,,53.88,46.12,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,61.83,38.17,Apr 2025
+May 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3066.4,,94.34,5.66,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,96.34,3.66,Apr 2025
+May 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,2038.3,,95.47,4.53,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,94.27,5.73,Apr 2025
+May 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4188.2,,99.75,0.25,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.43,2.57,Apr 2025
+May 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,11364.7,,94.14,5.86,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.08,2.92,Apr 2025
+May 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Equity Fund,Equity,5106.2,,97.45,2.55,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.23,2.77,Apr 2025
+May 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8664.2,,98.77,1.23,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,96.96,3.04,Apr 2025
+May 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5386.3,,99.06,0.94,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,98.05,1.95,Apr 2025
+May 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12007.5,,97.3,2.7,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,94.94,5.06,Apr 2025
+May 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,12494.2,,97.2,2.8,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,96.92,3.08,Apr 2025
+May 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2209.0,,99.7,0.3,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,97.5,2.5,Apr 2025
+May 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,25039.3,,95.93,4.07,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.48,4.52,Apr 2025
+May 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3234.3,,97.78,2.22,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,97.45,2.55,Apr 2025
+Jun 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,4079.8,,55.27,44.73,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,53.88,46.12,May 2025
+Jun 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3181.8,,96.02,3.98,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,94.34,5.66,May 2025
+Jun 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,2303.7,,95.17,4.83,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,95.47,4.53,May 2025
+Jun 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4349.2,,99.07,0.93,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.75,0.25,May 2025
+Jun 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,11863.8,,94.72,5.28,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.14,5.86,May 2025
+Jun 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5381.8,,96.18,3.82,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.45,2.55,May 2025
+Jun 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,9008.3,,96.3,3.7,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,98.77,1.23,May 2025
+Jun 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5575.5,,97.23,2.77,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,99.06,0.94,May 2025
+Jun 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12494.4,,96.75,3.25,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,97.3,2.7,May 2025
+Jun 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,13051.1,,96.17,3.83,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,97.2,2.8,May 2025
+Jun 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2299.4,,97.26,2.74,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,99.7,0.3,May 2025
+Jun 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,26383.7,,95.99,4.01,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.93,4.07,May 2025
+Jun 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3356.4,,96.3,3.7,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,97.78,2.22,May 2025
+Jul 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,4017.5,,54.99,45.01,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,55.27,44.73,Jun 2025
+Jul 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3099.5,,97.0,3.0,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,96.02,3.98,Jun 2025
+Jul 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,2469.3,,94.22,5.78,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,95.17,4.83,Jun 2025
+Jul 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4197.0,,97.58,2.42,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.07,0.93,Jun 2025
+Jul 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,11933.2,,95.21,4.79,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.72,5.28,Jun 2025
+Jul 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5335.7,,97.01,2.99,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,96.18,3.82,Jun 2025
+Jul 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8622.7,,94.53,5.47,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,96.3,3.7,Jun 2025
+Jul 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5225.2,,96.82,3.18,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,97.23,2.77,Jun 2025
+Jul 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12236.3,,97.3,2.7,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,96.75,3.25,Jun 2025
+Jul 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,12751.0,,97.22,2.78,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,96.17,3.83,Jun 2025
+Jul 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2357.2,,98.71,1.29,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,97.26,2.74,Jun 2025
+Jul 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,26823.4,,96.47,3.53,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.99,4.01,Jun 2025
+Jul 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3304.2,,94.78,5.22,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,96.3,3.7,Jun 2025
+Aug 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3939.8,,54.17,45.83,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,54.99,45.01,Jul 2025
+Aug 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3018.0,,96.43,3.57,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,97.0,3.0,Jul 2025
+Aug 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,2657.3,,94.88,5.12,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,94.22,5.78,Jul 2025
+Aug 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4089.5,,98.05,1.95,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.58,2.42,Jul 2025
+Aug 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,11831.5,,94.21,5.79,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.21,4.79,Jul 2025
+Aug 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5209.5,,93.99,6.01,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.01,2.99,Jul 2025
+Aug 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8391.9,,98.6,1.4,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,94.53,5.47,Jul 2025
+Aug 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5106.0,,98.51,1.49,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,96.82,3.18,Jul 2025
+Aug 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12018.4,,97.02,2.98,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,97.3,2.7,Jul 2025
+Aug 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,12609.5,,97.01,2.99,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,97.22,2.78,Jul 2025
+Aug 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2270.3,,97.83,2.17,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,98.71,1.29,Jul 2025
+Aug 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,26233.0,,95.93,4.07,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,96.47,3.53,Jul 2025
+Aug 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3214.1,,95.35,4.65,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,94.78,5.22,Jul 2025
+Sep 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3966.2,,56.94,43.06,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,54.17,45.83,Aug 2025
+Sep 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3111.4,,98.33,1.67,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,96.43,3.57,Aug 2025
+Sep 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3024.7,,96.09,3.91,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,94.88,5.12,Aug 2025
+Sep 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4227.4,,98.16,1.84,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,98.05,1.95,Aug 2025
+Sep 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,12030.2,,95.21,4.79,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.21,5.79,Aug 2025
+Sep 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5365.6,,94.01,5.99,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.99,6.01,Aug 2025
+Sep 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8475.4,,98.06,1.94,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,98.6,1.4,Aug 2025
+Sep 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5168.9,,98.78,1.22,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,98.51,1.49,Aug 2025
+Sep 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12273.2,,98.25,1.75,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,97.02,2.98,Aug 2025
+Sep 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,12674.2,,96.59,3.41,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,97.01,2.99,Aug 2025
+Sep 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2263.4,,98.53,1.47,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,97.83,2.17,Aug 2025
+Sep 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,26649.5,,95.37,4.63,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.93,4.07,Aug 2025
+Sep 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3307.5,,97.98,2.02,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,95.35,4.65,Aug 2025
+Oct 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,4000.2,,55.46,44.54,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,56.94,43.06,Sep 2025
+Oct 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3331.9,,97.39,2.61,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,98.33,1.67,Sep 2025
+Oct 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3396.0,,96.13,3.87,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,96.09,3.91,Sep 2025
+Oct 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4458.5,,97.69,2.31,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,98.16,1.84,Sep 2025
+Oct 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,12826.0,,94.46,5.54,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,95.21,4.79,Sep 2025
+Oct 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5603.5,,94.68,5.32,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.01,5.99,Sep 2025
+Oct 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,9008.1,,96.6,3.4,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,98.06,1.94,Sep 2025
+Oct 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5356.4,,96.46,3.54,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,98.78,1.22,Sep 2025
+Oct 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,12896.2,,97.07,2.93,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,98.25,1.75,Sep 2025
+Oct 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,13249.2,,97.17,2.83,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,96.59,3.41,Sep 2025
+Oct 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2328.1,,98.31,1.69,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,98.53,1.47,Sep 2025
+Oct 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,28336.1,,96.7,3.3,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,95.37,4.63,Sep 2025
+Oct 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3461.9,,97.79,2.21,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,97.98,2.02,Sep 2025
+Nov 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3992.4,,64.55,35.45,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,55.46,44.54,Oct 2025
+Nov 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3480.6,,97.77,2.23,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,97.39,2.61,Oct 2025
+Nov 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3609.3,,96.93,3.07,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,96.13,3.87,Oct 2025
+Nov 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4407.3,,99.17,0.83,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,97.69,2.31,Oct 2025
+Nov 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,12962.4,,93.82,6.18,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.46,5.54,Oct 2025
+Nov 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5672.6,,94.0,6.0,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.68,5.32,Oct 2025
+Nov 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8606.4,,95.71,4.29,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,96.6,3.4,Oct 2025
+Nov 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5370.1,,97.78,2.22,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,96.46,3.54,Oct 2025
+Nov 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,13103.2,,97.93,2.07,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,97.07,2.93,Oct 2025
+Nov 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,13500.5,,96.83,3.17,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,97.17,2.83,Oct 2025
+Nov 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2308.4,,97.29,2.71,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,98.31,1.69,Oct 2025
+Nov 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,28187.7,,96.04,3.96,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,96.7,3.3,Oct 2025
+Nov 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3494.0,,99.05,0.95,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,97.79,2.21,Oct 2025
+Dec 2025,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3970.2,,66.02,33.98,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,64.55,35.45,Nov 2025
+Dec 2025,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3558.6,,96.1,3.9,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,97.77,2.23,Nov 2025
+Dec 2025,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3670.0,,99.22,0.78,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,96.93,3.07,Nov 2025
+Dec 2025,ELSS Tax Saver Fund,Alok Ranjan & Dhimant Shah,,ITI ELSS Tax Saver Fund,Equity,4398.4,,98.91,1.09,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,99.17,0.83,Nov 2025
+Dec 2025,Flexi Cap Fund,Dhimant Shah,,ITI Flexi Cap Fund,Equity,12989.1,,94.97,5.03,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,93.82,6.18,Nov 2025
+Dec 2025,Focused Fund,Dhimant Shah & Alok Ranjan,,ITI Focused Fund,Equity,5732.0,,95.07,4.93,Nifty 500 TRI,,,,,,full portfolio,derived: value / % to NAV,94.0,6.0,Nov 2025
+Dec 2025,Large & Mid Cap Fund,Alok Ranjan,,ITI Large & Mid Cap Fund,Equity,8231.7,,98.72,1.28,NIFTY LARGE - MIDCAP 250,,,,,,full portfolio,derived: value / % to NAV,95.71,4.29,Nov 2025
+Dec 2025,Large Cap Fund,Alok Ranjan,,ITI Large Cap Fund,Equity,5289.0,,98.31,1.69,Nifty 100 TRI,,,,,,full portfolio,derived: value / % to NAV,97.78,2.22,Nov 2025
+Dec 2025,Mid Cap Fund,Dhimant Shah,,ITI Mid Cap Fund,Equity,13295.5,,98.86,1.14,Nifty Mid Cap 150 TRI,,,,,,full portfolio,derived: value / % to NAV,97.93,2.07,Nov 2025
+Dec 2025,Multi Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Multi Cap Fund,Equity,13489.5,,97.5,2.5,Nifty 500 Multi Cap 50:25:25 TRI,,,,,,full portfolio,derived: value / % to NAV,96.83,3.17,Nov 2025
+Dec 2025,Pharma and Healthcare Fund,Rohan Korde & Dhimant Shah,,ITI Pharma and Healthcare Fund,Equity,2237.6,,97.89,2.11,Nifty Healthcare TRI,,,,,,full portfolio,derived: value / % to NAV,97.29,2.71,Nov 2025
+Dec 2025,Small Cap Fund,Dhimant Shah & Alok Ranjan,,ITI Small Cap Fund,Equity,27930.0,,96.33,3.67,Nifty Smallcap 250 TRI,,,,,,full portfolio,derived: value / % to NAV,96.04,3.96,Nov 2025
+Dec 2025,Value Fund,Dhimant Shah,,ITI Value Fund,Equity,3539.1,,99.26,0.74,Nifty 500 Total Return Index,,,,,,full portfolio,derived: value / % to NAV,99.05,0.95,Nov 2025
 Jan 2026,Balanced Advantage Fund,Laukik Bagwe,,ITI Balanced Advantage Fund,Hybrid,3815.0,,66.99,33.01,Nifty 50 Hybrid Composite Debt 50:50 Index,,,,,,full portfolio,derived: value / % to NAV,66.02,33.98,Dec 2025
 Jan 2026,Banking and Financial Services Fund,Nilay Dalal,,ITI Banking and Financial Services Fund,Equity,3635.0,,92.76,7.24,Nifty Financial Services TRI,,,,,,full portfolio,derived: value / % to NAV,96.1,3.9,Dec 2025
 Jan 2026,Bharat Consumption Fund,Dhimant Shah,,ITI Bharat Consumption Fund,Equity,3479.8,,95.05,4.95,Nifty India Consumption (TRI),,,,,,full portfolio,derived: value / % to NAV,99.22,0.78,Dec 2025

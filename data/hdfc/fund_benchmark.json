@@ -23,12 +23,6 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Consumption Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
  "Defence Fund": {
   "index": "NIFTY 500",
   "printed": null,
@@ -45,6 +39,12 @@
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Equity Savings Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Flexi Cap Fund": {
@@ -72,12 +72,6 @@
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Infrastructure Fund": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Innovation Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
@@ -125,10 +119,28 @@
   "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
+ "Consumption Fund": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
  "Pharma and Healthcare Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Equity Plan": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Retirement Fund - Hybrid-Equity Plan": {
+  "index": "NIFTY 500",
+  "printed": null,
+  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
  "Small Cap Fund": {
@@ -155,16 +167,10 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Retirement Fund - Equity Plan": {
+ "Innovation Fund": {
   "index": "NIFTY 500",
   "printed": null,
   "classification": "Equity",
-  "note": "no index on file for the printed benchmark; NIFTY 500 used"
- },
- "Retirement Fund - Hybrid-Equity Plan": {
-  "index": "NIFTY 500",
-  "printed": null,
-  "classification": "Hybrid",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  }
 }

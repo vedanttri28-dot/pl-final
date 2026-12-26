@@ -44,6 +44,10 @@ OLD_NAMES = {"H T Media": "HTMEDIA", "Videsh Sanchar Nigam": "TATACOMM", "Aventi
              "Honda Siel Power Products": "HONDAPOWER", "Tanla Solutions": "TANLA", "Hero Honda Motors": "HEROMOTOCO", "Infosys Technologies": "INFY"}
 
 
+# one fund the sheets named three ways, across months too far apart for the shares-in-common test
+OLD_FUNDS = {("hdfc", "Ltaf"): "Long Term Advantage Fund", ("hdfc", "Long term Advantage Fund"): "Long Term Advantage Fund", ("hdfc", "Long Term Advantage Plan"): "Long Term Advantage Fund"}
+
+
 def printed_names():
     """{key of a company's printed name: first 9 characters of its ISIN}, from the first sheets that print both (September 2012 to 2014),
     for the months before them, which print names only. A name two companies have used is left out."""
@@ -59,6 +63,15 @@ def printed_names():
     got = {k: next(iter(v)) for k, v in got.items() if k and len(v) == 1}
     u = pd.read_csv(os.path.join(HERE, "assets", "universe.csv"), usecols=["symbol", "isin"], dtype=str).dropna().set_index("symbol")["isin"]
     return {**got, **{key(k): u[s][:9] for k, s in OLD_NAMES.items()}}
+
+
+def no_isin(s):
+    """The rows the reader left out because no ISIN was printed (an IPO's first month, a preferential issue), when with them the shares come
+    closer to the sheet's own equity total. 'EQ SHEELA FOAM LTD.' is Tata's way of writing the name."""
+    w, t = sum(max(h["weight"], 0) for h in s["holdings"]), s.get("equity_total")
+    out = [dict(name=re.sub(r"^EQ (?=[A-Z])", "", a).strip(" #*"), isin="", industry=None, weight=float(b)) for p in s.get("problems") or []
+           for a, b in re.findall(r"^a row with no ISIN was left out: (.+?) (\d[\d.]*)%$", p)]
+    return out if s["holdings"] and t is not None and out and abs(w + sum(r["weight"] for r in out) - t) < min(.3, abs(w - t)) else []
 
 
 def good(s):
@@ -109,6 +122,7 @@ def old_months(house, name, log):
     rupees = house in __import__("providers.invesco_holdings", fromlist=["RUPEES"]).RUPEES
     for m in src.months_on_disk():
         for s in src.load_month(m)["schemes"].values():
+            s = {**s, "holdings": s["holdings"] + no_isin(s)}
             ok, why = good(s)
             if not ok:
                 log.append(f"{m} {s['fund']}: {why}")
@@ -120,6 +134,7 @@ def old_months(house, name, log):
             rows += [(m, s["fund"], h["name"].strip(" *#@^$£~!").strip(), h["isin"] or None, h["industry"] or None, h["weight"], h.get("quantity"),
                       h["value_lakh"] / (1e7 if rupees else 100) if h.get("value_lakh") else None) for h in s["holdings"] if h["weight"] >= 0]
     d = pd.DataFrame(rows, columns=past.COLS)
+    d["Fund"] = [OLD_FUNDS.get((house, f), f) for f in d["Fund"]]
     same = pd.Series(same, index=d.index, dtype=object)
     last = d.sort_values("Month").groupby(same)["Company"].last()                                 # a delisted company: its latest printed name for every month
     d["Company"] = same.map(name).fillna(same.map(last)).fillna(d["Company"])
@@ -150,7 +165,9 @@ def inbox(house, log=print):
             got.setdefault(f"{pd.Timestamp('1-' + g[1]):%Y-%m}", []).append("file:///" + p.replace("\\", "/"))
     have = {m for m in src.months_on_disk() if src.load_month(m)["schemes"]}
     for m in sorted(got, reverse=True):
-        if m < A.FIRST and m not in have:
+        man = os.path.join(HERE, "data", house, m, "raw", "manifest.json")
+        read = set(json.load(open(man, encoding="utf-8")).values()) if m in have and os.path.exists(man) else set()
+        if m < A.FIRST and not set(got[m]) <= read:                                              # or a fund's file has come since
             A.process_month(house, m, sorted(got[m]), log)
 
 
