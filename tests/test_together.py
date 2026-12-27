@@ -183,7 +183,7 @@ def page():
     import datastore as DS
     import editor as ED
     import streamlit as st
-    ED.door()
+    ED.sign_out("p")
     if ED.gate("change it"):
         st.write(f"in as {ED.name()}, owner {ED.owner()}")
     if st.button("save", key="go"):
@@ -202,10 +202,10 @@ class Codes(Shared):
                 self.assertNotIn("in as", " ".join(said()))
                 at.text_input(key="door_name").input(who[0])
                 at.text_input(key="door_pw").input(who[1])
-                at.button[0].click().run()
+                next(b for b in at.button if b.label == "Sign in").click().run()
             seen = said()
             self.assertEqual(len(at.exception), 0, at.exception)
-            if [b for b in at.button if b.key == "go"]:                         # only behind the door
+            if True:
                 at.button(key="go").click().run()
                 seen += said()
         self.assertEqual(len(at.exception), 0, at.exception)
@@ -214,16 +214,16 @@ class Codes(Shared):
     def test_who_gets_in(self):
         ED._WRONG.clear()
         both = {"DESK_PASSWORD": "owner-pass", "editors": {"Asha": "asha-code-1", "Weak": "123"}, "viewers": {"Ravi": "ravi-code-1", "Asha": "other-code-1"}}
-        for secrets, who, want, saved in (({}, None, "no passwords are set yet", False), ({"DESK_PASSWORD": "short"}, None, "no passwords are set yet", False), (both, None, "Sign in", False),
+        for secrets, who, want, saved in (({}, None, "sign in under Make changes", False), ({"DESK_PASSWORD": "short"}, None, "sign in under Make changes", False), (both, None, "sign in under Make changes", False),
                                           (both, ("Asha", "nope"), "do not match", False), (both, ("Weak", "123"), "do not match", False), (both, ("Nobody", "asha-code-1"), "do not match", False),
                                           (both, ("Ravi", "asha-code-1"), "do not match", False), (both, ("Asha", "other-code-1"), "do not match", False), (both, ("", "asha-code-1"), "Type your name", False),
-                                          (both, ("Ravi", "ravi-code-1"), "Your sign-in is for looking", False), (both, ("asha ", "asha-code-1"), "in as Asha, owner False", True),
+                                          (both, ("Ravi", "ravi-code-1"), "sign in under Make changes", False), (both, ("asha ", "asha-code-1"), "in as Asha, owner False", True),
                                           (both, ("desk", "owner-pass"), "in as Desk, owner True", True)):
             with self.subTest(who), Hub({}) as h:
                 got = self.run_page(secrets, who)
                 self.assertIn(want, got)
                 self.assertEqual("Saved for good" in got, saved, got)
-                self.assertEqual("only an editor can change" in got, who == ("Ravi", "ravi-code-1"), got)
+                self.assertEqual("only an editor can change" in got, not saved, got)
                 self.assertEqual("assets/x.csv" in h.files, saved)
                 self.assertEqual(os.path.exists(os.path.join(self.t, "assets", "x.csv")), saved)
                 if saved:
@@ -271,24 +271,17 @@ class Viewer(unittest.TestCase):
                 self.assertNotIn("download_button(", open(p, encoding="utf-8").read(), p)
 
 
-class Door(unittest.TestCase):
-    def test_nothing_runs_before_sign_in(self):
-        """app.py itself, as on the live server: the form and no other word, and no data read."""
+class Open(unittest.TestCase):
+    def test_the_live_app_opens_without_a_sign_in(self):
+        """app.py itself, as on the live server with no password set, and with one: the page is there and nothing is asked first."""
         from streamlit.testing.v1 import AppTest
-        import data as D
-        no = mock.Mock(side_effect=AssertionError("ran before sign-in"))
-        for qp in ({}, {"provider": "home", "view": "desk"}, {"provider": "icici", "page": "valuation"}):
-            for secrets, words in (({}, "This app is shut"), ({"DESK_PASSWORD": "owner-pass"}, "**Sign in**")):
-                with self.subTest(qp), mock.patch.object(DS, "LIVE", True), mock.patch.object(DS, "_secret", lambda n, d=None: secrets.get(n, d)), mock.patch.object(V, "start", no), \
-                        mock.patch.object(D, "load_core", no):
-                    at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=60)
-                    for k, v in qp.items():
-                        at.query_params[k] = v
-                    at.run()
-                    self.assertFalse(at.exception, at.exception)
-                    self.assertIn(words, " ".join(x.value for x in [*at.markdown, *at.error]))
-                    self.assertEqual((len(at.dataframe), len(at.selectbox), len(at.sidebar.children)), (0, 0, 0))
-                    self.assertLessEqual(len(at.button), 1)
+        for secrets in ({}, {"DESK_PASSWORD": "owner-pass"}):
+            with self.subTest(secrets), mock.patch.object(DS, "LIVE", True), mock.patch.object(DS, "_secret", lambda n, d=None: secrets.get(n, d)), mock.patch.object(V, "start"):
+                at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=90).run()
+                self.assertFalse(at.exception, at.exception)
+                said = " ".join(x.value for x in [*at.markdown, *at.error])
+                self.assertNotIn("This app is shut", said)
+                self.assertGreater(len(at.markdown), 5)
 
 
 if __name__ == "__main__":

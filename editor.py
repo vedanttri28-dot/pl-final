@@ -1,12 +1,10 @@
-"""Who may open the app, and who may change things in it. Nobody sees anything before signing in.
+"""Who may change things. Opening the app and looking at it needs no sign-in: everybody with the link sees every page but My calls.
 
 Secrets (Streamlit, Settings, Secrets), never in a file here. Every password is one person's own, at least 8 characters:
-    DESK_PASSWORD = "..."          the owner signs in as Desk: everything, also the list of saved changes and undo
-    [editors]                      look, fetch, upload, download and correct; every change carries their name
+    DESK_PASSWORD = "..."          the owner signs in as Desk: everything, also My calls, the list of saved changes and undo
+    [editors]                      fetch, upload, download and correct; every change carries their name
     "Name" = "their password"
-    [viewers]                      look only
-    "Name" = "their password"
-With none of them set the live app stays shut. In a browser on the computer it runs on, nothing is asked; from any other computer it is."""
+With none of them set the live app is read only. In a browser on the computer it runs on, nothing is asked."""
 from __future__ import annotations
 
 import hmac
@@ -102,20 +100,17 @@ def enter(who, password):
     return ""
 
 
-def door():
-    """The first thing on every page: a person who is not signed in gets this form and nothing below it runs."""
-    if person():
-        return
-    from ui import theme as T
-    st.markdown('<style>[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display:none; }'
-                ' .stApp .pl-brand { display:block; font-size:1.5rem; margin:12vh 0 14px; } [data-testid="stFormSubmitButton"] button * { color:#fff !important; }</style>', unsafe_allow_html=True)
-    with st.columns([1, 1.2, 1])[1]:
-        st.markdown(T.BRAND, unsafe_allow_html=True)
-        if not people():
-            st.error("This app is shut: no passwords are set yet. The owner adds them in Streamlit, under Settings, Secrets (SAVING.md says how).")
-            st.stop()
-        with st.form("door", border=True):
-            st.markdown("**Sign in**")
+NO_CSV = """<style>[data-testid="stDataFrame"] button[aria-label*="ownload"], [data-testid="stElementToolbar"] button[aria-label*="ownload"] { display:none !important; }</style>"""
+
+
+def sign_out(key):
+    """For the people named in the secrets only: the way in to make changes, and the way out. With none set, or on the computer the app runs on, nothing."""
+    n = person()
+    if n and n != HERE and st.button(f"Sign out {n}", key=key):
+        st.session_state.clear()
+        st.rerun()
+    if not n and people():
+        with st.popover("Make changes"), st.form(f"{key}_in", border=False):
             who = st.text_input("Your name", key="door_name")
             pw = st.text_input("Password", type="password", key="door_pw")
             if st.form_submit_button("Sign in", type="primary", width="stretch"):
@@ -123,23 +118,10 @@ def door():
                 if not say:
                     st.rerun()
                 st.error(say)
-        st.caption("No name or password yet? Ask the person who runs this app.")
-    st.stop()
-
-
-NO_CSV = """<style>[data-testid="stDataFrame"] button[aria-label*="ownload"], [data-testid="stElementToolbar"] button[aria-label*="ownload"] { display:none !important; }</style>"""
-
-
-def sign_out(key):
-    """Who is signed in, and the way out. Nothing on the computer the app runs on."""
-    n, role = _who()
-    if n and n != HERE and st.button(f"Sign out {n}", key=key, help={"viewer": "You can look at everything here", "editor": "You can also fetch, upload, download and correct"}.get(role)):
-        st.session_state.clear()
-        st.rerun()
 
 
 def download(*a, on=None, **kw):
-    """st.download_button for an editor; a viewer gets nothing. on: the column it goes in."""
+    """st.download_button for an editor; a visitor gets nothing. on: the column it goes in."""
     return bool(name()) and (on or st).download_button(*a, **kw)
 
 
@@ -147,7 +129,7 @@ def gate(what):
     """True when this person may change things. Viewers have no button that leads here; one who gets here anyway is told why not."""
     if name():
         return True
-    st.info(f"Your sign-in is for looking. To {what}, ask the person who runs this app to make you an editor.")
+    st.info(f"To {what} on the live app, sign in under Make changes. The owner sets the names and passwords in Streamlit, Settings, Secrets.")
     return False
 
 
