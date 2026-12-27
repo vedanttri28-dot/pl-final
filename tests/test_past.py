@@ -112,6 +112,15 @@ class Checked(unittest.TestCase):
             self.assertEqual(A._as_of(t), "2024-05-31")
         self.assertIsNone(A._as_of("Total for the month"))
 
+    def test_lic_pension_to_october_2024(self):
+        from providers import amc as A
+        head = ["Security Name", "ISIN Code", "Units", "Market Value", "NAV%"]
+        p = A.parse_sheet([["LIC Pension Fund LTD"], ["Statement as on: 30th June, 2023"], ["Details of Portfolio for Scheme: Corp CG"], ["(A)Equity Instruments:"], head,
+                           ["RELIANCE INDUSTRIES LTD.", "INE002A01018", 157700, 402174425.0, 14.6], ["", "", 157700, 402174425.0, 14.6], ["(B) Government Securities:"], head,
+                           ["7.17% GOI 2028", "IN0020170174", 100, 10000.0, 98.8]], "")
+        self.assertEqual((p["scheme"], p["as_of"], p["equity_total"], [(r["name"], r["quantity"], r["weight"]) for r in p["rows"]]),
+                         ("Scheme - Corporate CG", "2023-06-30", 14.6, [("RELIANCE INDUSTRIES LTD.", 157700, 14.6)]))
+
     def test_a_share_printed_without_its_isin(self):
         s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
         self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])
@@ -173,6 +182,20 @@ class Renames(unittest.TestCase):
         src = A.Source("dsp", old=True)
         src.ROOT = t
         self.assertEqual(src.renames(), {"Top 100 Fund": "Large Cap Fund"})
+
+    def test_two_schemes_each_missing_a_month_are_not_one(self):
+        import json
+        from providers import amc as A
+        t = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, t)
+        hold = lambda s: [dict(isin=f"INE00{c}A01010", weight=w) for c, w in zip(s, (40, 30, 25))]
+        for m, funds in (("2025-02", {"State Fund": "123", "Corporate Fund": "124"}), ("2025-03", {"State Fund": "123"}), ("2025-04", {"Corporate Fund": "124"})):
+            os.makedirs(os.path.join(t, m))
+            with open(os.path.join(t, m, "normalized.json"), "w") as f:
+                json.dump(dict(schemes={n: dict(scheme=n, holdings=hold(k)) for n, k in funds.items()}), f)
+        src = A.Source("dsp", old=True)
+        src.ROOT = t
+        self.assertEqual(src.renames(), {})
 
     def test_a_new_fund_under_an_old_name_is_not_the_old_fund(self):
         import json

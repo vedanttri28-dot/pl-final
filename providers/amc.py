@@ -356,6 +356,40 @@ def nps_name(t):
     return re.sub(r"\b(Nps|Cg|Ups|Ii|Iii)\b", lambda x: x[0].upper(), n.title())
 
 
+LIC_SCHEMES = {"atal pension yojana": "Scheme - Atal Pension Yojana (Apy)", "cg": "Scheme - Central Govt", "corp cg": "Scheme - Corporate CG", "sg": "Scheme - State Govt",
+               "nps lite": "NPS Lite Scheme - Govt. Pattern", "tax saver ii": "Scheme Tax Saver Tier - 2", "composite ii": "Scheme - NPS Tier - II Composite"}
+
+
+def _lic_pension(cells):
+    """LIC Pension to October 2024: 'Details of Portfolio for Scheme: CG', then '(A)Equity Instruments:' with Units and NAV%. The share section in
+    the usual layout, under the scheme's name of today, or None when the sheet is not of that kind."""
+    top = [_txt(v) for r in cells[:8] for v in r if _txt(v)]
+    t = next((x for x in top if x.lower().startswith("details of portfolio for scheme:")), None)
+    if not t:
+        return None
+    t = t.split(":", 1)[1].strip()
+    out = [["Name of the scheme", LIC_SCHEMES.get(t.lower()) or re.sub(r"^([ACEG]) Tier\s+(I+)$", r"Scheme \1 - Tier \2", t)], [next((x for x in top if x.lower().startswith("statement as on")), "")]]
+    head, shares = None, False
+    for r in cells:
+        row = [_txt(v) for v in r]
+        first = next((x for x in row if x), "")
+        if first.startswith("("):
+            shares = first.startswith("(A)")
+        if not shares:
+            continue
+        if "ISIN Code" in row:
+            head = [row.index(k) for k in ("Security Name", "ISIN Code", "Units", "Market Value", "NAV%")]
+            out += [["Name of the Instrument", "ISIN", "Quantity", "Market Value", "% to NAV"], ["Equity & Equity related"]]
+        elif head and max(head) < len(r):
+            got = [r[j] for j in head]
+            if re.match(r"IN[EF9]", _txt(got[1])):
+                out.append(got)
+            elif _txt(got[4]) and not _txt(got[1]):                       # the total, with or without its label
+                out.append(["Total", "", "", got[3], got[4]])
+                shares = False
+    return out
+
+
 def _before_isin(cells):
     """HDFC to August 2012 printed no ISINs: 'HDFC | Equity Fund', then name, industry, quantity, value, % (its heading over two rows).
     From October 2011 it wrote 'Units' for the quantity and gave values in crores. The same rows with an empty ISIN column and the name in one cell, or None when the sheet is not of that kind."""
@@ -383,6 +417,7 @@ def parse_sheet(cells, prefix=""):
     hdr = section = None
     if len(cells) > 1 and [_txt(v) for v in cells[0] if _txt(v)] == ["AXIS100", "Axis Short Term Fund"] and scheme_name(next((_txt(v) for v in cells[1] if _txt(v)), ""), prefix):
         cells = cells[1:]                                   # Axis, March and September 2019: the first sheet's title left on top of every sheet
+    cells = _lic_pension(cells) or cells
     by_name = _before_isin(cells)
     cells = by_name or cells
     by_isin = False                                         # a sheet with no 'Equity' heading: an INE....01... ISIN is a share
@@ -666,6 +701,12 @@ class Source:
             d = json.load(open(os.path.join(self.ROOT, m, "normalized.json"), encoding="utf-8"))
             book[m] = {self.short_name(v["scheme"]): {h["isin"] or h["name"]: h["weight"] for h in v["holdings"]}
                        for v in d["schemes"].values()}
+
+        def side_by_side(a, g, n):
+            """Two schemes with books of their own in one of the three months up to a: LIC Pension's State Govt is not Corporate CG renamed, each was only
+            missing from one month's files. Longer ago says nothing: HDFC's Top 100 took the name of a Large Cap Fund that had ended in 2018.
+            One fund under two spellings in a month shares its whole book."""
+            return any(book[m].get(g) and book[m].get(n) and _overlap(book[m][g], book[m][n]) < 95 for m in [m for m in months if m <= a][-3:])
         ren, self._steps = {}, []                          # _steps: (last month of the old name, old name, new name), in order
         for a, b in zip(months, months[1:]):
             gone, new = set(book[a]) - set(book[b]), set(book[b]) - set(book[a])
@@ -679,7 +720,7 @@ class Source:
                     continue
                 if self.old and min(x, y) < .5 * max(x, y):       # DSP's MIP Fund, a fifth in shares, is not its Large Cap Fund
                     continue
-                if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60:
+                if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60 and not side_by_side(a, g, best):
                     gone.discard(g)
                     ren.pop(best, None)         # a name that comes back (A -> B -> A) is the current one again
                     ren.update({k: best for k, v in ren.items() if v == g})      # chains: A -> B -> C all become C

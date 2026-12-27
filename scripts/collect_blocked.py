@@ -504,7 +504,7 @@ def save_dated(page, u, house, source, want, name, month=None):
         tmp = os.path.join(INBOX, house, "undated.part." + ext)
         with open(tmp, "wb") as f:
             f.write(body)
-        ym = A._sniff_month(tmp)
+        ym = A._sniff_month(tmp) or month                      # no date on the sheet: the month the site lists it under
         if ym in want and (not month or ym == month):
             path = target(house, *want[ym], name, ext)
             label, new = os.path.basename(path), not os.path.exists(path)
