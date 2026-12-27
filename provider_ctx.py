@@ -118,9 +118,15 @@ def scope() -> str:
 
 def stamp() -> tuple:
     """When the house's holdings and the shared index weights last changed. Part of every cache key, so a month that arrives from
-    GitHub while the app is running is shown without a restart."""
-    return tuple(os.path.getmtime(p) if os.path.exists(p) else 0
-                 for p in (os.path.join(HERE, info()["data"]), os.path.join(HERE, "assets", "index_weights.csv")))
+    GitHub while the app is running is shown without a restart. Read from the disk once a second at most: a page asks hundreds of times."""
+    p = os.path.join(HERE, info()["data"])
+    hit = _STAMPS.get(p)
+    if hit is None or time.monotonic() - hit[0] > 1:
+        hit = _STAMPS[p] = (time.monotonic(), tuple(os.path.getmtime(x) if os.path.exists(x) else 0 for x in (p, os.path.join(HERE, "assets", "index_weights.csv"))))
+    return hit[1]
+
+
+_STAMPS = {}
 
 
 def info(provider=None) -> dict:
@@ -139,8 +145,8 @@ _orig = st._pl_orig_cache_data
 
 
 # A house's results are 60 to 130 MB and a free Streamlit server stops an app at about 2.7 GB, so only the houses opened last stay in
-# memory. Kept on the streamlit module, like the original cache, so a hot reload does not lose track of them.
-KEEP_HOUSES, FULL_MB = 5, 2100
+# memory once it is getting full. Kept on the streamlit module, like the original cache, so a hot reload does not lose track of them.
+KEEP_HOUSES, HIGH_MB, FULL_MB = 5, 1700, 2200
 if not hasattr(st, "_pl_houses"):
     st._pl_houses = {"lock": threading.RLock(), "order": [], "caches": {}, "relief": 0.0}
 
@@ -152,10 +158,22 @@ def _touch(house):
         if h["order"] and h["order"][-1] == house:
             return
         h["order"] = [x for x in h["order"] if x != house] + [house]
+        if 0 < used_mb() < HIGH_MB:                                    # room to spare: every house opened so far stays quick
+            return
         old, h["order"] = h["order"][:-KEEP_HOUSES], h["order"][-KEEP_HOUSES:]
         gone = [c for x in old for c in h["caches"].pop(x, {}).values()]
     for c in gone:
         c.clear()
+    if gone:
+        _give_back()
+
+
+def _give_back():
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)                       # freed memory goes back to the server
+    except (OSError, AttributeError):
+        pass
 
 
 def used_mb():
@@ -176,11 +194,7 @@ def relief():
     with h["lock"]:
         h["order"], h["caches"] = [], {}
     _orig.clear()
-    gc.collect()
-    try:
-        ctypes.CDLL("libc.so.6").malloc_trim(0)                       # hand the freed memory back
-    except (OSError, AttributeError):
-        pass
+    _give_back()
     return True
 
 

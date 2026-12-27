@@ -505,24 +505,24 @@ def trades(_core, key="v3"):
     next_chain = {a: b for a, b in _core["chain"]}
     rows, cut = [], cut_off()
     for f, g in funds.groupby("Fund"):
-        by_d = {d: s.set_index("Company")["Weight"] for d, s in g.groupby("Date")}
+        by_d = {d: dict(zip(s["Company"], s["Weight"])) for d, s in g.groupby("Date")}        # plain numbers: a Series a step took ten times as long
         ds = sorted(by_d)
         for i in range(1, len(ds)):
             d0, d1 = ds[i - 1], ds[i]
             d2 = next_chain.get(d1)
             w0, w1 = by_d[d0], by_d[d1]
-            uni = w0.index.union(w1.index)
-            w0u = w0.reindex(uni, fill_value=0.0)
-            w1u = w1.reindex(uni, fill_value=0.0)
-            r = pd.Series([lut.get((c, d0, d1), np.nan) for c in uni], index=uni)
-            priced = r.notna() & (w0u > 0)
+            uni = list(w0) if list(w0) == list(w1) else sorted(w0.keys() | w1.keys())
+            w0u = np.array([w0.get(c, 0.0) for c in uni], dtype=float)
+            w1u = np.array([w1.get(c, 0.0) for c in uni], dtype=float)
+            r = np.array([lut.get((c, d0, d1), np.nan) for c in uni], dtype=float)
+            priced = ~np.isnan(r) & (w0u > 0)
             den = w0u[priced].sum()
             Rp = (w0u[priced] * r[priced]).sum() / den if den > 0 else 0.0
-            expected = w0u * (1 + r.fillna(Rp) / 100) / (1 + Rp / 100)
+            expected = w0u * (1 + np.where(np.isnan(r), Rp, r) / 100) / (1 + Rp / 100)
             trade = w1u - expected
             blind0, blind1 = ((f, d.strftime("%Y-%m")) in cut for d in (d0, d1))
-            for c in uni[trade.abs().to_numpy() >= MIN_TRADE_PP]:
-                a0, a1, t = float(w0u[c]), float(w1u[c]), float(trade[c])
+            for j in np.flatnonzero(np.abs(trade) >= MIN_TRADE_PP):
+                c, a0, a1, t = uni[j], float(w0u[j]), float(w1u[j]), float(trade[j])
                 if (a0 == 0 and blind0) or (a1 == 0 and blind1):
                     continue                             # the list was cut off: neither a new buy nor an exit can be claimed
                 rows.append((f, _core["fund_fm"].get(f, ""), d0, d1, d2, c,

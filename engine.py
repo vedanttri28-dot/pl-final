@@ -187,6 +187,7 @@ def clean_bb_codes(df):
     code = df["BB code"].astype("string").str.strip().str.upper()
     ok = code.notna() & ~code.isin(["", "-", "NAN", "<NA>"])
     sub = df[ok].assign(_c=code[ok])
+    sub = sub[sub.groupby("_c")["Company"].transform("nunique") > 1]             # nearly every code has one company: nothing to look at
     for c, g in sub.groupby("_c"):
         cos = g["Company"].value_counts()
         if len(cos) < 2:
