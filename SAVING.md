@@ -1,6 +1,6 @@
 # Signing in, and saving on the live app
 
-Nobody sees anything on the live app before signing in. Each person has a name and a password of their own. With no passwords in the secrets the app stays shut.
+The live app opens for everybody who has its link, without signing in. Only changing something (fetch, upload, download, correct, delete) needs a name and a password, typed under **Make changes**. With no passwords in the secrets the live app can be looked at but not changed.
 
 Streamlit, the app's menu, Settings, Secrets:
 
@@ -9,16 +9,13 @@ Streamlit, the app's menu, Settings, Secrets:
     [editors]
     "Asha" = "..."                        # their own, at least 8 characters
 
-    [viewers]
-    "Ravi" = "..."                        # their own, at least 8 characters
 
-- The owner signs in with the name `Desk` and `DESK_PASSWORD`: everything, also the list of saved changes and undo.
+- The owner signs in with the name `Desk` and `DESK_PASSWORD`: everything, also My calls, the list of saved changes and undo.
 - `[editors]` may fetch, upload, download and correct, and their name is on every change.
-- `[viewers]` may look. They get no button that changes or downloads anything.
 
 A password shorter than 8 characters opens nothing. Take a line out and that person is out at their next click. After 10 wrong passwords a name waits five minutes. Refreshing the browser page asks for the password again. Keep `GITHUB_TOKEN` as it is, and put it and `DESK_PASSWORD` above any `[section]`.
 
-On the computer the app runs on, nothing is asked. A browser on another computer in the office has to sign in there too.
+On the computer the app runs on, nothing is asked. A browser on another computer in the office has to sign in there too, to change something.
 
 What happens on a save:
 

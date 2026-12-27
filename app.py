@@ -52,8 +52,7 @@ from ui.theme import BLUE, GOLD, GREEN, INK, MUTED, NAVY, RED
 st.set_page_config(page_title="Fund Dashboard", page_icon="◆",
                    layout="wide", initial_sidebar_state="auto")   # open on a computer, tucked away on a phone
 T.inject()
-ED.door()                               # nobody signed in: the form, and nothing below this line runs
-if not ED.name():                       # a viewer: the small download button Streamlit puts on every table goes too
+if not ED.name():                       # a visitor: the small download button Streamlit puts on every table goes too
     st.markdown(ED.NO_CSV, unsafe_allow_html=True)
 # On a new screen (another fund house, another tab) Streamlit keeps the previous screen's elements, faded,
 # until the new ones replace them. Hide them instead, for this run only, so two screens never overlap.
