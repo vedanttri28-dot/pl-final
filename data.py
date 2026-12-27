@@ -202,7 +202,14 @@ VAL_NAMES = {"pe_trailing": "Trailing P/E", "pe_current": "Forward P/E", "pe_for
 
 
 def sheet_date():
-    """The PL ratings sheet's date: when the file was last written."""
+    """The PL ratings sheet's date, as the upload log has it. Without a log: when the file was last written, which on a server is only the day it was copied there."""
+    try:
+        import desk
+        d = pd.to_datetime(desk.load_rating_log()["as_of"], errors="coerce").dropna()
+        if len(d):
+            return d.iloc[-1].normalize()
+    except (OSError, KeyError, ValueError):
+        pass
     try:
         return pd.Timestamp(os.path.getmtime(E.COVERAGE_PATH), unit="s").normalize()
     except OSError:

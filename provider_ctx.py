@@ -13,12 +13,14 @@ install() must run before data.py or any other cached module is imported.
 from __future__ import annotations
 
 import contextvars
+import ctypes
 import functools
-import threading
+import gc
 import inspect
 import os
-
 import sys
+import threading
+import time
 
 import streamlit as st
 
@@ -136,26 +138,91 @@ if not hasattr(st, "_pl_orig_cache_data"):
 _orig = st._pl_orig_cache_data
 
 
-def _wrap(func, kw):
-    def inner(provider_key, *a, **k):
-        return func(*a, **k)
+# A house's results are 60 to 130 MB and a free Streamlit server stops an app at about 2.7 GB, so only the houses opened last stay in
+# memory. Kept on the streamlit module, like the original cache, so a hot reload does not lose track of them.
+KEEP_HOUSES, FULL_MB = 5, 2100
+if not hasattr(st, "_pl_houses"):
+    st._pl_houses = {"lock": threading.RLock(), "order": [], "caches": {}, "relief": 0.0}
 
+
+def _touch(house):
+    """Mark a house as just used, and let go of the ones not opened for longest."""
+    h = st._pl_houses
+    with h["lock"]:
+        if h["order"] and h["order"][-1] == house:
+            return
+        h["order"] = [x for x in h["order"] if x != house] + [house]
+        old, h["order"] = h["order"][:-KEEP_HOUSES], h["order"][-KEEP_HOUSES:]
+        gone = [c for x in old for c in h["caches"].pop(x, {}).values()]
+    for c in gone:
+        c.clear()
+
+
+def used_mb():
+    """The server's memory in MB; 0 where it cannot be read (Windows)."""
+    try:
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 2 ** 20
+    except (OSError, ValueError, AttributeError):
+        return 0
+
+
+def relief():
+    """Empty every cache before the server is full: the next page takes a few seconds longer, instead of the app going down."""
+    h = st._pl_houses
+    if used_mb() < FULL_MB or time.time() - h["relief"] < 120:
+        return False
+    h["relief"] = time.time()
+    with h["lock"]:
+        h["order"], h["caches"] = [], {}
+    _orig.clear()
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)                       # hand the freed memory back
+    except (OSError, AttributeError):
+        pass
+    return True
+
+
+def _wrap(func, kw):
     sig = inspect.signature(func)
-    inner.__signature__ = sig.replace(parameters=[
-        inspect.Parameter("provider_key", inspect.Parameter.POSITIONAL_OR_KEYWORD), *sig.parameters.values()])
-    inner.__module__, inner.__name__ = func.__module__, func.__name__
-    inner.__qualname__ = func.__qualname__ + "[provider]"
-    kw.setdefault("max_entries", 512)   # every house and hybrid view keeps its own entries: never unbounded
-    cached = _orig(**kw)(inner)
+    kw.setdefault("max_entries", 128)
+    name = f"{func.__module__}.{func.__qualname__}"
+
+    def cache_of(house):
+        """This function's own cache for one house, so a house can be dropped whole."""
+        h = st._pl_houses
+        with h["lock"]:
+            mine = h["caches"].setdefault(house, {})
+            got = mine.get(name)
+            if got is None or got._pl_func is not func:                # a hot reload made the function anew
+                def inner(provider_key, *a, **k):
+                    return func(*a, **k)
+
+                inner.__signature__ = sig.replace(parameters=[
+                    inspect.Parameter("provider_key", inspect.Parameter.POSITIONAL_OR_KEYWORD), *sig.parameters.values()])
+                inner.__module__, inner.__name__ = func.__module__, func.__name__
+                inner.__qualname__ = f"{func.__qualname__}[{house}]"
+                got = mine[name] = _orig(**kw)(inner)
+                got._pl_func = func
+            return got
+
+    def clear():
+        with st._pl_houses["lock"]:
+            for mine in st._pl_houses["caches"].values():
+                if name in mine:
+                    mine[name].clear()
 
     @functools.wraps(func)
     def outer(*a, **k):
         # the live module's scope(), never the one bound when this function was decorated: after a hot reload the old
         # copy did not know newly added houses and keyed them all as 'icici', so houses read each other's cache
         live = sys.modules[__name__]
-        return cached((live.scope(), live.stamp()), *a, **k)
+        house = live.scope()
+        _touch(house)
+        return cache_of(house)((house, live.stamp()), *a, **k)
 
-    outer.clear = cached.clear
+    outer.clear = clear
     return outer
 
 

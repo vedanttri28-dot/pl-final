@@ -360,8 +360,9 @@ section[data-testid="stSidebar"] > div {{ background: transparent !important; }}
 .glass:hover {{ border-color: rgba(31,27,22,.2); }}
 .kpi-row, .call-row, .quad-row {{ display: grid !important; gap: 12px; align-items: stretch; grid-auto-rows: 1fr;
   grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin: 4px 0 12px 0; }}
+.kpi-row.k3 {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }}   /* half a page wide: six in a row would be unreadable */
 .kpi-row > .glass, .call-row > .glass, .quad-row > .glass {{ min-width: 0; height: 100%; }}
-@media (max-width: 1100px) {{ .kpi-row, .call-row, .quad-row {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+@media (max-width: 1100px) {{ .kpi-row, .kpi-row.k3, .call-row, .quad-row {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
 .kpi .l {{ font-size: .8rem; color: var(--muted); min-height: 1.1em; }}
 .kpi .v {{ font-family: var(--mono); font-size: 1.75rem; line-height: 1.15; margin-top: 8px; color: var(--ink);
   font-weight: 400; white-space: normal; }}

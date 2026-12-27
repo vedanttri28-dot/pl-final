@@ -2,6 +2,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 
 import pandas as pd
 
@@ -67,6 +68,69 @@ class Navs(unittest.TestCase):
         for s in N.SPANS:
             at.segmented_control(key="nv_span").set_value(s).run()
             self.assertFalse(at.exception, s)
+
+
+class Shown(unittest.TestCase):
+    """What a visitor sees on the shared link."""
+    def test_the_ratings_date_is_the_sheets_own(self):
+        import data as D
+        import desk
+        log = pd.DataFrame({"as_of": ["2026-12-11", "2026-12-22"]})
+        with mock.patch.object(desk, "load_rating_log", return_value=log):
+            self.assertEqual(D.sheet_date(), pd.Timestamp("2026-12-22"))
+        with mock.patch.object(desk, "load_rating_log", return_value=log.iloc[:0]):
+            self.assertLessEqual(D.sheet_date(), pd.Timestamp.now())
+
+    def test_no_tab_that_nobody_can_open(self):
+        from streamlit.testing.v1 import AppTest
+        code = "import streamlit as st, landing; st.query_params['view'] = 'desk'; landing.render()"
+        import editor as ED
+        for people, there in (({}, False), ({"Owner": ("long password", "owner")}, True)):
+            with mock.patch.object(ED, "_who", return_value=("", "")), mock.patch.object(ED, "people", return_value=people):
+                at = AppTest.from_string(code, default_timeout=120).run()
+            self.assertFalse(at.exception, [e.value for e in at.exception])
+            self.assertEqual("My calls" in [b.label for b in at.button], there)
+            self.assertNotIn("No reports yet", " ".join(m.value for m in at.markdown))
+
+
+class Memory(unittest.TestCase):
+    """Opening many houses must not fill the server."""
+    def test_only_the_last_houses_stay_in_memory(self):
+        import provider_ctx as PC
+        import streamlit as st
+        calls = []
+
+        def work(x):
+            calls.append((PC.scope(), x))
+            return PC.scope(), x
+        f = PC._ProviderCache()(work)
+        with mock.patch.dict(st._pl_houses, {"order": [], "caches": {}}), mock.patch.object(PC, "stamp", return_value=(1,)):
+            def at(house):
+                with mock.patch.object(PC, "scope", return_value=house):
+                    return f(1)
+            names = [f"h{i}" for i in range(PC.KEEP_HOUSES + 2)]
+            for h in names:
+                self.assertEqual(at(h), (h, 1))                        # never another house's answer
+            n = len(calls)
+            at(names[-1])
+            self.assertEqual(len(calls), n)                            # still in memory
+            self.assertEqual(at(names[0]), (names[0], 1))
+            self.assertEqual(len(calls), n + 1)                        # dropped, so worked out again
+            self.assertLessEqual(len(st._pl_houses["caches"]), PC.KEEP_HOUSES)
+            f.clear()
+            at(names[0])
+            self.assertEqual(len(calls), n + 2)
+
+    def test_a_full_server_empties_its_caches(self):
+        import provider_ctx as PC
+        import streamlit as st
+        with mock.patch.dict(st._pl_houses, {"relief": 0.0, "order": ["x"], "caches": {"x": {}}}), mock.patch.object(PC, "_orig") as o:
+            with mock.patch.object(PC, "used_mb", return_value=PC.FULL_MB - 1):
+                self.assertFalse(PC.relief())
+            with mock.patch.object(PC, "used_mb", return_value=PC.FULL_MB + 1):
+                self.assertTrue(PC.relief())
+                self.assertFalse(PC.relief())                          # not again on every click
+            o.clear.assert_called_once()
 
 
 if __name__ == "__main__":

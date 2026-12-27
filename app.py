@@ -125,6 +125,7 @@ V.start()                               # after a restart: private files back, c
 PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
 
 V.banner()
+PC.relief()                             # a full server empties its caches instead of going down
 PC.register_amcs()                      # a house onboarded while the server runs is known to every module at once
 _qp = st.query_params.get("provider")
 if _qp in PC.PROVIDERS:
@@ -4802,7 +4803,7 @@ def page_compare():
             st.selectbox(tag, opts, key=f"w_{k}", on_change=unbind, args=(k,), format_func=fmt,
                          label_visibility="collapsed")
             dates, lines, perf, cards = _cmp_cards(mode, ss[k])
-            html(C.kpi_row(cards))
+            html(C.kpi_row(cards, "kpi-row k3"))
             sides.append((ss[k], dates, lines, perf))
 
     allv = [x for _, _, ln, _ in sides for v in ln.values() for x in v if C.nz(x)]

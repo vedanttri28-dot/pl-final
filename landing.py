@@ -134,7 +134,8 @@ CSS = """<style>
 .hc .k { font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; opacity:.8;
          white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 /* every card the same height whatever its text: fixed line counts, footer pinned to the bottom */
-.hc { display:flex; flex-direction:column; box-sizing:border-box; height:410px; margin-bottom:14px; }   /* a clear gap above the Open button */
+.hc { display:flex; flex-direction:column; box-sizing:border-box; min-height:410px; margin-bottom:14px; }
+.hc > div { flex-shrink:0; }   /* a narrow card grows; it never squeezes the house's name */   /* a clear gap above the Open button */
 .hc .hn { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hc .t, .hc .w { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .hc .t { min-height:2.9em; line-height:1.45; }
@@ -179,7 +180,7 @@ div[class*="st-key-lp_go_"] button:hover { filter:brightness(1.08); }
 @media (max-width: 900px) { .ix { grid-template-columns:repeat(2,1fr); } .hm { grid-template-columns:repeat(4,1fr); }
   .mc, .gl { grid-template-columns:repeat(3,1fr); } .mc.wh { grid-template-columns:repeat(2,minmax(0,1fr)); } .hc .g { grid-template-columns:repeat(2,1fr); } .lp-h { font-size:32px; } }
 @media (max-width: 768px) {                     /* phone: a card and its three buttons fit in half a screen, every house the same */
-  .hc { height:232px; min-height:0; padding:16px 18px 12px; margin-bottom:8px; border-radius:16px; }
+  .hc { min-height:232px; padding:16px 18px 12px; margin-bottom:8px; border-radius:16px; }
   .hc .hn { font-size:26px; margin:2px 0 0; } .hc .t { min-height:0; -webkit-line-clamp:1; font-size:12.5px; }
   .hc .g { margin-top:10px; gap:8px; } .hc .g > div { padding:6px 10px; min-width:0; } .hc .g b { font-size:17px; line-height:1.2; }
   .hc .g span { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; }
@@ -529,6 +530,8 @@ def add_report_box(book):
 
 
 def reports_panel():
+    if not (ED.name() or DK.load_reports()):                         # nothing to read, and a visitor cannot add one
+        return
     book = _book()
     html('<div class="lp-sec"><h3>Equity reports</h3><span class="m">upload a report: 5 points to pitch, each with '
          'reading links · the same file uploaded twice is kept once</span></div>')
@@ -731,6 +734,8 @@ def render():
     with st.container(key="pl_head", horizontal=True):              # the same bar as inside a house: it stays on screen while the page scrolls
         with st.container(key="pl_nav", horizontal=True, gap=None):
             for k, t in VIEWS.items():
+                if k == "log" and not (ED.person() or ED.people()):    # nobody can sign in here, so nobody could open it
+                    continue
                 st.button(t, key=f"lpv_{k}", type="primary" if k == v else "secondary", on_click=_view, args=(k,))
         html('<span class="pl-fold-all">Minimise all</span>')
         html(T.BRAND)
