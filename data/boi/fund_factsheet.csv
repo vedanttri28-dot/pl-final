@@ -1,19 +1,135 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
-Dec 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1464.1,,75.32,24.68,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,22437.2,,99.39,0.61,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4564.1,,95.29,4.71,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,324.8,,97.55,2.45,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6733.3,,93.61,6.39,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,13492.2,,76.22,23.78,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,624.9,,96.6,3.4,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,10125.0,,95.33,4.67,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19385.0,,94.92,5.08,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5030.4,,99.59,0.41,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,4151.5,,92.7,7.3,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,14017.8,,94.82,5.18,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2097.0,,99.46,0.54,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6834.2,,93.81,6.19,,,,,,,full portfolio,derived: value / % to NAV,,,
-Dec 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3437.3,,38.21,61.79,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank Of India BLUECHIP FUND,Equity,1891.2,,99.14,0.86,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1342.2,,73.38,26.62,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,19834.4,,99.33,0.67,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Equity Fund,Equity,3764.2,,98.15,1.85,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,302.8,,97.89,2.11,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,5261.6,,95.78,4.22,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,10953.8,,74.52,25.48,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,582.3,,99.1,0.9,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,7962.4,,96.31,3.69,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,16388.3,,94.59,5.41,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5339.9,,98.6,1.4,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3830.4,,99.45,0.55,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,13233.5,,98.53,1.47,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3365.9,,39.44,60.56,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank Of India BLUECHIP FUND,Equity,2013.6,,97.57,2.43,,,,,,,full portfolio,derived: value / % to NAV,99.14,0.86,Apr 2025
+May 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1391.9,,74.94,25.06,,,,,,,full portfolio,derived: value / % to NAV,73.38,26.62,Apr 2025
+May 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,21541.4,,95.4,4.6,,,,,,,full portfolio,derived: value / % to NAV,99.33,0.67,Apr 2025
+May 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Equity Fund,Equity,3987.8,,94.53,5.47,,,,,,,full portfolio,derived: value / % to NAV,98.15,1.85,Apr 2025
+May 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,325.7,,96.75,3.25,,,,,,,full portfolio,derived: value / % to NAV,97.89,2.11,Apr 2025
+May 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,5735.3,,94.36,5.64,,,,,,,full portfolio,derived: value / % to NAV,95.78,4.22,Apr 2025
+May 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,11987.1,,71.51,28.49,,,,,,,full portfolio,derived: value / % to NAV,74.52,25.48,Apr 2025
+May 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,631.8,,97.25,2.75,,,,,,,full portfolio,derived: value / % to NAV,99.1,0.9,Apr 2025
+May 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,8568.2,,94.54,5.46,,,,,,,full portfolio,derived: value / % to NAV,96.31,3.69,Apr 2025
+May 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,18199.9,,92.64,7.36,,,,,,,full portfolio,derived: value / % to NAV,94.59,5.41,Apr 2025
+May 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5634.3,,91.78,8.22,,,,,,,full portfolio,derived: value / % to NAV,98.6,1.4,Apr 2025
+May 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3824.7,,99.16,0.84,,,,,,,full portfolio,derived: value / % to NAV,99.45,0.55,Apr 2025
+May 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,13987.9,,95.81,4.19,,,,,,,full portfolio,derived: value / % to NAV,98.53,1.47,Apr 2025
+May 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3565.0,,39.0,61.0,,,,,,,full portfolio,derived: value / % to NAV,39.44,60.56,Apr 2025
+Jun 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank Of India BLUECHIP FUND,Equity,2090.2,,95.97,4.03,,,,,,,full portfolio,derived: value / % to NAV,97.57,2.43,May 2025
+Jun 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1432.4,,71.76,28.24,,,,,,,full portfolio,derived: value / % to NAV,74.94,25.06,May 2025
+Jun 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,22079.7,,96.17,3.83,,,,,,,full portfolio,derived: value / % to NAV,95.4,4.6,May 2025
+Jun 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Equity Fund,Equity,4186.1,,95.95,4.05,,,,,,,full portfolio,derived: value / % to NAV,94.53,5.47,May 2025
+Jun 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,342.5,,95.95,4.05,,,,,,,full portfolio,derived: value / % to NAV,96.75,3.25,May 2025
+Jun 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6064.5,,96.53,3.47,,,,,,,full portfolio,derived: value / % to NAV,94.36,5.64,May 2025
+Jun 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,12493.4,,74.41,25.59,,,,,,,full portfolio,derived: value / % to NAV,71.51,28.49,May 2025
+Jun 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,659.5,,98.01,1.99,,,,,,,full portfolio,derived: value / % to NAV,97.25,2.75,May 2025
+Jun 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,9024.2,,98.32,1.68,,,,,,,full portfolio,derived: value / % to NAV,94.54,5.46,May 2025
+Jun 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19079.0,,93.9,6.1,,,,,,,full portfolio,derived: value / % to NAV,92.64,7.36,May 2025
+Jun 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5752.5,,96.37,3.63,,,,,,,full portfolio,derived: value / % to NAV,91.78,8.22,May 2025
+Jun 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3913.7,,98.45,1.55,,,,,,,full portfolio,derived: value / % to NAV,99.16,0.84,May 2025
+Jun 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,14322.9,,96.68,3.32,,,,,,,full portfolio,derived: value / % to NAV,95.81,4.19,May 2025
+Jun 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3489.8,,36.82,63.18,,,,,,,full portfolio,derived: value / % to NAV,39.0,61.0,May 2025
+Jul 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1405.6,,71.34,28.66,,,,,,,full portfolio,derived: value / % to NAV,71.76,28.24,Jun 2025
+Jul 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,21557.3,,95.63,4.37,,,,,,,full portfolio,derived: value / % to NAV,96.17,3.83,Jun 2025
+Jul 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4097.9,,94.5,5.5,,,,,,,full portfolio,derived: value / % to NAV,95.95,4.05,Jun 2025
+Jul 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,328.8,,98.82,1.18,,,,,,,full portfolio,derived: value / % to NAV,95.95,4.05,Jun 2025
+Jul 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6079.2,,95.53,4.47,,,,,,,full portfolio,derived: value / % to NAV,96.53,3.47,Jun 2025
+Jul 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,12583.3,,69.53,30.47,,,,,,,full portfolio,derived: value / % to NAV,74.41,25.59,Jun 2025
+Jul 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,636.3,,97.24,2.76,,,,,,,full portfolio,derived: value / % to NAV,98.01,1.99,Jun 2025
+Jul 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,8976.8,,96.36,3.64,,,,,,,full portfolio,derived: value / % to NAV,98.32,1.68,Jun 2025
+Jul 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19389.7,,93.24,6.76,,,,,,,full portfolio,derived: value / % to NAV,93.9,6.1,Jun 2025
+Jul 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5659.2,,98.3,1.7,,,,,,,full portfolio,derived: value / % to NAV,96.37,3.63,Jun 2025
+Jul 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3759.5,,95.51,4.49,,,,,,,full portfolio,derived: value / % to NAV,98.45,1.55,Jun 2025
+Jul 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,13972.0,,97.12,2.88,,,,,,,full portfolio,derived: value / % to NAV,96.68,3.32,Jun 2025
+Jul 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2024.7,,98.37,1.63,,,,,,,full portfolio,derived: value / % to NAV,95.97,4.03,Jun 2025
+Jul 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3411.7,,37.65,62.35,,,,,,,full portfolio,derived: value / % to NAV,36.82,63.18,Jun 2025
+Aug 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1387.4,,70.91,29.09,,,,,,,full portfolio,derived: value / % to NAV,71.34,28.66,Jul 2025
+Aug 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,21115.9,,98.67,1.33,,,,,,,full portfolio,derived: value / % to NAV,95.63,4.37,Jul 2025
+Aug 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4080.5,,97.17,2.83,,,,,,,full portfolio,derived: value / % to NAV,94.5,5.5,Jul 2025
+Aug 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,322.9,,98.5,1.5,,,,,,,full portfolio,derived: value / % to NAV,98.82,1.18,Jul 2025
+Aug 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,5977.4,,94.28,5.72,,,,,,,full portfolio,derived: value / % to NAV,95.53,4.47,Jul 2025
+Aug 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,12536.6,,69.94,30.06,,,,,,,full portfolio,derived: value / % to NAV,69.53,30.47,Jul 2025
+Aug 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,623.4,,98.92,1.08,,,,,,,full portfolio,derived: value / % to NAV,97.24,2.76,Jul 2025
+Aug 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,8913.8,,97.48,2.52,,,,,,,full portfolio,derived: value / % to NAV,96.36,3.64,Jul 2025
+Aug 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,18797.6,,92.24,7.76,,,,,,,full portfolio,derived: value / % to NAV,93.24,6.76,Jul 2025
+Aug 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5430.3,,99.45,0.55,,,,,,,full portfolio,derived: value / % to NAV,98.3,1.7,Jul 2025
+Aug 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3842.1,,95.07,4.93,,,,,,,full portfolio,derived: value / % to NAV,95.51,4.49,Jul 2025
+Aug 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,13554.1,,96.56,3.44,,,,,,,full portfolio,derived: value / % to NAV,97.12,2.88,Jul 2025
+Aug 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,1999.7,,98.11,1.89,,,,,,,full portfolio,derived: value / % to NAV,98.37,1.63,Jul 2025
+Aug 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6312.9,,64.1,35.9,,,,,,,full portfolio,derived: value / % to NAV,,,
+Aug 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3379.0,,36.67,63.33,,,,,,,full portfolio,derived: value / % to NAV,37.65,62.35,Jul 2025
+Sep 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1413.9,,71.64,28.36,,,,,,,full portfolio,derived: value / % to NAV,70.91,29.09,Aug 2025
+Sep 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,21646.0,,97.37,2.63,,,,,,,full portfolio,derived: value / % to NAV,98.67,1.33,Aug 2025
+Sep 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4142.5,,97.18,2.82,,,,,,,full portfolio,derived: value / % to NAV,97.17,2.83,Aug 2025
+Sep 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,324.5,,98.7,1.3,,,,,,,full portfolio,derived: value / % to NAV,98.5,1.5,Aug 2025
+Sep 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6202.9,,95.86,4.14,,,,,,,full portfolio,derived: value / % to NAV,94.28,5.72,Aug 2025
+Sep 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,12802.4,,75.32,24.68,,,,,,,full portfolio,derived: value / % to NAV,69.94,30.06,Aug 2025
+Sep 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,628.1,,98.68,1.32,,,,,,,full portfolio,derived: value / % to NAV,98.92,1.08,Aug 2025
+Sep 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,9093.2,,97.76,2.24,,,,,,,full portfolio,derived: value / % to NAV,97.48,2.52,Aug 2025
+Sep 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19256.6,,90.92,9.08,,,,,,,full portfolio,derived: value / % to NAV,92.24,7.76,Aug 2025
+Sep 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5512.3,,97.61,2.39,,,,,,,full portfolio,derived: value / % to NAV,99.45,0.55,Aug 2025
+Sep 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,3952.6,,95.54,4.46,,,,,,,full portfolio,derived: value / % to NAV,95.07,4.93,Aug 2025
+Sep 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,13746.7,,96.08,3.92,,,,,,,full portfolio,derived: value / % to NAV,96.56,3.44,Aug 2025
+Sep 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2026.4,,97.67,2.33,,,,,,,full portfolio,derived: value / % to NAV,98.11,1.89,Aug 2025
+Sep 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6677.8,,91.96,8.04,,,,,,,full portfolio,derived: value / % to NAV,64.1,35.9,Aug 2025
+Sep 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3435.8,,37.69,62.31,,,,,,,full portfolio,derived: value / % to NAV,36.67,63.33,Aug 2025
+Oct 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1445.3,,77.1,22.9,,,,,,,full portfolio,derived: value / % to NAV,71.64,28.36,Sep 2025
+Oct 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,22595.5,,98.84,1.16,,,,,,,full portfolio,derived: value / % to NAV,97.37,2.63,Sep 2025
+Oct 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4364.3,,95.38,4.62,,,,,,,full portfolio,derived: value / % to NAV,97.18,2.82,Sep 2025
+Oct 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,335.0,,99.3,0.7,,,,,,,full portfolio,derived: value / % to NAV,98.7,1.3,Sep 2025
+Oct 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6597.7,,96.84,3.16,,,,,,,full portfolio,derived: value / % to NAV,95.86,4.14,Sep 2025
+Oct 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,13263.5,,75.73,24.27,,,,,,,full portfolio,derived: value / % to NAV,75.32,24.68,Sep 2025
+Oct 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,642.5,,97.78,2.22,,,,,,,full portfolio,derived: value / % to NAV,98.68,1.32,Sep 2025
+Oct 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,9683.4,,95.26,4.74,,,,,,,full portfolio,derived: value / % to NAV,97.76,2.24,Sep 2025
+Oct 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,20152.0,,91.41,8.59,,,,,,,full portfolio,derived: value / % to NAV,90.92,9.08,Sep 2025
+Oct 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5602.6,,97.0,3.0,,,,,,,full portfolio,derived: value / % to NAV,97.61,2.39,Sep 2025
+Oct 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,4157.8,,95.0,5.0,,,,,,,full portfolio,derived: value / % to NAV,95.54,4.46,Sep 2025
+Oct 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,14177.1,,95.02,4.98,,,,,,,full portfolio,derived: value / % to NAV,96.08,3.92,Sep 2025
+Oct 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2078.5,,99.2,0.8,,,,,,,full portfolio,derived: value / % to NAV,97.67,2.33,Sep 2025
+Oct 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6916.5,,95.77,4.23,,,,,,,full portfolio,derived: value / % to NAV,91.96,8.04,Sep 2025
+Oct 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3377.5,,36.37,63.63,,,,,,,full portfolio,derived: value / % to NAV,37.69,62.31,Sep 2025
+Nov 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1450.8,,77.41,22.59,,,,,,,full portfolio,derived: value / % to NAV,77.1,22.9,Oct 2025
+Nov 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,22513.4,,99.15,0.85,,,,,,,full portfolio,derived: value / % to NAV,98.84,1.16,Oct 2025
+Nov 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4485.8,,97.73,2.27,,,,,,,full portfolio,derived: value / % to NAV,95.38,4.62,Oct 2025
+Nov 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,333.0,,99.48,0.52,,,,,,,full portfolio,derived: value / % to NAV,99.3,0.7,Oct 2025
+Nov 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6618.3,,96.16,3.84,,,,,,,full portfolio,derived: value / % to NAV,96.84,3.16,Oct 2025
+Nov 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,13209.5,,74.27,25.73,,,,,,,full portfolio,derived: value / % to NAV,75.73,24.27,Oct 2025
+Nov 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,645.1,,99.62,0.38,,,,,,,full portfolio,derived: value / % to NAV,97.78,2.22,Oct 2025
+Nov 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,9886.5,,95.82,4.18,,,,,,,full portfolio,derived: value / % to NAV,95.26,4.74,Oct 2025
+Nov 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19819.8,,87.84,12.16,,,,,,,full portfolio,derived: value / % to NAV,91.41,8.59,Oct 2025
+Nov 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5321.3,,97.67,2.33,,,,,,,full portfolio,derived: value / % to NAV,97.0,3.0,Oct 2025
+Nov 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,4190.0,,94.55,5.45,,,,,,,full portfolio,derived: value / % to NAV,95.0,5.0,Oct 2025
+Nov 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,14112.8,,93.14,6.86,,,,,,,full portfolio,derived: value / % to NAV,95.02,4.98,Oct 2025
+Nov 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2082.7,,99.34,0.66,,,,,,,full portfolio,derived: value / % to NAV,99.2,0.8,Oct 2025
+Nov 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6929.1,,94.07,5.93,,,,,,,full portfolio,derived: value / % to NAV,95.77,4.23,Oct 2025
+Nov 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3407.2,,37.74,62.26,,,,,,,full portfolio,derived: value / % to NAV,36.37,63.63,Oct 2025
+Dec 2025,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1464.1,,75.32,24.68,,,,,,,full portfolio,derived: value / % to NAV,77.41,22.59,Nov 2025
+Dec 2025,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,22437.2,,99.39,0.61,,,,,,,full portfolio,derived: value / % to NAV,99.15,0.85,Nov 2025
+Dec 2025,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4564.1,,95.29,4.71,,,,,,,full portfolio,derived: value / % to NAV,97.73,2.27,Nov 2025
+Dec 2025,MID CAP TAX FUND Series 2,Nilesh Jethani,,Bank Of India MID CAP TAX FUND Series 2,Equity,324.8,,97.55,2.45,,,,,,,full portfolio,derived: value / % to NAV,99.48,0.52,Nov 2025
+Dec 2025,Manufacturing and Infrastructure Fund,Nitin Gosar,,Bank Of India Manufacturing and Infrastructure Fund,Equity,6733.3,,93.61,6.39,,,,,,,full portfolio,derived: value / % to NAV,96.16,3.84,Nov 2025
+Dec 2025,Aggressive Hybrid Fund,Alok Singh,,Bank Of India Mid & Small Cap Equity & Debt Fund,Hybrid,13492.2,,76.22,23.78,,,,,,,full portfolio,derived: value / % to NAV,74.27,25.73,Nov 2025
+Dec 2025,Mid Cap Tax Fund Series 1,Nilesh Jethani,,Bank Of India Mid Cap Tax Fund Series 1,Equity,624.9,,96.6,3.4,,,,,,,full portfolio,derived: value / % to NAV,99.62,0.38,Nov 2025
+Dec 2025,Multi Cap FUND,Nitin Gosar,,Bank Of India Multi Cap FUND,Equity,10125.0,,95.33,4.67,,,,,,,full portfolio,derived: value / % to NAV,95.82,4.18,Nov 2025
+Dec 2025,Small Cap Fund,Alok Singh,,Bank Of India SMALL CAP FUND,Equity,19385.0,,94.92,5.08,,,,,,,full portfolio,derived: value / % to NAV,87.84,12.16,Nov 2025
+Dec 2025,Business Cycle Fund,Alok Singh,,Bank of India Business Cycle Fund,Equity,5030.4,,99.59,0.41,,,,,,,full portfolio,derived: value / % to NAV,97.67,2.33,Nov 2025
+Dec 2025,Consumption Fund,Nitin Gosar,,Bank of India Consumption Fund,Equity,4151.5,,92.7,7.3,,,,,,,full portfolio,derived: value / % to NAV,94.55,5.45,Nov 2025
+Dec 2025,ELSS Tax Saver Fund,Alok Singh,,Bank of India ELSS Tax Saver,Equity,14017.8,,94.82,5.18,,,,,,,full portfolio,derived: value / % to NAV,93.14,6.86,Nov 2025
+Dec 2025,Large Cap Fund,Alok Singh & Nilesh Jethani,,Bank of India Large Cap Fund,Equity,2097.0,,99.46,0.54,,,,,,,full portfolio,derived: value / % to NAV,99.34,0.66,Nov 2025
+Dec 2025,Mid Cap Fund,Alok Singh,,Bank of India Mid Cap Fund,Equity,6834.2,,93.81,6.19,,,,,,,full portfolio,derived: value / % to NAV,94.07,5.93,Nov 2025
+Dec 2025,Multi Asset Allocation Fund,Mithraem Bharucha & Nilesh Jethani,,Bank of India Multi Asset Allocation Fund,Hybrid,3437.3,,38.21,61.79,,,,,,,full portfolio,derived: value / % to NAV,37.74,62.26,Nov 2025
 Jan 2026,Balanced Advantage Fund,Alok Singh,,Bank Of India Balanced Advantage Fund,Hybrid,1437.8,,70.94,29.06,,,,,,,full portfolio,derived: value / % to NAV,75.32,24.68,Dec 2025
 Jan 2026,Flexi Cap Fund,Alok Singh,,Bank Of India Flexi Cap Fund,Equity,21667.4,,88.26,11.74,,,,,,,full portfolio,derived: value / % to NAV,99.39,0.61,Dec 2025
 Jan 2026,Large & Mid Cap Fund,Nitin Gosar,,Bank Of India Large & Mid Cap Fund,Equity,4460.4,,95.65,4.35,,,,,,,full portfolio,derived: value / % to NAV,95.29,4.71,Dec 2025

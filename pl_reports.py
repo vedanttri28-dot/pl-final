@@ -1,4 +1,4 @@
-"""PL Capital's public research PDFs (plindia.com/research), fetched and read automatically.
+"""Public research PDFs behind the PL ratings, fetched and read automatically.
 
 * The list of PDFs comes from plindia.com/research/ and the home page (robots.txt allows both).
 * Each new PDF is downloaded once into reports/public/ (PDFs never go into git: *.pdf is ignored).

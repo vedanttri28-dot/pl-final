@@ -354,6 +354,42 @@
   "limited": false,
   "sleeve": "equity"
  },
+ "Equity Savings Fund": {
+  "schemeId": "hdfc:Equity Savings Fund",
+  "providerId": "hdfc",
+  "fund": "Equity Savings Fund",
+  "sebiCategory": "Equity Savings Fund",
+  "mandateType": "Hybrid",
+  "capBandRules": {},
+  "band": null,
+  "maxRank": null,
+  "sectorThemeRules": {
+   "themes": [],
+   "sectors": null,
+   "excluded": [],
+   "min": null,
+   "testable": true
+  },
+  "minMaxEquity": [
+   0,
+   100
+  ],
+  "equitySource": "category rule",
+  "stockCountLimit": null,
+  "lockIn": null,
+  "benchmark": "Nifty Equity Savings Index",
+  "riskProfile": "Moderately High",
+  "styleTags": [],
+  "psuFlag": false,
+  "allowedUniverse": "any cap",
+  "description": "To provide capital appreciation by investing in Equity &amp; equity related instruments, Arbitrage opportunities, and Debt &amp; money market instruments. There is no assurance that the investment objective of the scheme will be achieved.",
+  "sourceUrl": "https://portal.amfiindia.com/spages/SSD_1262.xml",
+  "confidence": "high",
+  "basis": "AMFI scheme summary document",
+  "kind": "AMC",
+  "limited": false,
+  "sleeve": "hybrid"
+ },
  "Flexi Cap Fund": {
   "schemeId": "hdfc:Flexi Cap Fund",
   "providerId": "hdfc",

@@ -98,7 +98,7 @@ def build(log=print):
         use = Counter({n: sum(seen[n][0].values()) for n in names})
         coded = Counter({n: sum(c for b, c in seen[n][1].items() if b) for n in names})
         name = label.get(g) or (coded.most_common(1)[0][0] if max(coded.values()) else nse_name.get(g) or (use.most_common(1)[0][0] if max(use.values()) else names[0]))
-        # PL's own code for it first: PL's rating is joined on the code, and 'JSP IN' in one house and 'JINDALST IN' in the next lost it in one
+        # PL's own code for it first: the PL rating is joined on the code, and 'JSP IN' in one house and 'JINDALST IN' in the next lost it in one
         bb = next((b for b in [*codes, *(b for b, s in bb_sym.items() if s == g)] if b in pl), None) or next((b for b, s in bb_sym.items() if s == g), None) or (codes.most_common(1)[0][0] if codes and (g.startswith("?INE") or not g.startswith("?")) else "")
         rows += [dict(spelling=n, Company=name, **{"BB code": bb if bb != "-" else ""}, symbol="" if g.startswith("?") else g) for n in sorted(names)]
     df = pd.DataFrame(rows).sort_values(["Company", "spelling"])

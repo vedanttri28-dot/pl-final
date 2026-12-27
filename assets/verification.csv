@@ -196,6 +196,19 @@ pgim,Midcap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3
 pgim,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,12.95,11.81,95.9,97.94
 pgim,Retirement Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,10.65,7.98,95.03,95.96
 pgim,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,15.58,15.65,97.89,94.87
+iti,Banking and Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,5.07,6.65,3.88,94.12,98.96
+iti,Bharat Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,9.32,6.45,97.36,98.84
+iti,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,,,,93.82,97.49
+iti,ELSS Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,3.91,0.85,97.7,99.8
+iti,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,17.63,16.2,92.92,98.45
+iti,Focused Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.18,6.62,96.81,98.63
+iti,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,3.61,5.5,97.2,98.91
+iti,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,1.63,3.27,97.82,98.52
+iti,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,6.81,4.12,98.07,99.12
+iti,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,16.63,14.61,96.48,99.16
+iti,Pharma and Healthcare Fund,NIFTY Healthcare,Nifty Healthcare,exact,2025-11-28,2026-11-30,21.21,21.06,24.13,19.47,98.79,98.77
+iti,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,21.67,19.82,96.4,97.62
+iti,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,5.21,-0.88,87.94,99.32
 capitalmind,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,5.79,4.19,99.13,96.72
 samco,Active Momentum Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,23.91,17.14,83.17,98.87
 samco,ELSS Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,,2.09,99.93,96.74
@@ -207,15 +220,27 @@ samco,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exa
 samco,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,,,,79.91,93.66
 samco,Special Opportunities Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,,0.8,100.02,97.49
 unifi,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,5.91,7.42,98.38,96.89
+boi,Banking & Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,,,,99.11,98.84
+boi,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,9.38,8.09,97.35,98.19
+boi,Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,3.25,2.73,95.63,99.96
+boi,ELSS Tax Saver Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,7.82,6.96,95.05,99.05
+boi,Flexi Cap Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,11.62,11.44,98.92,99.09
+boi,Large & Mid Cap Fund,BSE 250 Large MidCap,BSE 250 LargeMidCap,exact,2025-11-28,2026-11-30,3.05,2.0,9.68,7.15,97.33,99.59
+boi,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,7.27,6.36,98.89,98.93
+boi,Manufacturing and Infrastructure Fund,BSE India Manufacturing Total Return Index (TRI) - 50% & BSE India Infrastructure,NIFTY 500,stand-in,2025-11-28,2026-11-30,2.82,-0.42,16.71,16.12,93.17,98.96
+boi,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,6.97,7.24,98.62,100.0
+boi,Multi Cap FUND,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,13.22,11.63,94.11,99.85
+boi,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,26.01,25.41,98.58,98.67
+boi,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,,,,96.39,100.0
 sbimf,Automotive Opportunities Fund,Nifty Auto,NIFTY AUTO,exact,2025-11-28,2026-11-30,4.71,4.55,27.17,26.3,97.94,98.96
 sbimf,Banking And Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,5.07,3.73,3.24,87.02,98.45
-sbimf,Comma Fund,Nifty Commodities,Nifty Commodities,exact,2025-11-28,2026-11-30,4.09,4.55,9.23,8.63,97.6,98.47
+sbimf,Comma Fund,Nifty Commodities,Nifty Commodities,exact,2025-11-28,2026-11-30,4.09,4.55,9.23,8.63,97.6,97.96
 sbimf,Consumption Opportunities Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,-9.65,-9.25,98.73,98.09
 sbimf,Contra Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,-0.38,-1.72,86.82,98.73
 sbimf,Dividend Yield Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,2.31,3.92,91.82,98.14
 sbimf,ELSS Tax Saver Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,-0.95,-0.86,95.79,98.8
 sbimf,ESG Exclusionary Strategy Fund,Nifty 100 ESG,NIFTY100 ESG,exact,2025-11-28,2026-11-30,2.03,3.21,5.25,3.33,98.71,99.98
-sbimf,Energy Opportunities Fund,Nifty Energy,NIFTY ENERGY,exact,2025-11-28,2026-11-30,7.55,6.71,-0.76,2.04,98.43,89.11
+sbimf,Energy Opportunities Fund,Nifty Energy,NIFTY ENERGY,exact,2025-11-28,2026-11-30,7.55,6.71,0.39,2.04,98.43,93.68
 sbimf,Equity Minimum Variance Fund,Nifty 50,NIFTY 50,exact,2025-11-28,2026-11-30,0.87,0.82,0.4,-0.41,99.38,99.63
 sbimf,Flexicap Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,0.88,1.31,96.82,98.65
 sbimf,Focused Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,12.29,9.49,81.18,99.72
@@ -223,15 +248,15 @@ sbimf,Healthcare Opportunities Fund,BSE Healthcare,BSE Healthcare,exact,2025-11-
 sbimf,Infrastructure Fund,Nifty Infrastructure,Nifty Infrastructure,exact,2025-11-28,2026-11-30,1.09,1.09,2.13,2.15,95.5,97.51
 sbimf,Innovative Opportunities Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,12.83,13.01,95.58,99.2
 sbimf,Large Cap Fund,BSE 100,S&P Bse 100,exact,2025-11-28,2026-11-30,1.71,1.38,5.16,3.56,98.91,99.01
-sbimf,Large and Midcap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,0.88,0.47,97.85,99.95
+sbimf,Large and Midcap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,0.88,0.47,97.85,99.65
 sbimf,MNC Fund,Nifty MNC,Nifty MNC,exact,2025-11-28,2026-11-30,4.49,4.56,17.36,16.27,96.21,95.21
 sbimf,Midcap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,2.14,0.74,95.5,99.74
 sbimf,MultiCap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,4.41,3.02,98.36,99.06
-sbimf,PSU Fund,BSE PSU,BSE PSU,exact,2025-11-28,2026-11-30,5.79,5.24,6.26,5.35,96.85,98.31
+sbimf,PSU Fund,BSE PSU,BSE PSU,exact,2025-11-28,2026-11-30,5.79,5.24,6.26,5.35,96.85,98.22
 sbimf,Quality Fund,Nifty 200 Quality 30,Nifty 200 Quality 30,exact,2025-11-28,2026-11-30,-3.4,,,,92.83,100.0
 sbimf,Quant Fund,BSE 200,S&P Bse 200,exact,2025-11-28,2026-11-30,1.9,1.58,-2.1,-4.71,98.43,100.0
 sbimf,Retirement Benefit Fund - Aggressive Plan,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,6.59,5.28,98.19,99.39
-sbimf,Smallcap Fund,BSE 250 Smallcap,S&P BSE 250 SmallCap,exact,2025-11-28,2026-11-30,3.75,5.33,9.57,8.12,83.34,97.53
+sbimf,Smallcap Fund,BSE 250 Smallcap,S&P BSE 250 SmallCap,exact,2025-11-28,2026-11-30,3.75,5.33,9.77,8.12,83.34,97.89
 sbimf,Technology Opportunities Fund,BSE Teck,BSE Teck,exact,2025-11-28,2026-11-30,-6.86,-7.24,-6.68,-8.0,84.53,100.0
 icicimf,Active Momentum Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.8,2.79,-2.26,1.42,96.92,97.68
 icicimf,Banking & Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.95,5.07,2.93,1.57,93.22,98.9
@@ -269,6 +294,31 @@ icicimf,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,20
 icicimf,Technology Fund,BSE Teck,BSE Teck,exact,2025-11-28,2026-11-30,-6.84,-7.24,-7.14,-7.32,92.41,90.94
 icicimf,Transportation and Logistics Fund,Nifty Transportation & Logistics,NIFTY 500,stand-in,2025-11-28,2026-11-30,2.8,3.27,12.14,9.9,96.23,95.77
 icicimf,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.8,2.79,-1.57,-1.06,93.68,98.2
+hdfc,Banking & Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,5.07,5.82,5.67,99.62,98.98
+hdfc,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,7.5,6.8,96.66,98.03
+hdfc,Children's Fund,NIFTY 50 Hybrid Composite Debt 65:35 Index,NIFTY 50 Hybrid Composite Debt 65:35 Index,equity leg,2025-11-28,2026-11-30,0.87,1.02,-0.11,-0.04,73.01,97.19
+hdfc,Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,0.8,-0.11,97.47,95.09
+hdfc,Defence Fund,Nifty India Defence,Nifty India Defence,exact,2025-11-28,2026-11-30,18.94,18.69,28.76,27.12,97.41,100.0
+hdfc,Dividend Yield Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,4.28,2.13,99.03,99.18
+hdfc,ELSS - Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,2.34,0.76,99.45,99.61
+hdfc,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,7.73,7.1,96.31,99.85
+hdfc,Focused Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,7.54,5.48,89.62,100.0
+hdfc,Housing Opportunities Fund,Nifty Housing,BSE Housing,stand-in,2025-11-28,2026-11-30,-0.29,5.33,0.96,-1.68,98.72,97.36
+hdfc,Infrastructure Fund,BSE India Infrastructure,BSE India Infrastructure,exact,2025-11-28,2026-11-30,-2.45,-3.1,-2.63,-2.33,96.95,98.81
+hdfc,Innovation Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,17.52,19.07,97.13,98.08
+hdfc,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,3.69,2.22,98.71,99.35
+hdfc,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,3.0,1.4,97.94,98.85
+hdfc,MNC Fund,Nifty MNC,Nifty MNC,exact,2025-11-28,2026-11-30,4.49,4.56,4.3,6.91,92.98,96.23
+hdfc,Manufacturing Fund,Nifty India Manufacturing,Nifty India Manufacturing,exact,2025-11-28,2026-11-30,7.29,7.2,10.0,9.23,98.71,98.21
+hdfc,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,4.52,3.1,94.02,99.24
+hdfc,Multi Asset Allocation Fund,65% Nifty 50 TRI + 22.5% Nifty Composite Debt Index + 10% Domestic Price of Gold + 2.5% Domestic Price of Silver,65% Nifty 50 TRI + 22.5% Nifty Composite Debt Index + 10% Domestic Price of Gold + 2.5% Domestic Price of Silver,equity leg,2025-11-28,2026-11-30,0.87,,,2.89,,99.98
+hdfc,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,1.92,0.25,98.06,99.23
+hdfc,Pharma and Healthcare Fund,BSE Healthcare,BSE Healthcare,exact,2025-11-28,2026-11-30,22.37,22.09,33.55,33.2,96.6,98.77
+hdfc,Retirement Fund - Equity Plan,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,0.91,-0.14,93.73,98.35
+hdfc,Small Cap Fund,BSE 250 Smallcap,S&P BSE 250 SmallCap,exact,2025-11-28,2026-11-30,3.75,5.33,-2.86,-3.78,91.09,96.36
+hdfc,Technology Fund,BSE Teck,BSE Teck,exact,2025-11-28,2026-11-30,-6.86,-7.24,-8.01,-8.99,98.97,98.52
+hdfc,Transportation and Logistics Fund,Nifty Transportation & Logistics,NIFTY 500,stand-in,2025-11-28,2026-11-30,2.82,3.27,10.63,11.49,98.07,96.76
+hdfc,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,9.23,7.91,98.63,98.17
 axis,Business Cycles Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.48,6.45,96.31,99.24
 axis,Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,1.41,-0.41,99.46,99.78
 axis,ELSS- Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,7.42,6.3,97.66,99.19
@@ -287,27 +337,40 @@ axis,Services Opportunities Fund,Nifty Services Sector,Nifty Services Sector,exa
 axis,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,11.89,10.73,92.89,97.06
 axis,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,11.3,9.87,93.4,98.36
 tata,Banking & Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,5.07,3.39,2.7,99.9,98.39
-tata,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-0.72,-1.24,98.02,99.45
+tata,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-0.72,-1.24,98.02,98.59
 tata,Childrens Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-3.7,-6.05,90.92,97.81
-tata,Digital India Fund,Nifty IT,NIFTY IT,exact,2025-11-28,2026-11-30,-8.92,-9.04,-9.57,-9.98,92.77,99.74
+tata,Digital India Fund,Nifty IT,NIFTY IT,exact,2025-11-28,2026-11-30,-8.92,-9.04,-9.57,-9.98,92.77,99.62
 tata,Dividend Yield Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.4,7.4,97.31,96.0
 tata,ELSS - Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,6.27,4.48,94.36,94.82
 tata,Ethical Fund,Nifty 500 Shariah,Nifty 500 Shariah,exact,2025-11-28,2026-11-30,2.15,-0.15,-3.81,-4.67,97.72,97.93
-tata,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-1.48,-2.03,92.22,97.9
+tata,Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-1.48,-2.03,92.22,97.88
 tata,Focused Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,1.3,-1.34,92.74,99.89
 tata,Housing Opportunities Fund,Nifty Housing,BSE Housing,stand-in,2025-11-28,2026-11-30,-0.29,5.33,4.6,2.81,96.13,98.47
 tata,India Consumer Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,8.42,7.22,94.47,98.29
 tata,India Innovation Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,6.88,6.33,97.55,97.97
-tata,Infrastructure Fund,BSE India Infrastructure,BSE India Infrastructure,exact,2025-11-28,2026-11-30,-2.45,-3.1,6.63,5.16,95.89,98.89
-tata,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,-2.43,-4.45,97.05,96.62
-tata,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,5.97,3.05,97.2,99.86
+tata,Infrastructure Fund,BSE India Infrastructure,BSE India Infrastructure,exact,2025-11-28,2026-11-30,-2.45,-3.1,6.63,5.16,95.89,98.15
+tata,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,-2.43,-4.45,97.05,95.36
+tata,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,5.97,3.05,97.2,99.55
 tata,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,7.06,4.88,95.04,99.42
-tata,Multicap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,8.48,6.43,97.3,100.0
-tata,Resources & Energy Fund,Nifty Commodities,Nifty Commodities,exact,2025-11-28,2026-11-30,4.09,4.55,5.77,4.41,95.74,99.03
-tata,Retirement Savings Fund-moderate Plan,CRISIL Hybrid 25+75 - Aggressive Index,CRISIL Hybrid 25+75 - Aggressive Index,equity leg,2025-11-28,2026-11-30,1.9,2.22,7.9,5.67,82.19,100.0
-tata,Retirement Savings Fund-progressive Plan,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.38,6.53,94.91,100.0
-tata,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,0.6,-0.58,92.49,93.82
-tata,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,2.24,1.48,97.09,99.1
+tata,Multicap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,8.48,6.43,97.3,98.95
+tata,Resources & Energy Fund,Nifty Commodities,Nifty Commodities,exact,2025-11-28,2026-11-30,4.09,4.55,5.77,4.41,95.74,94.91
+tata,Retirement Savings Fund-moderate Plan,CRISIL Hybrid 25+75 - Aggressive Index,CRISIL Hybrid 25+75 - Aggressive Index,equity leg,2025-11-28,2026-11-30,1.9,2.22,7.9,5.67,82.19,99.27
+tata,Retirement Savings Fund-progressive Plan,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.38,6.53,94.91,99.19
+tata,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,0.6,-0.58,92.49,93.21
+tata,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,2.24,1.48,97.09,97.79
+edelweiss,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,4.59,4.99,97.1,100.0
+edelweiss,Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,1.3,0.02,99.55,99.94
+edelweiss,ELSS Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,6.48,4.31,95.97,99.29
+edelweiss,Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,,,,98.36,100.0
+edelweiss,Flexi-cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,5.68,3.37,98.07,99.86
+edelweiss,Focused Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,5.57,3.37,99.28,100.0
+edelweiss,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,5.59,4.27,98.86,99.98
+edelweiss,Large Cap Fund,Nifty 100,NIFTY 100,exact,2025-11-28,2026-11-30,2.1,2.02,4.1,3.35,98.7,98.6
+edelweiss,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,6.07,4.63,97.03,99.23
+edelweiss,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,8.63,6.81,96.1,99.14
+edelweiss,Recently Listed Ipo Fund,Nifty IPO,NIFTY 500,stand-in,2025-11-28,2026-11-30,2.82,19.43,22.19,25.74,95.52,92.82
+edelweiss,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,9.11,7.72,98.5,98.04
+edelweiss,Technology Fund,BSE Teck,BSE Teck,exact,2025-11-28,2026-11-30,-6.86,-7.24,3.89,3.81,77.71,99.81
 franklin,Franklin Build India Fund,BSE India Infrastructure,BSE India Infrastructure,exact,2025-11-28,2026-11-30,-2.45,-3.1,-0.11,-1.65,96.86,98.86
 franklin,Franklin India Dividend Yield Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,-3.25,-1.37,88.25,84.56
 franklin,Franklin India ELSS Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,1.72,0.42,95.1,99.69
@@ -422,3 +485,18 @@ taurus,Flexi Cap Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,
 taurus,Infrastructure Fund,Nifty Infrastructure,Nifty Infrastructure,exact,2025-11-28,2026-11-30,1.09,1.09,-5.63,-9.75,95.97,90.55
 taurus,Large Cap Fund,BSE 100,S&P Bse 100,exact,2025-11-28,2026-11-30,1.71,1.38,17.33,14.54,97.1,95.99
 taurus,Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,11.19,7.43,95.48,93.31
+trust,TRUSTMF Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,14.2,11.43,95.24,99.4
+trust,TRUSTMF Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,,,,95.9,98.57
+trust,TRUSTMF Mid Cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,,,,96.66,100.0
+trust,TRUSTMF Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,22.66,15.32,97.44,98.94
+trust,TRUSTMF Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,33.79,24.76,96.95,98.3
+jm,JM ELSS - Tax Saver Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,,4.98,98.78,99.87
+jm,JM Flexi cap Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,6.75,6.15,98.92,99.1
+jm,JM Focused Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,3.94,1.4,96.91,100.0
+jm,JM Large Cap Fund,BSE 100,S&P Bse 100,exact,2025-11-28,2026-11-30,1.71,1.38,4.2,1.94,98.01,99.78
+jm,JM Large and Midcap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,,5.68,98.01,99.45
+jm,JM Mid cap Fund,Nifty Midcap 150,Nifty Midcap 150,exact,2025-11-28,2026-11-30,3.35,3.5,12.77,10.2,98.09,98.89
+jm,JM Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,14.61,13.16,96.93,99.31
+jm,JM Value Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,,-2.17,96.51,99.27
+navi,Navi Flexi Cap Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,9.22,8.58,94.12,95.09
+navi,Navi Large & Midcap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,5.27,4.26,96.08,97.33

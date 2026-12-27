@@ -134,7 +134,7 @@ def company_names():
 
 def one_name(df):
     """Every spelling of a company becomes one name with one BB code, both from the same table: a code printed in the file gives way,
-    since files carry old codes (LTIM IN) and other companies' codes (RBA IN on Vedanta Aluminium), and PL's rating is joined on it.
+    since files carry old codes (LTIM IN) and other companies' codes (RBA IN on Vedanta Aluminium), and the PL rating is joined on it.
     Two spellings of one company in one book are two lines of it (a partly paid share, a second ISIN): their weights add up."""
     names = company_names()
     hit = df["Company"].map(names)
@@ -4170,7 +4170,7 @@ def constrained_names(df, bench_name, promoter_tokens=None,
 # the holdings file and the valuation sheet; tickers do not.
 #
 # Nothing here invents a recommendation. Every rating is PL's. All this does
-# is cross PL's rating with the manager's current position, which is the
+# is cross the PL rating with the manager's current position, which is the
 # only part a broker has to work out for himself before a call.
 # ═════════════════════════════════════════════════════════════════════════════
 COVERAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -4256,7 +4256,7 @@ def coverage_join(df, cov, fund=None, date=None, bench_name=None,
 
 
 def coverage_actions(joined, ow_threshold=0.0):
-    """What to raise on the call, from PL's rating and his position.
+    """What to raise on the call, from the PL rating and his position.
 
     Four states, and they are four different conversations:
 

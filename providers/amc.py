@@ -77,6 +77,19 @@ OWN = {"icici": dict(name="ICICI Pru Life", house="ICICI Prudential Life Insuran
        "invesco": dict(name="Invesco MF", house="Invesco Mutual Fund", prefix="Invesco India", page="https://www.invescomutualfund.com/literature-and-form?tab=Complete")}
 
 
+# what the houses were called before: their old sheets carry the old name
+WAS = {"quant": ["Escorts"], "nippon": ["Reliance"], "ppfas": ["PPFAS"], "bandhan": ["IDFC"], "360one": ["IIFL"], "hsbc": ["L&T"], "baroda": ["Baroda", "BNP Paribas"],
+       "groww": ["Indiabulls"], "invesco": ["Religare Invesco", "Religare"], "whiteoak": ["YES"], "pgim": ["DHFL Pramerica", "Pramerica"], "navi": ["Essel"],
+       "absl": ["Birla Sun Life", "Birla Sunlife", "Aditya Birla Sunlife"], "dsp": ["DSP BlackRock"], "union": ["Union KBC"], "licmf": ["LIC Nomura MF", "LIC Nomura"], "sundaram": ["Principal"],
+       "edelweiss": ["JPMorgan India"], "boi": ["BOI AXA"], "quantum": [], "icicimf": ["ICICI Pru"]}
+
+
+def prefixes(amc_id):
+    """Every name the house's schemes start with, newest first, as scheme_name() and parse_sheet() take them: 'Nippon India|Reliance'."""
+    now = conf(amc_id)["prefix"]
+    return "|".join([now, *WAS.get(amc_id, [])]) if now else ""          # no prefix: any scheme name is taken
+
+
 def conf(amc_id):
     return AMCS.get(amc_id) or OWN[amc_id]
 
@@ -126,7 +139,7 @@ def _sniff_month(path):
             for r in rows[:30]:
                 for v in r:
                     t = _txt(v)
-                    if re.search(r"as (on|at|of)\b|period ended", t, re.I) and _as_of(t):
+                    if re.search(r"as (on|at|of)\b|(?:period|month) ended", t, re.I) and _as_of(t):
                         return _as_of(t)[:7]
     except Exception:
         return None
@@ -177,7 +190,7 @@ def _discover_web(amc_id, log=print):
     for href in set(re.findall(r'''["']([^"'\s<>\\]+(?:\.(?:xlsx|xls|zip)(?:\?[^"'\s<>\\]*)?|/portfolios/[^"'\s<>\\.]+fund[^"'\s<>\\.]*))["'\\]''', html, re.I)):
         name = os.path.basename(urlparse(href).path)
         m = month_from(name)
-        if not m or SKIP_LINK.search(name):
+        if not m or SKIP_LINK.search(re.sub(r"with[-_ ]ri\w*ter", "", name, flags=re.I)):       # Nippon 2021: 'Portfolio-Aug-2021-with-riskometer.xls' is the portfolio
             continue
         full = urljoin(url, href.replace("&amp;", "&"))
         if re.search(r"portfolio|portfolo|holding", name, re.I):
@@ -207,9 +220,9 @@ def _discover_listed(amc_id, page):
     out = {}
     for title, href in LISTERS[AMCS[amc_id]["lister"]]():
         m = month_from(title) or month_from(os.path.basename(urlparse(href).path))
-        if not m or TITLE_SKIP.search(title) or not re.search(r"\.(xlsx|xls|zip)(\?|$)", href, re.I):
+        if not m or TITLE_SKIP.search(title) or not re.search(r"\.(xls[xmb]?|zip)(\?|$)", href, re.I):
             continue
-        out.setdefault(m, set()).add(href)
+        out.setdefault(m, set()).add(href.replace(" ", "%20"))
     if not out:
         raise RuntimeError(f"the {amc_id} file list returned no monthly portfolio workbooks")
     return {m: sorted(v) for m, v in sorted(out.items())}
@@ -222,7 +235,7 @@ def _txt(v):
 
 def _as_of(t):
     import pandas as pd
-    m = re.search(r"as (?:on|at|of)\s*:?\s*(.+)$", t, re.I)
+    m = re.search(r"(?:as (?:on|at|of)|(?:period|month) ended)\s*:?\s*(.+)$", t, re.I)
     if not m:
         return None
     s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", m[1]).replace(",", ", ")
@@ -234,22 +247,23 @@ def scheme_name(t, prefix=""):
     """The scheme's name if this cell names one, else None. Handles 'Nippon India Growth Mid Cap Fund (An open
     ended ...)', 'MONTHLY PORTFOLIO STATEMENT OF UNION ACTIVE MOMENTUM FUND FOR THE PERIOD ENDED ...' and
     'IB02-Groww Liquid Fund'. Never the house's own line ('Union Mutual Fund - Registration No. ...')."""
+    t = re.sub(r"^name of the scheme\s*[:-]\s*", "", t, flags=re.I)       # PPFAS to 2019
     if len(t) < 8 or re.search(r"registration|pension fund manager|registered office|toll free|name of the instrument|sponsor|trustee|"
                                r"investment manager|asset management|fund management|^name of the|^mutual fund|mutual fund\s*(\(.*\))?\s*$|mutual fund\s*[-–:]",
                                t, re.I):
         return None
     t = re.sub(r"^.*?portfolio statement (?:of|for)\s+(?:the\s+)?", "", t, flags=re.I)
     t = re.sub(r"^portfolio of\s+(?=.*\bas on\b)", "", t, flags=re.I)   # Kotak: 'Portfolio of Kotak Flexi Cap Fund as on 30-Nov-2026'
-    t = re.sub(r"^scheme\s*:\s*", "", t, flags=re.I)                     # UTI: 'SCHEME: UTI - Large Cap Fund'
+    t = re.sub(r"^scheme\s*:\s*(?:[A-Z0-9]+\s*-\s*(?=Sundaram))?", "", t, flags=re.I)      # UTI: 'SCHEME: UTI - Large Cap Fund'; Sundaram: 'Scheme: CAPEXD - Sundaram ...'
     if prefix:
-        t = re.sub(rf"^({re.escape(prefix)})\s*-\s*", r"\1 ", t, flags=re.I)
-    t = re.sub(r"\s+(?:for the (?:period|month|half year) ended|as (?:on|at)\b).*$", "", t, flags=re.I)
+        t = re.sub(rf"^({'|'.join(map(re.escape, prefix.split('|')))})\s*-\s*", r"\1 ", t, flags=re.I)
+    t = re.sub(r"\s+(?:for the (?:period|month|half year) ended|as (?:on|at|of)\b).*$", "", t, flags=re.I)    # Franklin to 2018: '... Fund As of Date - 29Feb2016'
     t = re.sub(r"^[A-Z]{1,4}\d{1,4}\s*[-:]\s*", "", t)                     # sheet code: 'IB02-'
-    if re.search(r"portfolio statement|^portfolio\b", t, re.I) or not re.search(r"\b(fund|scheme|plan|etf|fof)\b", t, re.I):
+    if re.search(r"portfolio statement|^portfolio\b", t, re.I) or not re.search(r"\b(fund|scheme|plan|etf|fof|tax relief)\b", t, re.I):
         return None
-    if prefix and not t.lower().startswith(prefix.lower().split()[0]):
+    if prefix and not t.lower().startswith(tuple(p.lower().split()[0] for p in prefix.split("|"))):
         return None
-    name = re.split(r"\s*\(|\s+-\s+An? open[ -]ended", t, maxsplit=1, flags=re.I)[0].strip(" -:.")   # 360 ONE: '... Fund - An Open Ended ...'
+    name = re.split(r"\s*\(|\s+-\s+An? open[ -]ended", t, maxsplit=1, flags=re.I)[0].strip(" -:.^")   # 360 ONE: '... Fund - An Open Ended ...'
     return name if len(name) > 8 else None
 
 
@@ -328,6 +342,8 @@ NPS_NAME = re.compile(r"(?i)^(?:name of (?:the )?scheme|details of portfolio\s+f
 EQUITY_NPS = re.compile(r"(?i)^(equities and related investments|equity|equity instruments\s*-?)$")          # SBI prints it over the header row, LIC under it
 
 
+# Tata, April and May 2026: the companies Vedanta split into, printed before they had their ISINs (Malco is now Vedanta Oil and Gas, Talwandi Sabo is Vedanta Power)
+SPLIT_OFF = {"talwandisabopower": "INE694L01019", "vedantaironandsteel": "INE1CLE01013", "vedantaaluminiummetal": "INE1CDF01017", "malcoenergy": "INE704J01044"}
 TEMP_ISIN = r"DUMMY\d+|DU\d{4}A\d{5}"       # shares allotted but not yet listed: HDFC prints DUMMY1, Kotak DU2205A01025 (the Vedanta demerger)
 
 
@@ -342,11 +358,70 @@ def nps_name(t):
     return re.sub(r"\b(Nps|Cg|Ups|Ii|Iii)\b", lambda x: x[0].upper(), n.title())
 
 
+LIC_SCHEMES = {"atal pension yojana": "Scheme - Atal Pension Yojana (Apy)", "cg": "Scheme - Central Govt", "corp cg": "Scheme - Corporate CG", "sg": "Scheme - State Govt",
+               "nps lite": "NPS Lite Scheme - Govt. Pattern", "tax saver ii": "Scheme Tax Saver Tier - 2", "composite ii": "Scheme - NPS Tier - II Composite"}
+
+
+def _lic_pension(cells):
+    """LIC Pension to October 2024: 'Details of Portfolio for Scheme: CG', then '(A)Equity Instruments:' with Units and NAV%. The share section in
+    the usual layout, under the scheme's name of today, or None when the sheet is not of that kind."""
+    top = [_txt(v) for r in cells[:8] for v in r if _txt(v)]
+    t = next((x for x in top if x.lower().startswith("details of portfolio for scheme:")), None)
+    if not t:
+        return None
+    t = t.split(":", 1)[1].strip()
+    out = [["Name of the scheme", LIC_SCHEMES.get(t.lower()) or re.sub(r"^([ACEG]) Tier\s+(I+)$", r"Scheme \1 - Tier \2", t)], [next((x for x in top if x.lower().startswith("statement as on")), "")]]
+    head, shares = None, False
+    for r in cells:
+        row = [_txt(v) for v in r]
+        first = next((x for x in row if x), "")
+        if first.startswith("("):
+            shares = first.startswith("(A)")
+        if not shares:
+            continue
+        if "ISIN Code" in row:
+            head = [row.index(k) for k in ("Security Name", "ISIN Code", "Units", "Market Value", "NAV%")]
+            out += [["Name of the Instrument", "ISIN", "Quantity", "Market Value", "% to NAV"], ["Equity & Equity related"]]
+        elif head and max(head) < len(r):
+            got = [r[j] for j in head]
+            if re.match(r"IN[EF9]", _txt(got[1])):
+                out.append(got)
+            elif _txt(got[4]) and not _txt(got[1]):                       # the total, with or without its label
+                out.append(["Total", "", "", got[3], got[4]])
+                shares = False
+    return out
+
+
+def _before_isin(cells):
+    """HDFC to August 2012 printed no ISINs: 'HDFC | Equity Fund', then name, industry, quantity, value, % (its heading over two rows).
+    From October 2011 it wrote 'Units' for the quantity and gave values in crores. The same rows with an empty ISIN column and the name in one cell, or None when the sheet is not of that kind."""
+    top = [[_txt(v).lower() for v in r] for r in cells[:30]]
+    if any(re.fullmatch(r"isin( no\.?| code| number)?", t) for r in top for t in r):
+        return None
+    h = next((i for i, r in enumerate(top) if any(re.match(r"name of (the )?instrument", t) for t in r) and {"quantity", "units"} & set(r) and any("%" in t for t in r)), None)
+    if h is None:
+        return None
+    crore = next((j for j, t in enumerate(top[h]) if "value" in t and "crs" in t), None)
+    cells = [["Quantity" if i == h and _txt(v).lower() == "units" else v * 100 if j == crore and isinstance(v, (int, float)) else v for j, v in enumerate(r)] for i, r in enumerate(cells)]
+    n = max(len(r) for r in cells)
+    out = [list(r) + [None] * (n - len(r)) + ["ISIN" if i == h else None] for i, r in enumerate(cells)]
+    first = next((i for i, r in enumerate(cells[:h]) if any(_txt(v) for v in r)), None)
+    if first is not None:
+        savings = any([_txt(v) for v in r if _txt(v)] == ["Savings Plan"] for r in cells[:h])          # Children's Gift Fund: two plans, one title
+        out[first] = [" ".join(_txt(v) for v in cells[first] if _txt(v)) + (" - Savings Plan" if savings else "")]
+    return out
+
+
 def parse_sheet(cells, prefix=""):
     """One scheme's sheet (list of rows). Returns dict(scheme, description, as_of, benchmark, equity_total,
     rows [dict(name, isin, industry, quantity, value_lakh, weight)], problems []) or None if it is not a portfolio."""
     out = dict(scheme=None, description="", as_of=None, benchmark=None, equity_total=None, rows=[], problems=[])
     hdr = section = None
+    if len(cells) > 1 and [_txt(v) for v in cells[0] if _txt(v)] == ["AXIS100", "Axis Short Term Fund"] and scheme_name(next((_txt(v) for v in cells[1] if _txt(v)), ""), prefix):
+        cells = cells[1:]                                   # Axis, March and September 2019: the first sheet's title left on top of every sheet
+    cells = _lic_pension(cells) or cells
+    by_name = _before_isin(cells)
+    cells = by_name or cells
     by_isin = False                                         # a sheet with no 'Equity' heading: an INE....01... ISIN is a share
     for i, r in enumerate(cells[:30]):
         lab = [_txt(v) for v in r if _txt(v)]
@@ -369,7 +444,7 @@ def parse_sheet(cells, prefix=""):
             t = _txt(v)
             if not t:
                 continue
-            if not out["as_of"] and re.search(r"as (on|at|of)\b|period ended", t, re.I):
+            if not out["as_of"] and re.search(r"as (on|at|of)\b|(?:period|month) ended", t, re.I):
                 out["as_of"] = _as_of(t)
             if out["scheme"] and not out["description"] and t.startswith("(") and re.search(r"scheme", t, re.I):
                 out["description"] = t.strip("() ")        # the SEBI description, on the row under the name
@@ -380,7 +455,18 @@ def parse_sheet(cells, prefix=""):
                 out["description"] = g[1] if g else ""
         if hdr is None and any(re.fullmatch(r"ISIN( NO\.?| CODE| NUMBER)?", _txt(v).upper()) for v in r):
             hdr = i
-            cols = {_txt(v).lower(): j for j, v in enumerate(r) if _txt(v)}
+            cols = {}
+            for j, v in enumerate(r):
+                if _txt(v):
+                    twice = _txt(v).lower() in cols and "value" in _txt(v).lower() and not any("%" in _txt(x) for x in r)       # Axis, August 2017: the % column headed as the value again
+                    cols["% to nav" if twice else _txt(v).lower()] = j
+    units = next((r[-1] for r in reversed(cells) if _txt(r[0] if r else "") == "Fund units in the equity total"), None)          # providers/insurer_pdf.workbook
+    if units:
+        out["problems"].append(f"fund units in the equity total: {units}%")
+    if hdr is not None and not out["scheme"] and prefix:         # Canara 2012: 'CANARA ROBECO LARGE CAP PLUS', without the word fund
+        top = next((_txt(v) for r in cells[:3] for v in r if _txt(v)), "")
+        if top.lower().startswith(tuple(p.lower() + " " for p in prefix.split("|"))) and "mutual fund" not in top.lower():
+            out["scheme"] = top
     if hdr is None or not out["scheme"]:
         return None
     pick = lambda *keys: next((j for k, j in cols.items() if any(x in k for x in keys)), None)
@@ -393,7 +479,7 @@ def parse_sheet(cells, prefix=""):
         out["problems"].append("header row without an instrument or % column")
         return out
     num = I._num
-    subs = []
+    subs, abroad, printed = [], 0, []
     for r in cells[hdr + 1:]:
         g = lambda j: r[j] if j is not None and j < len(r) else None
         name = _txt(g(c_name))
@@ -404,12 +490,12 @@ def parse_sheet(cells, prefix=""):
         if "industry code" in cols and "mkt value" in cols and re.match(r"^(gold and silver etf|real estate investment trusts?|grand total)$", low):   # Tata Pension: not shares; a summary follows the grand total
             section = "done"
             continue
-        if section == "equity" and re.match(r"^equity (&|and) equity.*\btotal$", low):     # Tata: 'EQUITY & EQUITY RELATED TOTAL'
+        if section == "equity" and re.match(r"^(equity (&|and) equity.*\btotal|sub total for equity (&|and) equity.*)$", low):     # Tata: 'EQUITY & EQUITY RELATED TOTAL'; Sundaram 2013: 'Sub Total for Equity & ...'
             low = "total"
         if section in (None, "other") and EQUITY_NPS.match(head):     # LIC: 'Government Securities ...' stands right above 'Equity'
             section = "equity"
             continue
-        if re.match(r"^(\(?[a-z]\)\s*)?equity (&|and) equity|^equity shares|^equity instruments$", low):   # Sundaram: 'A) Equity & ...'
+        if re.match(r"^(\(?[a-z]\)\s*)?equity (&|and) equity|^equity shares|^equity instruments$|^(a\.)?equit(ies|ites)$", low):   # Sundaram: 'A) Equity & ...'
             # foreign equity (PPFAS, DSP) carries non-Indian ISINs: not part of the Indian equity book
             section = "other" if re.search(r"foreign|overseas|international", low) else "equity"
             continue
@@ -418,25 +504,38 @@ def parse_sheet(cells, prefix=""):
             continue
         if section == "equity" and subs and re.match(r"^(\([a-z]\)\s*)?(units issued by (reit|invit)|real estate investment|"
                                                      r"infrastructure investment|debt instruments|money market)", low):
+            printed.append(sum(subs))
             out["equity_total"] = (out["equity_total"] or 0) + sum(subs)      # no 'Total' of its own (HDFC, NPS)
             section, subs = "done", []
             continue
+        if section == "equity" and low.startswith("total:(") and num(g(c_pct)) is None:       # UTI: 'TOTAL:(a) Listed', the unlisted follow
+            continue
         if section == "equity" and re.match(r"^total\b", low):
             t = num(g(c_pct))
+            if t is None and low.startswith("total:"):                # UTI prints this total in rupees only
+                v, w = sum(x["value_lakh"] or 0 for x in out["rows"]), sum(x["weight"] for x in out["rows"])
+                t = round(num(g(c_val)) * w / v, 4) if v and num(g(c_val)) else None
+            printed.append(t or 0)
             out["equity_total"] = t if out["equity_total"] is None or t is None else out["equity_total"] + t
             section = "done"
             continue
-        if re.match(r"^(debt instruments|money market|treps|tri-party|reverse repo|mutual fund units|derivatives|"
+        if re.match(r"^([b-z]\.)?(debt instruments|money market|treps|tri-party|reverse repo|mutual fund units|derivatives|"
                     r"futures|options|others|net receivables|net current|cash|government securities|"
                     r"certificate of deposit|commercial paper|units of|reits|invits)", low):
             section = "other" if section != "done" else "done"
-        isin = _txt(g(c_isin)).rstrip("/* ") if c_isin is not None else ""            # ABSL: 'INE296A01032/'
+        isin = _txt(g(c_isin)).rstrip("/* ").replace("INE ", "INE") if c_isin is not None else ""            # ABSL: 'INE296A01032/'
+        if not isin and c_isin is not None and num(g(c_pct)):
+            isin = SPLIT_OFF.get(re.sub(r"[^a-z]+|limited$|ltd\.?$", "", low), "")
         if by_isin:
             section = "equity" if re.fullmatch(r"INE\w{4}01\d{3}", isin) else "other"
         if re.fullmatch(TEMP_ISIN, isin):                # HDFC: shares allotted in an IPO, not yet listed: 'OnEMI Technology Solutions Limited**'
             name = name.rstrip("*@#^$ ")
         elif section == "equity" and name and not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin) and not re.match(r"^(sub|grand)?[\s-]*total|^nil$|^(\([a-z]\)\s*)?(un)?listed", low):
             w = num(g(c_pct))
+            if by_name:
+                if w and num(g(c_qty)):
+                    out["rows"].append(dict(name=name, isin="", industry=_txt(g(c_ind)), quantity=num(g(c_qty)), value_lakh=num(g(c_val)), weight=w))
+                continue
             if w and abs(w) > .001 and not re.search(r"fut|option|\bindex\b|nifty|sensex|[- ](20)?2\d$", " ".join(_txt(v) for v in r), re.I):
                 out["problems"].append(f"a row with no ISIN was left out: {name} {w}%")
         if section == "equity" and re.fullmatch(rf"IN[A-Z0-9]{{10}}|{TEMP_ISIN}", isin):
@@ -449,17 +548,26 @@ def parse_sheet(cells, prefix=""):
                 continue
             out["rows"].append(dict(name=re.sub(r"^\d+\. +", "", name), isin=isin, industry=_txt(g(c_ind)), quantity=num(g(c_qty)),
                                     value_lakh=num(g(c_val)), weight=w))
+        elif section == "equity" and re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
+            abroad += num(g(c_pct)) or 0                 # PPFAS to 2019: Alphabet and the like inside the equity block
         for v in r:
             t = _txt(v)
             if re.match(r"^(primary )?benchmark\b(?!.*risk-?o?-?\s?meter)", t, re.I) and not out["benchmark"]:   # 'Benchmark Riskometer' is a dial's caption
                 out["benchmark"] = re.sub(r"^(?:primary )?benchmark( name| index)?( of the scheme)?\s*[-:]*\s*", "", t, flags=re.I).strip() or None
     s = sum(x["weight"] for x in out["rows"])
     tot = out["equity_total"]
+    if tot and len(printed) > 1 and abs(tot - 2 * s) < .3 * s / 100 and abs(printed[0] - printed[1]) < .3 * s / 100:        # Sundaram 2013: the same total printed twice and added
+        tot = out["equity_total"] = tot / 2
+    if abroad and tot is not None and abs(s + abroad - tot) < abs(s - tot):       # the printed total counts foreign shares: keep the Indian part
+        tot = out["equity_total"] = tot - abroad
     if out["rows"] and (s <= 1.5 if tot is None else tot <= 1.5):       # weights printed as fractions of 1
         for x in out["rows"]:
             x["weight"] = round(x["weight"] * 100, 6)
         out["equity_total"] = None if tot is None else round(tot * 100, 4)
-        s *= 100
+        s, subs = s * 100, [x * 100 for x in subs]
+    if out["equity_total"] is not None and abs(s - out["equity_total"]) > 0.15:
+        import itertools                                    # Sundaram to 2020 counts index options in the total; its subtotals tell the shares apart
+        out["equity_total"] = next((round(x, 4) for x in itertools.accumulate(subs) if s and abs(s - x) <= 0.15), out["equity_total"])
     if out["equity_total"] is not None and abs(s - out["equity_total"]) > 0.15:
         out["problems"].append(f"equity rows add to {s:.2f}%, the sheet's equity total says {out['equity_total']}%")
     return out
@@ -470,17 +578,30 @@ def _books(data, name):
     import pandas as pd
     if name.lower().endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
+            got, bad = 0, None
             for n in z.namelist():
-                if n.lower().endswith((".xls", ".xlsx", ".xlsm")):
-                    yield from _books(z.read(n), n)
+                if not n.lower().endswith((".xls", ".xlsx", ".xlsm", ".xlsb", ".zip")) or os.path.basename(n).startswith("._"):    # ._ : a Mac's own notes
+                    continue
+                try:
+                    for x in _books(z.read(n), n):               # UTI 2015-18: a zip in the zip
+                        got += 1
+                        yield x
+                except Exception as e:       # UTI May 2019: a dividend list in a 1990s format beside the portfolio
+                    bad = e
+            if bad and not got:
+                raise bad
         return
-    xl = pd.ExcelFile(io.BytesIO(data))
+    xl = pd.ExcelFile(io.BytesIO(data), **({"engine": "calamine"} if name.lower().endswith(".xlsb") else {}))     # ABSL 2017-18
     for s in xl.sheet_names:
         df = pd.read_excel(xl, sheet_name=s, header=None, dtype=object)
         rows = df.values.tolist()
         # UTI stacks every scheme in one sheet, each block opening with a 'SCHEME CODE<code>STARTS' row
         cuts = [i for i, r in enumerate(rows) if r and re.match(r"SCHEME CODE\s*\w+\s*STARTS", _txt(r[0]), re.I)]
-        if len(cuts) > 1:
+        old = [i for i, r in enumerate(rows) if r and re.match(r"SCHEME:\s*UTI", _txt(r[0]))]
+        if len(old) > 1 and not cuts:                                 # UTI to 2017: each block opens with 'SCHEME: UTI - Equity Fund'
+            for a, b in zip(old, old[1:] + [len(rows)]):
+                yield f"{s}#{_txt(rows[a][0])[8:]}", rows[a:b]
+        elif len(cuts) > 1:
             for a, b in zip(cuts, cuts[1:] + [len(rows)]):
                 yield f"{s}#{_txt(rows[a][0])[11:-6]}", rows[a:b]
         else:
@@ -507,6 +628,8 @@ def classify(scheme, description="", benchmark=None, equity_total=None, n_rows=N
 
 def _classify_name(scheme, description=""):
     n = scheme
+    if re.search(r"\bequity income\b", n, re.I):
+        return "Equity"                            # Templeton India Equity Income: a dividend yield fund, not an income (debt) fund
     if re.search(r"\b(gold(?!en)|silver|commodit)", n, re.I):
         return "Passive"
     if re.search(r"\b(japan|us equity|taiwan|global|international|nasdaq|world|overseas|china|europe|asian)", n, re.I):
@@ -520,24 +643,54 @@ def _classify_name(scheme, description=""):
 
 
 # ── one month ────────────────────────────────────────────────────────────────
+FIRST = "2025-04"          # the house pages load every month they have at once: older ones go to ratings_history.pq (past.py)
+
+
+# sheets whose printed date is a typing slip: their share prices are those of the month they are listed under
+DATE_SLIPS = {"dsppension", ("quant", "2020-01"), ("shriram", "2015-12")}
+
+
+def month_of(house, m, s):
+    """The month a sheet belongs to: the one printed on it, which is not always the one the house listed it under."""
+    d = (s.get("as_of") or "")[:7]
+    return m if not d or d == m or house in DATE_SLIPS or (house, m) in DATE_SLIPS else d
+
+
 class Source:
     """What providers/invesco_holdings.build needs from a house: where its months are and how to read them."""
 
-    def __init__(self, amc_id):
-        self.id, self.cfg = amc_id, conf(amc_id)
+    def __init__(self, amc_id, old=False):
+        self.id, self.cfg, self.old = amc_id, conf(amc_id), old      # old: every month on disk, for scripts/history.py
         self.ROOT = os.path.join(HERE, "data", amc_id, *(["added"] if amc_id in OWN else []))
 
     def months_on_disk(self):
         got = sorted(m for m in os.listdir(self.ROOT) if re.fullmatch(r"\d{4}-\d{2}", m)
                      and os.path.exists(os.path.join(self.ROOT, m, "normalized.json"))) if os.path.isdir(self.ROOT) else []
+        if self.old:
+            return got
+        got = [m for m in got if m >= FIRST and self.dated(m)]
         return got[-1:] if self.cfg.get("partial") else got      # a share that slips out of a printed top 10 was not sold: no month-on-month
+
+    def dated(self, month):
+        """False when every sheet kept under a month is dated for another one (Jio's January 2026 files under November 2025): the house's own
+        file then keeps the rows it has for that month."""
+        try:
+            with open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8") as f:
+                s = [v for v in (json.load(f).get("schemes") or {}).values() if v["holdings"]]
+        except (OSError, ValueError):                      # load_month is the one to say so
+            return True
+        return not s or any(month_of(self.id, month, v) == month for v in s)
 
     def load_month(self, month):
         doc = json.load(open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8"))
-        ren = self.renames()
+        if not self.old:
+            doc["schemes"] = {k: v for k, v in doc["schemes"].items() if month_of(self.id, month, v) == month}
+        self.renames()
         for v in doc["schemes"].values():
-            f = self.short_name(v["scheme"])
-            v["fund"] = ren.get(f, f)
+            f = v["fund"] = self.short_name(v["scheme"])
+            for when, was, now in self._steps:             # only renames from this month on: PGIM's Balanced Advantage Fund became Hybrid
+                if when >= month and v["fund"] == was:     # Equity in 2018, and a new fund took the name in 2021
+                    v["fund"] = now
             if v["fund"] != f:
                 v.setdefault("problems", []).append(f"renamed: '{f}' is now '{v['fund']}' (same holdings)")
         doc["schemes"] = one_book(doc["schemes"])
@@ -553,30 +706,45 @@ class Source:
         book = {}
         for m in months:
             d = json.load(open(os.path.join(self.ROOT, m, "normalized.json"), encoding="utf-8"))
-            book[m] = {self.short_name(v["scheme"]): {h["isin"]: h["weight"] for h in v["holdings"]}
+            book[m] = {self.short_name(v["scheme"]): {h["isin"] or h["name"]: h["weight"] for h in v["holdings"]}
                        for v in d["schemes"].values()}
-        ren = {}
+
+        def side_by_side(a, g, n):
+            """Two schemes with books of their own in one of the three months up to a: LIC Pension's State Govt is not Corporate CG renamed, each was only
+            missing from one month's files. Longer ago says nothing: HDFC's Top 100 took the name of a Large Cap Fund that had ended in 2018.
+            One fund under two spellings in a month shares its whole book."""
+            return any(book[m].get(g) and book[m].get(n) and _overlap(book[m][g], book[m][n]) < 95 for m in [m for m in months if m <= a][-3:])
+        ren, self._steps = {}, []                          # _steps: (last month of the old name, old name, new name), in order
         for a, b in zip(months, months[1:]):
             gone, new = set(book[a]) - set(book[b]), set(book[b]) - set(book[a])
             # most weight in common first: when two funds stop and one name starts, the one that shares most of it is the
             # rename (ABSL's 20%-equity savings fund also overlaps the new aggressive hybrid), whatever order a set gives
             shared = lambda g, n: sum(min(w, book[b][n][i]) for i, w in book[a][g].items() if i in book[b][n])
             for g, best in sorted(((g, n) for g in gone for n in new), key=lambda p: (-shared(*p), p)):
-                if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60:
+                x, y = sum(book[a][g].values()), sum(book[b][best].values())
+                plan = lambda n: set(re.findall(r"moderate|progressive|conservative|debt", n.lower()))
+                if self.old and plan(g) and plan(best) and plan(g) != plan(best):      # Tata Retirement: two plans, not one renamed
+                    continue
+                if self.old and min(x, y) < .5 * max(x, y):       # DSP's MIP Fund, a fifth in shares, is not its Large Cap Fund
+                    continue
+                if g in gone and best in new and _overlap(book[a][g], book[b][best]) >= 60 and not side_by_side(a, g, best):
                     gone.discard(g)
                     ren.pop(best, None)         # a name that comes back (A -> B -> A) is the current one again
                     ren.update({k: best for k, v in ren.items() if v == g})      # chains: A -> B -> C all become C
                     ren[g] = best
+                    self._steps.append((a, g, best))
                     new.discard(best)
         self._ren = ren
         return ren
 
     def short_name(self, scheme):
         """'NIPPON INDIA LARGE CAP FUND' and 'Nippon India Large Cap Fund' are one fund: 'Large Cap Fund'."""
-        s = re.sub(rf"^{re.escape(self.cfg['prefix'])}\s+", "", scheme.strip(), flags=re.I).strip()
+        old = "|".join(re.escape(p) for p in sorted([self.cfg["prefix"], *WAS.get(self.id, [])], key=len, reverse=True) if p)
+        s = re.sub(rf"^(?:(?:{old})\s+)+" if old else "^", "", scheme.strip(), flags=re.I).strip().replace(" – ", " - ")
         if s.isupper():
             keep = {"ELSS", "MNC", "PSU", "ESG", "US", "ETF", "FOF", "IT", "II", "III", "IV", "TRI", "&"}
             s = " ".join(w if w in keep else w.capitalize() for w in s.split())
+            s = re.sub(r"(?i)\s*-?\s*\bseries[\s-]*([ivx]+)$", lambda x: f" - Series {x[1].upper()}", s)          # SBI: 'DUAL ADVANTAGE FUND-SERIES IX'
         return s
 
 
@@ -612,6 +780,18 @@ def public_link(u, cfg):
     return cfg.get("page") or u.split("?")[0] if "X-Amz-" in u or u.startswith("file:") else u
 
 
+# files listed beside the right one, with no date the reader can use; their share prices are another day's
+WRONG_FILES = {("quantum", "2013-05"): "6015dad9-529e-41ec-af8a-577d797c577f",      # May 2015's sheet
+               ("jm", "2020-03"): "as_on_March_13_2020"}                             # a mid-month sheet
+
+
+def closer(new, old, month):
+    """Two of a month's files carry the same fund: True when the new sheet is dated in the month and the old one is not, or later in it."""
+    def rank(d):
+        return ((d or "")[:7] == month, d or "")
+    return rank(new)[0] and rank(new) > rank(old)
+
+
 def process_month(amc_id, month, urls, log=print):
     src = Source(amc_id)
     raw = os.path.join(src.ROOT, month, "raw")
@@ -620,8 +800,10 @@ def process_month(amc_id, month, urls, log=print):
     schemes, warnings, files = {}, [], {"new": 0, "on disk": 0}
     for u in urls:
         base = os.path.basename(urlparse(u).path)
-        if not re.search(r"\.(xlsx?|xlsm|zip)$", base, re.I):   # NJ: viewfile.php?file=<the real name>
+        if not re.search(r"\.(xls[xmb]?|zip)$", base, re.I):   # NJ: viewfile.php?file=<the real name>
             base = u.rsplit("=", 1)[-1]
+        if WRONG_FILES.get((amc_id, month), "\0") in base:
+            continue
         fn = re.sub(r"[^A-Za-z0-9._-]", "_", base)
         path = os.path.join(raw, fn)
         res = _download(u, path, manifest)
@@ -636,7 +818,7 @@ def process_month(amc_id, month, urls, log=print):
             warnings.append(f"{fn}: unreadable ({e!r})")
             continue
         for sname, cells in sheets:
-            p = parse_sheet(cells, src.cfg["prefix"])
+            p = parse_sheet(cells, prefixes(amc_id))
             if not p or not p["scheme"]:
                 continue
             if p["as_of"] and p["as_of"][:7] != month:
@@ -644,14 +826,20 @@ def process_month(amc_id, month, urls, log=print):
             cls = classify(p["scheme"], p["description"], p["benchmark"], p["equity_total"], len(p["rows"]))
             if cls == "Equity" and re.search(r"conservative|savings plan", p["scheme"], re.I) and (p["equity_total"] or 100) < 50:
                 cls = "Hybrid"                             # SBI Children's Savings Plan, Retirement Conservative: ~20% equity
+            if cls in ("Unclassified", "Debt") and month < FIRST:      # before SEBI's 2018 categories a name often says nothing ('Tax Plan') or
+                et = p["equity_total"] or sum(r["weight"] for r in p["rows"])      # misleads ('Shriram Equity and Debt Opportunities'): what it held decides
+                cls = "Equity" if et >= 65 and cls == "Unclassified" else "Hybrid" if et >= 35 else cls
             if src.cfg.get("classify_by_equity") and cls in ("Unclassified", "Debt", "Hybrid", "Equity"):   # NPS 'Scheme E': the name says no asset class
                 et = p["equity_total"] or sum(r["weight"] for r in p["rows"])
                 cls = "Equity" if et >= 65 or src.cfg.get("partial") and not p["equity_total"] else "Hybrid" if et >= 10 else "Debt"
-            if p["scheme"] in schemes:
+            if p["scheme"] in schemes and not closer(p["as_of"], schemes[p["scheme"]]["as_of"], month):
                 continue                                   # the same scheme twice in one month's files: first kept
+            if p["rows"] and all(r["value_lakh"] and r["value_lakh"] == r["quantity"] for r in p["rows"]):
+                for r in p["rows"]:                        # JM's hybrid fund, February 2025: the share count printed again in the value column
+                    r["value_lakh"] = None
             vals = [r["value_lakh"] / r["weight"] * 100 for r in p["rows"] if r["value_lakh"] and r["weight"]]
             aum_cr = round(sorted(vals)[len(vals) // 2] / 100 / src.cfg.get("value_per_lakh", 1), 2) if vals else None   # net assets, from value / weight
-            isins = [r["isin"] for r in p["rows"]]
+            isins = [r["isin"] for r in p["rows"] if r["isin"]]
             if len(isins) != len(set(isins)):
                 p["problems"].append("an ISIN appears twice in the equity section")
             schemes[p["scheme"]] = dict(
@@ -692,7 +880,7 @@ def _download(url, path, manifest):
         if url.startswith("file:"):                     # dropped in inbox/<house>/ by hand
             b = open(urlparse(url).path.lstrip("/") if os.name == "nt" else urlparse(url).path, "rb").read()
         else:
-            b = http_get(url, 180)
+            b = http_get(url.replace(" ", "%20"), 180)          # UTI 2021: spaces in the link
     except Exception as e:
         return f"failed {rel}: {e}"
     os.makedirs(os.path.dirname(path), exist_ok=True)

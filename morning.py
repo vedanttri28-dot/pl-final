@@ -1,6 +1,6 @@
-"""Ten calls for today: PL's best calls across every house, moved up when something happened that makes today the day to make them.
+"""Ten calls for today: the best calls across every house, moved up when something happened that makes today the day to make them.
 
-The call itself is who.best_calls (PL's rating, the gap to the benchmark in rupees, inside the mandate). This only orders them. Every reason is a
+The call itself is who.best_calls (the PL rating, the gap to the benchmark in rupees, inside the mandate). This only orders them. Every reason is a
 fact with a date: PL changed its view, results are due, the price moved, a big deal was printed, or the fund itself just traded the other way."""
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import os
 import pandas as pd
 import streamlit as st
 
+import editor as ED
 import provider_ctx as PC
 import webdata as W
 import who as H
@@ -20,7 +21,7 @@ MOVE, SOON, FRESH = 3.0, 7, 10       # % in a day; days to results; days a ratin
 
 
 def pl_news(today):
-    """{BB code: (points, text)} from PL's rating logbook."""
+    """{BB code: (points, text)} from the PL rating logbook."""
     p = os.path.join(HERE, "assets", "pl_rating_log.csv")
     if not os.path.exists(p):
         return {}
@@ -31,8 +32,8 @@ def pl_news(today):
         t, day = str(r.change).lower(), f"{r.d.day} {r.d:%b}"
         if "dropped" in t:
             continue
-        what = (3, f"PL moved it to {r.new_rating.title()} on {day}") if "grade" in t else (3, f"PL started covering it on {day}") if "new" in t else \
-            (2, f"PL changed its target to ₹{float(r.new_tp):,.0f} on {day}") if r.new_tp else None
+        what = (3, f"PL rating moved to {r.new_rating.title()} on {day}") if "grade" in t else (3, f"First PL rating on {day}") if "new" in t else \
+            (2, f"Target changed to ₹{float(r.new_tp):,.0f} on {day}") if r.new_tp else None
         if what and what[0] >= out.get(r.ticker, (0,))[0]:
             out[r.ticker] = what
     return out
@@ -120,7 +121,7 @@ def facts(d, x, today):
 def logged(today):
     """Calls made in the last two weeks, when the log may be read here."""
     import calllog
-    if calllog.LIVE and not st.session_state.get("desk_open"):
+    if not ED.owner():
         return set()
     g = calllog.load()
     return set(zip(g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "house"], g.loc[pd.to_datetime(g["date"], errors="coerce") >= today - pd.Timedelta(days=14), "company"]))
@@ -128,7 +129,7 @@ def logged(today):
 
 def text(t, today):
     """The list as plain text, for a phone or an email."""
-    return "\n".join([f"PL calls for {today.day} {today:%B %Y}", ""] + [
+    return "\n".join([f"Calls for {today.day} {today:%B %Y}", ""] + [
         f"{i}. {r.House}: {r.FM}\n   {r.Call} ({r.rating.title()}, {r.upside:+.0f}%). {r.why or 'Biggest gap at this house'}." for i, r in enumerate(t.itertuples(), 1)])
 
 
@@ -144,8 +145,8 @@ def panel():
     if t.empty:
         return
     t = t.assign(Call=[f"{'Buy' if v > 0 else 'Trim'} {short(n)}, ₹{abs(v):,.0f} cr" for v, n in zip(t["ask_cr"], t["Company"])])
-    H.head("Ten calls for today", "PL's best calls, one per house, moved up by what happened: PL's own changes, results due, price moves, block deals")
+    H.head("Ten calls for today", "The best calls, one per house, moved up by what happened: PL rating changes, results due, price moves, block deals")
     H.table(t.assign(why=t["why"].where(t["why"] != "", "biggest gap at this house")), "mo_ten",
-            {"House": "House", "FM": "Who to call", "Call": "The call", "why": "Why today", "rating": "PL says", "upside": "Upside", "Fund": "Scheme"},
+            {"House": "House", "FM": "Who to call", "Call": "The call", "why": "Why today", "rating": "PL rating", "upside": "Upside", "Fund": "Scheme"},
             {"Who to call": st.column_config.Column(width=200), "The call": st.column_config.Column(width=210), "Why today": st.column_config.Column(width=330), "Upside": H.num(format="%+.0f%%")})
-    st.download_button("Download as text", text(t, today).encode("utf-8"), f"calls_{today:%Y%m%d}.txt", key="mo_dl")
+    ED.download("Download as text", text(t, today).encode("utf-8"), f"calls_{today:%Y%m%d}.txt", key="mo_dl")

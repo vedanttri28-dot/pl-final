@@ -68,8 +68,8 @@ class Ten(unittest.TestCase):
 
     def test_a_reason_today_beats_a_slightly_bigger_gap_and_done_calls_go(self):
         x = pd.DataFrame([call("h1", "Alpha", 100, 10), call("h2", "Beta", 100, 9)])
-        t = MO.pick(x, lambda r: [(3, "PL moved it")] if r.Company == "Beta" else [])
-        self.assertEqual((list(t["Company"]), list(t["why"])), (["Beta", "Alpha"], ["PL moved it", ""]))
+        t = MO.pick(x, lambda r: [(3, "PL rating moved")] if r.Company == "Beta" else [])
+        self.assertEqual((list(t["Company"]), list(t["why"])), (["Beta", "Alpha"], ["PL rating moved", ""]))
         self.assertEqual(list(MO.pick(x, lambda r: [], {("h2", "Beta")})["Company"]), ["Alpha"])
 
     def test_reasons_are_facts_with_their_direction(self):

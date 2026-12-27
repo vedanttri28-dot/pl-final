@@ -1,6 +1,6 @@
 """The broker's desk: things added by hand every week, kept in small files next to the app.
 
-    assets/calls_log.csv        PL calls (Buy / Accumulate / Hold / Reduce / Sell) added from the home screen
+    assets/calls_log.csv        PL ratings (Buy / Accumulate / Hold / Reduce / Sell) added from the home screen
     assets/equity_reports.json  equity reports uploaded on the home screen, each with 5 points to pitch
     assets/update_log.csv       who-added-what: every month of holdings, call and report, with the time
 
@@ -8,7 +8,7 @@ Nothing here belongs to a fund house: calls and reports are PL's, so both houses
 months are logged with their house ('icici' / 'sbi') and never mixed.
 
 Also here, as plain functions with no Streamlit:
-    pitch_check()   is today a good day to pitch a PL call? Fixed rules over live prices and macro headlines.
+    pitch_check()   is today a good day to pitch a PL rating? Fixed rules over live prices and macro headlines.
     fetch(house)    download a fetched house's months not yet on disk (SBI Life, Invesco MF) and rebuild its file.
 """
 from __future__ import annotations
@@ -142,7 +142,7 @@ def _num(x):
 
 @_alone
 def add_call(row):
-    """Add one PL call. The same company, date, rating and target already on file is not added twice.
+    """Add one PL rating. The same company, date, rating and target already on file is not added twice.
     A changed call for the same company on the same date replaces the old one (the newer entry wins).
     Returns (added: bool, message)."""
     calls = load_calls()
@@ -156,14 +156,14 @@ def add_call(row):
         calls = calls[~same]
     calls = pd.concat([calls, pd.DataFrame([row])], ignore_index=True)
     _save("assets/calls_log.csv", calls.to_csv(index=False), f"calls: {row['company']} {row['rating']}")
-    # the rest of the app reads PL calls from research_notes.csv: write it there too, so every page uses it
+    # the rest of the app reads PL ratings from research_notes.csv: write it there too, so every page uses it
     import research as RS
     notes = RS.load_notes()
     note = dict(company=row["company"], bb=row["bb"], date=row["date"], rating=row["rating"], tp=row["tp"],
                 cmp=row["cmp"], headline=row["note"], source="weekly call (home screen)", added=row["added"])
     keep = ~((notes["company"] == row["company"]) & (notes["date"] == row["date"]) &
              (notes["source"] == "weekly call (home screen)"))
-    _save("assets/research_notes.csv", RS.notes_csv(notes[keep], note), f"data: PL call {row['company']}")
+    _save("assets/research_notes.csv", RS.notes_csv(notes[keep], note), f"data: PL rating {row['company']}")
     log_update("pl", "call", f"{row['company']} → {row['rating']}", f"TP {row['tp'] or '—'} · call of {row['date']}")
     return True, f"Saved: {row['company']} → {row['rating']}"
 
@@ -171,6 +171,8 @@ def add_call(row):
 @_alone
 def delete_calls(keys):
     """Delete calls by (company, date). The copy written to research_notes.csv goes too. Returns how many went."""
+    import editor
+    editor.must()
     keys = {(str(c), str(d)) for c, d in keys}
     if not keys:
         return 0
@@ -184,7 +186,7 @@ def delete_calls(keys):
         drop = [(c, d) in keys and s == "weekly call (home screen)"
                 for c, d, s in zip(notes["company"], notes["date"], notes["source"])]
         if any(drop):
-            _save("assets/research_notes.csv", notes[[not x for x in drop]].to_csv(index=False), "data: delete PL calls")
+            _save("assets/research_notes.csv", notes[[not x for x in drop]].to_csv(index=False), "data: delete PL ratings")
         log_update("pl", "call", f"deleted {n} call" + ("s" if n > 1 else ""),
                    "; ".join(f"{c} ({d})" for c, d in sorted(keys))[:300])
     return n
@@ -268,6 +270,8 @@ def five_points_rules(text, company=""):
 def add_report(data, filename, company="", fields=None):
     """Save an uploaded equity report and its 5 points. The same file uploaded twice is kept once (by content).
     Returns (report dict, is_new)."""
+    import editor
+    editor.must()
     sha = hashlib.sha256(data).hexdigest()
     reps = load_reports()
     for r in reps:
@@ -302,6 +306,8 @@ def delete_report(sha):
 @_alone
 def delete_reports(shas):
     """Delete reports by file hash, with their stored PDFs. Returns how many went."""
+    import editor
+    editor.must()
     shas, reps = set(shas), load_reports()
     gone = [r for r in reps if r["sha"] in shas]
     if gone:
@@ -328,7 +334,7 @@ def pitch_check(rating, stock_pct=None, sector_pct=None, sector_name="", nifty_p
       wait     a MAJOR macro headline in the last 24h names the stock or its sector; the stock is down 3%+
                today; NIFTY is down 1.5%+; or India VIX is up 8%+
       caution  any other macro headline in 24h on its sector; stock down 1.5-3%; its sector index down 1.5%+;
-               NIFTY down 0.8-1.5%; or the live price is already past PL's target
+               NIFTY down 0.8-1.5%; or the live price is already past the target
     For a Reduce / Sell call the same tape reads the other way: a strong up-day in the stock is the caution.
     macro: dicts with 'title', 'major' (bool), 'macro' (themes), 'names' (True if it names the company).
     """
@@ -354,7 +360,7 @@ def pitch_check(rating, stock_pct=None, sector_pct=None, sector_name="", nifty_p
         if vix_pct is not None and vix_pct >= 8:
             wait.append(f"India VIX is up {vix_pct:.0f}%: fear is rising")
         if upside is not None and upside < 0:
-            caution.append(f"live price is {abs(upside) * 100:.1f}% past PL's target")
+            caution.append(f"live price is {abs(upside) * 100:.1f}% past the target")
     elif r in NEGATIVE:
         if stock_pct is not None and stock_pct >= 3:
             caution.append(f"stock is up {stock_pct:.1f}% today: a sell call fights the tape")
@@ -419,6 +425,8 @@ def job(house):
 def fetch(house, **kw):
     """Start one house's fetch. A running or failing job never touches another house's job or files."""
     import editor
+    if editor.barred():
+        return False
     _JOBS[house]["by"] = editor.name()                # for the receipt
     if house in _AMCS:
         return amc_fetch(house, **kw)
@@ -707,6 +715,8 @@ def add_sheets(house, files):
     if J["running"]:
         return False
     import editor
+    if editor.barred():
+        return False
     J.update(running=True, log=["checking the file"], done=None, by=editor.name())
     out = [os.path.join(HERE, f"{house}_{k}.csv") for k in ("data", "hybrid")]
 
@@ -1010,9 +1020,11 @@ def rating_changes(old, new):
 
 
 def import_valuation(data, name):
-    """The PL valuation workbook (sheet 'PLValuation', as parse_coverage.py reads it): every rating, TP and estimate
+    """The PL ratings workbook (sheet 'PLValuation', as parse_coverage.py reads it): every rating, TP and estimate
     replaced at once in pl_coverage.csv; what changed goes to the rating logbook and, as this upload's calls, to
     the calls list. The same workbook twice changes nothing. Returns (ok, message, changes DataFrame)."""
+    import editor
+    editor.must()
     import parse_coverage as PCV
     sha = hashlib.sha1(data).hexdigest()[:12]
     log = load_rating_log()
@@ -1028,14 +1040,14 @@ def import_valuation(data, name):
         new = PCV.parse(path)
     except Exception as e:
         os.remove(path)
-        return False, f"Not a PL valuation workbook this app can read ({e}). Expected the 'PLValuation' sheet.", pd.DataFrame()
+        return False, f"Not a PL ratings workbook this app can read ({e}). Expected the 'PLValuation' sheet.", pd.DataFrame()
     if len(new) < 20 or not {"ticker", "company", "rating", "tp", "cmp"} <= set(new.columns):
         os.remove(path)
         return False, f"Only {len(new)} stocks read from {name}: not replacing the coverage file.", pd.DataFrame()
     old = pd.read_csv(COVERAGE, dtype=str) if os.path.exists(COVERAGE) else pd.DataFrame()
     ch = rating_changes(old, new.astype(str).replace({"nan": ""}))
     as_of, when = _as_of(name), now_ist().strftime("%Y-%m-%d %H:%M")
-    _save("pl_coverage.csv", new.to_csv(index=False), f"data: PL valuation {name}")
+    _save("pl_coverage.csv", new.to_csv(index=False), f"data: PL ratings {name}")
     rows = ch.assign(uploaded=when, file=f"{name} [{sha}]", as_of=as_of)
     if rows.empty:                                    # still logged: the upload happened and confirmed no change
         rows = pd.DataFrame([dict(uploaded=when, file=f"{name} [{sha}]", as_of=as_of, change="no rating or TP change")])
@@ -1056,7 +1068,7 @@ def _fmt_tp(v):
 
 def _call_note(r):
     if r.change == "newly covered":
-        return "Initiated in this PL valuation sheet"
+        return "Initiated in this PL ratings sheet"
     bits = []
     if r.old_rating and r.old_rating != r.new_rating:
         bits.append(f"{str(r.change).split(' + ')[0].capitalize()} from {r.old_rating}")

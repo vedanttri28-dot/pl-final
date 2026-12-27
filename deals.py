@@ -84,7 +84,7 @@ def save(start):
 
 
 def read(d):
-    """(deals, live?) since the last portfolios, with the stock, the house and PL's rating found."""
+    """(deals, live?) since the last portfolios, with the stock, the house and the PL rating found."""
     import season
     a, now = since(d), pd.Timestamp.now(tz="Asia/Kolkata")
     args = (f"{a:%d-%m-%Y}", f"{now:%d-%m-%Y}")
@@ -134,12 +134,12 @@ def panel(d, c):
     b, s = x.loc[x["cr"] > 0, "cr"].sum(), -x.loc[x["cr"] < 0, "cr"].sum()
     H.html(f'<p class="mu wh-n">{H.many(len(x), "deal")} by {H.many(x["who"].nunique(), "Indian institution")}: ₹{b:,.0f} cr bought, ₹{s:,.0f} cr sold.</p>')
     cfg = {"Date": st.column_config.DateColumn(format="D MMM"), "Size": H.CR, "Price": H.num(format="₹%,.1f")}
-    cols = {"date": "Date", "who": "Who", "did": "Did", "Stock": "Stock", "size": "Size", "price": "Price", "pl": "PL says", "means": "Against their last portfolio"}
+    cols = {"date": "Date", "who": "Who", "did": "Did", "Stock": "Stock", "size": "Size", "price": "Price", "pl": "PL rating", "means": "Against their last portfolio"}
     st.dataframe(x[list(cols)].rename(columns=cols), hide_index=True, width="stretch", key="bd_inst", height=min(460, 38 + 35 * max(len(x), 1)),
                  column_config={**cfg, "Against their last portfolio": st.column_config.Column(width=230)})
     o = g[~g["inst"] & g["pl"].ne("—")].sort_values(["date", "size"], ascending=False)
-    with st.expander(f"Everyone else, in stocks PL covers ({len(o)})"):
-        cols = {"date": "Date", "client": "Who", "did": "Did", "Stock": "Stock", "size": "Size", "price": "Price", "pl": "PL says"}
+    with st.expander(f"Everyone else, in stocks with a PL rating ({len(o)})"):
+        cols = {"date": "Date", "client": "Who", "did": "Did", "Stock": "Stock", "size": "Size", "price": "Price", "pl": "PL rating"}
         st.dataframe(o.assign(client=o["client"].map(label))[list(cols)].rename(columns=cols), hide_index=True, width="stretch", key="bd_rest", height=min(460, 38 + 35 * max(len(o), 1)), column_config=cfg)
     H.html('<p class="mu wh-n">Only deals above 0.5% of a company, or done in the block window, on NSE. A house buying quietly in the market does not show here, so no line is not proof of no trade. '
            f'Deals under ₹{SMALL} cr and same-day in-and-out trading are left out.</p>')

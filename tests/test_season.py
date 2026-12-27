@@ -120,6 +120,11 @@ class WhoToCall(unittest.TestCase):
         self.assertEqual(g.at["h1", "call"], "Trim Beta & Co, ₹40 cr")
         self.assertEqual(g.at["h2", "call"], "—")
 
+    def test_no_ratings_on_file(self):
+        """Without a ratings file the page still lists who reports, with nobody rated."""
+        p = S.plan(BOOK, CALLS.iloc[:0], self.ev)
+        self.assertEqual((set(p["rating"]), p["ask_cr"].notna().any()), ({"—"}, False))
+
     def test_nothing_reporting(self):
         none = self.ev.iloc[:0]
         self.assertTrue(S.plan(BOOK, CALLS, none).empty)

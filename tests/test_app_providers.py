@@ -8,6 +8,9 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from streamlit.testing.v1 import AppTest  # noqa: E402
+import editor  # noqa: E402
+
+editor._address = lambda: None          # these pages are drawn as in a browser on this computer; signing in has its own tests (test_together)
 
 APP = os.path.join(ROOT, "app.py")
 
@@ -33,6 +36,22 @@ class Gate(unittest.TestCase):
         self.assertLessEqual({"lp_go_icici", "lp_go_sbi"}, keys)
         for h in ("icici", "sbi", "nippon"):                              # every house: fetch and add a sheet
             self.assertLessEqual({f"dk_{h}_add", f"dk_{h}_fetch", f"dk_{h}_log"}, keys)
+
+    def test_a_viewer_gets_no_button_that_changes_or_takes_data(self):
+        import re
+        from unittest import mock
+        import editor as ED
+        change = re.compile("fetch|excel|upload|download|log$|delete|add |reset|remove|re-read", re.I)
+        for qp in ({}, {"provider": "home", "view": "desk"}, {"provider": "invesco", "page": "data"}):
+            seen = {}
+            for who in (("Ravi", "viewer"), ("Asha", "editor")):
+                with self.subTest(qp, who=who), mock.patch.object(ED, "_who", lambda: who):
+                    at = run(qp)
+                    self.assertFalse(at.exception, at.exception)
+                    seen[who[1]] = [b.label for b in at.button if change.search(b.label)] + [k for k in ("file_uploader", "download_button") for _ in at.get(k)]
+            self.assertEqual(seen["viewer"], [], qp)
+            self.assertTrue(seen["editor"], qp)
+            print(qp, "editor sees", sorted(set(seen["editor"])))
 
     def test_every_home_view(self):
         for view in ("call", "results", "log", "managers", "changes", "markets"):
@@ -90,7 +109,7 @@ class Gate(unittest.TestCase):
     def test_desk(self):
         at = run({"provider": "home", "view": "desk"})
         self.assertFalse(at.exception, at.exception)
-        self.assertIn("PL ratings and calls", text(at))
+        self.assertIn("PL ratings", text(at))
         self.assertIn("Equity reports", text(at))
 
     def test_sbi_same_app_as_icici(self):

@@ -226,15 +226,14 @@ def _due(last):
 
 
 def month_buttons(key):
-    """Fetch, add the file yourself, or open the month log: the same three under every house."""
+    """Fetch, add the file yourself, or open the month log: the same three under every house, for an editor."""
+    if not ED.name():
+        return
     a, b, c = st.columns([5, 5, 2.4], gap="small")
     if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
                 help="Downloads the newest months from the house's own site and rebuilds its pages"):
-        if ED.name():
-            ss.pop(f"up_seen_{key}", None)
-            DK.fetch(key)
-        else:
-            ED.ask("fetch months")
+        ss.pop(f"up_seen_{key}", None)
+        DK.fetch(key)
     if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
         add_sheet(key)
     if c.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
@@ -335,7 +334,7 @@ def _esc(s):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  The desk: weekly PL calls, equity reports, and what was updated when. Shared by both houses
+#  The desk: weekly PL ratings, equity reports, and what was updated when. Shared by both houses
 #  (calls and reports are PL's); holdings months are listed per house and never mixed.
 # ─────────────────────────────────────────────────────────────────────────────
 POOLED = {"Bank": "Financials", "Finance": "Financials", "Insurance": "Financials"}
@@ -370,7 +369,7 @@ DESK_CSS = """<style>
 
 @st.cache_data(show_spinner=False)
 def company_book(mt_i, mt_s):
-    """{company: (bb, sector)} from both houses' holdings, plus PL coverage names no fund holds."""
+    """{company: (bb, sector)} from both houses' holdings, plus PL ratings names no fund holds."""
     out = {}
     for key in PC.PROVIDERS:
         try:
@@ -408,7 +407,7 @@ def _headlines(names):
 
 
 def calls_panel():
-    html('<div class="lp-sec"><h3>PL ratings and calls</h3><span class="m">upload the PL valuation workbook every few '
+    html('<div class="lp-sec"><h3>PL ratings</h3><span class="m">upload the PL ratings workbook every few '
          'weeks · every rating and target price updates at once, on every page of every house · what changed goes to '
          'the logbook</span></div>')
     log = DK.load_rating_log()
@@ -419,9 +418,9 @@ def calls_panel():
            else "from the valuation sheet loaded before the logbook started")
     html(f'<div class="dk-st ok">{len(cov)} stocks rated {src}. {_esc(mix)}</div>')
     up = go = None
-    if ED.gate("update ratings, and to add or delete calls and reports", "calls"):
+    if ED.name():
         up_c, go_c = st.columns([4, 1], vertical_alignment="bottom")
-        up = up_c.file_uploader("PL valuation workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
+        up = up_c.file_uploader("PL ratings workbook (.xlsx)", type=["xlsx", "xlsm"], key="dk_val")
         go = go_c.button("Update all ratings", key="dk_val_go", type="primary", width="stretch", disabled=up is None)
     if up and go:
         ok, msg, ch = DK.import_valuation(up.getvalue(), up.name)
@@ -438,14 +437,14 @@ def calls_panel():
         else:
             show = log.iloc[::-1]
             st.dataframe(show, hide_index=True, width="stretch", height=360)
-            st.download_button("Download the logbook (CSV)", show.to_csv(index=False).encode(), "pl_rating_log.csv",
+            ED.download("Download the logbook (CSV)", show.to_csv(index=False).encode(), "pl_rating_log.csv",
                                key="dk_log_dl")
     with st.expander(f"All PL ratings now ({len(cov)})"):
         if len(cov):
             t = cov[["company", "ticker", "pl_sector", "rating", "cmp", "tp", "upside"]].copy()
             for c in ("cmp", "tp", "upside"):
                 t[c] = pd.to_numeric(t[c], errors="coerce").round(1)
-            st.dataframe(t.rename(columns={"company": "Company", "ticker": "BB code", "pl_sector": "PL sector",
+            st.dataframe(t.rename(columns={"company": "Company", "ticker": "BB code", "pl_sector": "Sector",
                                            "rating": "Rating", "cmp": "CMP ₹", "tp": "TP ₹", "upside": "Upside %"}),
                          hide_index=True, width="stretch", height=420)
 
@@ -467,7 +466,7 @@ def calls_table():
         return
     book = _book()
     items = _headlines(tuple(calls["company"]))
-    rows = ['<div class="dk-row h"><div>Date</div><div>Company</div><div>PL call · TP</div><div>Pitch?</div>'
+    rows = ['<div class="dk-row h"><div>Date</div><div>Company</div><div>PL rating · TP</div><div>Pitch?</div>'
             '<div>Why (live, re-checked every minute)</div></div>']
     for r in calls.itertuples(index=False):
         bb, sec = book.get(r.company, ("", None))
@@ -482,10 +481,10 @@ def calls_table():
     now = pd.Timestamp.now(tz="Asia/Kolkata")
     html('<div class="dk-card">' + "".join(rows) + f'<div class="dk-why" style="margin-top:8px">Pitch? is checked at '
          f'{now:%H:%M} IST and again every minute: fixed rules on today\'s tape (stock, its sector index, NIFTY, VIX) '
-         'and macro headlines from the last 24h, not PL\'s view.</div></div>')
+         'and macro headlines from the last 24h.</div></div>')
     note = "\n".join(f"{r.date}  {r.company}: {r.rating}" + (f", TP ₹{r.tp}" if r.tp else "") + (f". {r.note}" if r.note else "")
                      for r in calls.itertuples(index=False))
-    st.download_button("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
+    ED.download("Download these calls (text)", note, file_name=f"pl_calls_{now:%Y%m%d}.txt", key="dk_calls_dl")
     delete_calls_box()
 
 
@@ -561,7 +560,7 @@ def reports_panel():
                         html('<p class="mu" style="font-size:13px">Related headlines are loading or none were found.</p>')
             txt = f"{title}\n{meta}\n\n" + "\n".join(f"{i}. {p['point']}\n   {p['detail']}" for i, p in enumerate(rep["points"], 1))
             c = st.columns(2)
-            c[0].download_button("Download the 5 points", txt, file_name=f"{rep['sha'][:8]}_points.txt", key=f"dl_{rep['sha'][:10]}")
+            ED.download("Download the 5 points", txt, on=c[0], file_name=f"{rep['sha'][:8]}_points.txt", key=f"dl_{rep['sha'][:10]}")
             if ED.name() and c[1].button("Delete this report", key=f"del_{rep['sha'][:10]}"):
                 DK.delete_report(rep["sha"])
                 st.rerun()
@@ -595,7 +594,7 @@ def updates_panel():
         html('<p class="mu" style="font-size:13px">Nothing logged yet. Every month, call and report added from now on shows here with its time.</p>')
     for r in lg.iloc[::-1].head(14).itertuples(index=False):
         html(f'<div class="dk-log"><span class="w">{_esc(r.when)}</span><span class="dk-tag {r.house}">'
-             f'{"PL" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
+             f'{"PL ratings" if r.house == "pl" else PC.PROVIDERS.get(r.house, {}).get("short", r.house)}</span>'
              f'<b>{_esc(r.kind)}</b> {_esc(r.what)} <span class="mu">{_esc(r.detail)}</span></div>')
     with st.expander("Months on file, every house"):
         t = [(PC.PROVIDERS[k]["name"], s["last"], s["months"], s["funds"], _due(s["last"])) for k in by_size() for s in [house_stats(k, _mtime(k))]]
@@ -640,7 +639,7 @@ def month_log(key):
     st.dataframe(t, hide_index=True, width="stretch", height=min(560, 38 + 35 * len(t)), key=f"ml_{key}",
                  column_config={"Month": st.column_config.DateColumn(format="MMM YYYY"), "Rows": st.column_config.NumberColumn(format="localized", help="holdings lines read that month"),
                                 "How": st.column_config.Column("Where it came from", width=260)})
-    st.download_button("Download", ms.to_csv(index=False).encode("utf-8-sig"), f"{key}_months.csv", key=f"ml_dl_{key}")
+    ED.download("Download", ms.to_csv(index=False).encode("utf-8-sig"), f"{key}_months.csv", key=f"ml_dl_{key}")
     job = DK.job(key)
     if job["log"]:
         st.caption("Last fetch")
@@ -654,7 +653,7 @@ def add_sheet(key):
     from providers.amc import conf, page_url
     c, job = conf(key), DK.job(key)
     st.markdown(f"**{c['name']}**")
-    if not ED.gate("add a month", f"add_{key}", True):
+    if not ED.gate("add a month"):
         return
     ups = st.file_uploader("Monthly holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
                            help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
@@ -662,7 +661,7 @@ def add_sheet(key):
         ss.pop(f"up_seen_{key}", None)
         DK.add_sheets(key, [(f.name, f.getvalue()) for f in ups])
         st.rerun()
-    st.download_button("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
+    ED.download("Sample table", U.sample(), "holdings_sample.xlsx", key=f"up_s_{key}", width="stretch")
     page = page_url(key)
     st.caption("One row per holding: fund, month, company, weight. The file is checked first; if anything is unclear it is refused with the "
                "reason, and nothing changes." + (f" [Open its page]({page})" if page else ""))
@@ -713,7 +712,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "markets": "Markets & news", "desk": "PL desk", "log": "My calls"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "history": "History", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
 
 
 def _view(v):
@@ -769,6 +768,9 @@ def render():
         import deals
         deals.show()
         who.changes()
+    elif v == "history":
+        import pastview
+        pastview.page()
     elif v == "markets":
         market_board()
         macro_news()

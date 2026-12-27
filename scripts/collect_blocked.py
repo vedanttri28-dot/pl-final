@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
 import os
 import random
@@ -25,6 +26,8 @@ import sys
 import time
 import webbrowser
 from urllib.parse import unquote, urlparse
+
+import pandas as pd
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
@@ -80,12 +83,15 @@ def save_click(page, el, path, house, source):
         pause()
 
 
+def plain(t):
+    return re.sub(r"[^a-z0-9]", "", t.lower().replace("&", "and"))
+
+
 def holds(path, house, scheme):
     """True when the workbook really is this scheme's: its own title says so, not the name we asked for."""
-    key = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("&", "and"))
     with open(path, "rb") as f:
         sheets = [A.parse_sheet(rows, A.AMCS[house]["prefix"]) for _, rows in A._books(f.read(), path)]
-    return any(p and key(p["scheme"]) == key(scheme) for p in sheets)
+    return any(p and plain(p["scheme"]) == plain(scheme) for p in sheets)
 
 
 def press(el):
@@ -118,32 +124,27 @@ def choose(page, current, wanted):
 
 # ── one function per house: (page, months) -> number of new files ───────────────
 def boi(page, months):
-    url = "https://www.boimf.in/investor-corner#t2"
+    """Bank of India: Investor Corner > Monthly Portfolio: one all-schemes workbook a month, among weekly PDFs of the liquid fund."""
+    url, by_month, got, prev = "https://www.boimf.in/investor-corner#t2", {}, 0, None
     page.goto(url, wait_until="domcontentloaded")
     time.sleep(6)
     vis_text(page, re.compile(r"^\s*monthly portfolio\s*$", re.I), exact=False)[0].click()
     time.sleep(4)
-    got = 0
+    # read once: asked for month by month, the page's list came back half empty after a few downloads
+    for t, u in page.locator("a[href*='monthly-portfolio']").evaluate_all("e => e.map(a => [a.textContent, a.href])"):
+        if re.search(r"\.(xls[xb]?|zip)(\?|$)", u, re.I) and not re.search(r"liquid|fortnight", t, re.I):
+            m = A.month_from(re.sub(r"\s+", " ", t).strip())
+            if m and prev and f"{pd.Period(prev) - 12}" == f"{pd.Period(m) + 1}":      # January 2021 is titled '31-JAN-2020', between February 2021 and December 2020
+                m = f"{pd.Period(prev) - 1}"
+            if m:
+                by_month.setdefault(m, u)
+                prev = m
     for y, m in months:
-        mon = MONTH_NAMES[m - 1].upper()
-        links = page.locator("a[href*='monthly-portfolio']")
-        hit = [links.nth(i) for i in range(links.count())
-               if re.search(rf"\b({mon}|{mon[:3]})\b.*{y}", links.nth(i).inner_text().upper())]
-        if not hit:
+        u = by_month.get(f"{y}-{m:02d}")
+        if u is None:
             log(house="boi", month=f"{y}-{m:02d}", source=url, status="not listed")
             continue
-        href = hit[0].get_attribute("href")
-        path = target("boi", y, m, "all_schemes")
-        if os.path.exists(path):
-            continue
-        r = page.request.get(href if href.startswith("http") else "https://www.boimf.in" + href)  # same browser session
-        if r.ok:
-            open(path, "wb").write(r.body())
-            log(house="boi", file=os.path.basename(path), source=href, status="downloaded")
-            got += 1
-        else:
-            log(house="boi", month=f"{y}-{m:02d}", source=href, status=f"HTTP {r.status}")
-        pause()
+        got += save_url(page, u, target("boi", y, m, "all_schemes", re.search(r"\.(xls[xb]?|zip)(\?|$)", u, re.I)[1].lower()), "boi", url)
     return got
 
 
@@ -153,13 +154,21 @@ def iti(page, months):
     time.sleep(7)
     got = 0
     for y, m in months:
-        label = f"Monthly Portfolio - {MONTH_NAMES[m - 1]} {y}"
-        dl = page.get_by_label(f"Download {label}", exact=True)
+        name = MONTH_NAMES[m - 1]                                   # 'Monthly Portfolio - January 2024', 'Monthly Portfolio-May 2024', 'Monthly Portfolio - Dec 2022'
+        dl = page.get_by_label(re.compile(rf"^Download Monthly Portfolio\s*-\s*({name}|{name[:3]})\s+{y}$", re.I))
         rows = [dl.nth(i) for i in range(dl.count()) if dl.nth(i).is_visible()]
         if not rows:
             log(house="iti", month=f"{y}-{m:02d}", source=url, status="not listed")
             continue
         got += save_click(page, rows[0], target("iti", y, m, "all_schemes"), "iti", url)
+    return got
+
+
+def waited(look, seconds, page):
+    """What look() finds, asked again every 0.3 s until it finds something or the time is up."""
+    end = time.time() + seconds
+    while not (got := look()) and time.time() < end:
+        page.wait_for_timeout(300)
     return got
 
 
@@ -184,58 +193,91 @@ def bandhan(page, months):
                       and not re.search(r"Fixed (Term|Maturity)|Silver|Gold|Overnight|Liquid|Trustee", n)})
     print(f"  bandhan: {len(schemes)} equity/hybrid schemes in the picker")
     got = 0
+    words = lambda t: set(re.findall(r"[a-z0-9]+", re.sub(r"\s-?\s*\d\d? \w+ 20\d\d$", "", t).lower().replace("&", "and"))) - {"bandhan", "idfc", "fund"}
+    cur = lambda: [b.strip() for b in page.locator("button").all_inner_texts()]
+
+    def pick(now, want):
+        """Pick `want` and wait for the site's own reply: mostly 0.1 s, but now and then 20 s, with the last fund's row on show until then."""
+        if now != want:
+            press(page.get_by_role("button", name=now, exact=True).first)
+            opts = waited(lambda: vis_text(page, want), 5, page)
+            if not opts:
+                page.keyboard.press("Escape")
+                return False
+            try:
+                with page.expect_response(lambda r: "cms-call" in r.url, timeout=60000):
+                    press(opts[-1])
+            except Exception:
+                return False
+            page.wait_for_timeout(700)
+        return True
+
+    def row():
+        """The line under the three pickers: 'IDFC Flexi Cap Fund - 30 Sept 2022', 'No files available', or for a moment the last fund's."""
+        t = page.locator("body").inner_text()
+        t = t[t.rfind("Monthly and Half Yearly"):]
+        return next((x.strip() for x in t.split("\n") if re.search(r"\b[A-Z][a-z]{2,8}\.?,? *(\d\d?,? *)?20\d\d$", x.strip()) or x.strip() == "No files available"), "")
     for y, m in months:
-        cur = lambda: [b.strip() for b in page.locator("button").all_inner_texts()]
         ylab = next((b for b in cur() if re.fullmatch(r"20\d\d", b)), None)
         mlab = next((b for b in cur() if b in MONTH_NAMES), None)
-        if not (ylab and mlab and choose(page, ylab, str(y)) and choose(page, mlab, MONTH_NAMES[m - 1])):
+        if not (ylab and mlab and pick(ylab, str(y)) and pick(mlab, MONTH_NAMES[m - 1])):
             log(house="bandhan", month=f"{y}-{m:02d}", source=url, status="month not selectable")
             continue
+        page.wait_for_timeout(1500)
+        this = re.compile(rf"\b{MONTH_NAMES[m - 1][:3]}[a-z]*\.?,? *(\d\d?,? *)?{y}$")
         for s in schemes:
             path = target("bandhan", y, m, s)
             if os.path.exists(path):
                 continue
-            cur_s = sb().inner_text().strip()
-            if not choose(page, cur_s, s):
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="scheme not selectable")
+            if not pick(sb().inner_text().strip(), s):
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="the site did not answer")
                 continue
-            rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
-            if not rows:
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month")
+            seen = waited(lambda: r if (r := row()) == "No files available" or this.search(r) else None, 10, page)
+            links = vis_text(page, seen) if seen and seen != "No files available" else []
+            if not links:
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month" if seen else "row not understood", row=row())
                 continue
-            for _ in range(3):                              # the row can still be the previous fund's for some seconds
-                if not save_click(page, rows[0], path, "bandhan", url):
-                    break
-                if holds(path, "bandhan", s):
+            if save_click(page, links[-1], path, "bandhan", url):
+                with open(path, "rb") as f:
+                    sheets = [q for _, rows in A._books(f.read(), path) if (q := A.parse_sheet(rows, A.prefixes("bandhan"))) and q["scheme"]]
+                # the row may say 'IDFC Tax Advantage ELSS Fund' where the sheet says 'IDFC Tax Advantage'
+                if any(words(q["scheme"]) and (words(q["scheme"]) <= words(seen) or words(seen) <= words(q["scheme"])) and (q["as_of"] or "")[:7] == f"{y}-{m:02d}" for q in sheets):
                     got += 1
-                    break
-                os.remove(path)
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="page still showed another fund, file dropped")
-                page.wait_for_timeout(5000)
-                rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
-                if not rows:
-                    break
+                else:
+                    os.remove(path)
+                    log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="not this fund's sheet for the month, dropped", row=seen, sheets=[(q["scheme"], q["as_of"]) for q in sheets][:3])
     return got
 
 
 def sbimf(page, months):
-    """SBI: the page lists one all-schemes workbook a month as plain links."""
-    url = "https://www.sbimf.com/portfolios"
+    """SBI: one workbook a month for every scheme, back to November 2013; the page's 'Select Year' box asks for a year's list. To June 2018 it
+    was titled 'Equity and Debt Scheme Portfolios', beside another for the fixed-maturity plans."""
+    url, got = "https://www.sbimf.com/portfolios", 0
     page.goto(url, wait_until="domcontentloaded")
-    page.wait_for_selector("a[href*='monthly-portfolio']", state="attached", timeout=60000)
-    page.wait_for_timeout(4000)
-    got, links = 0, page.locator("a[href*='all-scheme'][href*='monthly-portfolio']")
-    by_month = {}
-    for i in range(links.count()):
-        m = A.month_from(links.nth(i).text_content() or "")          # its own title: the file name can have an id glued to the year
-        if m:                                                        # (the second link of each pair just says 'Download')
-            by_month.setdefault(m, links.nth(i))
-    for y, m in months:
-        el = by_month.get(f"{y}-{m:02d}")
-        if el is None:
-            log(house="sbimf", month=f"{y}-{m:02d}", source=url, status="not listed")
-            continue
-        got += save_click(page, el, target("sbimf", y, m, "all_schemes"), "sbimf", url)
+    page.wait_for_timeout(8000)
+    for year in sorted({y for y, _ in months}, reverse=True):
+        h = page.evaluate("""async y => (await fetch('/ajaxcall/CMS/GetSchemePortfolioSheets', {method: 'POST', headers: {'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'}, body: JSON.stringify({FundId: '', PSYear: y, PSMonth: '', PSFrequency: 'Monthly'})})).text()""", str(year))
+        by_month = {}
+        for u, t in re.findall(r'<a href="([^"]+)"[^>]*>\s*([^<]+?)\s*</a>', h):
+            m = A.month_from(t.replace("_", " ")) if re.search(r"all.schemes?|equity and debt", t, re.I) else None      # not the file name: it can have an id glued to the year
+            if m:
+                by_month.setdefault(m, u)
+        for y, m in months:
+            path, u = target("sbimf", y, m, "all_schemes"), by_month.get(f"{y}-{m:02d}")
+            if y != year or os.path.exists(path):
+                continue
+            if u is None:
+                log(house="sbimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+                continue
+            r = page.request.get(u, headers={"Referer": url}, timeout=120000)
+            ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+            if ok:
+                with open(path, "wb") as f:
+                    f.write(r.body())
+            got += ok
+            log(house="sbimf", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+            pause()
     return got
 
 
@@ -259,53 +301,91 @@ def tata(page, months):
     return got
 
 
+HDFC_SKIP = re.compile(r"\bFMP|interval|\(debt|\b(ETF|FOF|Index|Liquid|Overnight|Gilt|Debt|Silver|Gold|Duration|Ultra|Bond|Income Fund|Credit|"
+                       r"Money Market|Floating|Funds? of Funds?|Banking and PSU)\b", re.I)
+
+
 def hdfc(page, months):
-    """HDFC: one workbook per scheme for the month picked in the 'Nov - 2026' box."""
-    url = "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio"
+    """HDFC: the page's own list for the year and month picked in its 'Nov - 2026' box: a workbook per scheme from March 2021, and before
+    that one a month for every scheme, listed a year at a time, back to November 2005."""
+    url, api = "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio", "https://cms.hdfcfund.com/en/hdfc/api/v2/disclosures/"
     page.goto(url, wait_until="domcontentloaded")
-    page.wait_for_timeout(9000)
+    page.wait_for_timeout(6000)
+
+    def ask(what, **form):                                # asked by the open page itself, as its month box does
+        return page.evaluate("""async ([u, form]) => {
+            const f = new FormData(); for (const k in form) f.append(k, form[k]);
+            const r = await fetch(u, {method: "POST", body: f}); return r.ok ? ((await r.json()).data || {}) : {}; }""", [api + what, {"type": "monthly", **form}])
     got = 0
-    for y, m in months:
-        want = f"{MONTH_NAMES[m - 1]} {y}"
-        links = page.locator("a[href*='files.hdfcfund.com']").filter(has_text=re.compile(rf"\b{want}", re.I))
-        if not links.count():                          # the 'Nov - 2026' box: pick the year, then the month
-            box = page.locator("button", has_text=re.compile(r"^\s*[A-Z][a-z]{2} - 20\d\d\s*$"))
-            if box.count():
-                press(box.first)
-                page.wait_for_timeout(1500)
-                for want_li in (str(y), MONTH_NAMES[m - 1][:3], MONTH_NAMES[m - 1]):
-                    li = page.locator("li", has_text=re.compile(rf"^\s*{want_li}\s*$"))
-                    if li.count():
-                        press(li.first)
-                        page.wait_for_timeout(2000)
-                page.wait_for_timeout(5000)
-        if not links.count():
-            log(house="hdfc", month=f"{y}-{m:02d}", source=url, status="not on the page as opened")
-            continue
-        for i in range(links.count()):
-            name = re.sub(r"\s+", " ", links.nth(i).inner_text()).strip()
-            scheme = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$", "", name)
-            if NOT_EQUITY.search(scheme) or re.search(r"\b(FMP|ETF|FOF|Index|Liquid|Overnight|Gilt|Debt)\b", scheme, re.I):
-                continue
-            got += save_click(page, links.nth(i), target("hdfc", y, m, scheme), "hdfc", url)
+    for year in sorted({y for y, _ in months} | {min(months)[0] - 1}, reverse=True):          # a year's list can hold the next January to March
+        by_month = ask("portfolioMonths", year=str(year)).get("months") or {}
+        picks = [str(m) for y, m in months if y == year and str(m) in by_month] if by_month else [""]
+        for pick in picks:
+            for f in ask("monthfortportfolio", year=str(year), month=pick).get("files") or []:
+                title, u = f["title"], f["file"]["url"]
+                g = A.month_from(title)
+                whole = re.search(r"portfolio", title, re.I) and not re.search(r"\bfund - \d", title, re.I)         # one workbook for every scheme
+                if not g or (int(g[:4]), int(g[5:])) not in months or (re.search(r"FMP|interval|\(debt", title, re.I) if whole else
+                                                                       HDFC_SKIP.search(title) or NOT_EQUITY.search(title) and not re.search(r"Equity Savings|Retirement Savings", title, re.I)):
+                    continue
+                name = re.sub(r"^Monthly\s+|\s*-\s*\d+ \w+ \d{4}.*$|\.xlsx?$", "", title)
+                path = target("hdfc", int(g[:4]), int(g[5:]), name, "xls" if re.search(r"\.xls(\?|$)", u, re.I) else "xlsx")
+                if os.path.exists(path):
+                    continue
+                r = page.request.get(u, headers={"Referer": url}, timeout=90000)
+                ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+                if ok:
+                    with open(path, "wb") as out:
+                        out.write(r.body())
+                got += ok
+                log(house="hdfc", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+                time.sleep(.4)
     return got
 
 
+ICICI_TITLE = re.compile(r"Monthly Portfolio(?: Disclosure)?\s*-?\s*(?:Equity |Hybrid |MYF )?([A-Z][a-z]{2})[a-z]*\s*(?:20)?(\d\d)")
+
+
 def icicimf(page, months):
-    """ICICI Prudential MF: Downloads > Other Scheme Disclosures > Monthly Portfolio Disclosures, one zip a month."""
+    """ICICI Prudential MF: Downloads > Other Scheme Disclosures > Monthly Portfolio Disclosures. Twenty files at a time as the list is
+    scrolled, back to January 2013: a zip a month, or in 2018-19 a workbook for each kind of fund."""
+    from urllib.parse import quote
     url = ("https://www.icicipruamc.com/media-center/downloads?currentTabFilter=OtherSchemeDisclosures"
            "&&subCatTabFilter=MonthlyPortfolioDisclosures")
+    files, more = {}, [True]
+
+    def note(r):
+        if "downloads/files" in r.url and r.request.method == "POST":
+            d = (r.json().get("success") or {}).get("data") or {}
+            files.update({x["url"]: x["title"]["text"].strip() for x in d.get("files") or []})
+            more[0] = str(d.get("isNext")) == "True"
+    page.on("response", note)
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_timeout(12000)
-    got = 0
-    for y, m in months:
-        title = page.get_by_text(f"Monthly Portfolio Disclosure {MONTH_NAMES[m - 1]} {y}", exact=True)
-        if not title.count():
-            log(house="icicimf", month=f"{y}-{m:02d}", source=url, status="not listed")
+    page.mouse.move(800, 700)
+    want, got = set(months), 0
+    for _ in range(60):
+        if not more[0]:
+            break
+        page.mouse.wheel(0, 6000)
+        page.wait_for_timeout(900)
+    for u, t in files.items():
+        g = ICICI_TITLE.fullmatch(t)
+        ym = g and (2000 + int(g[2]), [m[:3] for m in MONTH_NAMES].index(g[1]) + 1)
+        if ym not in want:
             continue
-        card = title.first.locator("xpath=ancestor::div[contains(@class,'learning-card')][.//text()[translate(.,'DOWNLA','downla')='download']][1]")
-        got += save_click(page, card.get_by_text(re.compile("^download$", re.I)).first,
-                          target("icicimf", y, m, "all_schemes", "zip"), "icicimf", url)
+        path = target("icicimf", *ym, os.path.basename(u).rsplit(".", 1)[0], u.rsplit(".", 1)[-1].lower())
+        if os.path.exists(path):
+            continue
+        r = page.request.get("https://www.icicipruamc.com/blob" + quote(u), timeout=180000)       # where the page's own Download button goes
+        ok = r.ok and r.body()[:2] in (b"PK", b"\xd0\xcf")
+        if ok:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "wb") as f:
+                f.write(r.body())
+        got += ok
+        log(house="icicimf", file=os.path.basename(path), source=url, status="downloaded" if ok else f"not a workbook ({r.status})")
+        pause()
     return got
 
 
@@ -316,7 +396,11 @@ def axis(page, months):
     def note(r):                                    # the page's own list of the month picked
         if "get-scheme-documents" in r.url and "sdMonthSchemePortfolio" in (r.request.post_data or ""):
             q = json.loads(r.request.post_data)
-            for d in ((r.json().get("data") or {}).get("documentList") or []):
+            try:
+                docs = (r.json().get("data") or {}).get("documentList") or []
+            except Exception:                       # a late answer after the tab was closed
+                return
+            for d in docs:
                 listed.setdefault((q.get("year"), q.get("month")), set()).add((d["documentName"], d["docuementURL"]))
     page.on("response", note)
     page.goto(url, wait_until="domcontentloaded")
@@ -378,23 +462,16 @@ def jio(page, months):
                 opt = vis_text(page, want)
                 if opt:
                     opt[-1].click()
-                page.wait_for_timeout(3500)
-        links = page.locator("a[href*='.xls'], a[href*='.zip']")
-        if not links.count():
+                page.wait_for_timeout(6000)
+        links = page.locator("a[href*='.xls'], a[href*='.zip']").evaluate_all("e => e.map(a => a.href)")
+        if not links:
             log(house="jio", month=f"{y}-{m:02d}", source=url, status="not listed")
-        for i in range(links.count()):
-            u = links.nth(i).get_attribute("href")
+        for u in dict.fromkeys(links):
             name = unquote(os.path.basename(u.split("?")[0]))
             if A.TITLE_SKIP.search(re.sub("[_-]", " ", name)):
                 continue
-            path = target("jio", y, m, name.rsplit(".", 1)[0], name.rsplit(".", 1)[-1])
-            if not os.path.exists(path):
-                r = page.request.get(u)
-                if r.ok:
-                    open(path, "wb").write(r.body())
-                    got += 1
-                log(house="jio", file=os.path.basename(path), source=url, status="downloaded" if r.ok else f"HTTP {r.status}")
-                pause()
+            ym = f"{y}-{m:02d}"                                  # the names carry no date, and a slow page once left January's files under November
+            got += save_dated(page, u, "jio", url, {ym: (y, m)}, name.rsplit(".", 1)[0], ym)
     return got
 
 
@@ -450,6 +527,31 @@ def save_url(page, u, path, house, source):
     return good
 
 
+def save_dated(page, u, house, source, want, name, month=None):
+    """A file whose title gives no month, or a month to be confirmed: the date printed on the sheet decides where it is filed."""
+    r = page.request.get(u, headers={"Referer": source}, timeout=90000)
+    body = r.body() if r.ok else b""
+    ext = "xlsx" if body[:2] == b"PK" else "xls" if body[:4] == b"\xd0\xcf\x11\xe0" else None
+    status, new, label = f"not a workbook (HTTP {r.status})", False, name
+    if ext:
+        os.makedirs(os.path.join(INBOX, house), exist_ok=True)
+        tmp = os.path.join(INBOX, house, "undated.part." + ext)
+        with open(tmp, "wb") as f:
+            f.write(body)
+        ym = A._sniff_month(tmp) or month                      # no date on the sheet: the month the site lists it under
+        if ym in want and (not month or ym == month):
+            path = target(house, *want[ym], name, ext)
+            label, new = os.path.basename(path), not os.path.exists(path)
+            os.replace(tmp, path)
+            status = "downloaded" if new else "already held"
+        else:
+            os.remove(tmp)
+            status = f"left out: the sheet is dated {ym}" + (f", listed under {month}" if month else "")
+    log(house=house, file=label, source=source, status=status)
+    pause()
+    return new
+
+
 def wanted(name):
     """An equity or hybrid scheme's file, by its title."""
     return not (NOT_EQUITY.search(name) or A.TITLE_SKIP.search(name))
@@ -487,7 +589,7 @@ def jm(page, months):
     page.wait_for_timeout(5000)
     got, want, seen = 0, {f"{y}-{m:02d}": (y, m) for y, m in months}, {}
     css = "a[href*='Monthly%20Portfolio%20of%20Schemes'], a[href*='Monthly Portfolio of Schemes']"
-    for n in range(2, 160):
+    for n in range(2, 600):
         hrefs = page.locator(css).evaluate_all("e => e.map(a => a.href)")
         for u in hrefs:
             seen.setdefault(u, A.month_from(unquote(os.path.basename(u))))
@@ -506,6 +608,10 @@ def jm(page, months):
         name = unquote(os.path.basename(u)).rsplit(".", 1)
         if m in want and wanted(name[0]):
             got += save_url(page, u, target("jm", *want[m], name[0], name[1]), "jm", url)
+    undated = {u: unquote(os.path.basename(u)).rsplit(".", 1)[0] for u, m in seen.items() if not m}         # 'JMVF310823.xlsx', 'JM Value Fund.xlsx'
+    slips = {"31.08 2020": "2020-08", "Sep 2000199": "2019-09"}                   # titles mistyped, and no date on the sheet: share prices agree
+    for u, name in undated.items():
+        got += wanted(name) and save_dated(page, u, "jm", url, want, name, next((m for t, m in slips.items() if t in name), None))
     for m in sorted(set(want) - set(seen.values())):
         log(house="jm", month=m, source=url, status="not listed")
     return got
@@ -546,18 +652,17 @@ def navi(page, months):
     page.wait_for_timeout(6000)
     got = 0
     for y, m in months:
-        with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000):
+        with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000) as reply:
             page.evaluate("""([fy, mon]) => { const s = document.querySelectorAll('select'); s[0].value = fy; s[1].value = mon;
                              s[1].dispatchEvent(new Event('change', {bubbles: true})); }""", [f"{fiscal(y, m)}-{fiscal(y, m) + 1}", MONTH_NAMES[m - 1]])
-        page.wait_for_timeout(3000)
-        links = page.locator("a[href*='.xls']").evaluate_all("e => e.map(a => a.href)")
-        mine = [u for u in dict.fromkeys(links) if A.month_from(unquote(os.path.basename(u))) == f"{y}-{m:02d}"]
+        links = [html.unescape(d["url"]) for d in reply.value.json().get("data") or [] if d.get("url")]        # 'Large &#038; Midcap'
+        mine = list(dict.fromkeys(links))
         if not mine:
             log(house="navi", month=f"{y}-{m:02d}", source=url, status="not listed")
         for u in mine:
-            name = unquote(os.path.basename(u)).rsplit(".", 1)
-            if wanted(name[0].replace("_", " ")) and not re.search(r"index|nifty|nasdaq|sensex", name[0], re.I):
-                got += save_url(page, u, target("navi", y, m, name[0], name[1]), "navi", url)
+            name = re.sub(r"\.xlsx?$", "", unquote(u.rsplit("/", 1)[-1]), flags=re.I)              # until June 2025 the links have no .xls ending
+            if wanted(name.replace("_", " ")) and not re.search(r"index|nifty|nasdaq|sensex", name, re.I):
+                got += save_dated(page, u, "navi", url, {f"{y}-{m:02d}": (y, m)}, name, f"{y}-{m:02d}")
     return got
 
 
@@ -615,7 +720,10 @@ def _factsheet(page, house, u, source):
     if not funds:
         log(house=house, source=u, status="no fund could be read", left=left[:5])
         return 0
-    when = max(f["as_of"] for f in funds)
+    when = max((f["as_of"] for f in funds if f["as_of"] is not None), default=None)
+    if when is None:
+        log(house=house, source=u, status="no date could be read")
+        return 0
     path = target(house, when.year, when.month, "largest_holdings" if A.AMCS[house].get("partial") else "every_share")
     log(house=house, source=u, status=f"{len(funds)} funds read, {len(left)} notes", left=[x for x in left if "no ISIN" not in x][:20])
     if os.path.exists(path):
@@ -912,7 +1020,17 @@ def axispension(page, months):
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_timeout(4000)
     for y, m in months:
-        r = page.request.get(f"https://www.axispensionfund.com/wordpress/wp-json/wp/v2/portfolio_reports/?month={m}&year={y}")
+        for wait in (3, 20, 60):                                  # the site drops a connection now and then: slower, then once more
+            try:
+                r = page.request.get(f"https://www.axispensionfund.com/wordpress/wp-json/wp/v2/portfolio_reports/?month={m}&year={y}")
+                break
+            except Exception as e:
+                r = None
+                log(house="axispension", month=f"{y}-{m:02d}", source=url, status=f"no answer, trying again in {wait} s: {str(e)[:60]}")
+                page.wait_for_timeout(wait * 1000)
+        if r is None:
+            continue
+        page.wait_for_timeout(2500)
         hits = [d["acf"]["pdf_report"] for d in (r.json() if r.ok else []) if str(d["acf"].get("year")) == str(y) and int(d["acf"].get("month") or 0) == m
                 and re.search(r"\.xlsx?$", str(d["acf"].get("pdf_report")), re.I)]
         if not hits:

@@ -4,19 +4,27 @@ and drop debt, ETF and fund-of-fund files before anything is downloaded. Only pu
 with robots.txt checked by discover."""
 import datetime
 import json
+import os
 import re
 import urllib.request
 from urllib.parse import quote
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
+START = os.environ.get("HISTORY_START", "2025-01")      # sites asked month by month: how far back (a backfill sets it earlier)
+
 
 def _post_json(url, body, referer):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                  headers={"User-Agent": UA, "Content-Type": "application/json;charset=utf-8",
                                           "Referer": referer, "X-Requested-With": "XMLHttpRequest"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+    for left in (2, 1, 0):                         # a list read forty pages long must not be lost to one slow answer
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except OSError:
+            if not left:
+                raise
 
 
 def mirae():
@@ -24,11 +32,11 @@ def mirae():
     base, out, page = "https://www.miraeassetmf.co.in", [], 1
     while True:
         j = _post_json(base + "/AjaxService/GetDownloadsData",
-                       {"request": {"modulename": "portfolio_tab1", "pgno": page, "pgsize": 500}},
+                       {"request": {"modulename": "portfolio_tab1", "pgno": page, "pgsize": 100}},
                        base + "/downloads/portfolio")
         rows = j.get("Data") or []
         out += [(r["Title"], base + r["URL"] if r["URL"].startswith("/") else r["URL"]) for r in rows]
-        if not rows or len(out) >= int(j.get("DataCount") or 0) or page > 40:
+        if not rows or len(out) >= int(j.get("DataCount") or 0) or page > 200:
             return out
         page += 1
 
@@ -55,13 +63,15 @@ def motilal():
     'Scheme Portfolio Details <Month YYYY>' (filed under the next month's folder); fortnightly reports are skipped."""
     from urllib.parse import quote
     base = "https://www.motilaloswalmf.com"
-    j = _get_json(base + "/content/aem-cloud-dept-backend-motilal-oswal/api/search-documents.json"
-                  "?year=&category=month%20end%20portfolio&month=&type=mf", base + "/downloads/scheme-portfolio-details")
-    return [(r["title"], base + quote(r["path"])) for r in j.get("results") or []
-            if "portfolio details" in r.get("title", "").lower()]
+    def one(y):
+        j = _get_json(base + "/content/aem-cloud-dept-backend-motilal-oswal/api/search-documents.json"
+                      f"?year={y}&category=month%20end%20portfolio&month=&type=mf", base + "/downloads/scheme-portfolio-details")
+        return [(r["title"].strip(), base + quote(r["path"])) for r in j.get("results") or []
+                if re.search(r"portfolio details|month end portfolio", r.get("title", ""), re.I)]     # to 2025 'month end portfolio - november 2019'
+    return _each(one, [""] + sorted({y for y, _ in _months()}))
 
 
-def uti(start="2025-01"):
+def uti(start=START):
     """UTI: the consolidated (all scheme) portfolio, one zip a month, asked month by month as the page's filter does."""
     import pandas as pd
     out = []
@@ -76,13 +86,14 @@ def uti(start="2025-01"):
 
 
 def pgim():
-    """PGIM India: the disclosures API (section 'Monthly Portfolio'); one file per scheme a month, Equity tab only."""
+    """PGIM India: the disclosures API (section 'Monthly Portfolio'); one file per scheme a month, Equity tab only, and to
+    June 2021 one workbook a month for every scheme."""
     from urllib.parse import quote
     j = _post_json("https://www.pgimindia.com/api/v1/brochure/published/disclosure", {"sectionId": "SECTION_747960037"},
                    "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio")
     out = []
     for tab in j.get("data") or []:
-        if tab.get("tabName", "").lower() != "equity":
+        if tab.get("tabName", "").lower() not in ("equity", *(["prior to june 2021"] if START < "2021-07" else [])):
             continue
         out += [(r.get("title") or "", quote(r["pdfPath"], safe=":/")) for r in tab.get("content") or [] if r.get("pdfPath")]
     return out
@@ -103,10 +114,42 @@ def baroda():
         t = re.findall(r"Monthly Portfolio[^<>]{0,160}?as on \w+ \w+ \d{4}", txt)
         if t and "all funds" in t[-1].lower():      # one workbook holds every scheme; the per-scheme files repeat it
             out.append((t[-1], u))
+    return out + (baroda_archive() if START < "2022-03" else [])
+
+
+def baroda_archive():
+    """The same site's archive: BNP Paribas MF's monthly portfolios, September 2012 to February 2022, before the two houses
+    merged (Baroda MF's own are not there). The year menu posts the page's own form; the month is in the title, spelt many ways,
+    and the year is that of the upload date."""
+    import http.cookiejar
+    from urllib.parse import urlencode
+    base = "https://www.barodabnpparibasmf.in/"
+    web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    web.addheaders = [("User-Agent", UA)]
+    h = web.open(base + "archivedownload/monthly-portfolio-scheme", timeout=60).read().decode("utf-8", "ignore")
+    form = {n: re.search(rf'<input[^>]*"{n}"[^>]*>', h)[0] for n in ("csrf_test_name", "category", "total_cnt")}
+    form = {n: re.search(r'value="([^"]*)"', t)[1] for n, t in form.items()}
+    out = []
+    for y in range(max(2012, int(START[:4])), 2023):
+        page, count, left = 0, form["total_cnt"], 0
+        while True:
+            d = urlencode(dict(csrf_test_name=form["csrf_test_name"], send_category=form["category"], send_year=y,
+                               cnt=count, pagination=page, remaining_cnt=left)).encode()
+            j = json.loads(web.open(urllib.request.Request(base + "archive-ajax-load-more-documents", d, {"X-Requested-With": "XMLHttpRequest"}), timeout=60).read())
+            found = re.findall(r'href="([^"]+)"[^>]*class="(\w+)".*?<span>\s*\d+/(\d+)/(\d{4})\s*</span>\s*<p>([^<]*)</p>', j.get("data") or "", re.S)
+            for u, kind, m, up, t in found:
+                mon = re.findall(r"(?i)(?<![a-z])(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", t)
+                if mon and re.search(r"(?i)monthly|isin", t) and not re.search(r"(?i)fortnight", t) and kind != "pdfLink":
+                    k = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(mon[-1].lower()) + 1
+                    when = datetime.date(int(up) - (k > int(m)), k, 1)
+                    out.append((f"{t.split(' - ')[0].strip()} Monthly portfolio {when:%B %Y}", u if "." in u.rsplit("/", 1)[-1] else f"{u}#={u.rsplit('/', 1)[-1]}.xls"))   # view-document/5524 has no file name
+            page, count, left = j.get("pagination"), j.get("total_row"), j.get("remaining_cnt")
+            if j.get("status") == "N" or not found:
+                break
     return out
 
 
-def icicipension(start="2025-01"):
+def icicipension(start=START):
     """ICICI Pension Funds (NPS): portfolio_details calls api.icicipension.in/get_check/portfolio/<mon>/<year>, which
     names one workbook a month holding every scheme (E, C, G, Tax Saver, ...). The file URL is a 15-minute S3 link."""
     from providers.amc import http_get
@@ -130,17 +173,20 @@ def _get(url, timeout=90):
     return http_get(url, timeout).decode("utf-8", "ignore").replace("\\u002F", "/").replace('\\"', '"')
 
 
-def _months(start="2025-01"):
+def _months(start=START):
     """(year, month) from start to last month."""
     import pandas as pd
     return [(p.year, p.month) for p in pd.period_range(start, pd.Timestamp.today().to_period("M") - 1, freq="M")]
 
 
 def quantum():
-    """Quantum: one workbook a month for all funds, named by a random id; the month is in the link's own text."""
-    h = _get("https://www.quantumamc.com/portfolio/combined/-1/1/0/0")
-    return [(f"Monthly portfolio {t.strip()}", u) for u, t in
-            re.findall(r'<a href="([^"]+\.xlsx?)"[^>]*>.*?</span>\s*(\w+ 20\d\d - All Funds)', h, re.S)]
+    """Quantum: one workbook a month for all funds, named by a random id; the month is in the link's own text. A page a year."""
+    out = []
+    for y in [0] + list(range(int(START[:4]), datetime.date.today().year)):          # 0 = the latest twenty months
+        h = _get(f"https://www.quantumamc.com/portfolio/combined/-1/1/{y}/0")
+        out += [(f"Monthly portfolio {t.strip()}", u) for u, t in
+                re.findall(r'<a href="([^"]+\.xlsx?)"[^>]*>.*?</span>\s*(\w+ 20\d\d - All Funds)', h, re.S)]
+    return list(dict.fromkeys(out))
 
 
 def three60():
@@ -240,14 +286,17 @@ def quantmf():
 
 
 def franklin():
-    """Franklin Templeton: the reports page's public document list; the month-end 'ISIN as on ...' file holds every scheme."""
+    """Franklin Templeton: the reports page's public document list; the month-end 'ISIN as on ...' file holds every scheme.
+    To 2021 it was titled 'ISIN Report - November 2012 (Uploaded on 10-Dec-12)'."""
+    from providers.amc import month_from
     base, out = "https://www.franklintempletonindia.com", []
 
     def walk(o):
         if isinstance(o, dict):
             if o.get("id") == "MONTHLY-PORTFOLIO-DSCLR" and re.search(r"\.xlsx?$", o.get("literatureHref") or "") \
-                    and str(o.get("dctermsTitle")).startswith("ISIN as on"):
-                out.append((f"Monthly portfolio {o['dctermsTitle']}", base + "/download" + quote(o["literatureHref"])))
+                    and re.match(r"ISIN (as on|report)", str(o.get("dctermsTitle")), re.I):
+                own = month_from(os.path.basename(o["literatureHref"]))             # three titles name the wrong month; their files do not
+                out.append((f"Monthly portfolio {own or re.sub(r'[(].*', '', o['dctermsTitle'])}", base + "/download" + quote(o["literatureHref"])))
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
@@ -275,8 +324,9 @@ def sundaram():
     """Sundaram: the portfolio page's own 'View' call returns every year's monthly files as links with their titles."""
     from providers.amc import UA as ua
     base = "https://www.sundarammutual.com"
-    req = urllib.request.Request(base + "/ajax/Modules_Disclosure_Monthly_Fortnightly_Adhoc_Portfolios,"
-                                 "App_Web_zobwfbif.ashx?_method=GetCategory&_session=no", data=b"Catid=Monthly",
+    page = _get(base + "/Monthly-Fortnightly-Adhoc-Portfolios")
+    call = re.search(r"/ajax/Modules_Disclosure_Monthly_Fortnightly_Adhoc_Portfolios,App_Web_\w+\.ashx", page)[0]     # the id changes with each release of the site
+    req = urllib.request.Request(base + call + "?_method=GetCategory&_session=no", data=b"Catid=Monthly",
                                  headers={"User-Agent": ua, "Content-Type": "text/plain;charset=UTF-8",
                                           "Referer": base + "/Monthly-Fortnightly-Adhoc-Portfolios"})
     with urllib.request.urlopen(req, timeout=60) as r:

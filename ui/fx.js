@@ -1,4 +1,4 @@
-// PL Radar motion layer: tab indicator, slide direction, count-up numbers,
+// Dashboard motion layer: tab indicator, slide direction, count-up numbers,
 // card spotlight, magnetic primary buttons. Installed once per page load;
 // everything is CSS transitions (interruptible) and off under reduced motion.
 (() => {

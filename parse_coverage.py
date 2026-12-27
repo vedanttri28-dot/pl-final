@@ -1,4 +1,4 @@
-"""Turn the PL valuation workbook into one flat coverage file.
+"""Turn the PL ratings workbook into one flat coverage file.
 
 Run it whenever a new valuation sheet lands:
 

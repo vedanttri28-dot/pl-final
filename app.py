@@ -1,4 +1,4 @@
-"""PL Capital · Institutional Sales — ICICI Pru Life fund-manager terminal.
+"""Institutional Sales — ICICI Pru Life fund-manager terminal.
 
 Built for a sales desk. Every page answers one of four questions:
     Who to call · Why to call · What to pitch · Did it work
@@ -39,7 +39,6 @@ import signals as S
 import shares as SH
 import webdata as W
 import aliases as A
-import modelport as MP
 import research as RS
 import desk as DK
 import audit as AU
@@ -50,9 +49,12 @@ from ui import components as C
 from ui import theme as T
 from ui.theme import BLUE, GOLD, GREEN, INK, MUTED, NAVY, RED
 
-st.set_page_config(page_title="PL Capital Dashboard", page_icon="◆",
+st.set_page_config(page_title="Fund Dashboard", page_icon="◆",
                    layout="wide", initial_sidebar_state="auto")   # open on a computer, tucked away on a phone
 T.inject()
+ED.door()                               # nobody signed in: the form, and nothing below this line runs
+if not ED.name():                       # a viewer: the small download button Streamlit puts on every table goes too
+    st.markdown(ED.NO_CSV, unsafe_allow_html=True)
 # On a new screen (another fund house, another tab) Streamlit keeps the previous screen's elements, faded,
 # until the new ones replace them. Hide them instead, for this run only, so two screens never overlap.
 if st.session_state.pop("_fresh", False) or st.session_state.get("_app_provider") != st.session_state.get("provider"):
@@ -136,9 +138,10 @@ if PROVIDER is None and st.query_params.get("page"):   # an old ICICI deep link 
 if PROVIDER not in PC.PROVIDERS:
     import landing
     landing.render()
+    ED.sign_out("out_home")
     st.stop()
 if st.session_state.get("_app_provider") != PROVIDER:   # switching house: start clean, keep nothing of the other one
-    for _k in [k for k in st.session_state if k != "provider"]:
+    for _k in [k for k in st.session_state if k != "provider" and k not in ED.KEEP]:
         del st.session_state[_k]
     st.session_state["_app_provider"] = PROVIDER
 if PROVIDER == "sbi" and st.query_params.get("page") == "archive":   # SBI's newsletter history, 2010 onwards
@@ -236,11 +239,11 @@ FWD, FWD_SYM = D.forward()
 
 
 def fwd_for(co):
-    """Forward valuation of any stock: PL's estimate where PL covers it, else Yahoo's analyst consensus.
+    """Forward valuation of any stock: PL's estimate where PL rated it, else Yahoo's analyst consensus.
     -> dict(pe, who, basis, ttm, pb, ev, n, as_of) or None when nobody publishes one."""
     v = val_for(co)
     if v is not None and C.nz(v.get("pe_current")) and v["pe_current"] > 0:
-        return dict(pe=float(v["pe_current"]), who="PL", basis=D.vlabel("pe_current"), ttm=v.get("pe_trailing"), pb=v.get("pb_fwd"),
+        return dict(pe=float(v["pe_current"]), who="ratings sheet", basis=D.vlabel("pe_current"), ttm=v.get("pe_trailing"), pb=v.get("pb_fwd"),
                     ev=v.get("ev_ebitda_fwd"), n=None, as_of=f"{SHEET_DATE:%d %b %Y}")
     sym = co[4:] if co.startswith("NSE:") else FWD_SYM.get(co)
     if sym is None or sym not in FWD.index:
@@ -251,26 +254,26 @@ def fwd_for(co):
 
 
 def fwd_txt(co):
-    """'18.4x PL' / '22.1x' (consensus) / 'loss' / 'no estimate', for a table cell."""
+    """'18.4x est.' / '22.1x' (consensus) / 'loss' / 'no estimate', for a table cell."""
     v = val_for(co)
     if v is not None and C.nz(v.get("pe_current")) and v["pe_current"] < 0:
-        return "loss (PL)"
+        return "loss (est.)"
     f = fwd_for(co)
-    return f'{f["pe"]:.1f}x' + (" PL" if f["who"] == "PL" else "") if f and f["pe"] else "no estimate"
+    return f'{f["pe"]:.1f}x' + (" est." if f["who"] == "ratings sheet" else "") if f and f["pe"] else "no estimate"
 
 
 def fwd_cards(co):
     """Valuation cards for a stock PL does not cover: consensus forward multiples, each with its source and date."""
     f = fwd_for(co)
     if not f:
-        html('<p class="note">No valuation: PL does not cover it and Yahoo Finance has no figures for it.</p>')
+        html('<p class="note">No valuation: no PL rating, and Yahoo Finance has no figures for it.</p>')
         return
     n = f'{int(f["n"])} analyst{"s" if f["n"] > 1 else ""}' if C.nz(f["n"]) else "analyst count not given"
     html(C.kpi_row([C.kpi("Forward P/E", C.mult(f["pe"]) if f["pe"] else "no estimate", f"next fiscal year · consensus of {n}" if f["pe"] else "no analyst publishes one", small=True),
                     C.kpi("Trailing P/E", C.mult(f["ttm"]) if C.nz(f["ttm"]) else "n/a", "last 12 months, reported", small=True),
                     C.kpi("P/B", C.mult(f["pb"]) if C.nz(f["pb"]) else "n/a", "latest book value", small=True),
                     C.kpi("EV/EBITDA", C.mult(f["ev"]) if C.nz(f["ev"]) else "n/a", "last 12 months", small=True)]))
-    html(f'<p class="note">Not PL numbers. Yahoo Finance consensus on {f["as_of"]}; the forward P/E is kept only when it equals price ÷ forward EPS.</p>')
+    html(f'<p class="note">Yahoo Finance consensus on {f["as_of"]}; the forward P/E is kept only when it equals price ÷ forward EPS.</p>')
 
 
 # ── Names: every stock answers to its name, short name, BB code, ticker, NSE
@@ -288,7 +291,7 @@ def _stock_index(key="v2"):
                 al.append(str(VAL_BY_BB.loc[bb, "Company"]))
         entries[co] = al
     held_bb = set(BB.values())
-    if not val.empty:                         # PL-covered names no fund or index holds
+    if not val.empty:                         # PL-rated names no fund or index holds
         for _, r in val.drop_duplicates("BB code").iterrows():
             if r["BB code"] not in held_bb and isinstance(r["Company"], str):
                 b = r["BB code"]
@@ -302,31 +305,7 @@ def _stock_index(key="v2"):
 STOCK_IX = _stock_index()
 
 
-# ── PL Model Portfolio (assets/pl_model_portfolio.csv, parsed from PL's PDF) ─
-@st.cache_data(show_spinner=False)
-def _model(key="v1"):
-    m = MP.load()
-    if m.empty:                                   # first run: read the PDF if it is here
-        try:
-            m, _, txt = MP.build()
-            with open(MP.MODEL_FILE, "w", encoding="utf-8", newline="") as fh:
-                fh.write(txt)
-        except Exception:
-            return pd.DataFrame(columns=MP.COLS + ["company", "pool"])
-    m = m.copy()
-    m["company"] = [A.resolve(STOCK_IX, n) if k == "stock" else None for n, k in zip(m["name"], m["kind"])]
-    m["pool"] = m["sector"].map(A.canon_sector)   # Banks + Diversified Financials -> Financials
-    return m
-
-
-MODEL = _model()
-MODEL_STK = (MODEL[(MODEL["kind"] == "stock") & MODEL["company"].notna()].drop_duplicates("company")
-             .set_index("company") if not MODEL.empty else pd.DataFrame())
-MODEL_ASOF = (pd.Timestamp(MODEL["as_of"].dropna().iloc[0]).strftime("%d %b %Y")
-              if not MODEL.empty and MODEL["as_of"].notna().any() else "")
-
-
-# ── PL equity reports (assets/research_notes.csv, reviewed by a person) ─────
+# ── Company reports (assets/research_notes.csv, reviewed by a person) ─────
 @st.cache_data(show_spinner=False)
 def _reports(mtime):
     return RS.latest_by_company(RS.load_notes())
@@ -336,12 +315,12 @@ REPORTS = _reports(os.path.getmtime(RS.NOTES_FILE) if os.path.exists(RS.NOTES_FI
 
 
 def report_for(co):
-    """The newest saved PL report note for a stock, if the switch is on."""
+    """The newest saved company report note for a stock, if the switch is on."""
     return REPORTS.get(co) if ss.get("use_reports", True) else None
 
 
 def effective_val(co):
-    """PL's view of a stock: the coverage sheet, or, when a newer PL report
+    """PL's view of a stock: the coverage sheet, or, when a newer company report
     has been saved and the switch is on, that report's rating and target."""
     v = val_for(co)
     r = report_for(co)
@@ -360,94 +339,18 @@ def effective_val(co):
 
 @st.cache_data(show_spinner=False)
 def _checks(key):
-    return AU.run(core, val, MODEL)
+    return AU.run(core, val)
 
 
-CHECKS = _checks((len(core["funds"]), len(val), len(MODEL), os.path.getmtime(E_COV) if os.path.exists(E_COV) else 0))
+CHECKS = _checks((len(core["funds"]), len(val), os.path.getmtime(E_COV) if os.path.exists(E_COV) else 0))
 YRS = D.val_years()
 SHEET_DATE = D.sheet_date()
 PROMOTER = set(D.promoter_names(core))
 DK.rate_if_stale(PROVIDER, PC.info()["data"])        # ratings follow the holdings, whichever way a month came in
 
 
-@st.cache_data(show_spinner=False)
-def _model_pages(pdf, sectors):
-    return MP.sector_pages(pdf, list(sectors)) if pdf else {}
-
-
-def model_pages(sector):
-    if MODEL.empty:
-        return []
-    secs = tuple(sorted(MODEL.loc[MODEL["kind"] == "sector", "sector"].dropna().unique()))
-    return _model_pages(MP.find_pdf(), secs).get(sector, [])
-
-
-def model_info(co):
-    """The PL model's view of one stock, for Point 5 and the model block."""
-    if MODEL.empty:
-        return None
-    if co not in MODEL_STK.index:
-        return dict(in_model=False)
-    r = MODEL_STK.loc[co]
-    sec = MODEL[(MODEL["kind"] == "sector") & (MODEL["sector"] == r["sector"])]
-    stance = str(sec["stance"].iloc[0]) if len(sec) and C.nz(sec["stance"].iloc[0]) else None
-    nf = r["nifty_wt"] if C.nz(r["nifty_wt"]) else None
-    own = ("Overweight" if nf is not None and r["pl_wt"] > nf + .05 else
-           "Underweight" if nf is not None and r["pl_wt"] < nf - .05 else
-           "Equal weight" if nf is not None else "Not in NIFTY 50")
-    return dict(in_model=True, pl_wt=float(r["pl_wt"]), nifty_wt=nf, stance=own, sector=r["sector"],
-                sec_pl=float(sec["pl_wt"].iloc[0]) if len(sec) else None,
-                sec_nifty=float(sec["nifty_wt"].iloc[0]) if len(sec) else None, sec_stance=stance)
-
-
 def five_things(co, v, pos, rpt=None):
-    return S.talking_points(v, SECTOR_MED, pos, rpt, YRS, model_info(co), SHEET_DATE)
-
-
-def model_block(co, house_fw=None, who=None, who_fw=None):
-    """'PL Model Portfolio' block: stock and sector weight vs NIFTY 50, the
-    stance, and where in the PDF PL writes about the sector."""
-    if MODEL.empty:
-        return
-    m = model_info(co)
-    if not m.get("in_model"):
-        html(f'<div class="mblock"><div class="mb-k">PL Model Portfolio · {C.esc(MODEL_ASOF)}</div>'
-             f'<div class="mb-out">Not in PL Model Portfolio (large-cap NIFTY 50 model).</div></div>')
-        return
-    f = lambda x: f"{x:.1f}%" if x is not None and C.nz(x) else "—"
-    gap = (m["pl_wt"] - m["nifty_wt"]) if m["nifty_wt"] is not None else None
-    cells = [("PL model", f(m["pl_wt"])), ("NIFTY 50", f(m["nifty_wt"]) if m["nifty_wt"] is not None else "not in index"),
-             ("Gap", f"{(gap) * 100:+,.0f} bps" if gap is not None else "—"), ("Stance", m["stance"])]
-    if house_fw is not None:
-        cells.append((f"{HS} avg", f(house_fw)))
-    if who and who_fw is not None:
-        cells.append((who, f(who_fw)))
-    pages = model_pages(m["sector"])
-    sec = (f'{C.esc(m["sector"])}: PL {f(m["sec_pl"])} vs NIFTY 50 {f(m["sec_nifty"])} · '
-           f'PL stance <b>{C.esc(m["sec_stance"] or "—")}</b>')
-    ptr = (f' · PL discusses {C.esc(m["sector"])} on p. {", ".join(map(str, pages))} of the PDF' if pages else "")
-    html('<div class="mblock"><div class="mb-k">PL Model Portfolio · India Strategy ' + C.esc(MODEL_ASOF) + '</div>'
-         '<div class="mb-grid">' + "".join(f'<div><span>{C.esc(k)}</span><b>{v}</b></div>' for k, v in cells)
-         + f'</div><div class="mb-sec">Sector · {sec}{ptr}</div></div>')
-
-
-def model_line(co, house_fw=None, who=None, who_fw=None):
-    """PL model weight beside NIFTY 50 and what ICICI actually holds."""
-    if MODEL.empty:
-        return
-    if co not in MODEL_STK.index:
-        html(f'<div class="model-line"><span class="m"><b>PL model</b>not in the model portfolio '
-             f'({C.esc(MODEL_ASOF)})</span></div>')
-        return
-    r = MODEL_STK.loc[co]
-    f = lambda x: f"{x:.1f}%" if C.nz(x) else "—"
-    parts = [("PL model", f(r["pl_wt"])), ("NIFTY 50", f(r["nifty_wt"]) if C.nz(r["nifty_wt"]) else "not in index")]
-    if house_fw is not None:
-        parts.append((f"{HS} avg", f(house_fw)))
-    if who and who_fw is not None:
-        parts.append((who, f(who_fw)))
-    html('<div class="model-line">' + "".join(f'<span class="m"><b>{C.esc(k)}</b>{v}</span>' for k, v in parts)
-         + f'<span class="m"><b>Source</b>PL India Strategy, {C.esc(MODEL_ASOF)} · {C.esc(r["sector"])}</span></div>')
+    return S.talking_points(v, SECTOR_MED, pos, rpt, YRS, SHEET_DATE)
 
 
 @st.cache_resource(show_spinner=False, max_entries=4)
@@ -732,76 +635,6 @@ def _search_index(key="v1"):
     return opts, lab
 
 
-# ── PL's public research (plindia.com/research), fetched and read in the background ───────────
-import pl_reports as PLR
-
-PL_SECTOR_OF_CODE = {"AUTOMOBILES": "Automobile & Ancillaries", "BANKS": "Financials", "AMC": "Financials",
-                     "INSURANCE": "Financials", "LIFEINSURANCE": "Financials", "BUILDINGMATERIAL": "Construction Materials",
-                     "CEMENT": "Construction Materials", "CAPITALGOODS": "Capital Goods", "CHEMICALS": "Chemicals",
-                     "CONSUMER": "FMCG", "HOSPITALS": "Healthcare", "IT": "IT", "OILGAS": "Crude Oil",
-                     "RETAIL": "Retailing", "INFRASTRUCTURE": "Infrastructure"}
-
-
-@W.live(6 * 3600, wait=0.2, default=0)
-def _pl_public_refresh():
-    """Look for new PDFs on plindia.com and read them; returns the file's mtime. Never raises."""
-    try:
-        cov = E.load_coverage()
-        b = {str(t).replace(" IN", "").strip().upper(): t for t in cov["ticker"].dropna()}
-        PLR.refresh(names=_report_names(), bb_of_code=b, company_of_bb={bb: c for c, bb in BB.items()})
-    except Exception:
-        pass
-    return os.path.getmtime(PLR.OUT) if os.path.exists(PLR.OUT) else 0
-
-
-@st.cache_data(show_spinner=False)
-def _pl_public(mtime):
-    t = pd.read_csv(PLR.OUT, dtype=str, keep_default_na=False) if os.path.exists(PLR.OUT) else pd.DataFrame()
-    if len(t):
-        t["when"] = pd.to_datetime(t["report_date"].where(t["report_date"] != "", t["file_date"]), errors="coerce")
-        t["sector_hint"] = [PL_SECTOR_OF_CODE.get(c.split("-")[-1], "") for c in t["code"]]
-        # a rating on page 1 of a sector report belongs to some stock inside it, not to the sector
-        t.loc[t["kind"] != "company", ["rating", "cmp", "tp"]] = ""
-    return t
-
-
-def pl_public():
-    _pl_public_refresh()                          # background; serves the file as it is meanwhile
-    return _pl_public(os.path.getmtime(PLR.OUT) if os.path.exists(PLR.OUT) else 0)
-
-
-def pl_public_block(co=None, sector=None):
-    """The newest PL public reports for a company or a sector, with links, beside the coverage sheet's call."""
-    t = pl_public()
-    if t.empty:
-        return
-    if co:
-        bb = BB.get(co, "")
-        g = t[(t["bb"] == bb) & (bb != "")] if bb else t.iloc[0:0]
-    else:
-        g = t[t["sector_hint"] == sector]
-    if g.empty:
-        return
-    g = g.sort_values("when", ascending=False).head(4)
-    v = val_for(co) if co else None
-    rows = []
-    for r in g.itertuples(index=False):
-        call = (f'<b>{C.esc(r.rating)}</b>' + (f' · CMP ₹{float(r.cmp):,.0f}' if r.cmp else "")
-                + (f' · TP ₹{float(r.tp):,.0f}' if r.tp else "")) if r.rating else ""
-        head_ = re.sub(r"^[A-Z][a-z]+ \d{1,2}, \d{4}\s*", "", r.headline or "") or r.file   # date is in its own column
-        rows.append(f'<li class="plr"><span class="nw-t">{r.when:%d %b %Y}</span><a href="{C.esc(r.url)}" target="_blank" '
-                    f'rel="noopener noreferrer">{C.esc(head_)} ↗</a><span class="nw-s">{call}</span></li>')
-    vs = ""
-    if co and v is not None and len(g) and g.iloc[0]["rating"]:
-        sheet = str(v.get("rating") or "").upper()
-        newest = g.iloc[0]["rating"]
-        vs = (f' · newest report says <b>{C.esc(newest)}</b>, coverage sheet says <b>{C.esc(sheet or "—")}</b>'
-              + (" · <span class='dn'>they differ</span>" if sheet and sheet != newest else ""))
-    html(f'<div class="innews"><div class="in-k">PL public research{vs}</div><ul>{"".join(rows)}</ul>'
-         '<div class="note">Read automatically from plindia.com/research (page 1, fixed patterns, no AI) · '
-         'refreshed every 6 hours · open the PDF for the full report</div></div>')
-
-
 _LABELS = _label_store(PROVIDER + ":any", str(DATES[-1]) if DATES else "")   # kept across reruns
 
 
@@ -843,7 +676,7 @@ def search_box(wkey, label="Search any stock or sector", help_=None):
 
 
 def universe_table(sector, key, highlight=None):
-    """Every NSE-listed company in a sector (not only what the funds hold or PL covers), searchable,
+    """Every NSE-listed company in a sector (not only what the funds hold or PL rated), searchable,
     with a few words on each and a jump to its page."""
     if UNIV.empty:
         return
@@ -858,7 +691,7 @@ def universe_table(sector, key, highlight=None):
     c1, c2 = st.columns([3, 2])
     q = c1.text_input("Search this sector", key=f"ut_q_{key}", placeholder="Search name, symbol, industry or words…",
                       label_visibility="collapsed")
-    show = c2.segmented_control("Filter", ["All", f"Held by {HS}", "PL covers", "Neither"], default="All",
+    show = c2.segmented_control("Filter", ["All", f"Held by {HS}", "PL rated", "Neither"], default="All",
                                 key=f"ut_f_{key}", label_visibility="collapsed")
     held = [int(nf.get(h, 0)) if h else 0 for h in u["house_co"]]
     pl = [(_rating_of(h) or "") if h else "" for h in u["house_co"]]
@@ -871,7 +704,7 @@ def universe_table(sector, key, highlight=None):
         t = t[m]
     if show == f"Held by {HS}":
         t = t[t[f"{HS} funds"] > 0]
-    elif show == "PL covers":
+    elif show == "PL rated":
         t = t[t["PL rating"] != "—"]
     elif show == "Neither":
         t = t[(t[f"{HS} funds"] == 0) & (t["PL rating"] == "—")]
@@ -900,7 +733,7 @@ def listed_stock_view(key):
     html(C.page_header(r.company, "", f"{C.esc(r.sector)} · {C.esc(r.industry or 'industry not given')} · "
                                       f"NSE {C.esc(r.symbol)} · ISIN {C.esc(r.isin)} · listed {C.esc(r.listed)}"))
     html(f'<div class="note" style="margin:2px 0 12px"><b>Not in any {HOUSE} fund, not in the indices in the {HS} '
-         'workbook and not on PL\'s coverage sheet.</b> Shown so every listed company can be looked up.</div>')
+         'workbook and not on the PL ratings sheet.</b> Shown so every listed company can be looked up.</div>')
     if r.about:
         html(f'<div class="about-box"><p>{C.esc(r.about)}</p><span>Yahoo Finance company profile'
              + (f' · <a href="{C.esc(r.website)}" target="_blank" rel="noopener noreferrer">{C.esc(r.website)}</a>'
@@ -913,7 +746,7 @@ def listed_stock_view(key):
                               "low – high", small=True),
                         C.kpi("Indices", C.esc(r.indices or "none of NIFTY 500 / Total Market / Microcap 250"),
                               "niftyindices.com lists", small=True)]))
-    html(C.section("Valuation", "forward and trailing · analyst consensus, not PL"))
+    html(C.section("Valuation", "forward and trailing · analyst consensus"))
     fwd_cards(key)
     html(C.section("News, week by week", f"every headline naming {r.company}", shut=True))
     news_by_week(r.company)
@@ -950,7 +783,8 @@ with st.sidebar:
     ss["live"] = True                    # always live: quotes and news refresh themselves
     st.markdown('<p class="rail-live"><span class="live-dot"></span>Live · every 60s</p>',
                 unsafe_allow_html=True)
-    st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
+    if ED.name():
+        st.button("＋  Add rating update", key="sb_add_rating", type="primary", width="stretch",
               on_click=lambda: ss.__setitem__("_open_rating", True),
               help="Record a new PL rating / target for any company; it replaces the coverage sheet's call "
                    "everywhere until a newer sheet is loaded")
@@ -970,9 +804,10 @@ with st.sidebar:
     with st.expander("Advanced"):
         st.segmented_control("Flows", ["Latest month", "Whole window"], key="lens")
         bind("use_reports")
-        st.toggle("Use saved PL reports", key="w_use_reports", on_change=unbind, args=("use_reports",),
-                  help="On: a stock's talking points, PL call and THE ASK use its newest PL report saved on the "
-                       "Data tab (labelled with the report date). Off: the PL coverage sheet only.")
+        st.toggle("Use saved company reports", key="w_use_reports", on_change=unbind, args=("use_reports",),
+                  help="On: a stock's talking points, PL rating and THE ASK use its newest company report saved on the "
+                       "Data tab (labelled with the report date). Off: the PL ratings sheet only.")
+    ED.sign_out("out_side")
 
 start, end = ss.win
 if start >= end:
@@ -1029,11 +864,11 @@ def bench_tag(text, label="Benchmark"):
 
 @st.dialog("Add a PL rating update", width="large")
 def rating_dialog(co=None):
-    """A new PL call (rating, target, headline) for one company. Saved to assets/research_notes.csv
+    """A new PL rating (rating, target, headline) for one company. Saved to assets/research_notes.csv
     and used everywhere in place of the coverage sheet's rating until a newer sheet is loaded."""
     universe = sorted(core["sector_all"], key=lambda c: short(c).lower())
     v_now = val_for(co) if co else None
-    if not ED.gate("add a rating", "rating", True):
+    if not ED.gate("add a rating"):
         return
     with st.form("rating_dialog_form", border=False):
         c1, c2 = st.columns([3, 2])
@@ -1045,7 +880,7 @@ def rating_dialog(co=None):
                              value=float(v_now["tp"]) if v_now is not None and C.nz(v_now.get("tp")) else 0.0)
         cmp_ = c4.number_input("CMP in the note ₹ (0 = sheet's)", min_value=0.0, step=1.0)
         date = c5.date_input("Date of the call", value=pd.Timestamp.now(tz="Asia/Kolkata").date())
-        head = st.text_area("Headline, word for word from PL", height=70, placeholder="e.g. Upgrade to BUY on margin recovery")
+        head = st.text_area("Headline, word for word from the report", height=70, placeholder="e.g. Upgrade to BUY on margin recovery")
         if v_now is not None:
             html(f'<p class="note">On the coverage sheet now: {C.esc(str(v_now.get("rating") or "—"))} · TP '
                  f'{C.rupee(v_now.get("tp"))} · CMP {C.rupee(v_now.get("cmp"))}</p>')
@@ -1084,8 +919,8 @@ with st.sidebar:
             'benchmark (AMFI scheme performance page), with month-end weights published by index funds; a manager figure is the average of that manager&rsquo;s funds, each against its own.<br><br>'
             '<b>Financials</b> pools Bank, Finance and Insurance (assets/aliases.csv), judged against Nifty '
             'Financial Services. Active share is stock by stock, so pooling sectors does not change it. P/E '
-            'medians stay at PL\'s own sub-sector (Banks, Insurance, NBFC).<br><br><b>Valuations</b> come from '
-            'PL coverage. Nothing is estimated or generated.</p>', unsafe_allow_html=True)
+            'medians stay at the ratings sheet\'s own sub-sector (Banks, Insurance, NBFC).<br><br><b>Valuations</b> come from '
+            'the PL ratings sheet. Nothing is estimated or generated.</p>', unsafe_allow_html=True)
     with st.expander("Symbols and labels"):
         keys = [("▲ / ▼", "bought / sold (green / red), or a PL Buy / Sell side"),
                 ("◆ in a pill", f"a company {HS} holds, named in a headline"),
@@ -1095,15 +930,15 @@ with st.sidebar:
                 ("Quiet Winners", "beating the benchmark while staying close to it"),
                 ("Stubborn", "big bets that are behind the benchmark"),
                 ("Passive & Lagging", "close to the index and behind it"),
-                ("Urgency 0-100", "45% how much they traded, 20% new or exited names, 35% size of the PL pitch; "
+                ("Urgency 0-100", "45% how much they traded, 20% new or exited names, 35% size of the pitch; "
                                   "each a rank among the managers"),
                 ("Active share", "how different a fund is from its own benchmark: 0% = a copy, 100% = nothing in common"),
                 ("bps", "basis points: 2.00% vs 1.50% is +50 bps; 100 bps = 1 percentage point"),
-                ("FY26A / FY27E", "A = actual reported results, E = PL estimate"),
-                ("TRIM", "PL still rates it Buy / Hold, but the price is past PL's target"),
+                ("FY26A / FY27E", "A = actual reported results, E = ratings sheet estimate"),
+                ("TRIM", "The PL rating is still Buy / Hold, but the price is past the target"),
                 ("RESTRICTED", f"{HS} promoter group (IRDAI): ETF exposure only, never an ask"),
                 ("LAST CLOSE", "market shut: the price is the last close, not live"),
-                ("PL sheet / Holdings / Our calc", f"where a number came from: PL as published, {HS} disclosures, "
+                ("PL ratings sheet / Holdings / Our calc", f"where a number came from: the sheet as published, {HS} disclosures, "
                                                    "or worked out here from those"),
                 ("Every formula", "Data tab → How every number is worked out")]
         st.markdown('<dl class="keys">' + "".join(f'<dt>{C.esc(k)}</dt><dd>{C.esc(v)}</dd>' for k, v in keys)
@@ -1286,7 +1121,7 @@ def chart(fig, key=None, on_select=None, table=None):
             num = df.select_dtypes("number").columns
             st.dataframe(df.style.format({c: "{:,.2f}" for c in num}, na_rep="—"), hide_index=True, width="stretch",
                          height=min(520, 38 + 35 * len(df)))
-            st.download_button("Download CSV", df.to_csv(index=False).encode(), f"{key or 'chart'}.csv",
+            ED.download("Download CSV", df.to_csv(index=False).encode(), f"{key or 'chart'}.csv",
                                key=f"dlc_{key or id(fig)}_{len(df)}", type="tertiary")
 
 
@@ -1576,7 +1411,7 @@ def news_by_week(co):
 @st.cache_data(show_spinner=False)
 def _house_book(end, bench):
     """Every name the active funds hold: average weight across funds, its sector, and
-    the benchmarks' average weight. All holdings, PL-covered or not."""
+    the benchmarks' average weight. All holdings, PL-rated or not."""
     funds = D.active_funds(core, end)
     parts = [D.positions(core, f, end, bench)[["Company", "Sector", "fund_wt", "bench_wt"]] for f in funds]
     parts = [p for p in parts if not p.empty]
@@ -1594,7 +1429,7 @@ def pitch_verdict(co):
     """(level, reasons) for pitching PL's call on `co` today: desk.pitch_check over live prices and macro news."""
     v, _ = effective_val(co)
     if v is None or not str(v.get("rating") or "").strip():
-        return "none", ["no PL call on this stock"]
+        return "none", ["no PL rating on this stock"]
     try:
         items, _ = news_now()
     except Exception:
@@ -1605,13 +1440,13 @@ def pitch_verdict(co):
 
 @st.fragment(run_every="60s", parallel=True)
 def pitch_today(co):
-    """Shown under every PL call. Re-checked every minute while the page is open, with the reason."""
+    """Shown under every PL rating. Re-checked every minute while the page is open, with the reason."""
     lvl, why = pitch_verdict(co)
     cls, word = PITCH_LOOK[lvl]
     now = pd.Timestamp.now(tz="Asia/Kolkata")
     html(f'<div class="pt {cls}"><b>Pitch today? {word}</b><ul>' + "".join(f"<li>{C.esc(w)}</li>" for w in why[:5])
          + f'</ul><div class="note">Checked {now:%H:%M} IST, again every minute · fixed rules on today\'s tape and '
-           'macro headlines in the last 24h (not PL\'s view): hold off on a major macro headline on the sector, '
+           'macro headlines in the last 24h: hold off on a major macro headline on the sector, '
            'the stock down 3%+, NIFTY down 1.5%+ or VIX up 8%+.</div></div>')
 
 
@@ -1664,7 +1499,7 @@ def macro_section():
     html('<div class="mt-grid">' + "".join(_macro_card(it, book) for it in al[:9]) + '</div>')
     html('<p class="note">Every macro headline from the last 18 hours, major ones flagged. <b>Major</b> = the headline '
          'has a strong-move word (hike, cut, surge, crash, war, sanctions, record…). Sectors are tied to each theme by a '
-         f'fixed keyword rule (webdata.THEMES), with {HS}\'s average weight there across all its funds, PL-covered or '
+         f'fixed keyword rule (webdata.THEMES), with {HS}\'s average weight there across all its funds, PL-rated or '
          'not. The dashboard does not say whether the news is good or bad for a name: that is the call.</p>')
 
 
@@ -1867,7 +1702,7 @@ def _short_rating(r):
 
 @st.fragment(run_every="60s", parallel=True)
 def live_book():
-    """Live moves in what ICICI owns most, and PL-target alerts."""
+    """Live moves in what ICICI owns most, and target alerts."""
     top = _house_top(end)
     top["sym"] = top["Company"].map(lambda c: W.symbol_for(BB.get(c)))
     top = top[top["sym"].notna()]
@@ -1906,7 +1741,7 @@ def live_book():
                        f'<td class="num {C.sign_cls(r.up)}">{f"{r.up:+.1f}%" if C.nz(r.up) else "—"}</td></tr>'
                        for r in d.itertuples(index=False))
         return (f'<div class="lux-wrap"><table class="lux cs"><thead><tr><th>{title}</th><th class="num">Live</th>'
-                f'<th class="num">Today</th><th>PL</th><th class="num">To PL target</th></tr></thead><tbody>{body}'
+                f'<th class="num">Today</th><th>PL rating</th><th class="num">To target</th></tr></thead><tbody>{body}'
                 '</tbody></table></div>')
     c1, c2 = st.columns(2, gap="large")
     with c1:
@@ -1916,26 +1751,26 @@ def live_book():
     al = []
     for r in df.itertuples(index=False):
         if r.rating in ("BUY", "ACCUMULATE") and C.nz(r.up) and r.up <= 0:
-            al.append(("hot", f"{short(r.Company)} is through PL's ₹{r.tp:,.0f} target", f"live ₹{r.px:,.1f} · PL {r.rating}"))
+            al.append(("hot", f"{short(r.Company)} is through the ₹{r.tp:,.0f} target", f"live ₹{r.px:,.1f} · PL {r.rating}"))
         elif r.rating in ("REDUCE", "SELL") and C.nz(r.up) and r.up >= 10:
-            al.append(("warm", f"{short(r.Company)} is {r.up:.0f}% below PL's target", f"PL {r.rating} · check before the call"))
+            al.append(("warm", f"{short(r.Company)} is {r.up:.0f}% below the target", f"PL {r.rating} · check before the call"))
         if r.hi and r.px >= r.hi * .98:
             al.append(("cool", f"{short(r.Company)} near its 52-week high", f"₹{r.px:,.1f} vs high ₹{r.hi:,.1f}"))
         elif r.lo and r.px <= r.lo * 1.02:
             al.append(("cool", f"{short(r.Company)} near its 52-week low", f"₹{r.px:,.1f} vs low ₹{r.lo:,.1f}"))
     body = "".join(f'<li class="{k}"><b>{C.esc(h)}</b><span>{C.esc(d)}</span></li>' for k, h, d in al[:8])
     html('<div class="col-k">Alerts</div><ul class="alerts">'
-         + (body or '<li class="cool"><b>No alerts</b><span>No holding is through its PL target or at a 52-week '
+         + (body or '<li class="cool"><b>No alerts</b><span>No holding is through its target or at a 52-week '
             'extreme.</span></li>') + '</ul>')
     html(f'<p class="note">The {len(df)} largest holdings across {HS}\'s funds · live prices from Yahoo Finance '
-         '(may lag 15 min) · target from the PL sheet or a newer saved PL report</p>')
+         '(may lag 15 min) · target from the PL ratings sheet or a newer saved company report</p>')
 
 
 def raw(title, df, filename=None):
     with st.expander(f"Show Raw Data · {title}"):
         st.dataframe(df, hide_index=True, width="stretch", height=380)
         if filename:
-            st.download_button("Download CSV", df.to_csv(index=False).encode(), filename, key=f"dl_{filename}")
+            ED.download("Download CSV", df.to_csv(index=False).encode(), filename, key=f"dl_{filename}")
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -2119,8 +1954,8 @@ def result_season():
         when = "today" if n == 0 else "tomorrow" if n == 1 else f"on {r.Date:%a %d %b}, in {n} days"
         tag, cls = (("CALL TODAY", "hot") if n <= 1 else ("CALL THIS WEEK", "warm") if n <= 3 else ("PREP", "cool"))
         v = val_for(r.company)
-        pl = (f' · PL {C.esc(str(v["rating"]).upper())}' + (f', {v["upside"]:+.1f}% to PL target' if C.nz(v["upside"]) else "")
-              if v is not None and C.nz(v["rating"]) else " · no PL call")
+        pl = (f' · PL {C.esc(str(v["rating"]).upper())}' + (f', {v["upside"]:+.1f}% to target' if C.nz(v["upside"]) else "")
+              if v is not None and C.nz(v["rating"]) else " · no PL rating")
         q = f" · {C.esc(r.Quarter)}" if r.Quarter else ""
         own_n = SH.total(bk[bk["Company"] == r.company]["shares"])
         own_n = f" · {HS} funds hold {SH.text(own_n)} shares" if C.nz(own_n) and own_n else ""
@@ -2149,114 +1984,8 @@ def result_season():
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  PL model portfolio vs what ICICI holds
 # ─────────────────────────────────────────────────────────────────────────────
 LARGE_CAP_BENCH = {"NIFTY 50", "NIFTY 100", "NIFTY100 ESG", "S&P Bse 100", "S&P Bse Sensex"}
-
-
-def model_vs_icici():
-    """PL's model portfolio against what ICICI actually holds. Every series
-    sums to ~100%: ICICI's weight outside PL's names (other stocks, mid and
-    small caps, cash and debt) is its own 'Other ICICI holdings' bar."""
-    if MODEL.empty:
-        return
-    html(C.section(f"PL model vs {HS}", shut=True, caption=f"PL India Strategy model portfolio ({MODEL_ASOF}) · built against NIFTY 50 · "
-                                        "the funds are judged against their own benchmarks"))
-    c1, c2, _ = st.columns([3, 3, 2], gap="medium")
-    basis = c1.segmented_control("Funds", ["All funds (equal-weight)", "Large-cap mandate funds"],
-                                 default="Large-cap mandate funds", key="mv_basis")
-    view = c2.segmented_control("View", ["Total portfolio (incl. Other/Cash)", "Normalized to PL universe"],
-                                default="Total portfolio (incl. Other/Cash)", key="mv_view")
-    house = [f for f in D.active_funds(core, end)]
-    if basis == "Large-cap mandate funds":
-        house = [f for f in house if D.bench_of(core, f, D.MANDATE) in LARGE_CAP_BENCH]
-    if not house:
-        html('<p class="note">No funds in this basis.</p>')
-        return
-    bk = _book(tuple(house), end, BENCH)
-    havg = (bk.groupby("Company")["fund_wt"].sum() / len(house)) if len(bk) else pd.Series(dtype=float)
-    st_ = MODEL[MODEL["kind"] == "stock"].copy()
-    st_["icici"] = st_["company"].map(havg).fillna(0.0)
-    st_["n"] = st_["company"].map(bk.groupby("Company")["shares"].agg(SH.total)) if len(bk) else np.nan
-    in_pl = float(st_["icici"].sum())
-    norm = view == "Normalized to PL universe"
-    if norm and in_pl > 0:
-        st_["icici"] = st_["icici"] / in_pl * 100
-    secs = MODEL[MODEL["kind"] == "sector"].groupby("pool").agg(nifty_wt=("nifty_wt", "sum"), pl_wt=("pl_wt", "sum"),
-                                                               stance=("stance", lambda x: x.iloc[0] if x.nunique() == 1
-                                                                      else "Mixed (" + " / ".join(x) + ")"))
-    secs["icici"] = st_.groupby("pool")["icici"].sum()
-    secs["nifty_names"] = st_.assign(n=st_["nifty_wt"].fillna(0)).groupby("pool")["n"].sum()
-    secs[["icici", "nifty_names"]] = secs[["icici", "nifty_names"]].fillna(0.0)
-    secs = secs.sort_values("pl_wt")
-    other = 0.0 if norm else max(0.0, 100 - in_pl)
-    plot = secs.copy()
-    if not norm:
-        plot = pd.concat([pd.DataFrame({"nifty_wt": [0.0], "pl_wt": [0.0], "icici": [other], "stance": ["—"]},
-                                       index=[f"Other {HS} holdings"]), plot])
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        fig = pgo.Figure()
-        for col, nm, colr in [("nifty_wt", "NIFTY 50", "rgba(90,98,112,.45)"), ("pl_wt", "PL model", GOLD),
-                              ("icici", f"{HS}" + (" (re-based to PL's names)" if norm else ""), NAVY)]:
-            fig.add_bar(y=plot.index, x=plot[col], orientation="h", name=nm, marker_color=colr, marker_line_width=0,
-                        customdata=plot["stance"],
-                        hovertemplate="<b>%{y}</b><br>" + nm + " %{x:.1f}%<br>PL stance: %{customdata}<extra></extra>")
-        fig.update_layout(barmode="group", bargap=.25, bargroupgap=.05)
-        fig.update_xaxes(ticksuffix="%")
-        T.polish(fig, height=max(380, 44 * len(plot)))
-        fig.update_layout(legend=dict(orientation="h", y=1.06, x=0, xanchor="left"))
-        if not norm:
-            fig.add_annotation(x=other, y=f"Other {HS} holdings", text=f"  {other:.1f}% outside PL's 43 names",
-                               showarrow=False, xanchor="left", font=dict(family=T.MONO, size=11, color=MUTED))
-        chart(fig)
-        tot_i = float(st_["icici"].sum()) + other
-        html(f'<p class="recon"><b>Totals</b> · PL model {secs["pl_wt"].sum():.1f}% · NIFTY 50 {secs["nifty_wt"].sum():.1f}% · '
-             f'{HS} {tot_i:.1f}% (' + (f'{in_pl:.1f}% in PL\'s names + {other:.1f}% other stocks, cash &amp; debt'
-                                       if not norm else f're-based from the {in_pl:.1f}% held in PL\'s names') +
-             f') · {len(house)} funds, equal-weight, {C.mon(end)}</p>')
-    with right:
-        st_["gap"] = st_["icici"] - st_["pl_wt"].fillna(0)
-        st_["restricted"] = st_["company"].isin(PROMOTER)
-        pitch = st_[(st_["gap"] < -0.05) & ~st_["restricted"]].sort_values("gap").head(6)
-        more = st_[st_["gap"] > 0.05].sort_values("gap", ascending=False).head(6)
-        restricted = st_[st_["restricted"]]
-
-        def lst(df, title, empty):
-            rows = "".join(f'<tr><td><div class="cs-co">{C.esc(short(r.company))}</div><div class="cs-sub">'
-                           f'{C.esc(r.pool)}</div></td><td class="num">{r.pl_wt:.1f}%</td><td class="num">'
-                           f'{r.icici:.1f}%<div class="cs-sub">{f"{SH.text(r.n)} shares" if C.nz(r.n) and r.n else ""}</div></td><td class="num {C.sign_cls(r.gap)}">{(r.gap) * 100:+,.0f} bps</td></tr>'
-                           for r in df.itertuples(index=False))
-            html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>{title}</th><th class="num">PL</th>'
-                 f'<th class="num">{HS}</th><th class="num">{HS} − PL</th></tr></thead><tbody>'
-                 f'{rows or f"<tr><td colspan=4 class=note>{empty}</td></tr>"}</tbody></table></div>')
-        lst(pitch, "PL holds more · pitch these", f"{HS} holds at least PL's weight in every name.")
-        lst(more, f"{HS} holds more than PL", f"No name where {HS} holds more than PL.")
-        if 0 < len(more) < 5:
-            html(f'<p class="note">Only {len(more)} name{"s" if len(more) > 1 else ""} where {HS} holds more than PL '
-                 '(by more than 5 bps).</p>')
-        if len(restricted):
-            html('<div class="restrict">' + " · ".join(
-                f'<b>{C.esc(short(r.company))}</b> (PL {r.pl_wt:.1f}%, {HS} {r.icici:.1f}%)' for r in restricted.itertuples())
-                + f': <span>Restricted — {HS} promoter group. IRDAI limits {HOUSE}\'s direct holding; ETF '
-                'look-through only, cannot be pitched direct.</span></div>')
-        nav_pills("mv_open", [(short(c), "Deep-Dive", "stock", c) for c in list(pitch["company"]) + list(more["company"])],
-                  label="Open a name")
-    # Direction, not size: PL's printed stance vs NIFTY 50; ICICI over / under
-    # NIFTY 50's weight in PL's own names (absolute weights for both).
-    raw = MODEL[MODEL["kind"] == "stock"].assign(icici=lambda d: d["company"].map(havg).fillna(0.0))
-    ic = raw.groupby("pool")["icici"].sum().reindex(secs.index).fillna(0)
-    icici_side = np.where(ic > secs["nifty_names"] + .25, "Overweight",
-                          np.where(ic < secs["nifty_names"] - .25, "Underweight", "Neutral"))
-    pl_side = secs["stance"].astype(str)
-    disagree = secs[pl_side.isin(["Overweight", "Underweight"]) & (icici_side != "Neutral") & (pl_side != icici_side)]
-    if len(disagree):
-        html(f'<p class="note"><b>Where {HS} leans the other way from PL:</b> ' + " · ".join(
-            f'{C.esc(k)}: PL {str(r.stance).lower()} ({r.pl_wt:.1f}% vs NIFTY {r.nifty_wt:.1f}%); {HS} holds '
-            f'{ic[k]:.1f}% in PL\'s names vs NIFTY\'s {r.nifty_names:.1f}% in them'
-            for k, r in disagree.iterrows()) + ' · PL stance as printed in the PDF</p>')
-    else:
-        html(f'<p class="note">On direction, {HS} leans the same way as PL\'s printed stance in every model sector.</p>')
 
 
 def masthead():
@@ -2266,17 +1995,17 @@ def masthead():
     flag = chk["flag"]
     health = (f'<span class="mh-chk ok">✓ Numbers reconciled · {chk["ok"] + chk["fixed"] + chk["info"]} checks</span>'
               if not flag else f'<span class="mh-chk bad">◆ {flag} data check{"s" if flag > 1 else ""} to review · Data tab</span>')
-    html(f'<div class="mast"><div><div class="kicker">PL Capital · Institutional Sales · The Morning Desk</div>'
+    html(f'<div class="mast"><div><div class="kicker">Institutional Sales · The Morning Desk</div>'
          f'<h1 class="mast-h">{now:%A}, <em>{now.day} {now:%B}</em>&nbsp;{now:%Y}</h1>'
-         f'<div class="mast-sub">Holdings as of {C.mon(end)} · PL sheet of {SHEET_DATE:%d %b %Y} · PL model of '
-         f'{C.esc(MODEL_ASOF)} · {len(D.active_funds(core, end))} funds · {len(MANAGERS)} managers · vs {BENCH_LABEL}</div></div>'
+         f'<div class="mast-sub">Holdings as of {C.mon(end)} · PL ratings sheet of {SHEET_DATE:%d %b %Y}'
+         f' · {len(D.active_funds(core, end))} funds · {len(MANAGERS)} managers · vs {BENCH_LABEL}</div></div>'
          f'<div class="mast-r"><span class="mh-st {st_cls}"><span class="live-dot"></span>{C.esc(st_txt)}</span>'
          f'<span class="mh-time"><span class="pl-clock">{now:%H:%M}</span><span style="margin-left:.3em">IST</span></span>{health}</div></div>')
 
 
 URGENCY_PARTS = [("gross_pp", S.W_FLOW, "Traded", "how much they bought + sold, bps of the fund"),
                  ("conviction", S.W_CONVICTION, "New or exited", "names they opened or closed out"),
-                 ("pitch_score", S.W_PITCH, "PL pitch size", "upside × gap to the index on their top 5 PL ideas")]
+                 ("pitch_score", S.W_PITCH, "Pitch size", "upside × gap to the index on their top 5 PL-rated ideas")]
 
 
 def urgency_parts(fm):
@@ -2361,7 +2090,7 @@ def page_news():
 
 def page_command():
     masthead()
-    html(C.section("Who to call", f"ranked by urgency: how much they traded, new or exited names, and gaps vs PL "
+    html(C.section("Who to call", f"ranked by urgency: how much they traded, new or exited names, and gaps vs the PL ratings "
                                   f"research · {FLOW_LABEL}"))
     call_of_the_day()
     # ── Skill matrix + who is buying / selling, side by side ────────────────
@@ -2400,9 +2129,8 @@ def page_command():
     market_map(None, "cc", "the fund house")
 
     result_season()
-    html(C.section("Live in the book", f"today's moves in what {HS} owns most · PL target and 52-week alerts", shut=True))
+    html(C.section("Live in the book", f"today's moves in what {HS} owns most · target and 52-week alerts", shut=True))
     live_book()
-    model_vs_icici()
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -2446,7 +2174,7 @@ def live_quote(co):
                f'<span class="q-n">₹{q["lo52"]:,.0f} – ₹{q["hi52"]:,.0f}</span></span>')
     pl = ""
     if tp:
-        pl = (f'<span class="q-cell"><span class="q-l">PL CMP · TP</span><span class="q-n">'
+        pl = (f'<span class="q-cell"><span class="q-l">Sheet CMP · TP</span><span class="q-n">'
               f'{C.rupee(pl_cmp) if pl_cmp else "—"} · {C.rupee(tp)}</span></span>'
               f'<span class="q-cell"><span class="q-l">Upside at live price</span><span class="q-n {C.sign_cls(tp / q["price"] - 1)}">'
               f'{(tp / q["price"] - 1) * 100:+.1f}%</span></span>')
@@ -2462,7 +2190,7 @@ def market_map(funds, key, who):
     * Fund buttons: with several funds you can open the same map for any one.
     * Map | Table: the table is his whole portfolio, fund by fund.
     * Clicks stay on the page: a sector zooms in, a stock opens a detail panel
-      below (who of his funds holds it, how much, vs index, PL call, the ask).
+      below (who of his funds holds it, how much, vs index, PL rating, the ask).
     """
     fkey, skey, vkey, pkey = f"{key}_secf", f"{key}_stk", f"{key}_view", f"{key}_fund"
     for k_, d_ in [(fkey, None), (skey, None), (vkey, "Map"), (pkey, "All")]:
@@ -2520,8 +2248,8 @@ def market_map(funds, key, who):
     ss.setdefault(shk, "What they hold")
     with st.container(horizontal=True, vertical_alignment="center", key=f"{key}_mmbar"):
         html('<p class="pill-k" style="margin:0">View</p>')
-        st.segmented_control("View", ["Map", "Table", "Covered by PL"], key=vkey, label_visibility="collapsed",
-                             help="Covered by PL: only the stocks these funds hold that PL also covers, with PL's call and target")
+        st.segmented_control("View", ["Map", "Table", "PL rated"], key=vkey, label_visibility="collapsed",
+                             help="PL rated: only the stocks these funds hold that have a PL rating, with the rating and target")
         html('<p class="pill-k" style="margin:0 0 0 18px">Colour tiles by</p>')
         st.segmented_control("Colour", ["Over / underweight", "Buying / selling", "What to ask"], key=mk,
                              label_visibility="collapsed")
@@ -2576,8 +2304,8 @@ def market_map(funds, key, who):
                            '(small grey tiles; size means nothing)' if mode == "+ every listed company" else "")
              + ' · tile size = the larger of their weight and the index weight</p>')
 
-    if ss.get(vkey) in ("Table", "Covered by PL"):
-        _portfolio_table(scope_t, view, key, ask, rat, covered=ss[vkey] == "Covered by PL")
+    if ss.get(vkey) in ("Table", "PL rated"):
+        _portfolio_table(scope_t, view, key, ask, rat, covered=ss[vkey] == "PL rated")
     else:
         lim = max(float(np.nanpercentile(np.abs(view["avg_pp"]), 90)) if len(view) else 0.1, 0.02)
         glim = max(float(np.nanpercentile(np.abs(gap_co.reindex(view["Company"]).fillna(0)), 90)) if len(view) else 10, 5)
@@ -2639,7 +2367,7 @@ def market_map(funds, key, who):
             texttemplate="<b>%{label}</b><br>%{text}",
             textfont=dict(family="Plus Jakarta Sans, Segoe UI, sans-serif", color=INK, size=13),
             hovertemplate="<b>%{label}</b><br>Weight %{customdata[7]} · %{customdata[6]}<br>Net buying %{customdata[2]:+,.1f} bps"
-                          "<br>PL: %{customdata[4]}<br>Ask: %{customdata[3]} · %{customdata[5]}<extra></extra>",
+                          "<br>PL rating: %{customdata[4]}<br>Ask: %{customdata[3]} · %{customdata[5]}<extra></extra>",
             pathbar=dict(visible=False), root=dict(color="rgba(0,0,0,0)")))
         T.polish(fig, height=600 if not ss[fkey] else 520, legend=False)
         fig.update_layout(uniformtext=dict(minsize=10, mode="hide"), margin=dict(l=0, r=0, t=6, b=0))
@@ -2737,13 +2465,13 @@ def talking_points_html(points, title="5 Things to Say on the Call"):
         f'<li class="{"" if ok else "na"}"><span class="k">{i}. {C.esc(lab)}</span>'
         f'<span class="t">{C.esc(t)}</span></li>' for i, (lab, t, ok) in enumerate(points, 1))
     return (f'<div class="glass tp5"><div class="l">{C.esc(title)}</div>'
-            f'<ol>{items}</ol><div class="src">PL coverage sheet ({SHEET_DATE:%d %b %Y}) · latest holdings · PL model '
-            f'({C.esc(MODEL_ASOF)}) · sub-sector medians are worked out here from the PL sheet · fixed templates, '
+            f'<ol>{items}</ol><div class="src">PL ratings sheet ({SHEET_DATE:%d %b %Y}) · latest holdings · '
+            f'sub-sector medians are worked out here from the PL ratings sheet · fixed templates, '
             f'no generated text</div></div>')
 
 
 def _portfolio_table(scope, view, key, ask, rat, covered=False):
-    """The whole portfolio: one row per stock, its weight in each fund. covered: only what PL covers, with PL's target and upside."""
+    """The whole portfolio: one row per stock, its weight in each fund. covered: only what PL rated, with the target and upside."""
     bk = _book(scope, end, BENCH)
     if bk.empty:
         return
@@ -2758,14 +2486,14 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
         total, n_all = piv.sum().sum() / n, len(piv)
         piv = piv[[val_for(c) is not None for c in piv.index]]
         if piv.empty:
-            html(f'<p class="note">PL covers none of the {n_all} stocks held here.</p>')
+            html(f'<p class="note">None of the {n_all} stocks held here has a PL rating.</p>')
             return
         vals = [effective_val(c)[0] for c in piv.index]
         side = [str(v["rating"] or "").upper() for v in vals]
-        html(C.kpi_row([C.kpi("Held and covered by PL", f"{len(piv)} of {n_all}", "stocks", small=True),
+        html(C.kpi_row([C.kpi("Held and PL rated", f"{len(piv)} of {n_all}", "stocks", small=True),
                         C.kpi("Share of the portfolio", f"{piv.sum().sum() / n:.1f}%", f"of the {total:.1f}% held in stocks", small=True),
-                        C.kpi("PL says buy", f"{sum(r in C.POSITIVE for r in side)}", "Buy / Accumulate: ask for more", cls="up", small=True),
-                        C.kpi("PL says cut", f"{sum(r in C.NEGATIVE for r in side)}", "Reduce / Sell: ask to trim", cls="dn", small=True)]))
+                        C.kpi("PL rating: buy", f"{sum(r in C.POSITIVE for r in side)}", "Buy / Accumulate: ask for more", cls="up", small=True),
+                        C.kpi("PL rating: cut", f"{sum(r in C.NEGATIVE for r in side)}", "Reduce / Sell: ask to trim", cls="dn", small=True)]))
     avg = piv.sum(axis=1) / n
     idx = bk.groupby("Company")["bench_wt"].sum().reindex(piv.index).fillna(0) / n
     flows = dict(zip(view["Company"], view["avg_pp"]))
@@ -2792,7 +2520,7 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
     if covered:
         out["Target"] = [C.rupee(v["tp"]) if C.nz(v["tp"]) else "—" for v in vals]
         out["Upside"] = [f"{v['upside']:+.0f}%" if C.nz(v["upside"]) else "—" for v in vals]
-    out["PL call"] = [rat.get(c, "") or _rating_of(c) or "—" for c in piv.index]
+    out["PL rating"] = [rat.get(c, "") or _rating_of(c) or "—" for c in piv.index]
     out["Ask"] = [ask.get(c, "") or "—" for c in piv.index]
     if HAS_N:
         out["Industry (as filed)"] = q["industry"].fillna("n/a").values
@@ -2800,10 +2528,10 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
     order = np.argsort(-avg.values)
     out = out.iloc[order].reset_index(drop=True)
     names = list(piv.index[order])
-    html(f'<p class="note">{len(out)} stocks {"held and covered by PL" if covered else "held"} · sorted by weight · click a row to see it below · '
+    html(f'<p class="note">{len(out)} stocks {"held and PL rated" if covered else "held"} · sorted by weight · click a row to see it below · '
          + (" · ".join(f"{C.esc(f)}: {int((piv[f] > 0).sum())} stocks" for f in piv.columns) + " · " if n > 1 else "")
          + ('Shares and value are the direct holding, as filed; shares traded is since the portfolio before · ' if HAS_N else f'{HS} publishes weights, not the number of shares · ') +
-         'Fwd P/E: PL estimate where marked PL, else analyst consensus (Yahoo Finance)</p>')
+         'Fwd P/E: ratings sheet estimate where marked est., else analyst consensus (Yahoo Finance)</p>')
     tk = f"{key}_{'cov' if covered else 'tbl'}_{ss.get(f'{key}_secf') or 'all'}_{len(scope)}"
 
     def _cb():
@@ -2821,7 +2549,7 @@ def _portfolio_table(scope, view, key, ask, rat, covered=False):
             sty = sty.map(_sty_flow, subset=[col])
         elif col in ("vs index", "Upside", "Shares traded"):
             sty = sty.map(_sty_signed, subset=[col])
-        elif col in ("PL call", "Ask"):
+        elif col in ("PL rating", "Ask"):
             sty = sty.map(_sty_call, subset=[col])
     st.dataframe(sty, key=tk, on_select=_cb, selection_mode="single-cell", hide_index=True,
                  height=min(620, 38 + 35 * len(out)), width="stretch")
@@ -2872,7 +2600,7 @@ def _stock_panel(co, scope, key, ask, pos, rat, who):
         C.kpi("Net buying", _flow_txt(tr), FLOW_LABEL + C.moved(SH.total(ft["change"])), cls="up" if tr > 0.005 else "dn" if tr < -0.005 else ""),
         C.kpi("Return", f"{ret:+.1f}%" if C.nz(ret) else "n/a", f"{C.mon(start)} – {C.mon(end)}", cls=C.sign_cls(ret)),
         C.kpi("Forward P/E", fwd_txt(co), (lambda f: f"{f['basis']} · {f['who']}" if f else "")(fwd_for(co)), small=True),
-        C.kpi("PL upside", f"{v['upside']:+.0f}%" if v is not None and C.nz(v["upside"]) else "n/a",
+        C.kpi("Upside to target", f"{v['upside']:+.0f}%" if v is not None and C.nz(v["upside"]) else "n/a",
               f"TP {C.rupee(v['tp'])}" if v is not None and C.nz(v["tp"]) else "not covered",
               cls=C.sign_cls(v["upside"]) if v is not None else ""),
     ]))
@@ -2944,15 +2672,15 @@ ASK_INK = {"BUY": GREEN, "ACCUMULATE": "#2E9E6E", "HOLD": GOLD, "REDUCE": "#C46A
            "RESTRICTED": NAVY}
 
 
-@st.cache_data(show_spinner="Laying PL's calls against the book…")
+@st.cache_data(show_spinner="Laying the PL ratings against the book…")
 def _call_sheet(funds, end, bench):
     return S.call_sheet(core, val, list(funds), end, bench, SECTOR_MED)      # already checked against every fund's mandate
 
 
-SRC_TAG = {"pl": ("PL sheet", "PL coverage sheet: rating, target, CMP, P/E, ROE as PL published them"),
+SRC_TAG = {"pl": ("PL ratings sheet", "PL ratings sheet: rating, target, CMP, P/E, ROE as published"),
            "book": ("Holdings", f"{HS} disclosed holdings vs the fund's own benchmark"),
-           "calc": ("Our calc", "Worked out here from the PL sheet, e.g. the median P/E of the PL sub-sector"),
-           "rpt": ("PL report", "A saved PL equity report, newer than the coverage sheet")}
+           "calc": ("Our calc", "Worked out here from the PL ratings sheet, e.g. the median P/E of the sub-sector"),
+           "rpt": ("Company report", "A saved company report, newer than the ratings sheet")}
 
 
 def src(kind):
@@ -3113,7 +2841,7 @@ def drift_review(cs, key):
     n = int((cs["ask"] == "MANDATE").sum())
     if d.empty and not n:
         return
-    with st.expander(f"Drift / review · {len(d)} held outside the mandate · {n} PL names left out"):
+    with st.expander(f"Drift / review · {len(d)} held outside the mandate · {n} PL-rated names left out"):
         if len(d):
             st.dataframe(pd.DataFrame({"Stock": [short(c) for c in d["Company"]], "Weight %": d["fund_wt"].round(2).values, "Shares": [SH.text(x) for x in d["shares"]],
                                        "PL rating": d["rating"].values, "Why it is not an ask": d["pos"].values}), hide_index=True, width="stretch")
@@ -3125,7 +2853,7 @@ def top_moves(funds, who, n=5):
 
     Buy:  PL Buy/Accumulate, under the index · ranked by how far under (capped at 300 bps) × upside.
     Sell: PL Reduce/Sell they hold · ranked by weight held × downside. If fewer than n, names
-          they are overweight in that trade past PL's target (negative upside) fill the list as TRIM.
+          they are overweight in that trade past the target (negative upside) fill the list as TRIM.
     ICICI promoter-group names never appear.
     """
     cs, _ = _call_sheet(tuple(sorted(funds)), end, BENCH)
@@ -3161,7 +2889,7 @@ def top_moves(funds, who, n=5):
         return f'<div class="mv"><div class="mv-h">{title}</div><div class="mv-s">{sub}</div><ol>{rows}</ol></div>'
 
     html(C.section(f"Top {n} to buy and to sell · {who}",
-                   "ranked from PL's calls against their weights · every reason shows where it came from"))
+                   "ranked from the PL ratings against their weights · every reason shows where it came from"))
 
     @st.fragment(parallel=True)              # the chips need live prices: the rest of the page draws meanwhile
     def cards():
@@ -3170,12 +2898,12 @@ def top_moves(funds, who, n=5):
         html('<div class="mv-row">'
          + card(buy, "Ask them to buy", "PL Buy / Accumulate where they sit under the index · ranked by gap × upside",
                 "They are at or over the index on every PL Buy / Accumulate name.")
-         + card(sell, "Ask them to sell or trim", "PL Reduce / Sell they hold, then overweights trading past PL's target",
-                "Nothing they hold is a PL Reduce / Sell or trading past PL's target.")
+         + card(sell, "Ask them to sell or trim", "PL Reduce / Sell they hold, then overweights trading past the target",
+                "Nothing they hold is a PL Reduce / Sell or trading past the target.")
          + '</div>')
     cards()
     html('<p class="note">Sources: ' + " ".join(f'{src(k)} {C.esc(SRC_TAG[k][1])}' for k in ("pl", "book", "calc"))
-         + '. TRIM means PL has not cut the rating, but the price is already past PL\'s target.</p>')
+         + '. TRIM means the PL rating has not been cut, but the price is already past the target.</p>')
 
 
 def _gapbar(gap, lim):
@@ -3191,7 +2919,7 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
     what he has vs the index, PL's call, the ask, and the one-liner."""
     funds = tuple(sorted(f for f in funds if f))
     if not funds or val.empty:
-        html('<p class="note">No PL coverage file loaded.</p>')
+        html('<p class="note">No PL ratings file loaded.</p>')
         return
     cs, secs = _call_sheet(funds, end, BENCH)
     if cs.empty:
@@ -3203,7 +2931,7 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
     if stock:
         cs = cs[cs["Company"] == stock]
 
-    # Scope: his book + his index by default; PL ideas he has never touched optional
+    # Scope: his book + his index by default; PL-rated ideas he has never touched optional
     ss.setdefault(f"{key}_new", default_scope)
     base = cs[cs["in_book"] | (cs["bench_wt"] > 0)]
     scope = cs if ss[f"{key}_new"] else base
@@ -3224,7 +2952,7 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
         st.segmented_control("Show", ["All", "BUY", "ACCUMULATE", "HOLD", "REDUCE", "SELL"], key=f"{key}_f",
                              label_visibility="collapsed")
     with c2:
-        st.toggle("Add PL ideas outside their book and index", key=f"{key}_new")
+        st.toggle("Add PL-rated ideas outside their book and index", key=f"{key}_new")
     flt = ss.get(f"{key}_f") or "All"
     view = scope if flt == "All" else scope[scope["ask"] == flt]
     if view.empty:
@@ -3260,8 +2988,8 @@ def call_sheet_ui(funds, key, who, sector=None, stock=None, default_scope=False)
                 f'<td>{_gapbar(r.gap, lim)}</td>'
                 f'<td>{pl}<div class="cs-sub"><span class="{C.sign_cls(r.upside)}">{up}</span> {tp}</div></td>'
                 f'<td><span class="ask {cls}">{lab}</span><div class="cs-sub">{C.esc(r.pos)}</div></td></tr>')
-    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Stock · why (PL facts)</th>'
-         f'<th class="num">Holds</th><th class="num">Index</th><th>vs index</th><th>PL call</th><th>What to ask</th>'
+    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Stock · why (facts)</th>'
+         f'<th class="num">Holds</th><th class="num">Index</th><th>vs index</th><th>PL rating</th><th>What to ask</th>'
          f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
     drift_review(everything, key)
     acts = view[view["ask"].isin(["BUY", "ACCUMULATE", "REDUCE", "SELL"])].sort_values(["order"]).head(12)
@@ -3423,7 +3151,7 @@ def _x_table(level, df, names, height):
             sty = sty.map(_sty_flow, subset=[col])
         elif col in ("vs index", "Perf", "Return", "vs bench"):
             sty = sty.map(_sty_signed, subset=[col])
-        elif col in ("PL call", "Action", "Ask", "Quadrant"):
+        elif col in ("PL rating", "Action", "Ask", "Quadrant"):
             sty = sty.map(_sty_call, subset=[col])
     sel = ss.get(f"x_{level}")
     if sel in list(names):
@@ -3505,7 +3233,7 @@ def _x_columns(t):
         "Stock": [short(x) for x in k["name"]], "Weight": [f"{x:.2f}%" for x in k["w"]], "Shares": [SH.text(x) for x in k["n"]],
         "Shares traded": ["·" if x == 0 else SH.text(x, True) if C.nz(x) else "n/a" for x in k["ch"]],
         "vs index": [f"{x * 100:+,.0f} bps" for x in k["gap"]], "Buying": [_flow_txt(x) for x in k["tr"]],
-        "Return": [f"{x:+.1f}%" if C.nz(x) else "n/a" for x in k["ret"]], "Fwd P/E": [fwd_txt(x) for x in k["name"]], "PL call": k["rt"],
+        "Return": [f"{x:+.1f}%" if C.nz(x) else "n/a" for x in k["ret"]], "Fwd P/E": [fwd_txt(x) for x in k["name"]], "PL rating": k["rt"],
         "Upside": [f"{x:+.0f}%" if C.nz(x) else "—" for x in k["up"]], "Ask": k["act"]}))
     return out
 
@@ -3583,7 +3311,7 @@ def _x_verdict(t):
         rt, up = _pl_calls().get(name, ("", np.nan))
         act = S.ask_in(core, name, rt, {f: (a, b) for f, a, b in zip(g["Fund"], g["fund_wt"], g["bench_wt"])})["ask"]
         act = ASK_STYLE[act][1] if act in S.BLOCKED else act or "n/a"
-        cards.append(C.kpi("What to ask", act, (f"PL {C.esc(rt)} · {up:+.0f}% upside · " if rt else "not in PL coverage · ")
+        cards.append(C.kpi("What to ask", act, (f"PL {C.esc(rt)} · {up:+.0f}% upside · " if rt else "not in the PL ratings · ")
                            + f"{(gap) * 100:+,.0f} bps vs index", cls="up" if act in S.PL_POS else "dn" if act in S.PL_NEG else "gd"))
         who = (f"{C.esc(ss.x_fund)}" if ss.x_fund else f"{C.esc(ss.x_fm)}'s funds" if ss.x_fm else f"{n} funds")
         nsh = SH.total(g["shares"])
@@ -3660,15 +3388,15 @@ def page_explorer():
         ss["x_mm_secf"] = ss.get("x_sector")            # then leave the map's own zoom alone
         ss["_x_mm_last"] = ss.get("x_sector")
     market_map(funds if (ss.get("x_fm") or ss.get("x_fund")) else None, "x_mm", who)
-    html(C.section("PL calls on the book", f"{who} · every PL-rated name in their book or index, by sector · "
-                                 "what they hold, what PL says, what to ask"))
+    html(C.section("PL ratings on the book", f"{who} · every PL-rated name in their book or index, by sector · "
+                                 "what they hold, the PL rating, what to ask"))
     funds = mandate_pick(funds, "x_mandate", all_=not ss.get("x_fm"))
     call_sheet_ui(funds, "x_cs", who, sector=ss.get("x_sector"), stock=ss.get("x_stock"))
 
     cols = _x_columns_cached(tuple(ss.get(f'x_{k}') for k, _, _ in X_LEVELS), start, end, LENS, BENCH)
     html(C.section("Pick", "click a row · click it again to clear"))
-    html('<p class="note" style="margin:-6px 0 6px 0"><span class="up">▲ green = buying / beating / PL buy</span>'
-         ' &nbsp;·&nbsp; <span class="dn">▼ red = selling / lagging / PL sell</span>'
+    html('<p class="note" style="margin:-6px 0 6px 0"><span class="up">▲ green = buying / beating / PL rating Buy</span>'
+         ' &nbsp;·&nbsp; <span class="dn">▼ red = selling / lagging / PL rating Sell</span>'
          ' &nbsp;·&nbsp; <span class="gd">gold = hold / middle</span> &nbsp;·&nbsp; selected row in gold</p>')
     a, b = st.columns(2, gap="medium")
     with a:
@@ -3833,7 +3561,6 @@ def _bets_calc(fund, d_from, d_to, bench, data_month):
                                     months=("d0", "nunique"))
     sec["rel"] = (sec["rel"] - 1) * 100
     return stk.reset_index(), sec.reset_index()
-
 
 
 def _bets(fund, d_from=None, d_to=None):
@@ -4547,7 +4274,7 @@ def page_manager():
     manager_mandates(fm)
 
     # What to pitch: the call sheet, for this fund or all his funds
-    html(C.section("PL calls on the book", "what they hold vs their index, PL's call on every name, and what to ask · by sector"))
+    html(C.section("PL ratings on the book", "what they hold vs their index, the PL rating on every name, and what to ask · by sector"))
     ss.setdefault("xr_scope", "This fund")
     st.segmented_control("Scope", ["This fund", "All their funds"], key="xr_scope", label_visibility="collapsed")
     if ss.get("xr_scope") == "All their funds":
@@ -4693,7 +4420,7 @@ def stock_view():
     c1, _ = st.columns([2, 4])
     with c1:
         bind("stock")
-        st.selectbox(f"Search any of {len(held)} companies · every NSE-listed name, every {HS} holding, PL coverage",
+        st.selectbox(f"Search any of {len(held)} companies · every NSE-listed name, every {HS} holding, PL ratings",
                      held, key="w_stock", on_change=unbind, args=("stock",), format_func=any_label)
     co = ss.stock
     if co.startswith("NSE:"):
@@ -4701,7 +4428,7 @@ def stock_view():
         return
     if co not in owned:
         html(f'<div class="note" style="margin:2px 0 10px"><b>No {HOUSE} fund holds {C.esc(short(co))} today.</b> '
-             + ("PL covers it. " if val_for(co) is not None else "PL does not cover it. ")
+             + ("It has a PL rating. " if val_for(co) is not None else "It has no PL rating. ")
              + ("It is in the BSE 500. " if co in set(bse["Company"]) else "")
              + 'Index weights, prices and news below still apply.</div>')
     sector = core["sector_all"].get(co, "Unclassified")
@@ -4727,11 +4454,10 @@ def stock_view():
     with st.container(horizontal=True, horizontal_alignment="right"):
         if st.button(f"＋  Rating update for {short(co)}", key=f"add_rating_{co}", type="secondary"):
             rating_dialog(co)
-    model_block(co, house_fw=fw)
     who_to_call_on_stock(co, v)
     nav_pills("dd_sector", [(f"Open the {sector} sector →", "Deep-Dive", "sector", sector)])
 
-    html(C.section("Valuation", f"trailing = actual reported · forward = PL estimate · vs the median of PL's "
+    html(C.section("Valuation", f"trailing = actual reported · forward = ratings sheet estimate · vs the median of the "
                                 f"{v['pl_sector'] if v is not None else ''} coverage"))
     if v is not None:
         val_cards(v)
@@ -4833,41 +4559,16 @@ def stock_view():
     if len(o):
         raw("ownership", o.round(3), f"{TICKER_OF.get(co, 'stock')}_ownership.csv")
     pl_years_block(co)
-    html(C.section("Dividends, splits and PL research", "corporate actions with dates, and PL's published notes on the name", shut=True))
+    html(C.section("Dividends and splits", "corporate actions with dates", shut=True))
     corp_actions(co)
-    pl_public_block(co=co)
     html(C.section("News on this stock", f"every headline naming {short(co)}, grouped Monday to Sunday", shut=True))
     in_the_news(company=co)
     news_by_week(co)
 
 
-def sector_model_block(sec):
-    """The PL model's sector call(s) that map to this (pooled) sector."""
-    if MODEL.empty or "pool" not in MODEL:
-        return
-    rows = MODEL[(MODEL["kind"] == "sector") & (MODEL["pool"] == sec)]
-    if rows.empty:
-        html(f'<div class="mblock"><div class="mb-k">PL Model Portfolio · {C.esc(MODEL_ASOF)}</div>'
-             f'<div class="mb-out">{C.esc(sec)} is not a sector in the PL Model Portfolio (large-cap NIFTY 50 model).'
-             '</div></div>')
-        return
-    for r in rows.itertuples(index=False):
-        pages = model_pages(r.sector)
-        names = MODEL[(MODEL["kind"] == "stock") & (MODEL["sector"] == r.sector)].sort_values("pl_wt", ascending=False)
-        top = ", ".join(f"{short(c) if isinstance(c, str) else n} {w:.1f}%"
-                        for c, n, w in zip(names["company"], names["name"], names["pl_wt"]))
-        html(f'<div class="mblock"><div class="mb-k">PL Model Portfolio · {C.esc(r.sector)} · {C.esc(MODEL_ASOF)}</div>'
-             f'<div class="mb-grid"><div><span>PL model</span><b>{r.pl_wt:.1f}%</b></div>'
-             f'<div><span>NIFTY 50</span><b>{r.nifty_wt:.1f}%</b></div>'
-             f'<div><span>Gap</span><b>{(r.pl_wt - r.nifty_wt) * 100:+,.0f} bps</b></div>'
-             f'<div><span>PL stance</span><b>{C.esc(r.stance)}</b></div></div>'
-             f'<div class="mb-sec">PL\'s names: {C.esc(top)}'
-             + (f' · PL discusses it on p. {", ".join(map(str, pages))} of the PDF' if pages else "") + '</div></div>')
-
-
 def val_cards(v):
-    """Trailing (actual) and forward (PL estimate) multiples, each with its
-    year read from the sheet, against the PL sub-sector median."""
+    """Trailing (actual) and forward (ratings sheet estimate) multiples, each with its
+    year read from the sheet, against the sub-sector median."""
     peers = val[val["pl_sector"] == v["pl_sector"]] if v is not None else pd.DataFrame()
     cards = []
     for key, pct in [("pe_trailing", False), ("pe_current", False), ("pb", False), ("pb_fwd", False),
@@ -4877,7 +4578,7 @@ def val_cards(v):
         med = peers[key].median() if len(peers) and key in peers else np.nan
         shown = (f"{x:.1f}%" if pct else C.mult(x)) if C.nz(x) else "n/a"
         if not C.nz(x):
-            sub = "not in PL coverage"
+            sub = "not in the PL ratings"
         elif C.nz(med) and not pct and x > 0 and med > 0:
             dlt = x / med - 1
             sub = (f'{kind} · <span class="{"up" if dlt < 0 else "dn"}">{dlt:+.0%}</span> vs median {C.mult(med)}')
@@ -4906,9 +4607,9 @@ def who_to_call_on_stock(co, v):
     df["order"] = df["ask"].map(S.ASK_ORDER).fillna(9)
     df = df.sort_values(["order", "fw"], ascending=[True, False])
     html(C.section("Who to call about this stock",
-                   (f"PL says {C.esc(rating)} · " if rating else "not in PL coverage · ") + "each fund's position and the ask"))
+                   (f"PL rating {C.esc(rating)} · " if rating else "not in the PL ratings · ") + "each fund's position and the ask"))
     if not rating:
-        html('<p class="note">No PL call on this stock, so there is nothing to ask.</p>')
+        html('<p class="note">No PL rating on this stock, so there is nothing to ask.</p>')
     counts = df["ask"].value_counts()
     html(C.kpi_row([f'<div class="glass kpi" style="border-top:3px solid {ASK_INK.get(a, MUTED)}"><div class="l">{a}</div>'
                     f'<div class="v" style="color:{ASK_INK.get(a, MUTED)}">{int(counts.get(a, 0))}</div>'
@@ -4962,7 +4663,6 @@ def sector_view():
         C.kpi("Their picks vs index", C.pp(gap, 1) if gap is not None and C.nz(gap) else "n/a",
               f"₹100 gap since {C.mon(lines['Date'].iloc[0])}" if len(lines) else "", cls=C.sign_cls(gap)),
     ]))
-    sector_model_block(sec)
 
     html(C.section("Sector vs market", "₹100 at the start of the window"))
     if len(lines) > 1:
@@ -4998,7 +4698,7 @@ def sector_view():
 
         chart(fig, key="sown", on_select=_on_sown)
 
-    html(C.section("PL calls on the book", f"every PL-rated {sec} name · fund-house average vs index · what to ask"))
+    html(C.section("PL ratings on the book", f"every PL-rated {sec} name · fund-house average vs index · what to ask"))
     call_sheet_ui(D.active_funds(core, end), "sec_cs", "the fund house", sector=sec)
 
     comp, _ = _composition(start, end, LENS, BENCH)
@@ -5011,9 +4711,8 @@ def sector_view():
                   label="Managers · average gap to the index in this sector")
         raw("sector ownership", own.round(3), f"{sec}_ownership.csv")
     universe_table(sec, f"sv_{sec}")
-    html(C.section("News and PL research on this sector", "headlines tied to it, and PL's published notes", shut=True))
+    html(C.section("News on this sector", "headlines tied to it", shut=True))
     in_the_news(sector=sec)
-    pl_public_block(sector=sec)
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -5053,7 +4752,7 @@ def _cmp_cards(mode, name):
     if level == "stock":
         rt, up = _pl_calls().get(name, ("", np.nan))
         cards.append(shares_kpi(_current_book()[0].query("Company == @name")))
-        cards.append(C.kpi("PL call", rt or "n/a", f"{up:+.0f}% upside" if C.nz(up) else "not covered",
+        cards.append(C.kpi("PL rating", rt or "n/a", f"{up:+.0f}% upside" if C.nz(up) else "not covered",
                            cls="up" if rt in C.POSITIVE else "dn" if rt in C.NEGATIVE else "gd"))
     elif level in ("fm", "fund"):
         sk = SKILL[SKILL[col] == name]
@@ -5181,8 +4880,8 @@ def pl_years_block(co):
             continue
         rows.append([f"{lab} ({unit})"] + [float(v) if pd.notna(v) else np.nan for v in vals])
     t = pd.DataFrame(rows, columns=["Metric"] + tags)
-    html(C.section("PL numbers, every year", f"{short(co)} · {tags[0]} to {tags[-1]} · A = reported, "
-                                             f"E = PL estimate · straight from the PL coverage sheet of {SHEET_DATE:%d %b %Y}"))
+    html(C.section("Numbers, every year", f"{short(co)} · {tags[0]} to {tags[-1]} · A = reported, "
+                                             f"E = ratings sheet estimate · straight from the PL ratings sheet of {SHEET_DATE:%d %b %Y}"))
     eps = [r.get(f"eps_{y}") for y in yrs]
     pe = [r.get(f"pe_{y}") for y in yrs]
     fig = pgo.Figure()
@@ -5192,24 +4891,24 @@ def pl_years_block(co):
                     text=[f"{v:.1f}x" if pd.notna(v) and v > 0 else "" for v in pe], textposition="top center",
                     line=dict(color=INK, width=2.5, shape="spline"), hovertemplate="%{x}: P/E %{y:.1f}x<extra></extra>")
     fig.update_layout(yaxis=dict(tickprefix="₹"), yaxis2=dict(overlaying="y", side="right", ticksuffix="x", showgrid=False))
-    T.polish(fig, height=330, title="EPS (navy = reported, bronze = PL estimate) and the P/E it implies at today's price")
+    T.polish(fig, height=330, title="EPS (navy = reported, bronze = ratings sheet estimate) and the P/E it implies at today's price")
     chart(fig, key=f"plyrs_{bb}", table=t)
     perf = [(lab, r.get(c)) for lab, c in [("1M", "abs_1m"), ("3M", "abs_3m"), ("6M", "abs_6m"), ("12M", "abs_12m")]]
     rel = [(lab, r.get(c)) for lab, c in [("1M", "rel_1m"), ("3M", "rel_3m"), ("6M", "rel_6m"), ("12M", "rel_12m")]]
     html('<div class="perf-row">' + "".join(
         f'<div><span>{lab}</span><b class="{C.sign_cls(a)}">{a:+.1f}%</b><em class="{C.sign_cls(b)}">'
         f'{b:+.1f}% vs index</em></div>' for (lab, a), (_, b) in zip(perf, rel) if pd.notna(a) and pd.notna(b))
-         + f'<div><span>Shares out</span><b>{r.get("shares_os", float("nan")):,.1f} mn</b><em>PL sheet</em></div></div>')
+         + f'<div><span>Shares out</span><b>{r.get("shares_os", float("nan")):,.1f} mn</b><em>PL ratings sheet</em></div></div>')
 
 
 def valuation_by_year():
-    """One metric, every company, every year: the whole per-year part of the PL sheet."""
+    """One metric, every company, every year: the whole per-year part of the PL ratings sheet."""
     cov = _coverage()
     if cov.empty:
         return
     yrs = _cov_years(cov)
-    html(C.section("Every year, every name", "pick a metric · FY24A to FY29E for every PL-covered company · "
-                                             "straight from the PL coverage sheet"))
+    html(C.section("Every year, every name", "pick a metric · FY24A to FY29E for every PL-rated company · "
+                                             "straight from the PL ratings sheet"))
     labs = {lab: (pre, unit) for pre, lab, unit in PL_YEAR_METRICS}
     c1, c2 = st.columns([3, 2])
     with c1:
@@ -5218,7 +4917,7 @@ def valuation_by_year():
     with c2:
         qy = st.text_input("Find a company", key="vy_q", placeholder="company or ticker", label_visibility="collapsed")
     pre, unit = labs[ss.get("vy_metric") or "P/E"]
-    t = pd.DataFrame({"Company": cov["company"], "Ticker": cov.index, "PL sector": cov["pl_sector"],
+    t = pd.DataFrame({"Company": cov["company"], "Ticker": cov.index, "Sector": cov["pl_sector"],
                       "Rating": cov["rating"]})
     for y in yrs:
         if f"{pre}_{y}" in cov:
@@ -5229,18 +4928,18 @@ def valuation_by_year():
     fmt = "{:,.0f}" if unit in ("₹ mn", "₹ bn") else "{:,.1f}"
     st.dataframe(t.reset_index(drop=True).style.format({c: fmt for c in yc}, na_rep="—"),
                  hide_index=True, width="stretch", height=520)
-    html(f'<p class="note">{ss.get("vy_metric")} in {unit} · {len(t)} companies · A = reported, E = PL estimate · '
+    html(f'<p class="note">{ss.get("vy_metric")} in {unit} · {len(t)} companies · A = reported, E = ratings sheet estimate · '
          'click a column header to sort.</p>')
     full = cov.reset_index()
-    st.download_button("Download the whole PL sheet (all {} columns)".format(full.shape[1]),
+    ED.download("Download the whole PL ratings sheet (all {} columns)".format(full.shape[1]),
                        full.to_csv(index=False).encode(), "pl_coverage_full.csv", key="dl_cov_full")
 
 
 def forward_everyone(cur):
-    """Forward P/E of every NSE-listed company: PL's where PL covers it, consensus for the rest."""
+    """Forward P/E of every NSE-listed company: PL's where PL rated it, consensus for the rest."""
     if FWD.empty:
         return
-    html(C.section("Forward valuation, every stock", "PL estimate where PL covers it, analyst consensus for the rest"))
+    html(C.section("Forward valuation, every stock", "ratings sheet estimate where PL rated it, analyst consensus for the rest"))
     n_f = cur.groupby("Company")["Fund"].nunique()
     rows = []
     for r in UNIV.itertuples(index=False):
@@ -5264,13 +4963,13 @@ def forward_everyone(cur):
     num = st.column_config.NumberColumn
     st.dataframe(t.sort_values(["Funds holding", "Company"], ascending=[False, True]), hide_index=True, width="stretch", height=460,
                  column_config={k: num(format="%.1fx") for k in ("Forward P/E", "Trailing P/E", "P/B", "EV/EBITDA")} | {"Analysts": num(format="%d")})
-    html(f'<p class="note">{len(t)} companies shown. Estimate by PL = {D.vlabel("pe_current")} from the coverage sheet; Consensus = Yahoo Finance, '
+    html(f'<p class="note">{len(t)} companies shown. Estimate by ratings sheet = {D.vlabel("pe_current")} from the coverage sheet; Consensus = Yahoo Finance, '
          f'next fiscal year, read on {pd.Timestamp(FWD["as_of"].max()):%d %b %Y}. A blank forward P/E means no analyst publishes an estimate, '
-         'or the published one did not match price ÷ EPS and was dropped. EV/EBITDA and P/B are PL forward figures only on PL rows.</p>')
+         'or the published one did not match price ÷ EPS and was dropped. EV/EBITDA and P/B are ratings sheet forward figures only on ratings sheet rows.</p>')
 
 
 def bse500_universe():
-    """All 500 BSE 500 names, whether or not ICICI holds them or PL covers them."""
+    """All 500 BSE 500 names, whether or not ICICI holds them or PL rated them."""
     u = D.universe(core)
     if u.empty:
         return
@@ -5287,16 +4986,16 @@ def bse500_universe():
     u["Cap"] = u["Company"].map(core["caps"]).fillna("—")
     u["Status"] = np.select([(u["Funds holding"] > 0) & (u["PL rating"] != "not covered"), u["Funds holding"] > 0,
                              u["PL rating"] != "not covered"],
-                            [f"{HS} holds · PL covers", f"{HS} holds · no PL call", f"PL covers · {HS} does not hold"],
+                            [f"{HS} holds · PL rated", f"{HS} holds · no PL rating", f"PL rated · {HS} does not hold"],
                             "Neither")
     cnt = u["Status"].value_counts()
     html(C.section("The whole BSE 500", f"all {len(u)} constituents as of {pd.Timestamp(u['Date'].iloc[0]):%d %b %Y} "
                                         f"(latest BSE 500 weights in the {HS} workbook), held or not, covered or not"))
     html(C.kpi_row([C.kpi(k, f"{int(cnt.get(k, 0))}", f"{u.loc[u['Status'] == k, 'Weight'].sum():.1f}% of the index")
-                    for k in [f"{HS} holds · PL covers", f"{HS} holds · no PL call", f"PL covers · {HS} does not hold",
+                    for k in [f"{HS} holds · PL rated", f"{HS} holds · no PL rating", f"PL rated · {HS} does not hold",
                               "Neither"]]))
-    col = {f"{HS} holds · PL covers": T.GOLD_FILL, f"{HS} holds · no PL call": NAVY,
-           f"PL covers · {HS} does not hold": "#0E9384", "Neither": "#C9C1B4"}
+    col = {f"{HS} holds · PL rated": T.GOLD_FILL, f"{HS} holds · no PL rating": NAVY,
+           f"PL rated · {HS} does not hold": "#0E9384", "Neither": "#C9C1B4"}
     secs = u.groupby("Sector")["Weight"].sum()
     fig = pgo.Figure(pgo.Treemap(
         labels=list(secs.index) + [short(c) for c in u["Company"]],
@@ -5305,13 +5004,13 @@ def bse500_universe():
         values=list(secs.values) + list(u["Weight"]), branchvalues="total",
         marker=dict(colors=["#EDE7DC"] * len(secs) + [col[s_] for s_ in u["Status"]], line=dict(width=1, color="#FBF8F2")),
         customdata=[[""] * 3] * len(secs) + u[["Status", "PL rating", "Funds holding"]].astype(str).values.tolist(),
-        hovertemplate="<b>%{label}</b><br>BSE 500 weight %{value:.2f}%<br>%{customdata[0]}<br>PL: %{customdata[1]}"
+        hovertemplate="<b>%{label}</b><br>BSE 500 weight %{value:.2f}%<br>%{customdata[0]}<br>PL rating: %{customdata[1]}"
                       " · funds holding: %{customdata[2]}<extra></extra>",
         texttemplate="%{label}", textfont=dict(size=11)))
     T.polish(fig, height=620, title="Every BSE 500 name, sized by index weight · bronze = held & covered, navy = held only, "
-                                    "teal = PL only, grey = neither", legend=False)
+                                    "teal = PL rated only, grey = neither", legend=False)
     fig.update_layout(margin=dict(l=4, r=4, t=48, b=4))
-    pick = st.segmented_control("Show", ["All 500", "Neither", f"PL covers · {HS} does not hold", f"{HS} holds · no PL call"],
+    pick = st.segmented_control("Show", ["All 500", "Neither", f"PL rated · {HS} does not hold", f"{HS} holds · no PL rating"],
                                 default="All 500", key="bse_show")
     t = u if pick in (None, "All 500") else u[u["Status"] == pick]
     t = t.sort_values("Weight", ascending=False).assign(Company=lambda d: d["Company"].map(short)) \
@@ -5329,7 +5028,7 @@ def bse500_universe():
 
 def page_valuation():
     crumbs("Command Centre", "Valuation Matrix")
-    html(C.page_header("Valuation", "Matrix", f"PL coverage sheet of {SHEET_DATE:%d %b %Y} · {len(val)} names · trailing = actual reported, forward = PL estimate · cheap or dear vs its PL sub-sector"))
+    html(C.page_header("Valuation", "Matrix", f"PL ratings sheet of {SHEET_DATE:%d %b %Y} · {len(val)} names · trailing = actual reported, forward = ratings sheet estimate · cheap or dear vs its sub-sector"))
     if val.empty:
         html('<p class="note">No valuation file found.</p>')
         return
@@ -5375,17 +5074,17 @@ def page_valuation():
 
     rc = lambda x: (f"color:{GREEN};font-weight:600" if str(x).upper() in C.POSITIVE else
                     f"color:{RED};font-weight:600" if str(x).upper() in C.NEGATIVE else f"color:{GOLD}")
-    html(f'<p class="note">{len(v)} names · <span class="up">green</span> = cheaper than its PL sub-sector median, '
+    html(f'<p class="note">{len(v)} names · <span class="up">green</span> = cheaper than its sub-sector median, '
          '<span class="dn">red</span> = dearer · the grey line under each name is hard numbers only</p>')
     html('<p class="note">Where each column comes from: rating, upside, every P/E, P/B, EV/EBITDA and ROE '
          + src("pl") + ' as published · the sub-sector median and "vs sub-sector" ' + src("calc")
-         + ': the median trailing P/E of every PL-covered name in the same PL sub-sector, worked out here, so '
-         '"cheaper" or "dearer" is our comparison, not a PL statement · Funds ' + src("book") + '</p>')
+         + ': the median trailing P/E of every PL-rated name in the same sub-sector, worked out here, so '
+         '"cheaper" or "dearer" is our comparison · Funds ' + src("book") + '</p>')
     tip = lambda col: f"{D.vlabel(col, True)[1].capitalize()} · column {col} of pl_coverage.csv"
     html(C.lux_table(v, [
-        ("Company", "Company"), ("PL rating", "rating"), ("Upside", "upside", "TP ÷ CMP − 1, from the PL sheet"),
+        ("Company", "Company"), ("PL rating", "rating"), ("Upside", "upside", "TP ÷ CMP − 1, from the PL ratings sheet"),
         (D.vlabel("pe_trailing"), "pe_trailing", tip("pe_trailing")),
-        ("vs sub-sector", "vs_med", f"{D.vlabel('pe_trailing')} vs the median of the same PL sub-sector · our calc from the PL sheet, not a PL figure"),
+        ("vs sub-sector", "vs_med", f"{D.vlabel('pe_trailing')} vs the median of the same sub-sector · our calc from the PL ratings sheet"),
         (D.vlabel("pe_current"), "pe_current", tip("pe_current")),
         (D.vlabel("pb"), "pb", tip("pb")), (D.vlabel("ev_ebitda_fwd"), "ev_ebitda_fwd", tip("ev_ebitda_fwd")),
         (D.vlabel("roe_forward"), "roe_forward", tip("roe_forward")), ("Funds holding", "funds", f"{HOUSE} funds holding it now"),
@@ -5507,35 +5206,6 @@ def data_sources():
 
     research_ui()
 
-    # PL model portfolio
-    html(C.section("PL model portfolio", "parsed from PL's India Strategy PDF · assets/pl_model_portfolio.csv"))
-    if MODEL.empty:
-        html('<p class="note">No model portfolio yet. Put PL\'s India Strategy PDF in the app folder and press '
-             '<b>Re-read the PDF</b>.</p>')
-    else:
-        chk = MP.checks(MODEL)
-        stocks = MODEL[MODEL["kind"] == "stock"]
-        html(C.kpi_row([
-            C.kpi("As of", C.esc(MODEL_ASOF), C.esc(str(MODEL["source"].iloc[0])), small=True),
-            C.kpi("Stocks", f"{len(stocks)}", f"{int(stocks['company'].notna().sum())} matched to our names"),
-            C.kpi("Sectors", f"{int((MODEL['kind'] == 'sector').sum())}",
-                  f"PL weights add to {MODEL.loc[MODEL['kind'] == 'sector', 'pl_wt'].sum():.1f}%"),
-        ]))
-        for lvl, msg in chk:
-            html(f'<p class="note">{"✓" if lvl == "ok" else "⚠"} {C.esc(msg)}</p>')
-        miss = stocks[stocks["company"].isna()]
-        if len(miss):
-            html('<p class="note">Not matched (add to assets/aliases.csv): ' + C.esc(", ".join(miss["name"])) + '</p>')
-        raw("model portfolio rows", MODEL.drop(columns=["source"]))
-    if ED.name() and st.button("Re-read the PDF", key="mp_reread"):
-        try:
-            _df, _chk, txt = MP.build()
-            ss["_save_msgs"] = DS.save_text("assets/pl_model_portfolio.csv", txt, "data: PL model portfolio", merge=DS.last_wins)
-            _model.clear()
-        except Exception as e:
-            ss["_save_msgs"] = [("err", f"Could not read the PDF: {e}")]
-        st.rerun()
-
 
 def _report_names():
     """What to look for on a report's first page, per company."""
@@ -5548,10 +5218,10 @@ def _report_names():
 
 
 def research_ui():
-    """PL equity reports: read page 1, a person checks the fields, then save."""
+    """Company reports: read page 1, a person checks the fields, then save."""
     if ED.name() and st.button("＋  Add a rating update by hand", key="data_add_rating", type="primary"):
         rating_dialog()
-    html(C.section("PL equity reports", "update the talking points from new PL company reports · reviewed by you "
+    html(C.section("Company reports", "update the talking points from new company reports · reviewed by you "
                                         "before anything is saved · assets/research_notes.csv"))
     notes = RS.load_notes()
     pend = RS.pending_files(notes)
@@ -5566,7 +5236,7 @@ def research_ui():
             show = notes.sort_values("added", ascending=False)
             st.dataframe(show.assign(company=show["company"].map(short)), hide_index=True, width="stretch", height=min(320, 38 + 35 * len(show)))
         return
-    ups = st.file_uploader("Upload PL company reports (PDF)", type=["pdf"], accept_multiple_files=True, key="rep_up")
+    ups = st.file_uploader("Upload company reports (PDF)", type=["pdf"], accept_multiple_files=True, key="rep_up")
     if ups:
         os.makedirs(RS.REPORTS_DIR, exist_ok=True)
         for u in ups:
@@ -5574,7 +5244,7 @@ def research_ui():
                 fh.write(u.getvalue())
         if DS.LIVE and ss.get("_rep_kept") != [u.file_id for u in ups]:      # once per upload, not on every click
             try:
-                V.state([os.path.relpath(os.path.join(RS.REPORTS_DIR, os.path.basename(u.name)), RS.HERE).replace(os.sep, "/") for u in ups], "PL reports")
+                V.state([os.path.relpath(os.path.join(RS.REPORTS_DIR, os.path.basename(u.name)), RS.HERE).replace(os.sep, "/") for u in ups], "company reports")
                 ss["_rep_kept"] = [u.file_id for u in ups]
             except Exception as e:  # noqa: BLE001
                 st.warning(f"These PDFs are not stored for good yet: {e}. Keep the files.")
@@ -5600,7 +5270,7 @@ def research_ui():
         date = c3.text_input("Report date (YYYY-MM-DD)", found.get("date", ""))
         c4, c5 = st.columns(2)
         tp = c4.number_input("Target price ₹", min_value=0.0, value=float(found.get("tp") or 0.0), step=1.0)
-        cmp_ = c5.number_input("CMP in the report ₹ (0 = use the PL sheet's)", min_value=0.0,
+        cmp_ = c5.number_input("CMP in the report ₹ (0 = use the PL ratings sheet's)", min_value=0.0,
                                value=float(found.get("cmp") or 0.0), step=1.0)
         head = st.text_area("Headline, word for word from the report", found.get("headline", ""), height=80)
         ok = st.form_submit_button("Save this report", type="primary")
@@ -5614,7 +5284,7 @@ def research_ui():
                        added=pd.Timestamp.now(tz="Asia/Kolkata").strftime("%Y-%m-%d %H:%M"))
             with DS.ALONE:
                 ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", RS.notes_csv(RS.load_notes(), row),
-                                                f"data: PL report note for {short(co)}")
+                                                f"data: company report note for {short(co)}")
             _reports.clear()
             st.rerun()
     if len(notes):
@@ -5625,7 +5295,7 @@ def research_ui():
             start = opened("rep", notes.to_csv(index=False))
             txt = st.text_area("research_notes.csv", start, height=200, label_visibility="collapsed", key=f"rep_txt{ss['_rep_n']}")
             if st.button("Save the file", key="rep_txt_save"):
-                ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", txt, "data: edit PL report notes", base=start)
+                ss["_save_msgs"] = DS.save_text("assets/research_notes.csv", txt, "data: edit company report notes", base=start)
                 closed("rep")
                 _reports.clear()
                 st.rerun()
@@ -5689,29 +5359,29 @@ METHOD = [
     ]),
     ("Scores and rankings", [
         ("Urgency score (1–100)", f"100 × ({S.W_FLOW:.0%} × rank of gross traded bps + {S.W_CONVICTION:.0%} × rank of "
-         f"names opened or exited + {S.W_PITCH:.0%} × rank of PL pitch size). Each rank is the manager's percentile "
+         f"names opened or exited + {S.W_PITCH:.0%} × rank of pitch size). Each rank is the manager's percentile "
          "among all managers, so the score is relative: 100 = most of everything this month.", "Our calc"),
-        ("PL pitch size", "Sum over the manager's top 5 PL ideas of |PL upside %| × |average active weight|, the "
+        ("Pitch size", "Sum over the manager's top 5 PL-rated ideas of |upside to target %| × |average active weight|, the "
          "weight capped at 300 bps. PITCH = PL Buy/Accumulate and underweight by more than 5 bps; WARN = PL "
-         f"Reduce/Sell and overweight by more than 5 bps. {HS} promoter-group names excluded.", "PL coverage + our calc"),
+         f"Reduce/Sell and overweight by more than 5 bps. {HS} promoter-group names excluded.", "PL ratings + our calc"),
         ("Top 5 to buy", "PL Buy/Accumulate, positive upside, under the benchmark by more than 5 bps; ranked by "
-         "min(how far under, 300 bps) × upside %.", "PL coverage + holdings"),
+         "min(how far under, 300 bps) × upside %.", "PL ratings + holdings"),
         ("Top 5 to sell", "PL Reduce/Sell names held above 0.005%; ranked by weight held × max(downside %, 1). If fewer "
-         "than 5, overweights (> 5 bps) already above PL's target (negative upside) fill in as TRIM, ranked by "
-         "overweight × downside.", "PL coverage + holdings"),
+         "than 5, overweights (> 5 bps) already above the target (negative upside) fill in as TRIM, ranked by "
+         "overweight × downside.", "PL ratings + holdings"),
         ("Skill quadrant", "x = active share; y = the fund's holdings-based return minus its benchmark's over the window "
          "(₹100 grown, before fees). Split at the house median active share and at 0 excess: Stars, Quiet Winners, "
          "Stubborn, Passive & Lagging.", "Our calc"),
     ]),
-    ("Valuation and PL calls", [
-        ("PL rating, CMP, target, upside", "As published in the PL coverage sheet. Upside = target ÷ CMP − 1 "
+    ("Valuation and PL ratings", [
+        ("PL rating, CMP, target, upside", "As published in the PL ratings sheet. Upside = target ÷ CMP − 1 "
          "(checked on every load).", "pl_coverage.csv"),
-        ("P/E, P/B, EV/EBITDA, ROE, ROCE", "As published by PL. The year of each column is read from the sheet "
+        ("P/E, P/B, EV/EBITDA, ROE, ROCE", "As published in the ratings sheet. The year of each column is read from the sheet "
          "(FY26A once results are out, else FY27E). ROCE is not shown for financials.", "pl_coverage.csv"),
-        ("Cheaper / dearer / in line", "Stock's trailing P/E against the median trailing P/E of its PL sector. Within "
+        ("Cheaper / dearer / in line", "Stock's trailing P/E against the median trailing P/E of its sector. Within "
          "±2% of the median reads 'in line with'.", "Our calc from pl_coverage.csv"),
         ("Macro watch", "Macro headlines from the last 48h whose theme maps to the stock's sector (fixed keyword "
-         "table, webdata.THEMES) or that name the company. Flagged when newer than the PL coverage file, as the call "
+         "table, webdata.THEMES) or that name the company. Flagged when newer than the PL ratings file, as the call "
          "may not reflect it. No view on whether it helps or hurts. 'Major' = a strong-move word in the headline "
          "(hike, cut, record, war, sanction…).", "News feeds + fixed rules"),
     ]),
@@ -5908,19 +5578,9 @@ def page_data():
     ]))
     for lvl, msg in ss.pop("_save_msgs", []):
         (st.success if lvl == "ok" else st.error if lvl == "err" else st.info)(msg)
-    ED.gate("add a month, fix a row or change a source", "data")
     saved_changes()
     number_checks()
     method_section()
-    pp_ = pl_public()
-    if len(pp_):
-        html(C.section("PL public research", f"{len(pp_)} PDFs from plindia.com/research, fetched and read "
-                                             "automatically every 6 hours · page 1 only, fixed patterns"))
-        show_ = pp_.sort_values("when", ascending=False)[["when", "kind", "company", "code", "rating", "cmp", "tp",
-                                                          "headline", "url", "read_note"]]
-        st.dataframe(show_.assign(when=show_["when"].dt.strftime("%d %b %Y")), hide_index=True, width="stretch",
-                     height=420, column_config={"url": st.column_config.LinkColumn("PDF", display_text="open"),
-                                                "headline": st.column_config.TextColumn(width="large")})
     fs, tsx = D.factsheet(), D.top_sectors()
     if len(fs):   # SBI keeps every month in these files: show the latest one, never a blend of months
         _m = pd.to_datetime(fs["Month"], format="%b %Y"); fs = fs[_m == _m.max()]
@@ -6020,7 +5680,7 @@ def best_asks(fm, first, funds, n=6):
     c = cs[cs["ask"].isin(["BUY", "ACCUMULATE"]) & cs["upside"].notna()].copy()
     c["score"] = (-c["gap"]).clip(lower=0) * c["upside"].clip(lower=0)
     c = c[c["score"] > 0].sort_values("score", ascending=False).head(n)
-    html(C.section(f"Best asks for {first}", "PL Buy / Accumulate · furthest under the index × upside · PL coverage sheet"))
+    html(C.section(f"Best asks for {first}", "PL Buy / Accumulate · furthest under the index × upside · PL ratings sheet"))
     if c.empty:
         html(f'<p class="note">{C.esc(first)} is at or over the index on every PL Buy / Accumulate name.</p>')
         return
@@ -6029,7 +5689,7 @@ def best_asks(fm, first, funds, n=6):
                    f'<td class="num dn">{(r.gap) * 100:+,.0f} bps</td><td class="num up">{r.upside:+.1f}%</td></tr>'
                    f'<tr><td colspan="4"><div class="cs-sub" style="white-space:normal">{f"holds {SH.text(r.shares)} shares · " if C.nz(r.shares) and r.shares else ""}{C.esc(fits_words(r))}</div></td></tr>'
                    for r in c.itertuples(index=False))
-    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Name</th><th>PL</th><th class="num">vs index</th>'
+    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Name</th><th>PL rating</th><th class="num">vs index</th>'
          f'<th class="num">Upside</th></tr></thead><tbody>{body}</tbody></table></div>')
     pick = {short(x): x for x in c["Company"] if x in core["sector_all"]}
 
@@ -6042,7 +5702,7 @@ def best_asks(fm, first, funds, n=6):
 
 
 def peer_valuation(co, v):
-    """The stock beside its PL sub-sector peers: rating, P/E, P/B, ROE, upside."""
+    """The stock beside its sub-sector peers: rating, P/E, P/B, ROE, upside."""
     if v is None or not C.nz(v.get("pl_sector")) or val.empty:
         return
     bb = BB.get(co)
@@ -6058,11 +5718,11 @@ def peer_valuation(co, v):
                    f'<td class="num {C.sign_cls(r.upside) if C.nz(r.upside) else ""}">{f1(r.upside, "%")}</td></tr>'
                    for r in peers.itertuples(index=False))
     med = SECTOR_MED.get(v["pl_sector"])
-    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Valuation vs PL peers · {C.esc(v["pl_sector"])}</th>'
-         f'<th>PL</th><th class="num">{D.vlabel("pe_trailing")}</th><th class="num">{D.vlabel("pb")}</th>'
+    html(f'<div class="lux-wrap cs-wrap"><table class="lux cs"><thead><tr><th>Valuation vs sector peers · {C.esc(v["pl_sector"])}</th>'
+         f'<th>PL rating</th><th class="num">{D.vlabel("pe_trailing")}</th><th class="num">{D.vlabel("pb")}</th>'
          f'<th class="num">{D.vlabel("roe_forward")}</th><th class="num">Upside</th>'
          f'</tr></thead><tbody>{body}</tbody></table></div>'
-         + (f'<p class="note">Sub-sector median {D.vlabel("pe_trailing")} {med:.1f}x · largest PL-covered peers by market cap · PL coverage sheet</p>'
+         + (f'<p class="note">Sub-sector median {D.vlabel("pe_trailing")} {med:.1f}x · largest PL-rated peers by market cap · PL ratings sheet</p>'
             if C.nz(med) else ""))
 
 
@@ -6103,7 +5763,7 @@ def page_callsheet():
     if ss.cs_stock not in core["sector_all"]:
         ss.cs_stock = "HDFC Bank Ltd." if "HDFC Bank Ltd." in core["sector_all"] else universe[0]
     html(C.page_header("Call", "Sheet", f"As of {C.mon(end)} · one manager, one stock, one ask · "
-                       "every number from PL coverage and the latest holdings"))
+                       "every number from the PL ratings sheet and the latest holdings"))
     left, right = st.columns(2, gap="large")
 
     with left:
@@ -6162,22 +5822,21 @@ def page_callsheet():
             plural=len(funds) > 1, fw=fw, bw=bw, bench=bench_words), rpt)))
         live_quote(co)
         html(C.kpi_row([
-            C.kpi("PL call", rating or "n/a", C.esc(v["pl_sector"]) if v is not None else "not in PL coverage",
+            C.kpi("PL rating", rating or "n/a", C.esc(v["pl_sector"]) if v is not None else "not in the PL ratings",
                   cls="up" if rating in C.POSITIVE else "dn" if rating in C.NEGATIVE else "gd"),
-            C.kpi("PL target", C.rupee(v["tp"]) if v is not None and C.nz(v["tp"]) else "n/a",
-                  f'{v["upside"]:+.1f}% vs PL CMP {C.rupee(v["cmp"])}' if v is not None and C.nz(v["upside"]) else "",
+            C.kpi("Target", C.rupee(v["tp"]) if v is not None and C.nz(v["tp"]) else "n/a",
+                  f'{v["upside"]:+.1f}% vs sheet CMP {C.rupee(v["cmp"])}' if v is not None and C.nz(v["upside"]) else "",
                   cls=C.sign_cls(v["upside"]) if v is not None and C.nz(v["upside"]) else ""),
             C.kpi(f"{first} vs index", f"{(fw - bw) * 100:+,.0f} bps", f"{fw:.2f}% vs {bw:.2f}% · avg of {len(funds)} funds",
                   cls=C.sign_cls(fw - bw)),
         ]))
         if rpt is not None:
-            html(f'<p class="note">PL call and target from the PL report of {C.esc(rpt.get("date") or "?")} '
+            html(f'<p class="note">PL rating and target from the company report of {C.esc(rpt.get("date") or "?")} '
                  f'({C.esc(rpt.get("source") or "entered by hand")}); the coverage sheet says '
                  f'{C.esc(str(sheet_v["rating"]).upper() if sheet_v is not None and C.nz(sheet_v["rating"]) else "no call")}. '
                  'Switch off under Advanced to use the sheet only.</p>')
         house = D.active_funds(core, end)
         hfw, _, _ = position_of(co, house)
-        model_block(co, house_fw=hfw, who=first, who_fw=fw)
         if len(per) > 1:
             lim = max(0.5, float(per["gap"].abs().max()))
             body = "".join(f'<tr><td><div class="cs-co">{C.esc(r.Fund)}</div><div class="cs-sub">vs {C.esc(r.Benchmark)}</div></td>'
@@ -6215,9 +5874,9 @@ def page_callsheet():
                            f"Position: {fw:.2f}% vs {bw:.2f}% ({(fw - bw) * 100:+,.0f} bps), holdings as of {C.mon(end)}", "",
                            *[f"{i}. {lab}: {t}" for i, (lab, t, _) in enumerate(pts, 1)], "",
                            f"THE ASK: {sentence}", "",
-                           "Source: PL coverage sheet, latest holdings" + (", PL report" if rpt is not None else "")
+                           "Source: PL ratings sheet, latest holdings" + (", company report" if rpt is not None else "")
                            + ". Fixed templates; no generated text."])
-        st.download_button("Download call note", note, file_name=f"call_note_{first}_{TICKER_OF.get(co, 'stock')}.txt",
+        ED.download("Download call note", note, file_name=f"call_note_{first}_{TICKER_OF.get(co, 'stock')}.txt",
                            key="cs_note")
 
 

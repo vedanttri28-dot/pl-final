@@ -248,7 +248,7 @@ BLOCKED = {"DRIFT", "MANDATE", "RESTRICTED"}      # never a recommendation: outs
 
 
 def ask_for(rating, fw, bw):
-    """What to ask him to do, from PL's rating and his position. Fixed rules:
+    """What to ask him to do, from the PL rating and his position. Fixed rules:
 
     PL Buy/Accumulate  · not held, or under the index  -> ask PL's word (BUY / ACCUMULATE)
                        · already at or over the index  -> HOLD
@@ -270,10 +270,10 @@ def ask_for(rating, fw, bw):
     if r in PL_NEG:
         if fw > 0.005:
             return r, f"holds {fw:.1f}% · {(gap) * 100:+,.0f} bps vs index"
-        return "AVOID", "not held · already agrees with PL"
+        return "AVOID", "not held · already agrees with the PL rating"
     if r == "HOLD":
         return "HOLD", f"holds {fw:.1f}%" if fw > 0.005 else "not held"
-    return "", "not in PL coverage"
+    return "", "not in the PL ratings"
 
 
 def fitting(core, co, pos, bb=None):
@@ -308,7 +308,7 @@ def ask_in(core, co, rating, pos, bb=None):
 
 
 def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
-    """One row per PL-covered stock: average weight across `funds`, their
+    """One row per PL-rated stock: average weight across `funds`, their
     benchmarks' weight, PL rating/target, the ask, and the factual one-liner.
     Weights are averaged over the funds whose mandate allows the stock (`fits`); one no fund may own is never an ask.
     Also returns sector totals (his weight vs index)."""
@@ -352,15 +352,15 @@ def call_sheet(core, val, funds, end, override=D.MANDATE, sector_med=None):
                          upside=v["upside"], cmp=v["cmp"], tp=v["tp"], ask=ask, pos=pos, why=why, why_kind=kind,
                          fits=tuple(x["fits"]), n_fit=len(x["fits"]), n_funds=n))
     cs = pd.DataFrame(rows, columns=["Company", "bb", "Sector", "fund_wt", "bench_wt", "gap", "n_hold", "shares", "value", "in_book", "rating", "upside", "cmp", "tp", "ask", "pos",
-                                     "why", "why_kind", "fits", "n_fit", "n_funds"])          # no PL sheet: no rows, but every page finds its columns
+                                     "why", "why_kind", "fits", "n_fit", "n_funds"])          # no PL ratings sheet: no rows, but every page finds its columns
     cs["order"] = cs["ask"].map(ASK_ORDER).fillna(9)
     return cs, secs
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  The five talking points: fixed f-strings over PL coverage + positions
+#  The five talking points: fixed f-strings over PL ratings + positions
 # ─────────────────────────────────────────────────────────────────────────────
-TP_LABELS = ["Rating & Target", "Valuation", "Quality", "Momentum", "Positioning & PL Model", "Latest PL report"]
+TP_LABELS = ["Rating & Target", "Valuation", "Quality", "Momentum", "Positioning", "Latest company report"]
 
 
 def _num(v, key):
@@ -392,31 +392,15 @@ FIN_SUBSECTORS = {"Banks", "Insurance", "Asset Management Companies", "NBFC", "N
                   "Capital Markets", "Financial Services", "Financial Service", "Microfinance", "Exchanges", "Diversified Financials"}
 
 
-def model_point(m):
-    """The PL Model Portfolio half of Point 5. m: dict from the app, or None
-    when no model has been parsed."""
-    if m is None:
-        return ""
-    if not m.get("in_model"):
-        return "Not in PL Model Portfolio (large-cap NIFTY 50 model)."
-    pl, nf = m.get("pl_wt"), m.get("nifty_wt")
-    if pl is None or pd.isna(pl):
-        return "In the PL Model Portfolio; weight not shown in the PDF."
-    nft = f"{nf:.1f}%" if nf is not None and pd.notna(nf) else "not in NIFTY 50"
-    stance = m.get("stance") or ("Overweight" if nf is not None and pd.notna(nf) and pl > nf + .05 else
-                                 "Underweight" if nf is not None and pd.notna(nf) and pl < nf - .05 else "Equal weight")
-    return f"PL Model Portfolio {pl:.1f}% vs NIFTY 50 {nft} ({stance})."
-
-
-def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, model=None, asof=None):
-    """'5 Things to Say on the Call', strictly from the PL sheet (v), the
-    holdings (pos) and the PL model (model). Fixed f-strings only.
+def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, asof=None):
+    """'5 Things to Say on the Call', strictly from the PL ratings sheet (v), the
+    and the holdings (pos). Fixed f-strings only.
 
     yrs:    {column: 'FY26A' / 'FY27E'} detected from the sheet
-    report: the newest saved PL report note (or None). When given, Point 1
+    report: the newest saved company report note (or None). When given, Point 1
             uses its rating and target, labelled with its date, and a sixth
             line quotes its headline verbatim.
-    asof:   the PL sheet date (Timestamp)
+    asof:   the PL ratings sheet date (Timestamp)
     Returns [(label, text, has_data)]. A missing number says so."""
     sector_med, yrs = sector_med or {}, yrs or {}
     y = lambda c, d: yrs.get(c, d)
@@ -426,7 +410,7 @@ def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, model=No
     r_rating = str((report or {}).get("rating") or "").strip().upper()
     r_tp, r_cmp = _num(report, "tp") if report else None, _num(report, "cmp") if report else None
     r_date = pd.to_datetime((report or {}).get("date"), errors="coerce")
-    when = f"PL report of {r_date:%d %b %Y}" if pd.notna(r_date) else "latest PL report"
+    when = f"company report of {r_date:%d %b %Y}" if pd.notna(r_date) else "latest company report"
     if report and r_rating and r_tp is not None:
         base = r_cmp or cmp_
         bits = [f"PL {r_rating}", f"TP ₹{r_tp:,.0f}"]
@@ -438,12 +422,12 @@ def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, model=No
         bits = [f"PL {rating}", f"TP ₹{tp:,.0f}"]
         if up is not None:
             bits.append(f"{up:+.1f}% {'upside' if up >= 0 else 'downside'}")
-        bits.append(f"CMP ₹{cmp_:,.0f}" if cmp_ else "CMP not in PL coverage")
+        bits.append(f"CMP ₹{cmp_:,.0f}" if cmp_ else "CMP not in the PL ratings")
         out.append((" · ".join(bits) + ".", True))
     elif rating:
-        out.append((f"PL {rating} · target price not in PL coverage.", True))
+        out.append((f"PL {rating} · target price not in the PL ratings.", True))
     else:
-        out.append(("Not in PL coverage: no rating or target.", False))
+        out.append(("Not in the PL ratings: no rating or target.", False))
 
     pe, pef = _num(v, "pe_trailing"), _num(v, "pe_current")
     sub = v.get("pl_sector") if v is not None else None
@@ -451,13 +435,13 @@ def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, model=No
     parts = []
     if pe is not None and pe > 0:
         m = (f" vs {sub} median {float(med):.1f}x" if med is not None and pd.notna(med) else
-             " (no sub-sector median in PL coverage)")
+             " (no sub-sector median in the PL ratings)")
         parts.append(f"Trailing P/E {pe:.1f}x ({y('pe_trailing', 'FY26A')}){m}")
     if pef is not None and pef > 0:
         parts.append(f"Forward P/E {pef:.1f}x ({y('pe_current', 'FY27E')})")
     elif pef is not None and pef < 0:
-        parts.append(f"PL estimates a loss in {y('pe_current', 'FY27E')}, so no forward P/E")
-    out.append((" · ".join(parts) + "." if parts else "P/E not in PL coverage.", bool(parts)))
+        parts.append(f"the ratings sheet estimates a loss in {y('pe_current', 'FY27E')}, so no forward P/E")
+    out.append((" · ".join(parts) + "." if parts else "P/E not in the PL ratings.", bool(parts)))
 
     roe, roce, eps = _num(v, "roe_forward"), _num(v, "roce_forward"), _num(v, "eps_cagr")
     parts = []
@@ -469,18 +453,17 @@ def talking_points(v, sector_med=None, pos=None, report=None, yrs=None, model=No
         parts.append(f"ROCE {roce:.1f}% ({y('roce_forward', 'FY27E')})")
     if eps is not None:
         parts.append(f"EPS growth {eps:+.1f}% ({y('eps_cagr', 'FY27E')})")
-    out.append((" · ".join(parts) + "." if parts else "ROE not in PL coverage.", bool(parts)))
+    out.append((" · ".join(parts) + "." if parts else "ROE not in the PL ratings.", bool(parts)))
 
     a1, r1 = _num(v, "abs_1m"), _num(v, "rel_1m")
-    when_sheet = f"as of PL sheet of {asof:%d %b %Y}" if asof is not None else "per the PL sheet"
+    when_sheet = f"as of PL ratings sheet of {asof:%d %b %Y}" if asof is not None else "per the PL ratings sheet"
     if a1 is not None:
         rel = f" ({r1:+.1f}% vs market)" if r1 is not None else ""
         out.append((f"1M return {a1:+.1f}%{rel}, {when_sheet}.", True))
     else:
-        out.append(("1-month return not in PL coverage.", False))
+        out.append(("1-month return not in the PL ratings.", False))
 
-    mp = model_point(model)
-    out.append(((positioning_point(pos) + (" " + mp if mp else "")).strip(), bool(pos)))
+    out.append((positioning_point(pos), bool(pos)))
     head = str((report or {}).get("headline") or "").strip()
     if head:
         src = str(report.get("source") or "").strip()
@@ -497,10 +480,10 @@ def the_ask(first, stock, v, fw, bw, bench):
     bw = 0.0 if bw is None or pd.isna(bw) else float(bw)
     gap = fw - bw
     if not rating:
-        return "", f"No PL call on {stock}, so there's no ask."
+        return "", f"No PL rating on {stock}, so there's no ask."
     ask, _ = ask_for(rating, fw, bw)
-    target = (f"given the {up:.1f}% upside to PL's ₹{tp:,.0f} target" if up is not None and tp is not None and up >= 0
-              else f"given PL's {rating} call")
+    target = (f"given the {up:.1f}% upside to the ₹{tp:,.0f} target" if up is not None and tp is not None and up >= 0
+              else f"given the PL rating of {rating}")
     if ask in PL_POS:
         if fw <= 0.005:
             return ask, (f"Ask {first} to build a position in {stock} {target}. "
@@ -508,12 +491,12 @@ def the_ask(first, stock, v, fw, bw, bench):
         return ask, (f"Ask {first} to increase allocation in {stock} {target}. "
                      f"{first} is {(abs(gap)) * 100:,.0f} bps under {bench}.")
     if ask == "HOLD" and rating in PL_POS:
-        return "HOLD", (f"{first} is already {(gap) * 100:+,.0f} bps vs {bench} on {stock}, and PL's {rating} backs that. "
+        return "HOLD", (f"{first} is already {(gap) * 100:+,.0f} bps vs {bench} on {stock}, and the PL rating of {rating} backs that. "
                         "No ask: reinforce.")
     if ask in PL_NEG:
         move = (f"with {abs(up):.1f}% downside" if up is not None and up < 0
                 else f"({up:+.1f}% to target)" if up is not None else "")
         return ask, f"Ask {first} to cut {stock}: PL rates it {rating} {move}, and {first} holds {fw:.1f}%.".replace("  ", " ")
     if ask == "AVOID":
-        return "AVOID", f"{first} doesn't own {stock}, in line with PL's {rating}. No ask."
+        return "AVOID", f"{first} doesn't own {stock}, in line with the PL rating of {rating}. No ask."
     return "HOLD", f"PL rates {stock} HOLD, so there's no ask."
