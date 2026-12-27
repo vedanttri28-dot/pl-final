@@ -1,6 +1,6 @@
 # =============================================================================
 #  PL ALPHA RADAR
-#  Institutional Sales Dashboard  |  Prabhudas Lilladher
+#  Institutional Sales Dashboard
 #
 #  Built for a broker on the phone, not an analyst running a screen. Open one
 #  fund and answer, in seconds: who to call, what he got right and wrong, what
@@ -543,7 +543,7 @@ SRC_DERIVED = ("stock returns derived from index weight drift, anchored to "
 # ── SIDEBAR : FILTERS ONLY, NAVIGATION IS AT THE TOP ─────────────────────────
 with st.sidebar:
     st.markdown(f'<div style="font-size:.94rem;font-weight:700;letter-spacing:3px;'
-                f'color:{GOLD};">PL CAPITAL</div>'
+                f'color:{GOLD};">DASHBOARD</div>'
                 f'<div style="font-size:.55rem;letter-spacing:1.6px;color:{MUTED};'
                 f'margin-bottom:14px;">ALPHA RADAR</div>', unsafe_allow_html=True)
 
@@ -1112,7 +1112,7 @@ st.markdown(f"""
   <div><div class="t2">Institutional Equity Sales &middot; Fund Positioning</div>
        <div class="t1">Alpha Radar</div>
        <div class="ctx">{ctx}</div></div>
-  <div class="logo">PL CAPITAL<small>Prabhudas Lilladher</small></div>
+  <div class="logo">DASHBOARD</div>
 </div>
 <div class="winbar">
   <span>Holdings window <b>{WIN}</b> &middot; {N_SNAPS} monthly snapshot{"" if N_SNAPS == 1 else "s"}
@@ -7141,5 +7141,5 @@ elif VIEW == "Research Coverage":
         jump("Load a new valuation sheet", "Data Desk", None, stretch=True)
 
 
-st.caption("PL Alpha Radar · Prabhudas Lilladher institutional sales desk · "
+st.caption("Institutional sales desk · "
                "official figures are quoted, derived figures are estimates")
