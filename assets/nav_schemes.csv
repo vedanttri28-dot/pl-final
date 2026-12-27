@@ -1,0 +1,823 @@
+code,house,fund,scheme,type,amc
+100033,absl,Large & Mid Cap Fund,Aditya Birla Sun Life Large & Mid Cap Fund,Large & Mid Cap,Aditya Birla Sun Life Mutual Fund
+100064,absl,MNC Fund,Aditya Birla Sun Life MNC Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+100081,dsp,Aggressive Hybrid Fund,DSP Aggressive Hybrid Fund,Aggressive Hybrid,DSP Mutual Fund
+100119,hdfc,Balanced Advantage Fund,HDFC Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,HDFC Mutual Fund
+100175,quant,ELSS Tax Saver Fund,Quant ELSS Tax Saver Fund,ELSS,quant Mutual Fund
+100177,quant,Small Cap Fund,Quant Small Cap Fund,Small Cap,quant Mutual Fund
+100219,jm,JM Large Cap Fund,JM Large Cap Fund,Large Cap,JM Financial Mutual Fund
+100221,jm,JM Aggressive Hybrid Fund,JM Aggressive Hybrid Fund,Aggressive Hybrid,JM Financial Mutual Fund
+100254,jm,JM Value Fund,JM Value Fund,Value,JM Financial Mutual Fund
+100313,licmf,Flexi Cap Fund,LIC MF Flexi Cap Fund,Flexi Cap,LIC Mutual Fund
+100323,licmf,Aggressive Hybrid Fund,LIC MF Aggressive Hybrid Fund,Aggressive Hybrid,LIC Mutual Fund
+100349,icicimf,Large & Mid Cap Fund,ICICI Prudential Large & Mid Cap Fund,Large & Mid Cap,ICICI Prudential Mutual Fund
+100352,icicimf,FMCG Fund,ICICI Prudential FMCG Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+100354,icicimf,ELSS - Tax Saver Fund,ICICI Prudential ELSS - Tax Saver Fund,ELSS- Tax Saver,ICICI Prudential Mutual Fund
+100356,icicimf,Aggressive Hybrid Fund,ICICI Prudential Aggressive Hybrid Fund,Aggressive Hybrid,ICICI Prudential Mutual Fund
+100363,icicimf,Technology Fund,ICICI Prudential Technology Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+100377,nippon,Growth Mid Cap Fund,Nippon India Growth Mid Cap Fund,Mid Cap,Nippon India Mutual Fund
+100380,nippon,Vision Large & Mid Cap Fund,Nippon India Vision Large & Mid Cap Fund,Large & Mid Cap,Nippon India Mutual Fund
+100414,tata,Aggressive Hybrid Fund,Tata Aggressive Hybrid Fund,Aggressive Hybrid,Tata Mutual Fund
+100415,tata,Ethical Fund,Tata Ethical Fund,Sectoral/ Thematic,Tata Mutual Fund
+100471,franklin,Franklin India Large Cap Fund,Franklin India Large Cap Fund,Large Cap,Franklin Templeton Mutual Fund
+100473,franklin,Franklin India Mid Cap Fund,Franklin India Mid Cap Fund,Mid Cap,Franklin Templeton Mutual Fund
+100475,tata,Large Cap Fund,Tata Large Cap Fund,Large Cap,Tata Mutual Fund
+100476,taurus,Flexi Cap Fund,Taurus Flexi Cap Fund,Flexi Cap,Taurus Mutual Fund
+100477,taurus,Mid Cap Fund,Taurus Mid Cap Fund,Mid Cap,Taurus Mutual Fund
+100480,taurus,ELSS Tax Saver Fund,Taurus ELSS Tax Saver Fund,ELSS,Taurus Mutual Fund
+100496,franklin,Templeton India Value Fund,Templeton India Value Fund,Value,Franklin Templeton Mutual Fund
+100520,franklin,Franklin India Flexi Cap Fund,Franklin India Flexi Cap Fund,Flexi Cap,Franklin Templeton Mutual Fund
+100522,franklin,Franklin India Technology Fund,Franklin India Technology Fund,Sectoral/ Thematic,Franklin Templeton Mutual Fund
+100526,franklin,Franklin India ELSS Tax Saver Fund,Franklin India ELSS Tax Saver Fund,ELSS,Franklin Templeton Mutual Fund
+100536,franklin,Franklin India Retirement Fund,Franklin India Retirement Fund,Retirement,Franklin Templeton Mutual Fund
+100550,franklin,Franklin India Aggressive Hybrid Fund,Franklin India Aggressive Hybrid Fund,Aggressive Hybrid,Franklin Templeton Mutual Fund
+100601,canara,Conservative Hybrid Fund,Canara Robeco Conservative Hybrid Fund,Conservative Hybrid,Canara Robeco Mutual Fund
+100631,quant,Multi Cap Fund,Quant Multi Cap Fund,Multi Cap,quant Mutual Fund
+100646,uti,- Unit Linked Insurance Plan,UTI - Unit Linked Insurance Plan,Dynamic Asset Allocation or Balanced Advantage,UTI Mutual Fund
+100651,uti,- Large Cap Fund,UTI - Large Cap Fund,Large Cap,UTI Mutual Fund
+100664,uti,Large & Mid Cap Fund,UTI Large & Mid Cap Fund,Large & Mid Cap,UTI Mutual Fund
+100669,uti,- Flexi Cap Fund.,UTI - Flexi Cap Fund.,Flexi Cap,UTI Mutual Fund
+100682,uti,Retirement Fund,UTI Retirement Fund,Retirement,UTI Mutual Fund
+100684,uti,Aggressive Hybrid Fund,UTI Aggressive Hybrid Fund,Aggressive Hybrid,UTI Mutual Fund
+100740,uti,- MNC Fund,UTI - MNC Fund,Sectoral/ Thematic,UTI Mutual Fund
+100795,sundaram,Small Cap Fund,Sundaram Small Cap Fund,Small Cap,Sundaram Mutual Fund
+100807,uti,- Healthcare Fund,UTI - Healthcare Fund,Sectoral/ Thematic,UTI Mutual Fund
+100821,uti,ELSS Tax Saver Fund,UTI ELSS Tax Saver Fund,ELSS,UTI Mutual Fund
+100865,licmf,ELSS Tax Saver Fund,LIC MF ELSS Tax Saver Fund,ELSS- Tax Saver,LIC Mutual Fund
+100900,hdfc,Children's Fund,HDFC Children's Fund,Children’s,HDFC Mutual Fund
+100948,franklin,Franklin India Conservative Hybrid Fund,Franklin India Conservative Hybrid Fund,Conservative Hybrid,Franklin Templeton Mutual Fund
+100968,sbimf,Conservative Hybrid Fund,SBI CONSERVATIVE HYBRID FUND,Conservative Hybrid,SBI Mutual Fund
+101065,quant,Mid Cap Fund,Quant Mid Cap Fund,Mid Cap,quant Mutual Fund
+101070,quant,Aggressive Hybrid Fund,Quant Aggressive Hybrid Fund,Aggressive Hybrid,quant Mutual Fund
+101072,quant,Multi Asset Allocation Fund,Quant Multi Asset Allocation Fund,Multi Asset Allocation,quant Mutual Fund
+101127,icicimf,Children's Fund,ICICI Prudential Children's Fund,Children’s,ICICI Prudential Mutual Fund
+101144,icicimf,Multi Asset Allocation Fund,ICICI Prudential Multi Asset Allocation Fund,Multi Asset Allocation,ICICI Prudential Mutual Fund
+101161,nippon,Multi Cap Fund,Nippon India Multi Cap Fund,Multi Cap,Nippon India Mutual Fund
+101169,sbimf,Children's Fund - Savings Plan,SBI CHILDREN'S FUND - SAVINGS PLAN,Children’s,SBI Mutual Fund
+101209,taurus,Large Cap Fund,Taurus Large Cap Fund,Large Cap,Taurus Mutual Fund
+101228,icicimf,Multi Cap Fund,ICICI Prudential Multi Cap Fund,Multi Cap,ICICI Prudential Mutual Fund
+101262,nippon,Power & Infra Fund,Nippon India Power & Infra Fund,Sectoral,Nippon India Mutual Fund
+101271,licmf,Children's Fund,LIC MF Children's Fund,Children’s,LIC Mutual Fund
+101491,tata,Childrens Fund,Tata Childrens Fund,Children’s,Tata Mutual Fund
+101539,sundaram,Mid Cap Fund,Sundaram Mid Cap Fund,Mid Cap,Sundaram Mutual Fund
+101585,hdfc,Equity Savings Fund,HDFC Equity Savings Fund,Equity Savings,HDFC Mutual Fund
+101592,absl,Midcap Fund,Aditya Birla Sun Life Midcap Fund,Mid Cap,Aditya Birla Sun Life Mutual Fund
+101594,hsbc,Large Cap Fund,HSBC Large Cap Fund,Large Cap,HSBC Mutual Fund
+101635,dsp,Large Cap Fund,DSP Large Cap Fund,Large Cap,DSP Mutual Fund
+101672,tata,Value Fund,Tata Value Fund,Value,Tata Mutual Fund
+101738,absl,Dividend Yield Fund,Aditya Birla Sun Life Dividend Yield Fund,Dividend Yield,Aditya Birla Sun Life Mutual Fund
+101762,hdfc,Flexi Cap Fund,HDFC Flexi Cap Fund,Flexi Cap,HDFC Mutual Fund
+101764,hdfc,Value Fund,HDFC Value Fund,Value,HDFC Mutual Fund
+101766,tata,Infrastructure Fund,Tata Infrastructure Fund,Sectoral/ Thematic,Tata Mutual Fund
+101818,absl,Conservative Hybrid Fund,Aditya Birla Sun Life Conservative Hybrid Fund,Conservative Hybrid,Aditya Birla Sun Life Mutual Fund
+101824,tata,Large & Mid Cap Fund,Tata Large & Mid Cap Fund,Large & Mid Cap,Tata Mutual Fund
+101834,uti,- Master Equity Plan Unit Scheme,UTI - Master Equity Plan Unit Scheme,ELSS,UTI Mutual Fund
+101853,sundaram,Value Fund,Sundaram Value Fund,Value,Sundaram Mutual Fund
+101862,nippon,Banking & Financial Services Fund,Nippon India Banking & Financial Services Fund,Sectoral,Nippon India Mutual Fund
+101869,licmf,Conservative Hybrid Fund,LIC MF Conservative Hybrid Fund,Conservative Hybrid,LIC Mutual Fund
+101922,canara,Flexi Cap Fund,Canara Robeco Flexi Cap Fund,Flexi Cap,Canara Robeco Mutual Fund
+101979,hdfc,ELSS - Tax Saver Fund,HDFC ELSS - Tax Saver Fund,ELSS- Tax Saver,HDFC Mutual Fund
+102000,hdfc,Large Cap Fund,HDFC Large Cap Fund,Large Cap,HDFC Mutual Fund
+102020,baroda,Multi Cap Fund,Baroda BNP Paribas Multi Cap Fund,Multi Cap,Baroda BNP Paribas Mutual Fund
+102142,sundaram,Consumption Fund (Formerly Known as Sundaram Rural and Consumption Fund),Sundaram Consumption Fund (Formerly Known as Sundaram Rural and Consumption Fund),Sectoral/ Thematic,Sundaram Mutual Fund
+102147,hdfc,Conservative Hybrid Fund,HDFC Conservative Hybrid Fund,Conservative Hybrid,HDFC Mutual Fund
+102172,nippon,Conservative Hybrid Fund,Nippon India Conservative Hybrid Fund,Conservative Hybrid,Nippon India Mutual Fund
+102252,hsbc,Flexi Cap Fund,HSBC Flexi Cap Fund,Flexi Cap,HSBC Mutual Fund
+102262,hsbc,Conservative Hybrid Fund,HSBC Conservative Hybrid Fund,Conservative Hybrid,HSBC Mutual Fund
+102267,uti,Children's Equity Fund,UTI Children's Equity Fund,Children’s,UTI Mutual Fund
+102328,tata,Mid Cap Fund,Tata Mid Cap Fund,Mid Cap,Tata Mutual Fund
+102330,icicimf,Conservative Hybrid Fund,ICICI Prudential Conservative Hybrid Fund,Conservative Hybrid,ICICI Prudential Mutual Fund
+102394,uti,- Mid Cap Fund,UTI - Mid Cap Fund,Mid Cap,UTI Mutual Fund
+102395,uti,- Infrastructure Fund,UTI - Infrastructure Fund,Sectoral/ Thematic,UTI Mutual Fund
+102398,uti,- Transportation and Logistics Fund,UTI - Transportation and Logistics Fund,Thematic,UTI Mutual Fund
+102401,uti,- Banking and Financial Services Fund,UTI - Banking and Financial Services Fund,Sectoral/ Thematic,UTI Mutual Fund
+102414,sbimf,Contra Fund,SBI CONTRA FUND,Contra,SBI Mutual Fund
+102431,nippon,Pharma Fund,Nippon India Pharma Fund,Sectoral,Nippon India Mutual Fund
+102434,dsp,India T.I.G.E.R. Fund,DSP India T.I.G.E.R. Fund,Thematic,DSP Mutual Fund
+102448,dsp,Conservative Hybrid Fund,DSP Conservative Hybrid Fund,Conservative Hybrid,DSP Mutual Fund
+102528,icicimf,Mid Cap Fund,ICICI Prudential Mid Cap Fund,Mid Cap,ICICI Prudential Mutual Fund
+102535,uti,Conservative Hybrid Fund,UTI Conservative Hybrid Fund,Conservative Hybrid,UTI Mutual Fund
+102594,icicimf,Value Fund (erstwhile Value Discovery Fund),ICICI Prudential Value Fund (erstwhile Value Discovery Fund),Value,ICICI Prudential Mutual Fund
+102751,nippon,Consumption Fund,Nippon India Consumption Fund,Thematic,Nippon India Mutual Fund
+102756,sbimf,Focused Fund,SBI FOCUSED FUND,Focused,SBI Mutual Fund
+102760,hdfc,Focused Fund,HDFC Focused Fund,Focused,HDFC Mutual Fund
+102823,sbimf,Healthcare Opportunities Fund,SBI HEALTHCARE OPPORTUNITIES FUND,Sectoral/ Thematic,SBI Mutual Fund
+102846,nippon,Balanced Advantage Fund,Nippon India Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Nippon India Mutual Fund
+102875,kotak,Small Cap Fund,Kotak Small Cap Fund,Small Cap,Kotak Mahindra Mutual Fund
+102883,franklin,Franklin India Large & Mid Cap Fund,Franklin India Large & Mid Cap Fund,Large & Mid Cap,Franklin Templeton Mutual Fund
+102885,sbimf,Aggressive Hybrid Fund,SBI AGGRESSIVE HYBRID FUND,Aggressive Hybrid,SBI Mutual Fund
+102920,canara,Large and Mid Cap Fund,Canara Robeco Large and Mid Cap Fund,Large & Mid Cap,Canara Robeco Mutual Fund
+102941,sbimf,Midcap Fund,SBI MIDCAP FUND,Mid Cap,SBI Mutual Fund
+102948,hdfc,Aggressive Hybrid Fund,HDFC Aggressive Hybrid Fund,Aggressive Hybrid,HDFC Mutual Fund
+103024,sbimf,Large & Midcap Fund,SBI LARGE & MIDCAP FUND,Large & Mid Cap,SBI Mutual Fund
+103026,uti,- Dividend Yield Fund,UTI - Dividend Yield Fund,Dividend Yield,UTI Mutual Fund
+103034,sbimf,MNC Fund,SBI MNC FUND,Sectoral/ Thematic,SBI Mutual Fund
+103040,kotak,Contra Fund,Kotak Contra Fund,Contra,Kotak Mahindra Mutual Fund
+103085,nippon,Value Fund,Nippon India Value Fund,Value,Nippon India Mutual Fund
+103098,uti,Value Fund,UTI Value Fund,Value,UTI Mutual Fund
+103111,absl,Consumption Fund,Aditya Birla Sun Life Consumption Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+103131,hdfc,Multi Asset Allocation Fund,HDFC Multi Asset Allocation Fund,Multi Asset Allocation,HDFC Mutual Fund
+103145,sbimf,Comma Fund,SBI COMMA FUND,Sectoral/ Thematic,SBI Mutual Fund
+103149,icicimf,Infrastructure Fund,ICICI Prudential Infrastructure Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+103151,franklin,Franklin India Opportunities Fund,Franklin India Opportunities Fund,Sectoral/ Thematic,Franklin Templeton Mutual Fund
+103155,absl,Aggressive Hybrid Fund,Aditya Birla Sun Life Aggressive Hybrid Fund,Aggressive Hybrid,Aditya Birla Sun Life Mutual Fund
+103166,absl,Flexi Cap Fund,Aditya Birla Sun Life Flexi Cap Fund,Flexi Cap,Aditya Birla Sun Life Mutual Fund
+103168,absl,Digital India Fund,Aditya Birla Sun Life Digital India Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+103174,absl,Large Cap Fund,Aditya Birla Sun Life Large Cap Fund,Large Cap,Aditya Birla Sun Life Mutual Fund
+103196,nippon,ELSS Tax Saver Fund,Nippon India ELSS Tax Saver Fund,ELSS- Tax Saver,Nippon India Mutual Fund
+103215,sbimf,Flexicap Fund,SBI FLEXICAP FUND,Flexi Cap,SBI Mutual Fund
+103234,kotak,Large & Mid Cap Fund,Kotak Large & Mid Cap Fund,Large & Mid Cap,Kotak Mahindra Mutual Fund
+103309,absl,Focused Fund,Aditya Birla Sun Life Focused Fund,Focused,Aditya Birla Sun Life Mutual Fund
+103312,icicimf,Exports & Services Fund,ICICI Prudential Exports & Services Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+103339,kotak,ELSS Tax Saver Fund,Kotak ELSS Tax Saver Fund,ELSS,Kotak Mahindra Mutual Fund
+103360,franklin,Franklin India Small Cap Fund,Franklin India Small Cap Fund,Small Cap,Franklin Templeton Mutual Fund
+103390,canara,Infrastructure Fund,Canara Robeco Infrastructure Fund,Thematic,Canara Robeco Mutual Fund
+103408,sbimf,Multi Asset Allocation Fund,SBI MULTI ASSET ALLOCATION FUND,Multi Asset Allocation,SBI Mutual Fund
+103476,absl,Infrastructure Fund,Aditya Birla Sun Life Infrastructure Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+103504,sbimf,Large Cap Fund,SBI Large Cap Fund,Large Cap,SBI Mutual Fund
+103678,franklin,Franklin India Dividend Yield Fund,Franklin India Dividend Yield Fund,Dividend Yield,Franklin Templeton Mutual Fund
+103780,jm,JM Arbitrage Fund,JM Arbitrage Fund,Arbitrage,JM Financial Mutual Fund
+103819,dsp,Large & Mid Cap Fund,DSP Large & Mid Cap Fund,Large & Mid Cap,DSP Mutual Fund
+104075,uti,- Arbitrage Fund,UTI - Arbitrage Fund,Arbitrage,UTI Mutual Fund
+104457,sbimf,Arbitrage Fund,SBI Arbitrage Fund,Arbitrage,SBI Mutual Fund
+104481,dsp,Midcap Fund,DSP Midcap Fund,Mid Cap,DSP Mutual Fund
+104513,quant,Large & Mid Cap Fund,Quant Large & Mid Cap Fund,Large & Mid Cap,quant Mutual Fund
+104523,sbimf,ESG Exclusionary Strategy Fund,SBI ESG Exclusionary Strategy Fund,Sectoral/ Thematic,SBI Mutual Fund
+104636,invesco,ELSS Tax Saver Fund,Invesco India ELSS Tax Saver Fund,ELSS- Tax Saver,Invesco Mutual Fund
+104637,nippon,Focused Fund,Nippon India Focused Fund,Focused,Nippon India Mutual Fund
+104683,icicimf,Arbitrage Fund,ICICI Prudential Arbitrage Fund,Arbitrage,ICICI Prudential Mutual Fund
+104685,icicimf,Balanced Advantage Fund,ICICI Prudential Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,ICICI Prudential Mutual Fund
+104772,dsp,ELSS Tax Saver Fund,DSP ELSS Tax Saver Fund,ELSS- Tax Saver,DSP Mutual Fund
+104908,kotak,Mid Cap Fund,Kotak Mid Cap Fund,Mid Cap,Kotak Mahindra Mutual Fund
+105001,sundaram,Large and Midcap Fund,Sundaram Large and Midcap Fund,Large & Mid Cap,Sundaram Mutual Fund
+105417,taurus,Infrastructure Fund,Taurus Infrastructure Fund,Sectoral/ Thematic,Taurus Mutual Fund
+105460,invesco,Contra Fund,Invesco India Contra Fund,Contra,Invesco Mutual Fund
+105503,invesco,Mid Cap Fund,Invesco India Mid Cap Fund,Mid Cap,Invesco Mutual Fund
+105603,invesco,Arbitrage Fund,Invesco India Arbitrage Fund,Arbitrage,Invesco Mutual Fund
+105628,sbimf,ELSS Tax Saver Fund,SBI ELSS Tax Saver Fund,ELSS,SBI Mutual Fund
+105758,hdfc,Mid Cap Fund,HDFC Mid Cap Fund,Mid Cap,HDFC Mutual Fund
+105804,absl,Small Cap Fund,Aditya Birla Sun Life Small Cap Fund,Small Cap,Aditya Birla Sun Life Mutual Fund
+105817,franklin,Franklin India Focused Equity Fund,Franklin India Focused Equity Fund,Focused,Franklin Templeton Mutual Fund
+105875,dsp,Flexi Cap Fund,DSP Flexi Cap Fund,Flexi Cap,DSP Mutual Fund
+105968,kotak,Arbitrage Fund,Kotak Arbitrage Fund,Arbitrage,Kotak Mahindra Mutual Fund
+105989,dsp,Small Cap Fund,DSP Small Cap Fund,Small Cap,DSP Mutual Fund
+106096,sbimf,Infrastructure Fund,SBI INFRASTRUCTURE FUND,Sectoral/ Thematic,SBI Mutual Fund
+106144,invesco,Large & Mid Cap Fund,Invesco India Large & Mid Cap Fund,Large & Mid Cap,Invesco Mutual Fund
+106166,canara,Aggressive Hybrid Fund,Canara Robeco Aggressive Hybrid Fund,Aggressive Hybrid,Canara Robeco Mutual Fund
+106170,quant,Infrastructure Fund,Quant Infrastructure Fund,Sectoral/ Thematic,quant Mutual Fund
+106235,nippon,Large Cap Fund,Nippon India Large Cap Fund,Large Cap,Nippon India Mutual Fund
+106317,invesco,Balanced Advantage Fund,Invesco India Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Invesco Mutual Fund
+106425,uti,- India Consumer Fund,UTI - India Consumer Fund,Thematic,UTI Mutual Fund
+106654,invesco,Infrastructure Fund,Invesco India Infrastructure Fund,Thematic,Invesco Mutual Fund
+106793,hdfc,Arbitrage Fund,HDFC Arbitrage Fund,Arbitrage,HDFC Mutual Fund
+106823,icicimf,Small Cap Fund,ICICI Prudential Small Cap Fund,Small Cap,ICICI Prudential Mutual Fund
+106871,licmf,Large Cap Fund,LIC MF Large Cap Fund,Large Cap,LIC Mutual Fund
+106873,absl,International Equity Fund,Aditya Birla Sun Life International Equity Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+106979,franklin,Franklin Asian Equity Fund,Franklin Asian Equity Fund,Sectoral/ Thematic,Franklin Templeton Mutual Fund
+107288,jm,JM ELSS - Tax Saver Fund,JM ELSS - Tax Saver Fund,ELSS- Tax Saver,JM Financial Mutual Fund
+107353,invesco,Multi Cap Fund,Invesco India Multi Cap Fund,Multi Cap,Invesco Mutual Fund
+107410,jm,JM Focused Fund,JM Focused Fund,Focused,JM Financial Mutual Fund
+107524,hdfc,Infrastructure Fund,HDFC Infrastructure Fund,Sectoral/ Thematic,HDFC Mutual Fund
+107578,mirae,Large Cap Fund,Mirae Asset Large Cap Fund,Large Cap,Mirae Asset Mutual Fund
+107745,absl,ELSS Tax Saver Fund,Aditya Birla Sun Life ELSS Tax Saver Fund,ELSS,Aditya Birla Sun Life Mutual Fund
+107763,licmf,Infrastructure Fund,LIC MF Infrastructure Fund,Sectoral/ Thematic,LIC Mutual Fund
+108167,absl,Value Fund,Aditya Birla Sun Life Value Fund,Value,Aditya Birla Sun Life Mutual Fund
+108202,dsp,Natural Resources And New Energy Fund,DSP Natural Resources And New Energy Fund,Thematic,DSP Mutual Fund
+108249,nippon,Quant Fund,Nippon India Quant Fund,Sectoral/ Thematic,Nippon India Mutual Fund
+108378,invesco,Financial Services Fund,Invesco India Financial Services Fund,Sectoral,Invesco Mutual Fund
+108466,icicimf,Large Cap Fund (erstwhile Bluechip Fund),ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund),Large Cap,ICICI Prudential Mutual Fund
+108592,bandhan,Focused Fund,Bandhan Focused Fund,Focused,Bandhan Mutual Fund
+108594,bandhan,Flexi Cap Fund,BANDHAN Flexi Cap Fund,Flexi Cap,Bandhan Mutual Fund
+108596,bandhan,Large & Mid Cap Fund,Bandhan Large & Mid Cap Fund,Large & Mid Cap,Bandhan Mutual Fund
+108799,bandhan,Large Cap Fund,BANDHAN LARGE CAP FUND,Large Cap,Bandhan Mutual Fund
+108845,bandhan,Arbitrage Fund,BANDHAN Arbitrage Fund,Arbitrage,Bandhan Mutual Fund
+108909,bandhan,Value Fund,Bandhan Value Fund,Value,Bandhan Mutual Fund
+108995,bandhan,Equity Savings Fund,BANDHAN EQUITY SAVINGS FUND,Equity Savings,Bandhan Mutual Fund
+109059,sundaram,Financial Services Opportunities Fund,Sundaram Financial Services Opportunities Fund,Sectoral/ Thematic,Sundaram Mutual Fund
+109275,quant,Focused Fund,Quant Focused Fund,Focused,quant Mutual Fund
+109445,icicimf,Banking & Financial Services Fund,ICICI Prudential Banking & Financial Services Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+109522,jm,JM Flexi Cap Fund,JM Flexi Cap Fund,Flexi Cap,JM Financial Mutual Fund
+109830,quant,Flexi Cap Fund,Quant Flexi Cap Fund,Flexi Cap,quant Mutual Fund
+110599,boi,Large & Mid Cap Fund,BANK OF INDIA LARGE & MID CAP FUND,Large & Mid Cap,Bank of India Mutual Fund
+111569,bandhan,ELSS - Tax Saver Fund,BANDHAN ELSS - Tax Saver Fund,ELSS- Tax Saver,Bandhan Mutual Fund
+111599,uti,Multi Asset Allocation Fund,UTI Multi Asset Allocation Fund,Multi Asset Allocation,UTI Mutual Fund
+111638,edelweiss,ELSS Tax Saver Fund,Edelweiss ELSS Tax Saver Fund,ELSS- Tax Saver,Edelweiss Mutual Fund
+111709,boi,ELSS Tax Saver Fund,BANK OF INDIA ELSS TAX SAVER FUND,ELSS- Tax Saver,Bank of India Mutual Fund
+111712,boi,Conservative Hybrid Fund,BANK OF INDIA CONSERVATIVE HYBRID FUND,Conservative Hybrid,Bank of India Mutual Fund
+111722,canara,ELSS - Tax Saver Fund,Canara Robeco ELSS - Tax Saver Fund,ELSS- Tax Saver,Canara Robeco Mutual Fund
+111787,taurus,Ethical Fund,Taurus Ethical Fund,Sectoral/ Thematic,Taurus Mutual Fund
+111940,edelweiss,Large Cap Fund,Edelweiss Large Cap Fund,Large Cap,Edelweiss Mutual Fund
+111957,icicimf,Focused Fund,ICICI Prudential Focused Fund,Focused,ICICI Prudential Mutual Fund
+112088,absl,Arbitrage Fund,ADITYA BIRLA SUN LIFE ARBITRAGE FUND,Arbitrage,Aditya Birla Sun Life Mutual Fund
+112090,kotak,Flexi Cap Fund,Kotak Flexi Cap Fund,Flexi Cap,Kotak Mahindra Mutual Fund
+112092,franklin,Franklin Build India Fund,Franklin Build India Fund,Sectoral/ Thematic,Franklin Templeton Mutual Fund
+112098,invesco,Large Cap Fund,Invesco India Large Cap Fund,Large Cap,Invesco Mutual Fund
+112108,edelweiss,Aggressive Hybrid Fund,Edelweiss Aggressive Hybrid Fund,Aggressive Hybrid,Edelweiss Mutual Fund
+112117,edelweiss,Balanced Advantage Fund,Edelweiss Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Edelweiss Mutual Fund
+112152,canara,Consumption Fund,Canara Robeco Consumption Fund,Thematic,Canara Robeco Mutual Fund
+112171,invesco,PSU Equity Fund,Invesco India PSU Equity Fund,Thematic,Invesco Mutual Fund
+112277,axis,Large Cap Fund,Axis Large Cap Fund,Large Cap,Axis Mutual Fund
+112323,axis,ELSS- Tax Saver Fund,Axis ELSS- Tax Saver Fund,ELSS- Tax Saver,Axis Mutual Fund
+112353,bandhan,Conservative Hybrid Fund,BANDHAN CONSERVATIVE HYBRID FUND,Conservative Hybrid,Bandhan Mutual Fund
+112359,boi,Manufacturing & Infrastructure Fund,BANK OF INDIA MANUFACTURING & INFRASTRUCTURE FUND,Sectoral/ Thematic,Bank of India Mutual Fund
+112868,sundaram,Conservative Hybrid Fund (Formerly Known as Sundaram Debt Oriented Hybrid Fund),Sundaram Conservative Hybrid Fund (Formerly Known as Sundaram Debt Oriented Hybrid Fund),Conservative Hybrid,Sundaram Mutual Fund
+112901,dsp,Focused Fund,DSP Focused Fund,Focused,DSP Mutual Fund
+112924,axis,Conservative Hybrid Fund,Axis Conservative Hybrid Fund,Conservative Hybrid,Axis Mutual Fund
+112932,mirae,Large & Midcap Fund,Mirae Asset Large & Midcap Fund,Large & Mid Cap,Mirae Asset Mutual Fund
+112936,nippon,Aggressive Hybrid Fund,Nippon India Aggressive Hybrid Fund,Aggressive Hybrid,Nippon India Mutual Fund
+113064,axis,Multi Asset Allocation Fund,Axis Multi Asset Allocation Fund,Multi Asset Allocation,Axis Mutual Fund
+113099,sbimf,PSU Fund,SBI PSU FUND,Sectoral/ Thematic,SBI Mutual Fund
+113177,nippon,Small Cap Fund,Nippon India Small Cap Fund,Small Cap,Nippon India Mutual Fund
+113221,canara,Large Cap Fund,Canara Robeco Large Cap Fund,Large Cap,Canara Robeco Mutual Fund
+113345,nippon,Arbitrage Fund,Nippon India Arbitrage Fund,Arbitrage,Nippon India Mutual Fund
+114458,kotak,Large Cap Fund,Kotak Large Cap Fund,Large Cap,Kotak Mahindra Mutual Fund
+114476,bandhan,Infrastructure Fund,BANDHAN Infrastructure Fund,Sectoral,Bandhan Mutual Fund
+114564,axis,Midcap Fund,Axis Midcap Fund,Mid Cap,Axis Mutual Fund
+114859,kotak,Conservative Hybrid Fund,Kotak Conservative Hybrid Fund,Conservative Hybrid,Kotak Mahindra Mutual Fund
+114931,mirae,Great Consumer Fund,Mirae Asset Great Consumer Fund,Thematic,Mirae Asset Mutual Fund
+115270,union,Flexi Cap Fund,Union Flexi Cap Fund,Flexi Cap,Union Mutual Fund
+115942,tata,Retirement Savings Fund-Progressive Plan,Tata Retirement Savings Fund-Progressive Plan,Retirement,Tata Mutual Fund
+115943,tata,Retirement Savings Fund-Moderate Plan,Tata Retirement Savings Fund-Moderate Plan,Retirement,Tata Mutual Fund
+115944,tata,Retirement Savings Fund-Conservative Plan,Tata Retirement Savings Fund-Conservative Plan,Retirement,Tata Mutual Fund
+116051,union,ELSS Tax Saver Fund (Formerly Union Tax Saver (ELSS) Fund,Union ELSS Tax Saver Fund (Formerly Union Tax Saver (ELSS) Fund,ELSS,Union Mutual Fund
+116547,groww,Large Cap Fund,Groww Large Cap Fund,Large Cap,Groww Mutual Fund
+117312,taurus,Banking & Financial Services Fund,Taurus Banking & Financial Services Fund,Sectoral/ Thematic,Taurus Mutual Fund
+117549,baroda,Banking and Financial Services Fund,Baroda BNP Paribas Banking and Financial Services Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+117560,axis,Focused Fund,Axis Focused Fund,Focused,Axis Mutual Fund
+117620,icicimf,US Bluechip Equity Fund,ICICI Prudential US Bluechip Equity Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+120576,sbimf,Consumption Opportunities Fund,SBI CONSUMPTION OPPORTUNITIES FUND,Sectoral/ Thematic,SBI Mutual Fund
+120577,sbimf,Technology Opportunities Fund,SBI TECHNOLOGY OPPORTUNITIES FUND,Sectoral/ Thematic,SBI Mutual Fund
+122387,motilal,Focused Fund,Motilal Oswal Focused Fund,Focused,Motilal Oswal Mutual Fund
+122640,ppfas,Flexi Cap Fund,Parag Parikh Flexi Cap Fund,Flexi Cap,PPFAS Mutual Fund
+125305,pgim,Midcap Fund,PGIM India Midcap Fund,Mid Cap,PGIM India Mutual Fund
+125350,axis,Small Cap Fund,Axis Small Cap Fund,Small Cap,Axis Mutual Fund
+125494,sbimf,Small Cap Fund,SBI SMALL CAP FUND,Small Cap,SBI Mutual Fund
+125595,absl,Banking and Financial Services Fund,Aditya Birla Sun Life Banking and Financial Services Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+125713,shriram,Aggressive Hybrid Fund,Shriram Aggressive Hybrid Fund,Aggressive Hybrid,Shriram Mutual Fund
+126394,dsp,Dynamic Asset Allocation Fund,DSP Dynamic Asset Allocation Fund,Dynamic Asset Allocation or Balanced Advantage,DSP Mutual Fund
+127039,motilal,Midcap Fund,Motilal Oswal Midcap Fund,Mid Cap,Motilal Oswal Mutual Fund
+127849,boi,Balanced Advantage Fund,BANK OF INDIA BALANCED ADVANTAGE FUND,Dynamic Asset Allocation or Balanced Advantage,Bank of India Mutual Fund
+129048,motilal,Flexi Cap Fund,Motilal Oswal Flexi Cap Fund,Flexi Cap,Motilal Oswal Mutual Fund
+129213,sundaram,Infrastructure Advantage Fund (Erstwhile Sundaram Capex Opportunities),Sundaram Infrastructure Advantage Fund (Erstwhile Sundaram Capex Opportunities),Sectoral/ Thematic,Sundaram Mutual Fund
+129310,icicimf,Dividend Yield Fund,ICICI Prudential Dividend Yield Fund,Dividend Yield,ICICI Prudential Mutual Fund
+129647,union,Small Cap Fund,Union Small Cap Fund,Small Cap,Union Mutual Fund
+130205,edelweiss,Arbitrage Fund,Edelweiss Arbitrage Fund,Arbitrage,Edelweiss Mutual Fund
+130496,hdfc,Large & Mid Cap Fund,HDFC Large & Mid Cap Fund,Large & Mid Cap,HDFC Mutual Fund
+130502,hdfc,Small Cap Fund,HDFC Small Cap Fund,Small Cap,HDFC Mutual Fund
+130771,axis,Arbitrage Fund,Axis Arbitrage Fund,Arbitrage,Axis Mutual Fund
+130863,nippon,Japan Equity Fund,Nippon India Japan Equity Fund,Thematic,Nippon India Mutual Fund
+131357,bandhan,Balanced Advantage Fund,BANDHAN Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Bandhan Mutual Fund
+131372,kotak,Equity Savings Fund,Kotak Equity Savings Fund,Equity Savings,Kotak Mahindra Mutual Fund
+131578,360one,Focused Fund,360 ONE Focused Fund,Focused,360 ONE Mutual Fund
+131666,absl,Balanced Advantage Fund,Aditya Birla Sun Life Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Aditya Birla Sun Life Mutual Fund
+132757,tata,ELSS - Tax Saver Fund,Tata ELSS - Tax Saver Fund,ELSS- Tax Saver,Tata Mutual Fund
+132998,absl,Equity Savings Fund,Aditya Birla Sun Life Equity Savings Fund,Equity Savings,Aditya Birla Sun Life Mutual Fund
+133036,kotak,Aggressive Hybrid Fund,Kotak Aggressive Hybrid Fund,Aggressive Hybrid,Kotak Mahindra Mutual Fund
+133051,icicimf,Equity Savings Fund,ICICI Prudential Equity Savings Fund,Equity Savings,ICICI Prudential Mutual Fund
+133385,motilal,ELSS Tax Saver Fund,Motilal Oswal ELSS Tax Saver Fund,ELSS,Motilal Oswal Mutual Fund
+133513,absl,Manufacturing Equity Fund,Aditya Birla Sun Life Manufacturing Equity Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+133565,nippon,Retirement Fund- Wealth Creation Scheme,Nippon India Retirement Fund- Wealth Creation Scheme,Retirement,Nippon India Mutual Fund
+133572,nippon,Retirement Fund- Income Generation Scheme,Nippon India Retirement Fund- Income Generation Scheme,Retirement,Nippon India Mutual Fund
+133711,licmf,Large & Mid Cap Fund,LIC MF Large & Mid Cap Fund,Large & Mid Cap,LIC Mutual Fund
+133796,kotak,Infrastructure and Economic Reform Fund,Kotak Infrastructure and Economic Reform Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+133836,pgim,Flexi Cap Fund,PGIM India Flexi Cap Fund,Flexi Cap,PGIM India Mutual Fund
+133858,sbimf,Banking & Financial Services Fund,SBI BANKING & FINANCIAL SERVICES FUND,Sectoral/ Thematic,SBI Mutual Fund
+134016,licmf,Banking and Financial Services Fund,LIC MF Banking and Financial Services Fund,Sectoral/ Thematic,LIC Mutual Fund
+134593,nippon,Equity Savings Fund,Nippon India Equity Savings Fund,Equity Savings,Nippon India Mutual Fund
+134644,sbimf,Equity Savings Fund,SBI EQUITY SAVINGS FUND,Equity Savings,SBI Mutual Fund
+134815,mirae,Aggressive Hybrid Fund,Mirae Asset Aggressive Hybrid Fund,Aggressive Hybrid,Mirae Asset Mutual Fund
+134922,nippon,US Equity Opportunities Fund,Nippon India US Equity Opportunities Fund,Thematic,Nippon India Mutual Fund
+135122,axis,Equity Savings Fund,Axis Equity Savings Fund,Equity Savings,Axis Mutual Fund
+135343,groww,Value Fund,Groww Value Fund,Value,Groww Mutual Fund
+135598,pgim,ELSS Tax Saver Fund,PGIM India ELSS Tax Saver Fund,ELSS,PGIM India Mutual Fund
+135678,navi,Navi Large & Midcap Fund,Navi Large & Midcap Fund,Large & Mid Cap,Navi Mutual Fund
+135759,axis,Children's Fund,Axis Children's Fund,Childrens',Axis Mutual Fund
+135784,mirae,ELSS Tax Saver Fund,Mirae Asset ELSS Tax Saver Fund,ELSS- Tax Saver,Mirae Asset Mutual Fund
+135794,tata,Banking & Financial Services Fund,Tata Banking & Financial Services Fund,Sectoral/ Thematic,Tata Mutual Fund
+135797,tata,Digital India Fund,Tata Digital India Fund,Sectoral/ Thematic,Tata Mutual Fund
+135804,tata,India Consumer Fund,Tata India Consumer Fund,Sectoral/ Thematic,Tata Mutual Fund
+135812,tata,India Pharma & Healthcare Fund,Tata India Pharma & Healthcare Fund,Sectoral/ Thematic,Tata Mutual Fund
+135815,tata,Resources & Energy Fund,Tata Resources & Energy Fund,Sectoral/ Thematic,Tata Mutual Fund
+136090,hdfc,Retirement Fund - Equity Plan,HDFC Retirement Fund - Equity Plan,Retirement,HDFC Mutual Fund
+136463,hdfc,Retirement Fund - Hybrid-Equity Plan,HDFC Retirement Fund - Hybrid-Equity Plan,Retirement,HDFC Mutual Fund
+136466,hdfc,Retirement Fund - Hybrid-Debt Plan,HDFC Retirement Fund - Hybrid-Debt Plan,Retirement,HDFC Mutual Fund
+136563,dsp,Equity Savings Fund,DSP Equity Savings Fund,Equity Savings,DSP Mutual Fund
+138308,pgim,Large Cap Fund,PGIM India Large Cap Fund,Large Cap,PGIM India Mutual Fund
+138372,pgim,Equity Savings Fund,PGIM India Equity Savings Fund,Equity Savings,PGIM India Mutual Fund
+138382,pgim,Aggressive Hybrid Equity Fund,PGIM India Aggressive Hybrid Equity Fund,Aggressive Hybrid,PGIM India Mutual Fund
+138876,pgim,Arbitrage Fund,PGIM India Arbitrage Fund,Arbitrage,PGIM India Mutual Fund
+139529,boi,Aggressive Hybrid Fund,BANK OF INDIA AGGRESSIVE HYBRID FUND,Aggressive Hybrid,Bank of India Mutual Fund
+139783,mahindra,ELSS Tax Saver Fund,Mahindra Manulife ELSS Tax Saver Fund,ELSS- Tax Saver,Mahindra Manulife Mutual Fund
+139870,motilal,Balanced Advantage Fund,Motilal Oswal Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Motilal Oswal Mutual Fund
+140172,edelweiss,Large & Mid Cap Fund,Edelweiss Large & Mid Cap Fund,Large & Mid Cap,Edelweiss Mutual Fund
+140225,edelweiss,Mid Cap Fund,Edelweiss Mid Cap Fund,Mid Cap,Edelweiss Mutual Fund
+140351,edelweiss,Equity Savings Fund,Edelweiss Equity Savings Fund,Equity Savings,Edelweiss Mutual Fund
+140355,edelweiss,Flexi Cap Fund,Edelweiss Flexi Cap Fund,Flexi Cap,Edelweiss Mutual Fund
+140381,bandhan,Aggressive Hybrid Fund,Bandhan Aggressive Hybrid Fund,Aggressive Hybrid,Bandhan Mutual Fund
+140447,mahindra,Equity Savings Fund,Mahindra Manulife Equity Savings Fund,Equity Savings,Mahindra Manulife Mutual Fund
+140488,sbimf,Long Term Advantage Fund - Series IV,SBI Long Term Advantage Fund - Series IV,ELSS,SBI Mutual Fund
+141068,quantum,Value Fund,Quantum Value Fund,Value,Quantum Mutual Fund
+141070,quantum,ELSS Tax Saver Fund,Quantum ELSS Tax Saver Fund,ELSS,Quantum Mutual Fund
+141224,mahindra,Multi Cap Fund,Mahindra Manulife Multi Cap Fund,Multi Cap,Mahindra Manulife Mutual Fund
+141247,union,Largecap Fund,Union Largecap Fund,Large Cap,Union Mutual Fund
+141644,axis,Balanced Advantage Fund,Axis Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Axis Mutual Fund
+141862,groww,ELSS Tax Saver Fund,Groww ELSS Tax Saver Fund,ELSS- Tax Saver,Groww Mutual Fund
+141923,hdfc,Housing Opportunities Fund,HDFC Housing Opportunities Fund,Sectoral/ Thematic,HDFC Mutual Fund
+141927,axis,Flexi Cap Fund,Axis Flexi Cap Fund,Flexi Cap,Axis Mutual Fund
+141952,boi,Mid Cap Tax Fund Series 1,BANK OF INDIA MID CAP TAX FUND SERIES 1,ELSS,Bank of India Mutual Fund
+142035,union,Balanced Advantage Fund,Union Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Union Mutual Fund
+142109,mahindra,Mid Cap Fund,Mahindra Manulife Mid Cap Fund,Mid Cap,Mahindra Manulife Mutual Fund
+142139,sbimf,Long Term Advantage Fund - Series V,SBI Long Term Advantage Fund - Series V,ELSS,SBI Mutual Fund
+142282,dsp,Arbitrage fund,DSP Arbitrage fund,Arbitrage,DSP Mutual Fund
+142383,edelweiss,Recently Listed IPO Fund,Edelweiss Recently Listed IPO Fund,Sectoral/ Thematic,Edelweiss Mutual Fund
+143162,navi,Navi Aggressive Hybrid Fund,Navi Aggressive Hybrid Fund,Aggressive Hybrid,Navi Mutual Fund
+143176,sbimf,Long Term Advantage Fund - Series VI,SBI Long Term Advantage Fund - Series VI,ELSS,SBI Mutual Fund
+143536,invesco,Aggressive Hybrid Fund,Invesco India Aggressive Hybrid Fund,Aggressive Hybrid,Invesco Mutual Fund
+143620,boi,Arbitrage Fund,BANK OF INDIA ARBITRAGE FUND,Arbitrage,Bank of India Mutual Fund
+143785,mirae,Healthcare Fund,Mirae Asset Healthcare Fund,Thematic,Mirae Asset Mutual Fund
+143787,navi,Navi Flexi Cap Fund,Navi Flexi Cap Fund,Flexi Cap,Navi Mutual Fund
+143873,icicimf,Healthcare Fund,ICICI Prudential Healthcare Fund,Thematic,ICICI Prudential Mutual Fund
+144310,union,Equity Savings Fund,Union Equity Savings Fund,Equity Savings,Union Mutual Fund
+144314,boi,MID CAP TAX FUND Series 2,BANK OF INDIA MID CAP TAX FUND Series 2,ELSS,Bank of India Mutual Fund
+144333,kotak,Balanced Advantage Fund,Kotak Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Kotak Mahindra Mutual Fund
+144393,axis,Aggressive Hybrid Fund,Axis Aggressive Hybrid Fund,Aggressive Hybrid,Axis Mutual Fund
+144461,franklin,Franklin India Equity Savings Fund,Franklin India Equity Savings Fund,Equity Savings,Franklin Templeton Mutual Fund
+144484,uti,- Equity Savings Fund,UTI - Equity Savings Fund,Equity Savings,UTI Mutual Fund
+144548,tata,Flexi Cap Fund,Tata Flexi Cap Fund,Flexi Cap,Tata Mutual Fund
+144838,sundaram,Services Fund,Sundaram Services Fund,Thematic,Sundaram Mutual Fund
+144902,shriram,Flexi Cap Fund,Shriram Flexi Cap Fund,Flexi Cap,Shriram Mutual Fund
+145077,icicimf,Manufacturing Fund,ICICI Prudential Manufacturing Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+145112,axis,Large & Mid Cap Fund,Axis Large & Mid Cap Fund,Large & Mid Cap,Axis Mutual Fund
+145139,invesco,Small Cap Fund,Invesco India Small Cap Fund,Small Cap,Invesco Mutual Fund
+145208,tata,Small Cap Fund,Tata Small Cap Fund,Small Cap,Tata Mutual Fund
+145355,mahindra,Consumption Fund,Mahindra Manulife Consumption Fund,Thematic,Mahindra Manulife Mutual Fund
+145387,baroda,Balanced Advantage Fund,Baroda BNP Paribas Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Baroda BNP Paribas Mutual Fund
+145456,dsp,Healthcare Fund,DSP Healthcare Fund,Sectoral,DSP Mutual Fund
+145471,union,Value Fund,Union Value Fund,Value,Union Mutual Fund
+145605,groww,Aggressive Hybrid Fund,Groww Aggressive Hybrid Fund,Aggressive Hybrid,Groww Mutual Fund
+145677,boi,Small Cap Fund,BANK OF INDIA SMALL CAP FUND,Small Cap,Bank of India Mutual Fund
+145695,mirae,Equity Savings Fund,Mirae Asset Equity Savings Fund,Equity Savings,Mirae Asset Mutual Fund
+145723,tata,Arbitrage Fund,Tata Arbitrage Fund,Arbitrage,Tata Mutual Fund
+145820,shriram,ELSS Tax Saver Fund,Shriram ELSS Tax Saver Fund,ELSS,Shriram Mutual Fund
+145890,licmf,Arbitrage Fund,LIC MF Arbitrage Fund,Arbitrage,LIC Mutual Fund
+145896,icicimf,India Opportunities Fund,ICICI Prudential India Opportunities Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+146007,tata,Balanced Advantage Fund,Tata Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Tata Mutual Fund
+146127,canara,Small Cap Fund,Canara Robeco Small Cap Fund,Small Cap,Canara Robeco Mutual Fund
+146193,edelweiss,Small Cap Fund,Edelweiss Small Cap Fund,Small Cap,Edelweiss Mutual Fund
+146294,union,Arbitrage Fund,Union Arbitrage Fund,Arbitrage,Union Mutual Fund
+146346,icicimf,Retirement Fund Pure Equity Plan,ICICI Prudential Retirement Fund Pure Equity Plan,Retirement,ICICI Prudential Mutual Fund
+146409,absl,Bal Bhavishya Yojna,ADITYA BIRLA SUN LIFE BAL BHAVISHYA YOJNA,Children’s,Aditya Birla Sun Life Mutual Fund
+146456,invesco,Equity Savings Fund,Invesco India Equity Savings Fund,Equity Savings,Invesco Mutual Fund
+146551,mahindra,Large Cap Fund,Mahindra Manulife Large Cap Fund,Large Cap,Mahindra Manulife Mutual Fund
+146577,absl,Retirement Fund-The 30s Plan,Aditya Birla Sun Life Retirement Fund-The 30s Plan,Retirement,Aditya Birla Sun Life Mutual Fund
+146644,sbimf,Equity Minimum Variance Fund,SBI Equity Minimum Variance Fund,Sectoral/ Thematic,SBI Mutual Fund
+146717,icicimf,Retirement Fund Hybrid Conservative Plan,ICICI Prudential Retirement Fund Hybrid Conservative Plan,Retirement,ICICI Prudential Mutual Fund
+146722,icicimf,Retirement Fund Hybrid Aggressive Plan,ICICI Prudential Retirement Fund Hybrid Aggressive Plan,Retirement,ICICI Prudential Mutual Fund
+146726,icicimf,Retirement Fund Pure Debt Plan,ICICI Prudential Retirement Fund Pure Debt Plan,Retirement,ICICI Prudential Mutual Fund
+146771,hsbc,Large & Mid Cap Fund,HSBC Large & Mid Cap Fund,Large & Mid Cap,HSBC Mutual Fund
+146929,absl,Retirement Fund-The 40s Plan,Aditya Birla Sun Life Retirement Fund-The 40s Plan,Retirement,Aditya Birla Sun Life Mutual Fund
+146938,absl,Retirement Fund-The 50s Plan,Aditya Birla Sun Life Retirement Fund-The 50s Plan,Retirement,Aditya Birla Sun Life Mutual Fund
+146941,absl,Retirement Fund-The 50s Plus-Debt Plan,Aditya Birla Sun Life Retirement Fund-The 50s Plus-Debt Plan,Retirement,Aditya Birla Sun Life Mutual Fund
+146950,icicimf,Bharat Consumption Fund,ICICI Prudential Bharat Consumption Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+147184,iti,Multi Cap Fund,ITI Multi Cap Fund,Multi Cap,ITI Mutual Fund
+147203,mirae,Focused Fund,Mirae Asset Focused Fund,Focused,Mirae Asset Mutual Fund
+147303,dsp,Quant Fund,DSP Quant Fund,Thematic,DSP Mutual Fund
+147345,icicimf,MNC Fund,ICICI Prudential MNC Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+147371,quantum,ESG Best In Class Strategy Fund,QUANTUM ESG BEST IN CLASS STRATEGY FUND,Sectoral/ Thematic,Quantum Mutual Fund
+147405,shriram,Balanced Advantage Fund,Shriram Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Shriram Mutual Fund
+147407,absl,Pharma and Healthcare Fund,Aditya Birla Sun Life Pharma and Healthcare Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+147447,mahindra,Aggressive Hybrid Fund,Mahindra Manulife Aggressive Hybrid Fund,Aggressive Hybrid,Mahindra Manulife Mutual Fund
+147477,kotak,Focused Fund,Kotak Focused Fund,Focused,Kotak Mahindra Mutual Fund
+147479,mirae,Midcap Fund,Mirae Asset Midcap Fund,Mid Cap,Mirae Asset Mutual Fund
+147482,ppfas,ELSS Tax Saver Fund,Parag Parikh ELSS Tax Saver Fund,ELSS,PPFAS Mutual Fund
+147490,union,Focused Fund,Union Focused Fund,Focused,Union Mutual Fund
+147494,baroda,Equity Savings Fund,Baroda BNP Paribas Equity Savings Fund,Equity Savings,Baroda BNP Paribas Mutual Fund
+147544,iti,ELSS Tax Saver Fund,ITI ELSS Tax Saver Fund,ELSS,ITI Mutual Fund
+147618,iti,Arbitrage Fund,ITI Arbitrage Fund,Arbitrage,ITI Mutual Fund
+147661,icicimf,Commodities Fund,ICICI Prudential Commodities Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+147701,motilal,Large and Midcap Fund,Motilal Oswal Large and Midcap Fund,Large & Mid Cap,Motilal Oswal Mutual Fund
+147724,kotak,Pioneer Fund,Kotak Pioneer Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+147748,union,Large & Midcap Fund,Union Large & Midcap Fund,Large & Mid Cap,Union Mutual Fund
+147760,tata,Focused Fund,Tata Focused Fund,Focused,Tata Mutual Fund
+147787,iti,Balanced Advantage Fund,ITI Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,ITI Mutual Fund
+147823,axis,Retirement Fund - Aggressive Plan,Axis Retirement Fund - Aggressive Plan,Retirement,Axis Mutual Fund
+147828,axis,Retirement Fund - Dynamic Plan,Axis Retirement Fund - Dynamic Plan,Retirement,Axis Mutual Fund
+147832,axis,Retirement Fund - Conservative Plan,Axis Retirement Fund - Conservative Plan,Retirement,Axis Mutual Fund
+147843,mahindra,Large & Mid Cap Fund,Mahindra Manulife Large & Mid Cap Fund,Large & Mid Cap,Mahindra Manulife Mutual Fund
+147846,absl,PSU Equity Fund,Aditya Birla Sun Life PSU Equity Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+147920,iti,Small Cap Fund,ITI Small Cap Fund,Small Cap,ITI Mutual Fund
+147929,axis,ESG Integration Strategy Fund,Axis ESG Integration Strategy Fund,Sectoral/ Thematic,Axis Mutual Fund
+147944,bandhan,Small Cap Fund,BANDHAN Small Cap Fund,Small Cap,Bandhan Mutual Fund
+148050,tata,Multi Asset Allocation Fund,Tata Multi Asset Allocation Fund,Multi Asset Allocation,Tata Mutual Fund
+148071,union,Midcap Fund,Union Midcap Fund,Mid Cap,Union Mutual Fund
+148351,iti,Large Cap Fund,ITI Large Cap Fund,Large Cap,ITI Mutual Fund
+148400,mirae,Arbitrage Fund,Mirae Asset Arbitrage Fund,Arbitrage,Mirae Asset Mutual Fund
+148405,boi,Flexi Cap Fund,BANK OF INDIA FLEXI CAP FUND,Flexi Cap,Bank of India Mutual Fund
+148409,hsbc,Focused Fund,HSBC Focused Fund,Focused,HSBC Mutual Fund
+148459,nippon,Multi Asset Allocation Fund,Nippon India Multi Asset Allocation Fund,Multi Asset Allocation,Nippon India Mutual Fund
+148467,mahindra,Arbitrage Fund,Mahindra Manulife Arbitrage Fund,Arbitrage,Mahindra Manulife Mutual Fund
+148471,baroda,Large and Mid Cap fund,Baroda BNP Paribas Large and Mid Cap fund,Large & Mid Cap,Baroda BNP Paribas Mutual Fund
+148483,invesco,Focused Fund,Invesco India Focused Fund,Focused,Invesco Mutual Fund
+148489,sbimf,Children's Fund - Investment Plan,SBI Children's Fund - Investment Plan,Children’s,SBI Mutual Fund
+148504,sundaram,Large Cap Fund ( Formerly Know as Sundaram Blue Chip Fund),Sundaram Large Cap Fund ( Formerly Know as Sundaram Blue Chip Fund),Large Cap,Sundaram Mutual Fund
+148517,icicimf,ESG Exclusionary Strategy Fund,ICICI Prudential ESG Exclusionary Strategy Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+148537,absl,Special Opportunities Fund,Aditya Birla Sun Life Special Opportunities Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+148560,quant,ESG Integration Strategy Fund,quant ESG Integration Strategy Fund,Sectoral/ Thematic,quant Mutual Fund
+148571,mahindra,Focused Fund,Mahindra Manulife Focused Fund,Focused,Mahindra Manulife Mutual Fund
+148591,union,Aggressive Hybrid Fund,Union Aggressive Hybrid Fund,Aggressive Hybrid,Union Mutual Fund
+148594,dsp,Value Fund,DSP Value Fund,Value,DSP Mutual Fund
+148598,icicimf,Quant Fund,ICICI Prudential QUANT FUND,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+148602,kotak,ESG Exclusionary Strategy Fund,Kotak ESG Exclusionary Strategy Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+148610,hdfc,Dividend Yield Fund,HDFC DIVIDEND YIELD FUND,Dividend Yield,HDFC Mutual Fund
+148617,uti,Small Cap Fund,UTI Small Cap Fund,Small Cap,UTI Mutual Fund
+148621,mirae,Banking and Financial Services Fund,Mirae Asset Banking and Financial Services Fund,Thematic,Mirae Asset Mutual Fund
+148631,axis,Innovation Fund,Axis Innovation Fund,Thematic,Axis Mutual Fund
+148635,absl,ESG Integration Strategy Fund,Aditya Birla Sun Life ESG Integration Strategy Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+148653,icicimf,Business Cycle Fund,ICICI Prudential Business Cycle Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+148657,pgim,Balanced Advantage Fund,PGIM India Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,PGIM India Mutual Fund
+148692,sbimf,Retirement Benefit Fund - Conservative Hybrid Plan,SBI Retirement Benefit Fund - Conservative Hybrid Plan,Retirement,SBI Mutual Fund
+148695,sbimf,Retirement Benefit Fund - Aggressive Hybrid Plan,SBI Retirement Benefit Fund - Aggressive Hybrid Plan,Retirement,SBI Mutual Fund
+148696,sbimf,Retirement Benefit Fund - Conservative Plan,SBI Retirement Benefit Fund - Conservative Plan,Retirement,SBI Mutual Fund
+148698,sbimf,Retirement Benefit Fund - Aggressive Plan,SBI Retirement Benefit Fund - Aggressive Plan,Retirement,SBI Mutual Fund
+148732,iti,Mid Cap Fund,ITI Mid Cap Fund,Mid Cap,ITI Mutual Fund
+148753,invesco,ESG Integration Strategy Fund,Invesco India ESG Integration Strategy Fund,Thematic,Invesco Mutual Fund
+148884,canara,Focused Fund,Canara Robeco Focused Fund,Focused,Canara Robeco Mutual Fund
+148918,absl,Multi-Cap Fund,Aditya Birla Sun Life Multi-Cap Fund,Multi Cap,Aditya Birla Sun Life Mutual Fund
+148923,quant,Quantamental Fund,quant Quantamental Fund,Sectoral/ Thematic,quant Mutual Fund
+148948,tata,Dividend Yield Fund,Tata Dividend Yield Fund,Dividend Yield,Tata Mutual Fund
+148959,ppfas,Conservative Hybrid Fund,Parag Parikh Conservative Hybrid Fund,Conservative Hybrid,PPFAS Mutual Fund
+148973,iti,Value Fund,ITI Value Fund,Value,ITI Mutual Fund
+148982,boi,Large Cap Fund,BANK OF INDIA LARGE CAP FUND,Large Cap,Bank of India Mutual Fund
+148987,hdfc,Banking & Financial Services Fund,HDFC Banking & Financial Services Fund,Sectoral/ Thematic,HDFC Mutual Fund
+148989,icicimf,Flexi Cap fund,ICICI Prudential Flexi Cap fund,Flexi Cap,ICICI Prudential Mutual Fund
+148992,axis,Quant Fund,Axis Quant Fund,Thematic,Axis Mutual Fund
+149020,pgim,Small Cap Fund,PGIM India Small Cap Fund,Small Cap,PGIM India Mutual Fund
+149068,tata,Business Cycle Fund,Tata Business Cycle Fund,Sectoral/ Thematic,Tata Mutual Fund
+149088,canara,Value Fund,Canara Robeco Value Fund,Value,Canara Robeco Mutual Fund
+149089,nippon,Flexi Cap Fund,Nippon India Flexi Cap Fund,Flexi Cap,Nippon India Mutual Fund
+149090,uti,Focused Fund (30 stocks),UTI Focused Fund (30 stocks),Focused,UTI Mutual Fund
+149101,mahindra,Flexi Cap Fund,Mahindra Manulife Flexi Cap Fund,Flexi Cap,Mahindra Manulife Mutual Fund
+149132,sbimf,Balanced Advantage Fund,SBI Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,SBI Mutual Fund
+149140,baroda,Business Cycle Fund,Baroda BNP Paribas Business Cycle Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+149167,axis,Value Fund,Axis Value Fund,Value,Axis Mutual Fund
+149182,kotak,Multi Cap Fund,Kotak Multi Cap Fund,Multi Cap,Kotak Mahindra Mutual Fund
+149259,licmf,Balanced Advantage Fund,LIC MF Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,LIC Mutual Fund
+149266,nj,Balanced Advantage Fund,NJ Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,NJ Mutual Fund
+149270,iti,Pharma and Healthcare Fund,ITI Pharma and Healthcare Fund,Sectoral/ Thematic,ITI Mutual Fund
+149296,absl,Business Cycle Fund,Aditya Birla Sun Life Business Cycle Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+149305,bandhan,Multi Cap Fund,BANDHAN MULTI CAP FUND,Multi Cap,Bandhan Mutual Fund
+149317,360one,Quant Fund,360 ONE QUANT FUND,Thematic,360 ONE Mutual Fund
+149324,iti,Banking and Financial Services Fund,ITI Banking and Financial Services Fund,Sectoral/ Thematic,ITI Mutual Fund
+149328,nippon,Taiwan Equity Fund,Nippon India Taiwan Equity Fund,Thematic,Nippon India Mutual Fund
+149337,quant,Value Fund,Quant Value Fund,Value,quant Mutual Fund
+149366,hdfc,Multi Cap Fund,HDFC Multi Cap Fund,Multi Cap,HDFC Mutual Fund
+149382,axis,Multicap Fund,Axis Multicap Fund,Multi Cap,Axis Mutual Fund
+149404,mahindra,Balanced Advantage Fund,Mahindra Manulife Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Mahindra Manulife Mutual Fund
+149449,samco,Flexi Cap Fund,Samco Flexi Cap Fund,Thematic,Samco Mutual Fund
+149532,sundaram,Focused Fund (Formerly Known as Principal Focused Multicap Fund),Sundaram Focused Fund (Formerly Known as Principal Focused Multicap Fund),Focused,Sundaram Mutual Fund
+149552,sundaram,Arbitrage Fund(Formerly Known as Prinicpal Arbitrage Fund),Sundaram Arbitrage Fund(Formerly Known as Prinicpal Arbitrage Fund),Arbitrage,Sundaram Mutual Fund
+149569,sundaram,ELSS Tax Saver Fund,Sundaram ELSS Tax Saver Fund,ELSS,Sundaram Mutual Fund
+149599,sundaram,Aggressive Hybrid Fund (Formerly Known as Principal Hybrid Equity Fund),Sundaram Aggressive Hybrid Fund (Formerly Known as Principal Hybrid Equity Fund),Aggressive Hybrid,Sundaram Mutual Fund
+149667,sundaram,Multi Cap Fund (Formerly Known as Principal Multi Cap Growth Fund),Sundaram Multi Cap Fund (Formerly Known as Principal Multi Cap Growth Fund),Multi Cap,Sundaram Mutual Fund
+149674,sundaram,Equity Savings Fund (Formerly Known as Principal Equity Savings Fund),Sundaram Equity Savings Fund (Formerly Known as Principal Equity Savings Fund),Equity Savings,Sundaram Mutual Fund
+149697,sundaram,Dividend Yield Fund (Formerly Known as Principal Dividend Yield Fund),Sundaram Dividend Yield Fund (Formerly Known as Principal Dividend Yield Fund),Dividend Yield,Sundaram Mutual Fund
+149715,sundaram,Dynamic Asset Allocation Fund (Formerly Known as Sundaram Balanced Advantage Fund),Sundaram Dynamic Asset Allocation Fund (Formerly Known as Sundaram Balanced Advantage Fund),Balanced Advantage Fund/ Dynamic Asset Allocation,Sundaram Mutual Fund
+149766,invesco,Flexi Cap Fund,Invesco India Flexi Cap Fund,Flexi Cap,Invesco Mutual Fund
+149840,kotak,Manufacture in India Fund,Kotak Manufacture in India Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+149886,sbimf,MultiCap Fund,SBI MultiCap Fund,Multi Cap,SBI Mutual Fund
+150156,baroda,ELSS Tax Saver Fund,Baroda BNP Paribas ELSS Tax Saver Fund,ELSS,Baroda BNP Paribas Mutual Fund
+150185,baroda,Large Cap Fund,BARODA BNP PARIBAS LARGE CAP FUND,Large Cap,Baroda BNP Paribas Mutual Fund
+150203,baroda,Conservative Hybrid Fund,BARODA BNP PARIBAS CONSERVATIVE HYBRID FUND,Conservative Hybrid,Baroda BNP Paribas Mutual Fund
+150209,baroda,Mid Cap Fund,Baroda BNP Paribas Mid Cap Fund,Mid Cap,Baroda BNP Paribas Mutual Fund
+150250,baroda,Arbitrage Fund,BARODA BNP PARIBAS ARBITRAGE FUND,Arbitrage,Baroda BNP Paribas Mutual Fund
+150258,baroda,Aggressive Hybrid Fund,BARODA BNP PARIBAS AGGRESSIVE HYBRID FUND,Aggressive Hybrid,Baroda BNP Paribas Mutual Fund
+150263,baroda,Focused Fund,Baroda BNP Paribas Focused Fund,Focused,Baroda BNP Paribas Mutual Fund
+150268,baroda,India Consumption Fund,Baroda BNP Paribas India Consumption Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+150308,icicimf,Housing Opportunities Fund,ICICI PRUDENTIAL HOUSING OPPORTUNITIES FUND,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+150347,whiteoak,Flexi Cap Fund,WhiteOak Capital Flexi Cap Fund,Flexi Cap,WhiteOak Capital Mutual Fund
+150366,nj,Arbitrage Fund,NJ Arbitrage Fund,Arbitrage,NJ Mutual Fund
+150382,edelweiss,Focused Fund,Edelweiss Focused Fund,Focused,Edelweiss Mutual Fund
+150385,baroda,Flexi Cap Fund,Baroda BNP Paribas Flexi Cap Fund,Flexi Cap,Baroda BNP Paribas Mutual Fund
+150402,bandhan,Mid Cap Fund,BANDHAN MID CAP FUND,Mid Cap,Bandhan Mutual Fund
+150441,quant,Large Cap Fund,quant Large Cap Fund,Large Cap,quant Mutual Fund
+150473,mirae,Balanced Advantage Fund,Mirae Asset Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Mirae Asset Mutual Fund
+150480,franklin,Franklin India Balanced Advantage Fund,Franklin India Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Franklin Templeton Mutual Fund
+150537,tata,Housing Opportunities Fund,TATA HOUSING OPPORTUNITIES FUND,Sectoral/ Thematic,Tata Mutual Fund
+150538,icicimf,PSU Equity Fund,ICICI PRUDENTIAL PSU EQUITY FUND,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+150552,union,Retirement Fund,Union Retirement Fund,Retirement,Union Mutual Fund
+150568,sundaram,Flexicap Fund,Sundaram Flexicap Fund,Flexi Cap,Sundaram Mutual Fund
+150583,whiteoak,Mid Cap Fund,WhiteOak Capital Mid Cap Fund,Mid Cap,WhiteOak Capital Mutual Fund
+150589,whiteoak,ELSS Tax Saver Fund,WhiteOak Capital ELSS Tax Saver Fund,ELSS- Tax Saver,WhiteOak Capital Mutual Fund
+150626,kotak,Business Cycle Fund,Kotak Business Cycle Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+150661,licmf,Multi Cap Fund,LIC MF Multi Cap Fund,Multi Cap,LIC Mutual Fund
+150684,icicimf,Transportation And Logistics Fund,ICICI PRUDENTIAL TRANSPORTATION AND LOGISTICS FUND,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+150717,bandhan,Transportation And Logistics Fund,BANDHAN TRANSPORTATION AND LOGISTICS FUND,Sectoral,Bandhan Mutual Fund
+150799,whiteoak,Large Cap Fund,WhiteOak Capital Large Cap Fund,Large Cap,WhiteOak Capital Mutual Fund
+150803,hdfc,Business Cycle Fund,HDFC Business Cycle Fund,Sectoral/ Thematic,HDFC Mutual Fund
+150812,jm,JM Mid Cap Fund,JM Mid Cap Fund,Mid Cap,JM Financial Mutual Fund
+150816,canara,Mid Cap Fund,Canara Robeco Mid Cap Fund,Mid Cap,Canara Robeco Mutual Fund
+150839,samco,ELSS Tax Saver Fund,Samco ELSS Tax Saver Fund,ELSS- Tax Saver,Samco Mutual Fund
+150855,union,Multicap Fund,Union Multicap Fund,Multi Cap,Union Mutual Fund
+150863,baroda,Multi Asset Allocation Fund,Baroda BNP Paribas Multi Asset Allocation Fund,Multi Asset Allocation,Baroda BNP Paribas Mutual Fund
+150912,mahindra,Small Cap Fund,Mahindra Manulife Small Cap Fund,Small Cap,Mahindra Manulife Mutual Fund
+151034,hsbc,Midcap Fund,HSBC Midcap Fund,Mid Cap,HSBC Mutual Fund
+151037,hsbc,Infrastructure Fund,HSBC Infrastructure Fund,Sectoral,HSBC Mutual Fund
+151058,hsbc,Equity Savings Fund,HSBC Equity Savings Fund,Equity Savings,HSBC Mutual Fund
+151076,hsbc,ELSS Tax saver Fund,HSBC ELSS Tax saver Fund,ELSS- Tax Saver,HSBC Mutual Fund
+151110,hsbc,Value Fund,HSBC Value Fund,Value,HSBC Mutual Fund
+151120,hsbc,Aggressive Hybrid Fund,HSBC Aggressive Hybrid Fund,Aggressive Hybrid,HSBC Mutual Fund
+151127,hsbc,Balanced Advantage Fund,HSBC Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,HSBC Mutual Fund
+151133,hsbc,Small Cap Fund,HSBC Small Cap Fund,Small Cap,HSBC Mutual Fund
+151134,hsbc,Arbitrage Fund,HSBC Arbitrage Fund,Arbitrage,HSBC Mutual Fund
+151144,hsbc,Business Cycles Fund,HSBC Business Cycles Fund,Thematic,HSBC Mutual Fund
+151235,tata,Multicap Fund,TATA MULTICAP FUND,Multi Cap,Tata Mutual Fund
+151268,whiteoak,Balanced Advantage Fund,WhiteOak Capital Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,WhiteOak Capital Mutual Fund
+151289,hsbc,Multi Cap Fund,HSBC Multi Cap Fund,Multi Cap,HSBC Mutual Fund
+151309,absl,Multi Asset Allocation Fund,Aditya Birla Sun Life Multi Asset Allocation Fund,Multi Asset Allocation,Aditya Birla Sun Life Mutual Fund
+151366,axis,Business Cycles Fund,Axis Business Cycles Fund,Thematic,Axis Mutual Fund
+151377,iti,Flexi Cap Fund,ITI Flexi Cap Fund,Flexi Cap,ITI Mutual Fund
+151381,kotak,Banking and Financial Services Fund,Kotak Banking and Financial Services Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+151414,mirae,Flexi Cap Fund,Mirae Asset Flexi Cap Fund,Flexi Cap,Mirae Asset Mutual Fund
+151445,boi,Multi Cap Fund,BANK OF INDIA MULTI CAP FUND,Multi Cap,Bank of India Mutual Fund
+151457,hdfc,MNC Fund,HDFC MNC Fund,Sectoral/ Thematic,HDFC Mutual Fund
+151476,sbimf,Dividend Yield Fund,SBI Dividend Yield Fund,Dividend Yield,SBI Mutual Fund
+151579,icicimf,Innovation Fund,ICICI Prudential Innovation Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+151609,nj,ELSS Tax Saver Fund,NJ ELSS Tax Saver Fund,ELSS- Tax Saver,NJ Mutual Fund
+151714,quant,Dynamic Asset Allocation Fund,quant Dynamic Asset Allocation Fund,Dynamic Asset Allocation or Balanced Advantage,quant Mutual Fund
+151746,whiteoak,Multi Asset Allocation Fund,WhiteOak Capital Multi Asset Allocation Fund,Multi Asset Allocation,WhiteOak Capital Mutual Fund
+151747,baroda,Value Fund,Baroda BNP Paribas Value Fund,Value,Baroda BNP Paribas Mutual Fund
+151751,hdfc,Defence Fund,HDFC Defence Fund,Thematic,HDFC Mutual Fund
+151752,samco,Active Momentum Fund,Samco Active Momentum Fund,Thematic,Samco Mutual Fund
+151758,quant,Business Cycle Fund,quant Business Cycle Fund,Sectoral/ Thematic,quant Mutual Fund
+151778,iti,Focused Fund,ITI Focused Fund,Focused,ITI Mutual Fund
+151788,quant,BFSI Fund,quant BFSI Fund,Sectoral/ Thematic,quant Mutual Fund
+151795,edelweiss,Multi Asset Allocation Fund,Edelweiss Multi Asset Allocation Fund,Multi Asset Allocation,Edelweiss Mutual Fund
+151799,360one,Flexicap Fund,360 ONE Flexicap Fund,Flexi Cap,360 ONE Mutual Fund
+151803,hdfc,Consumption Fund,HDFC Consumption Fund,Sectoral/ Thematic,HDFC Mutual Fund
+151812,mirae,Multicap Fund,Mirae Asset Multicap Fund,Multi Cap,Mirae Asset Mutual Fund
+151818,bandhan,Financial Services Fund,BANDHAN FINANCIAL SERVICES FUND,Sectoral,Bandhan Mutual Fund
+151821,canara,Multi Cap Fund,Canara Robeco Multi Cap Fund,Multi Cap,Canara Robeco Mutual Fund
+151855,quant,Healthcare Fund,quant Healthcare Fund,Sectoral/ Thematic,quant Mutual Fund
+151878,kotak,Quant Fund,Kotak Quant Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+151882,uti,Balanced Advantage Fund,UTI Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,UTI Mutual Fund
+151898,bajaj,Flexi Cap Fund,Bajaj Finserv Flexi Cap Fund,Flexi Cap,Bajaj Finserv Mutual Fund
+151900,hdfc,Transportation and Logistics Fund,HDFC Transportation and Logistics Fund,Sectoral/ Thematic,HDFC Mutual Fund
+151903,union,Innovation & Opportunities Fund,Union Innovation & Opportunities Fund,Sectoral/ Thematic,Union Mutual Fund
+151913,quant,Manufacturing Fund,quant Manufacturing Fund,Sectoral/ Thematic,quant Mutual Fund
+151920,nj,Flexi Cap Fund,NJ Flexi Cap Fund,Flexi Cap,NJ Mutual Fund
+151950,licmf,Equity Savings Fund,LIC MF Equity Savings Fund,Equity Savings,LIC Mutual Fund
+152001,licmf,Mid Cap Fund,LIC MF Mid Cap Fund,Mid Cap,LIC Mutual Fund
+152003,licmf,Small Cap Fund,LIC MF Small Cap Fund,Small Cap,LIC Mutual Fund
+152009,licmf,Focused Fund,LIC MF Focused Fund,Focused,LIC Mutual Fund
+152016,licmf,Value Fund,LIC MF Value Fund,Value,LIC Mutual Fund
+152019,licmf,Dividend Yield Fund,LIC MF Dividend Yield Fund,Dividend Yield,LIC Mutual Fund
+152025,licmf,Healthcare Fund,LIC MF Healthcare Fund,Sectoral/ Thematic,LIC Mutual Fund
+152027,hsbc,Consumption Fund,HSBC Consumption Fund,Thematic,HSBC Mutual Fund
+152034,nippon,Innovation Fund,Nippon India Innovation Fund,Sectoral/ Thematic,Nippon India Mutual Fund
+152046,mahindra,Business Cycle Fund,Mahindra Manulife Business Cycle Fund,Thematic,Mahindra Manulife Mutual Fund
+152052,shriram,Multi Asset Allocation Fund,Shriram Multi Asset Allocation Fund,Multi Asset Allocation,Shriram Mutual Fund
+152053,dsp,Multi Asset Allocation Fund,DSP Multi Asset Allocation Fund,Multi Asset Allocation,DSP Mutual Fund
+152058,hdfc,Technology Fund,HDFC Technology Fund,Thematic,HDFC Mutual Fund
+152065,kotak,Multi Asset Allocation Fund,Kotak Multi Asset Allocation Fund,Multi Asset Allocation,Kotak Mahindra Mutual Fund
+152070,quant,Teck Fund,quant Teck Fund,Sectoral/ Thematic,quant Mutual Fund
+152072,whiteoak,Multi Cap Fund,WhiteOak Capital Multi Cap Fund,Multi Cap,WhiteOak Capital Mutual Fund
+152075,360one,Balanced Hybrid Fund,360 ONE Balanced Hybrid Fund,Balanced Hybrid,360 ONE Mutual Fund
+152078,bajaj,Arbitrage Fund,Bajaj Finserv Arbitrage Fund,Arbitrage,Bajaj Finserv Mutual Fund
+152084,hdfc,Pharma and Healthcare Fund,HDFC Pharma and Healthcare Fund,Sectoral/ Thematic,HDFC Mutual Fund
+152086,uti,Innovation Fund,UTI Innovation Fund,Thematic,UTI Mutual Fund
+152095,edelweiss,Multi Cap Fund,Edelweiss Multi Cap Fund,Multi Cap,Edelweiss Mutual Fund
+152103,bandhan,Retirement Fund,BANDHAN RETIREMENT FUND,Retirement,Bandhan Mutual Fund
+152108,quantum,Small Cap Fund,QUANTUM SMALL CAP FUND,Small Cap,Quantum Mutual Fund
+152110,ppfas,Arbitrage Fund,Parag Parikh Arbitrage Fund,Arbitrage,PPFAS Mutual Fund
+152130,baroda,Small Cap Fund,Baroda BNP Paribas Small Cap Fund,Small Cap,Baroda BNP Paribas Mutual Fund
+152133,whiteoak,Balanced Hybrid Fund,WhiteOak Capital Balanced Hybrid Fund,Balanced Hybrid,WhiteOak Capital Mutual Fund
+152136,helios,Flexi Cap Fund,Helios Flexi Cap Fund,Flexi Cap,Helios Mutual Fund
+152161,absl,Transportation and Logistics Fund,Aditya Birla Sun Life Transportation and Logistics Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+152170,kotak,Consumption Fund,Kotak Consumption Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+152187,samco,Dynamic Asset Allocation Fund,Samco Dynamic Asset Allocation Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Samco Mutual Fund
+152190,quant,Momentum Fund,quant Momentum Fund,Sectoral/ Thematic,quant Mutual Fund
+152196,bajaj,Balanced Advantage Fund,Bajaj Finserv Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,Bajaj Finserv Mutual Fund
+152205,axis,India Manufacturing Fund,Axis India Manufacturing Fund,Thematic,Axis Mutual Fund
+152208,dsp,Banking & Financial Services Fund,DSP Banking & Financial Services Fund,Sectoral,DSP Mutual Fund
+152216,kotak,Healthcare Fund,Kotak Healthcare Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+152217,union,Children's Fund,Union Children's Fund,Children’s,Union Mutual Fund
+152225,whiteoak,Large & Mid Cap Fund,WhiteOak Capital Large & Mid Cap Fund,Large & Mid Cap,WhiteOak Capital Mutual Fund
+152232,motilal,Small Cap Fund,Motilal Oswal Small Cap Fund,Small Cap,Motilal Oswal Mutual Fund
+152256,quant,Commodities Fund,quant Commodities Fund,Sectoral/ Thematic,quant Mutual Fund
+152274,groww,Banking & Financial Services Fund,Groww Banking & Financial Services Fund,Sectoral,Groww Mutual Fund
+152307,dsp,Multi Cap Fund,DSP Multi Cap Fund,Multi Cap,DSP Mutual Fund
+152311,sundaram,Multi Asset Allocation Fund,Sundaram Multi Asset Allocation Fund,Multi Asset Allocation,Sundaram Mutual Fund
+152322,whiteoak,Banking & Financial Services Fund,WhiteOak Capital Banking & Financial Services Fund,Sectoral,WhiteOak Capital Mutual Fund
+152326,bandhan,Multi Asset Allocation Fund,BANDHAN MULTI ASSET ALLOCATION FUND,Multi Asset Allocation,Bandhan Mutual Fund
+152338,quant,Consumption Fund,quant Consumption Fund,Sectoral/ Thematic,quant Mutual Fund
+152347,mirae,Multi Asset Allocation Fund,Mirae Asset Multi Asset Allocation Fund,Multi Asset Allocation,Mirae Asset Mutual Fund
+152348,whiteoak,Pharma and Healthcare Fund,WhiteOak Capital Pharma and Healthcare Fund,Sectoral,WhiteOak Capital Mutual Fund
+152352,motilal,Large Cap Fund,Motilal Oswal Large Cap Fund,Large Cap,Motilal Oswal Mutual Fund
+152361,oldbridge,Focused Fund,Old Bridge Focused Fund,Focused,Old Bridge Mutual Fund
+152378,hsbc,Multi Asset Allocation Fund,HSBC Multi Asset Allocation Fund,Multi Asset Allocation,HSBC Mutual Fund
+152383,pgim,Large and Midcap Fund,PGIM India Large and Midcap Fund,Large & Mid Cap,PGIM India Mutual Fund
+152398,boi,Multi Asset Allocation Fund,Bank of India Multi Asset Allocation Fund,Multi Asset Allocation,Bank of India Mutual Fund
+152406,bajaj,Large & Mid Cap Fund,Bajaj Finserv Large & Mid Cap Fund,Large & Mid Cap,Bajaj Finserv Mutual Fund
+152411,union,Business Cycle Fund,Union Business Cycle Fund,Sectoral/ Thematic,Union Mutual Fund
+152413,quant,PSU Fund,quant PSU Fund,Sectoral/ Thematic,quant Mutual Fund
+152418,sbimf,Energy Opportunities Fund,SBI Energy Opportunities Fund,Sectoral/ Thematic,SBI Mutual Fund
+152439,edelweiss,Technology Fund,Edelweiss Technology Fund,Sectoral/ Thematic,Edelweiss Mutual Fund
+152441,mahindra,Multi Asset Allocation Fund,Mahindra Manulife Multi Asset Allocation Fund,Multi Asset Allocation,Mahindra Manulife Mutual Fund
+152447,canara,Manufacturing Fund,Canara Robeco Manufacturing Fund,Thematic,Canara Robeco Mutual Fund
+152460,kotak,Technology Fund,Kotak Technology Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+152464,ppfas,Dynamic Asset Allocation Fund,Parag Parikh Dynamic Asset Allocation Fund,Dynamic Asset Allocation or Balanced Advantage,PPFAS Mutual Fund
+152472,baroda,Innovation Fund,Baroda BNP Paribas Innovation Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+152475,quantum,Multi Asset Allocation Fund,Quantum Multi Asset Allocation Fund,Multi Asset Allocation,Quantum Mutual Fund
+152512,helios,Balanced Advantage Fund,Helios Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Helios Mutual Fund
+152538,pgim,Retirement Fund,PGIM India Retirement Fund,Retirement,PGIM India Mutual Fund
+152582,trust,TRUSTMF Flexi Cap Fund,TRUSTMF Flexi Cap Fund,Flexi Cap,Trust Mutual Fund
+152587,samco,Special Opportunities Fund,Samco Special Opportunities Fund,Thematic,Samco Mutual Fund
+152602,hdfc,Manufacturing Fund,HDFC Manufacturing Fund,Sectoral/ Thematic,HDFC Mutual Fund
+152606,bandhan,Innovation Fund,BANDHAN INNOVATION FUND,Thematic,Bandhan Mutual Fund
+152612,jm,JM Small Cap Fund,JM Small Cap Fund,Small Cap,JM Financial Mutual Fund
+152625,baroda,Retirement Fund,Baroda BNP Paribas Retirement Fund,Retirement,Baroda BNP Paribas Mutual Fund
+152642,bajaj,Multi Asset Allocation Fund,Bajaj Finserv Multi Asset Allocation Fund,Multi Asset Allocation,Bajaj Finserv Mutual Fund
+152643,whiteoak,Special Opportunities Fund,WhiteOak Capital Special Opportunities Fund,Thematic,WhiteOak Capital Mutual Fund
+152650,motilal,Multi Cap Fund,Motilal Oswal Multi Cap Fund,Multi Cap,Motilal Oswal Mutual Fund
+152658,sbimf,Automotive Opportunities Fund,SBI Automotive Opportunities Fund,Sectoral/ Thematic,SBI Mutual Fund
+152671,mahindra,Manufacturing Fund,Mahindra Manulife Manufacturing Fund,Thematic,Mahindra Manulife Mutual Fund
+152678,sundaram,Business Cycle Fund,Sundaram Business Cycle Fund,Thematic,Sundaram Mutual Fund
+152682,helios,Financial Services Fund,Helios Financial Services Fund,Sectoral,Helios Mutual Fund
+152686,absl,Quant Fund,Aditya Birla Sun Life Quant Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+152690,canara,Balanced Advantage Fund,Canara Robeco Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Canara Robeco Mutual Fund
+152692,motilal,Quant Fund,Motilal Oswal Quant Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+152696,baroda,Manufacturing Fund,Baroda BNP Paribas Manufacturing Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+152703,kotak,Special Opportunities Fund,Kotak Special Opportunities Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+152724,edelweiss,Business Cycle Fund,Edelweiss Business Cycle Fund,Sectoral/ Thematic,Edelweiss Mutual Fund
+152726,icicimf,Energy Opportunities Fund,ICICI PRUDENTIAL ENERGY OPPORTUNITIES FUND,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+152738,franklin,Franklin India Multi Cap Fund,Franklin India Multi Cap Fund,Multi Cap,Franklin Templeton Mutual Fund
+152758,invesco,Manufacturing Fund,Invesco India Manufacturing Fund,Thematic,Invesco Mutual Fund
+152761,motilal,Manufacturing Fund,Motilal Oswal Manufacturing Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+152774,sbimf,Innovative Opportunities Fund,SBI Innovative Opportunities Fund,Sectoral/ Thematic,SBI Mutual Fund
+152780,bajaj,Large Cap Fund,BAJAJ FINSERV LARGE CAP FUND,Large Cap,Bajaj Finserv Mutual Fund
+152786,union,Multi Asset Allocation Fund,Union Multi Asset Allocation Fund,Multi Asset Allocation,Union Mutual Fund
+152790,boi,Business Cycle Fund,Bank of India Business Cycle Fund,Sectoral/ Thematic,Bank of India Mutual Fund
+152794,motilal,Business Cycle Fund,Motilal Oswal Business Cycle Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+152804,axis,Consumption Fund,Axis Consumption Fund,Thematic,Axis Mutual Fund
+152807,baroda,Dividend Yield Fund,Baroda BNP Paribas Dividend Yield Fund,Dividend Yield,Baroda BNP Paribas Mutual Fund
+152816,pgim,Multi Cap Fund,PGIM India Multi Cap Fund,Multi Cap,PGIM India Mutual Fund
+152824,iti,Large & Mid Cap Fund,ITI Large & Mid Cap Fund,Large & Mid Cap,ITI Mutual Fund
+152830,hsbc,India Export Opportunities Fund,HSBC India Export Opportunities Fund,Thematic,HSBC Mutual Fund
+152848,samco,Multi Cap Fund,Samco Multi Cap Fund,Multi Cap,Samco Mutual Fund
+152850,whiteoak,Arbitrage Fund,WhiteOak Capital Arbitrage Fund,Arbitrage,WhiteOak Capital Mutual Fund
+152862,invesco,Technology Fund,Invesco India Technology Fund,Sectoral,Invesco Mutual Fund
+152877,bandhan,Business Cycle Fund,Bandhan Business Cycle Fund,Thematic,Bandhan Mutual Fund
+152913,kotak,MNC Fund,Kotak MNC Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+152914,whiteoak,Digital Bharat Fund,WhiteOak Capital Digital Bharat Fund,Sectoral,WhiteOak Capital Mutual Fund
+152922,licmf,Manufacturing Fund,LIC MF Manufacturing Fund,Sectoral/ Thematic,LIC Mutual Fund
+152940,trust,Trustmf Small Cap Fund,TRUSTMF SMALL CAP FUND,Small Cap,Trust Mutual Fund
+152943,helios,Large & Mid Cap Fund,Helios Large & Mid Cap Fund,Large & Mid Cap,Helios Mutual Fund
+152963,whiteoak,ESG Best-In-Class Strategy Fund,WhiteOak Capital ESG Best-In-Class Strategy Fund,Thematic,WhiteOak Capital Mutual Fund
+152966,motilal,Digital India Fund,Motilal Oswal Digital India Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153040,pgim,Healthcare Fund,PGIM India Healthcare Fund,Thematic,PGIM India Mutual Fund
+153042,franklin,Franklin India Arbitrage Fund,Franklin India Arbitrage Fund,Arbitrage,Franklin Templeton Mutual Fund
+153046,invesco,Multi Asset Allocation Fund,Invesco India Multi Asset Allocation Fund,Multi Asset Allocation,Invesco Mutual Fund
+153059,tata,India Innovation Fund,Tata India Innovation Fund,Sectoral/ Thematic,Tata Mutual Fund
+153069,icicimf,Equity Minimum Variance Fund,ICICI Prudential Equity Minimum Variance Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+153072,bajaj,Consumption Fund,Bajaj Finserv Consumption Fund,Thematic,Bajaj Finserv Mutual Fund
+153077,shriram,Multi Sector Rotation Fund,Shriram Multi Sector Rotation Fund,Sectoral/ Thematic,Shriram Mutual Fund
+153085,axis,Momentum Fund,Axis Momentum Fund,Thematic,Axis Mutual Fund
+153091,samco,Arbitrage Fund,Samco Arbitrage Fund,Arbitrage,Samco Mutual Fund
+153093,samco,Multi Asset Allocation Fund,Samco Multi Asset Allocation Fund,Multi Asset Allocation,Samco Mutual Fund
+153095,quantum,Ethical Fund,Quantum Ethical Fund,Sectoral/ Thematic,Quantum Mutual Fund
+153100,groww,Multicap Fund,Groww Multicap Fund,Multi Cap,Groww Mutual Fund
+153111,union,Active Momentum Fund,Union Active Momentum Fund,Sectoral/ Thematic,Union Mutual Fund
+153116,kotak,Transportation & Logistics Fund,Kotak Transportation & Logistics Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+153122,dsp,Business Cycle Fund,DSP Business Cycle Fund,Thematic,DSP Mutual Fund
+153127,absl,Conglomerate Fund,Aditya Birla Sun Life Conglomerate Fund,Sectoral/ Thematic,Aditya Birla Sun Life Mutual Fund
+153140,boi,Consumption Fund,Bank of India Consumption Fund,Sectoral/ Thematic,Bank of India Mutual Fund
+153153,sbimf,Quant Fund,SBI Quant Fund,Sectoral/ Thematic,SBI Mutual Fund
+153155,bajaj,Healthcare Fund,Bajaj Finserv Healthcare Fund,Thematic,Bajaj Finserv Mutual Fund
+153170,baroda,Children's Fund,Baroda BNP Paribas Children's Fund,Children’s,Baroda BNP Paribas Mutual Fund
+153181,icicimf,Rural Opportunities Fund,ICICI Prudential Rural Opportunities Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+153188,motilal,Arbitrage Fund,Motilal Oswal Arbitrage Fund,Arbitrage,Motilal Oswal Mutual Fund
+153190,whiteoak,Quality Equity Fund,WhiteOak Capital Quality Equity Fund,Thematic,WhiteOak Capital Mutual Fund
+153198,mirae,Small Cap Fund,Mirae Asset Small Cap Fund,Small Cap,Mirae Asset Mutual Fund
+153202,bajaj,ELSS - Tax Saver Fund,Bajaj Finserv ELSS - Tax Saver Fund,ELSS- Tax Saver,Bajaj Finserv Mutual Fund
+153205,uti,Quant Fund,UTI Quant Fund,Thematic,UTI Mutual Fund
+153226,baroda,Energy Opportunities Fund,Baroda BNP Paribas Energy Opportunities Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+153238,samco,Large Cap Fund,Samco Large Cap Fund,Large Cap,Samco Mutual Fund
+153248,licmf,Multi Asset Allocation Fund,LIC MF Multi Asset Allocation Fund,Multi Asset Allocation,LIC Mutual Fund
+153255,edelweiss,Consumption Fund,Edelweiss Consumption Fund,Sectoral/ Thematic,Edelweiss Mutual Fund
+153256,motilal,Innovation Opportunities Fund,Motilal Oswal Innovation Opportunities Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153263,iti,Bharat Consumption Fund,ITI Bharat Consumption Fund,Sectoral/ Thematic,ITI Mutual Fund
+153267,hsbc,Financial Services fund,HSBC Financial Services fund,Thematic,HSBC Mutual Fund
+153276,nippon,Active Momentum Fund,Nippon India Active Momentum Fund,Thematic,Nippon India Mutual Fund
+153288,invesco,Business Cycle Fund,Invesco India Business Cycle Fund,Thematic,Invesco Mutual Fund
+153304,mahindra,Value Fund,Mahindra Manulife Value Fund,Value,Mahindra Manulife Mutual Fund
+153307,bajaj,Multi Cap Fund,Bajaj Finserv Multi Cap Fund,Multi Cap,Bajaj Finserv Mutual Fund
+153327,helios,Mid Cap Fund,Helios Mid Cap Fund,Mid Cap,Helios Mutual Fund
+153356,whiteoak,Equity Savings Fund,WhiteOak Capital Equity Savings Fund,Equity Savings,WhiteOak Capital Mutual Fund
+153365,motilal,Active Momentum Fund,Motilal Oswal Active Momentum Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153377,unifi,Dynamic Asset Allocation Fund,UNIFI DYNAMIC ASSET ALLOCATION FUND,Dynamic Asset Allocation or Balanced Advantage,Unifi Mutual Fund
+153428,quant,Arbitrage Fund,quant Arbitrage Fund,Arbitrage,quant Mutual Fund
+153449,kotak,Energy Opportunities Fund,Kotak Energy Opportunities Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+153459,icicimf,Quality Fund,ICICI Prudential Quality Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+153466,canara,Multi Asset Allocation Fund,Canara Robeco Multi Asset Allocation Fund,Multi Asset Allocation,Canara Robeco Mutual Fund
+153482,motilal,Infrastructure Fund,Motilal Oswal Infrastructure Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153516,uti,Multi Cap Fund,UTI Multi Cap Fund,Multi Cap,UTI Mutual Fund
+153533,samco,Large & Mid Cap Fund,Samco Large & Mid Cap Fund,Large & Mid Cap,Samco Mutual Fund
+153542,unifi,Flexi Cap Fund,UNIFI FLEXI CAP FUND,Flexi Cap,Unifi Mutual Fund
+153561,motilal,Services Fund,Motilal Oswal Services Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153602,baroda,Health and Wellness Fund,Baroda BNP Paribas Health and Wellness Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+153609,bajaj,Small Cap Fund,Bajaj Finserv Small Cap Fund,Small Cap,Bajaj Finserv Mutual Fund
+153619,hdfc,Innovation Fund,HDFC INNOVATION FUND,Sectoral/ Thematic,HDFC Mutual Fund
+153621,axis,Services Opportunities Fund,Axis Services Opportunities Fund,Thematic,Axis Mutual Fund
+153627,jm,JM Large & Mid Cap Fund,JM Large & Mid Cap Fund,Large & Mid Cap,JM Financial Mutual Fund
+153645,trust,Trustmf Multi Cap Fund,TRUSTMF MULTI CAP FUND,Multi Cap,Trust Mutual Fund
+153667,sundaram,Multi-Factor Fund,Sundaram Multi-Factor Fund,Thematic,Sundaram Mutual Fund
+153675,mahindra,Banking & Financial Services Fund,Mahindra Manulife Banking & Financial Services Fund,Sectoral,Mahindra Manulife Mutual Fund
+153685,icicimf,Active Momentum Fund,ICICI Prudential Active Momentum Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+153691,nippon,MNC Fund,Nippon India MNC Fund,Thematic,Nippon India Mutual Fund
+153707,quant,Equity Savings Fund,quant Equity Savings Fund,Equity Savings,quant Mutual Fund
+153721,bandhan,Multi-Factor Fund,Bandhan Multi-Factor Fund,Thematic,Bandhan Mutual Fund
+153726,boi,Mid Cap Fund,BANK OF INDIA MID CAP FUND,Mid Cap,Bank of India Mutual Fund
+153733,franklin,Franklin India Multi Asset Allocation Fund,Franklin India Multi Asset Allocation Fund,Multi Asset Allocation,Franklin Templeton Mutual Fund
+153739,capitalmind,Flexi Cap Fund,Capitalmind Flexi Cap Fund,Flexi Cap,Capitalmind Mutual Fund
+153751,motilal,Special Opportunities Fund,Motilal Oswal Special Opportunities Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153756,kotak,Active Momentum Fund,Kotak Active Momentum Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+153769,bajaj,Equity Savings Fund,Bajaj Finserv Equity Savings Fund,Equity Savings,Bajaj Finserv Mutual Fund
+153772,360one,Multi Asset Allocation Fund,360 ONE Multi Asset Allocation Fund,Multi Asset Allocation,360 ONE Mutual Fund
+153805,trust,Trustmf Arbitrage Fund,TRUSTMF ARBITRAGE FUND,Arbitrage,Trust Mutual Fund
+153844,baroda,Business Conglomerates Fund,Baroda BNP Paribas Business Conglomerates Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+153851,groww,Multi Asset Allocation Fund,Groww Multi Asset Allocation Fund,Multi Asset Allocation,Groww Mutual Fund
+153865,icicimf,Conglomerate Fund,ICICI Prudential Conglomerate Fund,Sectoral/ Thematic,ICICI Prudential Mutual Fund
+153869,samco,Small Cap Fund,Samco Small Cap Fund,Small Cap,Samco Mutual Fund
+153870,wealthco,Flexi Cap Fund,The Wealth Company Flexi Cap Fund,Flexi Cap,The Wealth Company Mutual Fund
+153892,wealthco,Arbitrage Fund,The Wealth Company Arbitrage Fund,Arbitrage,The Wealth Company Mutual Fund
+153897,wealthco,Ethical Fund,THE WEALTH COMPANY ETHICAL FUND,Sectoral/ Thematic,The Wealth Company Mutual Fund
+153902,invesco,Consumption Fund,Invesco India Consumption Fund,Thematic,Invesco Mutual Fund
+153909,helios,Small Cap Fund,Helios Small Cap Fund,Small Cap,Helios Mutual Fund
+153915,motilal,Consumption Fund,Motilal Oswal Consumption Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+153935,bajaj,Banking and Financial Services Fund,Bajaj Finserv Banking and Financial Services Fund,Sectoral,Bajaj Finserv Mutual Fund
+153943,franklin,Franklin India Multi-Factor Fund,Franklin India Multi-Factor Fund,Sectoral/ Thematic,Franklin Templeton Mutual Fund
+153950,licmf,Consumption Fund,LIC MF Consumption Fund,Sectoral/ Thematic,LIC Mutual Fund
+153969,kotak,Rural Opportunities Fund,Kotak Rural Opportunities Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+153974,bandhan,Healthcare Fund,Bandhan Healthcare Fund,Sectoral,Bandhan Mutual Fund
+153977,oldbridge,Arbitrage Fund,Old Bridge Arbitrage Fund,Arbitrage,Old Bridge Mutual Fund
+153985,mirae,Infrastructure Fund,Mirae Asset Infrastructure Fund,Thematic,Mirae Asset Mutual Fund
+153988,pgim,Multi Asset Allocation Fund,PGIM India Multi Asset Allocation Fund,Multi Asset Allocation,PGIM India Mutual Fund
+154002,wealthco,Multi Asset Allocation Fund,The Wealth Company Multi Asset Allocation Fund,Multi Asset Allocation,The Wealth Company Mutual Fund
+154022,union,Consumption Fund,Union Consumption Fund,Sectoral/ Thematic,Union Mutual Fund
+154041,abakkus,Flexi Cap Fund,Abakkus Flexi Cap Fund,Flexi Cap,Abakkus Mutual Fund
+154095,boi,Banking & Financial Services Fund,Bank of India Banking & Financial Services Fund,Sectoral/ Thematic,Bank of India Mutual Fund
+154099,kotak,Dividend Yield Fund,Kotak Dividend Yield Fund,Dividend Yield,Kotak Mahindra Mutual Fund
+154102,groww,Small Cap Fund,Groww Small Cap Fund,Small Cap,Groww Mutual Fund
+154107,edelweiss,Financial Services Fund,Edelweiss Financial Services Fund,Sectoral/ Thematic,Edelweiss Mutual Fund
+154115,samco,Mid Cap Fund,Samco Mid Cap Fund,Mid Cap,Samco Mutual Fund
+154120,mahindra,Innovation Opportunities Fund,Mahindra Manulife Innovation Opportunities Fund,Thematic,Mahindra Manulife Mutual Fund
+154137,motilal,Financial Services Fund,Motilal Oswal Financial Services Fund,Sectoral/ Thematic,Motilal Oswal Mutual Fund
+154151,kotak,Services Fund,Kotak Services Fund,Sectoral/ Thematic,Kotak Mahindra Mutual Fund
+154154,ppfas,Large Cap Fund,Parag Parikh Large Cap Fund,Large Cap,PPFAS Mutual Fund
+154159,iti,Business Cycle Fund,ITI Business Cycle Fund,Sectoral/ Thematic,ITI Mutual Fund
+154162,whiteoak,Consumption Opportunities Fund,WhiteOak Capital Consumption Opportunities Fund,Thematic,WhiteOak Capital Mutual Fund
+154175,sbimf,Quality Fund,SBI Quality Fund,Sectoral/ Thematic,SBI Mutual Fund
+154183,wealthco,Balanced Advantage Fund,The Wealth Company Balanced Advantage Fund,Dynamic Asset Allocation or Balanced Advantage,The Wealth Company Mutual Fund
+154194,baroda,ESG Best-in-Class Strategy Fund,Baroda BNP Paribas ESG Best-in-Class Strategy Fund,Sectoral/ Thematic,Baroda BNP Paribas Mutual Fund
+154211,trust,Trustmf Mid Cap Fund,TRUSTMF MID CAP FUND,Mid Cap,Trust Mutual Fund
+154214,abakkus,Small Cap Fund,Abakkus Small Cap Fund,Small Cap,Abakkus Mutual Fund
+154226,oldbridge,Flexi Cap Fund,Old Bridge Flexi Cap Fund,Flexi Cap,Old Bridge Mutual Fund
+154231,capitalmind,Multi Asset Allocation Fund,Capitalmind Multi Asset Allocation Fund,Multi Asset Allocation,Capitalmind Mutual Fund
+154233,capitalmind,Arbitrage Fund,Capitalmind Arbitrage Fund,Arbitrage,Capitalmind Mutual Fund
+154247,licmf,Technology Fund,LIC MF Technology Fund,Sectoral/ Thematic,LIC Mutual Fund
+154248,canara,Banking and Financial Services Fund,Canara Robeco Banking and Financial Services Fund,Sectoral,Canara Robeco Mutual Fund
+154258,helios,Arbitrage Fund,Helios Arbitrage Fund,Arbitrage,Helios Mutual Fund
+154268,wealthco,Small Cap Fund,The Wealth Company Small Cap Fund,Small Cap,The Wealth Company Mutual Fund
+154325,groww,Arbitrage Fund,Groww Arbitrage Fund,Arbitrage,Groww Mutual Fund
+154338,motilal,Contra Fund,Motilal Oswal Contra Fund,Contra,Motilal Oswal Mutual Fund
+154382,wealthco,Large & Mid Cap Fund,The Wealth Company Large & Mid Cap Fund,Large & Mid Cap,The Wealth Company Mutual Fund
+154393,whiteoak,Aggressive Hybrid Fund,WhiteOak Capital Aggressive Hybrid Fund,Aggressive Hybrid,WhiteOak Capital Mutual Fund
+154418,icicimf,Balanced Hybrid Fund,ICICI Prudential Balanced Hybrid Fund,Balanced Hybrid,ICICI Prudential Mutual Fund
+154424,jm,JM Multi Asset Allocation Fund,JM Multi Asset Allocation Fund,Multi Asset Allocation,JM Financial Mutual Fund
+154434,trust,Trustmf Large & Midcap Fund,TRUSTMF LARGE & MIDCAP FUND,Large & Mid Cap,Trust Mutual Fund
+154440,,AlphaGrep Multi Asset Allocation Fund,AlphaGrep Multi Asset Allocation Fund,Multi Asset Allocation,AlphaGrep Mutual Fund
+154452,nj,Momentum Fund,NJ Momentum Fund,Thematic,NJ Mutual Fund
+154458,nj,Value Fund,NJ Value Fund,Value,NJ Mutual Fund
+154478,abakkus,Large & Mid Cap Fund,Abakkus Large & Mid Cap Fund,Large & Mid Cap,Abakkus Mutual Fund
+154479,wealthco,Mid Cap Fund,The Wealth Company Mid Cap Fund,Mid Cap,The Wealth Company Mutual Fund
+154486,baroda,Services Fund,Baroda BNP Paribas Services Fund,Thematic,Baroda BNP Paribas Mutual Fund
+154500,iti,Multi Asset Allocation Fund,ITI Multi Asset Allocation Fund,Multi Asset Allocation,ITI Mutual Fund
+154516,quantum,Flexi Cap Fund,Quantum Flexi Cap Fund,Flexi Cap,Quantum Mutual Fund
+154519,,AlphaGrep Flexi Cap Fund,AlphaGrep Flexi Cap Fund,Flexi Cap,AlphaGrep Mutual Fund
+154545,invesco,Pharma and Healthcare Fund,Invesco India Pharma and Healthcare Fund,Sectoral,Invesco Mutual Fund
+154553,whiteoak,Dividend Yield Fund,WhiteOak Capital Dividend Yield Fund,Dividend Yield,WhiteOak Capital Mutual Fund
+154598,bandhan,Contra Fund,Bandhan Contra Fund,Contra,Bandhan Mutual Fund
+154615,sbimf,Balanced Hybrid Fund,SBI Balanced Hybrid Fund,Balanced Hybrid,SBI Mutual Fund
+154630,uti,Balanced Hybrid Fund,UTI Balanced Hybrid Fund,Balanced Hybrid,UTI Mutual Fund
+154632,jio,Large Cap Fund,JioBlackRock Large Cap Fund,Large Cap,Jio BlackRock Mutual Fund
+154637,jio,Sector Rotation Fund,JioBlackRock Sector Rotation Fund,Thematic,Jio BlackRock Mutual Fund
+154638,jio,Arbitrage Fund,JioBlackRock Arbitrage Fund,Arbitrage,Jio BlackRock Mutual Fund
+154641,jio,Flexi Cap Fund,JioBlackRock Flexi Cap Fund,Flexi Cap,Jio BlackRock Mutual Fund
+154664,wealthco,Multi Cap Fund,The Wealth Company Multi Cap Fund,Multi Cap,The Wealth Company Mutual Fund
+154667,motilal,Quality Fund,Motilal Oswal Quality Fund,Thematic,Motilal Oswal Mutual Fund
+154695,boi,Value Fund,BANK OF INDIA VALUE FUND,Value,Bank of India Mutual Fund
+154702,jio,Balanced Advantage Fund,JioBlackRock Balanced Advantage Fund,Balanced Advantage Fund/ Dynamic Asset Allocation,Jio BlackRock Mutual Fund
+154741,icicimf,Contra Fund,ICICI Prudential Contra Fund,Contra,ICICI Prudential Mutual Fund
+154785,carnelian,Small Cap Fund,Carnelian Small Cap Fund,Small Cap,Carnelian Mutual Fund
+154796,samco,Equity Savings Fund,Samco Equity Savings Fund,Equity Savings,Samco Mutual Fund
+154840,,Choice Large & Mid Cap Fund,Choice Large & Mid Cap Fund,Large & Mid Cap,Choice Mutual Fund

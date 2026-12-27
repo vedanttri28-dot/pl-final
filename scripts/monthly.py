@@ -186,11 +186,11 @@ def main():
         say(f"nothing new today; still waiting for {len(fetch) + len(hand)} houses" if fetch or hand else "nothing new today; every house has the month")
         return 0
     broken = []
-    for name, args in (("index weights", ["scripts/index_weights.py", "--scan"]), ("closing prices", ["scripts/month_prices.py"]), ("AMFI returns", ["scripts/amfi_performance.py"]),
+    for name, args in (("index weights", ["scripts/index_weights.py", "--scan"]), ("closing prices", ["scripts/month_prices.py"]), ("AMFI returns", ["scripts/amfi_performance.py"]), ("fund NAVs", ["scripts/navs.py"]),
                        ("company names", ["scripts/company_names.py"])):
         ok, o = py(*args)
         say(f"{name}: {'ok' if ok else 'FAILED ' + o[-200:]}")
-        if not ok and name in ("index weights", "company names"):   # the other two keep their last good file
+        if not ok and name in ("index weights", "company names"):   # the others keep their last good file
             broken.append((name, False, o))
     with ThreadPoolExecutor(3) as ex:                                # again, now that the month's index weights are on file
         list(ex.map(lambda h: py("-c", f"from providers import amc as A; A.build({h!r})"), [h for h in fetch if h not in ("sbi", "invesco", *failed)]))

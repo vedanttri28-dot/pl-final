@@ -712,7 +712,7 @@ def waiting_houses():
                 month_buttons(k)
 
 
-VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "results": "Result season", "changes": "What changed", "history": "History", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
+VIEWS = {"houses": "Fund houses", "call": "Who to call", "managers": "Managers & funds", "navs": "NAVs", "results": "Result season", "changes": "What changed", "history": "History", "markets": "Markets & news", "desk": "Ratings desk", "log": "My calls"}
 
 
 def _view(v):
@@ -758,6 +758,9 @@ def render():
             who.best_today()
     elif v == "managers":
         who.managers()
+    elif v == "navs":
+        import navview
+        navview.page()
     elif v == "results":
         import season
         season.season(by_size)
