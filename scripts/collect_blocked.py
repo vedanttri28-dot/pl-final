@@ -576,8 +576,9 @@ def jm(page, months):
         if m in want and wanted(name[0]):
             got += save_url(page, u, target("jm", *want[m], name[0], name[1]), "jm", url)
     undated = {u: unquote(os.path.basename(u)).rsplit(".", 1)[0] for u, m in seen.items() if not m}         # 'JMVF310823.xlsx', 'JM Value Fund.xlsx'
+    slips = {"31.08 2020": "2020-08", "Sep 2000199": "2019-09"}                   # titles mistyped, and no date on the sheet: share prices agree
     for u, name in undated.items():
-        got += wanted(name) and save_dated(page, u, "jm", url, want, name)
+        got += wanted(name) and save_dated(page, u, "jm", url, want, name, next((m for t, m in slips.items() if t in name), None))
     for m in sorted(set(want) - set(seen.values())):
         log(house="jm", month=m, source=url, status="not listed")
     return got
@@ -983,7 +984,17 @@ def axispension(page, months):
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_timeout(4000)
     for y, m in months:
-        r = page.request.get(f"https://www.axispensionfund.com/wordpress/wp-json/wp/v2/portfolio_reports/?month={m}&year={y}")
+        for wait in (3, 20, 60):                                  # the site drops a connection now and then: slower, then once more
+            try:
+                r = page.request.get(f"https://www.axispensionfund.com/wordpress/wp-json/wp/v2/portfolio_reports/?month={m}&year={y}")
+                break
+            except Exception as e:
+                r = None
+                log(house="axispension", month=f"{y}-{m:02d}", source=url, status=f"no answer, trying again in {wait} s: {str(e)[:60]}")
+                page.wait_for_timeout(wait * 1000)
+        if r is None:
+            continue
+        page.wait_for_timeout(2500)
         hits = [d["acf"]["pdf_report"] for d in (r.json() if r.ok else []) if str(d["acf"].get("year")) == str(y) and int(d["acf"].get("month") or 0) == m
                 and re.search(r"\.xlsx?$", str(d["acf"].get("pdf_report")), re.I)]
         if not hits:
