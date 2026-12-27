@@ -44,6 +44,7 @@ The house pages stay on the months since April 2025; the History tab reads the o
     py scripts/history.py dsp nippon             put the file together
     py scripts/history.py --reread dsp           after a parser fix: read the saved files again, no download
     py scripts/check_months.py                  after a build: do each month's share prices belong to that month?
+    py scripts/old_names.py                     old company names with their ISINs, for insurers' factsheets that print names only
 
 A fund's month goes in only when its shares add up to the equity total printed on the sheet, within 1% of net assets; the rest are listed in
 `data/<house>/history.log`. Old months have no index comparison and no manager names. `python-calamine` is needed on the computer that reads

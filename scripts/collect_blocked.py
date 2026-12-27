@@ -687,7 +687,10 @@ def _factsheet(page, house, u, source):
     if not funds:
         log(house=house, source=u, status="no fund could be read", left=left[:5])
         return 0
-    when = max(f["as_of"] for f in funds)
+    when = max((f["as_of"] for f in funds if f["as_of"] is not None), default=None)
+    if when is None:
+        log(house=house, source=u, status="no date could be read")
+        return 0
     path = target(house, when.year, when.month, "largest_holdings" if A.AMCS[house].get("partial") else "every_share")
     log(house=house, source=u, status=f"{len(funds)} funds read, {len(left)} notes", left=[x for x in left if "no ISIN" not in x][:20])
     if os.path.exists(path):

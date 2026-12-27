@@ -458,6 +458,9 @@ def parse_sheet(cells, prefix=""):
                 if _txt(v):
                     twice = _txt(v).lower() in cols and "value" in _txt(v).lower() and not any("%" in _txt(x) for x in r)       # Axis, August 2017: the % column headed as the value again
                     cols["% to nav" if twice else _txt(v).lower()] = j
+    units = next((r[-1] for r in reversed(cells) if _txt(r[0] if r else "") == "Fund units in the equity total"), None)          # providers/insurer_pdf.workbook
+    if units:
+        out["problems"].append(f"fund units in the equity total: {units}%")
     if hdr is not None and not out["scheme"] and prefix:         # Canara 2012: 'CANARA ROBECO LARGE CAP PLUS', without the word fund
         top = next((_txt(v) for r in cells[:3] for v in r if _txt(v)), "")
         if top.lower().startswith(tuple(p.lower() + " " for p in prefix.split("|"))) and "mutual fund" not in top.lower():

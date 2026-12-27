@@ -13,9 +13,12 @@ import io
 import os
 import re
 from collections import Counter
+from functools import lru_cache
 
 SFIN = re.compile(r"\bUL[A-Z]{2}-?\d{3,6}[-\w/.]{8,16}\w{4,}-?(?:II)?\d{3}\b")
-RENAMED = {"development credit bank": "DCBBANK", "apollo hospitals ent": "APOLLOHOSP", "larsen & toubro infotech": "LTM", "hdfc standard life insurance company": "HDFCLIFE",
+RENAMED = {"future retail": "INE752P01024", "reliance nippon life assets management": "NAM-INDIA", "gujarat gas company": "INE844O01030", "mazgaon dock": "MAZDOCK", "irfc": "IRFC", "ease trip planners": "EASEMYTRIP",
+           "welspun india": "WELSPUNLIV", "welspun corp": "WELCORP", "hci technologies": "HCLTECH", "jupiter hospitals": "JLHL", "bse": "BSE", "sona blw precision forging": "SONACOMS",
+           "galaxy surfactant": "GALAXYSURF", "spandana sphoorty": "SPANDANA", "dr reddy laboratories": "DRREDDY", "fedral bank": "FEDERALBNK", "jsw steels": "JSWSTEEL", "development credit bank": "DCBBANK", "apollo hospitals ent": "APOLLOHOSP", "larsen & toubro infotech": "LTM", "hdfc standard life insurance company": "HDFCLIFE",
            "motherson sumi systems": "MOTHERSON", "manganese ore india": "MOIL", "amara raja batteries": "ARE&M", "nippon life india asset mana": "NAM-INDIA", "tvs motors": "TVSMOTOR",
            "mahindra & mahindra fin. serv": "M&MFIN", "glaxosmithkline pharma": "GLAXO", "minda industries": "UNOMINDA", "rural electrification corp": "RECLTD", "epll": "EPL",
            "bajaj holdings & invst": "BAJAJHLDNG", "coromandel fertilizers": "COROMANDEL", "interglobe eviation": "INDIGO", "mahindra and mahindra": "M&M", "mahindra and mahindra ltds": "M&M",
@@ -116,14 +119,32 @@ def _holdings(lines, on=False):
     return rows, total, others, False
 
 
+@lru_cache(1)
+def _old_names():
+    import pandas as pd
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "old_names.csv")
+    return pd.read_csv(p, dtype=str).set_index("name")["isin"].to_dict() if os.path.exists(p) else {}
+
+
+def _old_name(name):
+    """A company merged or renamed since (HDFC, Escorts), by the name the fund houses' sheets printed beside its ISIN (scripts/old_names.py)."""
+    from providers.sbi_holdings import key
+    if re.search(r"(?i)partly paid|pref|warrant|rights", name):
+        return None
+    n = re.sub(r"(?i)\s+fv \d+$", "", name)                     # 'Cipla Limited Fv 2'
+    return next((i for x in (n, re.sub(r"(?i) n ", " and ", n)) if (i := _old_names().get(key(x)))), None)
+
+
 def _isin(name):
     from providers import upload as U
     if (m := re.match(r"(3[4-9]|4\d) (?=[A-Z])(.+)", name)):         # ABSL Insurance: the page number printed before a page's first row
         return _isin(m[2])
     old = RENAMED.get(re.sub(r"(?i)[\s.]*(ltd|limited)[\s.]*$", "", name).lower())
-    code = U._isins().get(old) if old else U._isin(name)
-    if code or len(name) < 34:
+    code = (old if old.startswith("INE") else U._isins().get(old)) if old else U._isin(name)
+    if code := code or _old_name(name):
         return code
+    if len(name) < 34:
+        return None
     import mandates as M                                          # PNB MetLife cuts long names: 'MULTI COMMODITY EXCHANGE OF INDIA LIMIT'
     k = M.norm(re.sub(r"\s+\S{1,6}$", "", name))
     hits = {v for n, v in U._isins().items() if len(k) > 14 and n.startswith(k)}
@@ -228,7 +249,8 @@ def _full(funds):
         known = [(n, _isin(n), w) for n, w in pairs]
         twice = {i for i, c in Counter(i for _, i, _ in known if i).items() if c > 1}
         left += [f"{f['fund']}: {n} {w}% has no ISIN on file, left in 'not itemised'" for n, i, w in known if not i or i in twice]
-        out.append(dict(f, rows=[r for r in known if r[1] and r[1] not in twice]))
+        units = sum(w for n, i, w in known if not i and re.search(r"(?i)\betf\b|mutual fund", n))                # IndiaFirst's bank ETFs
+        out.append(dict(f, rows=[r for r in known if r[1] and r[1] not in twice], units=round(units, 2)))
     return out, left
 
 
@@ -415,6 +437,9 @@ def quest(pages, title=""):
             left + [f"{n} {w}%: no ISIN" for n, i, w in rows if not i])
 
 
+FUND_UNITS = "Fund units in the equity total"
+
+
 def workbook(funds):
     """One sheet per fund, in the layout providers/amc.parse_sheet reads."""
     import pandas as pd
@@ -423,6 +448,8 @@ def workbook(funds):
         for i, f in enumerate(funds):
             end = [["Total", None, None, None, None, f["total"]], ["Others: equity not itemised", None, None, None, None,
                    round(f["total"] - sum(w for *_, w in f["rows"]), 2)]] if f["total"] else []
+            if f.get("units"):
+                end.append([FUND_UNITS, None, None, None, None, f["units"]])
             pd.DataFrame([["Name of the scheme", f["fund"]], ["Portfolio as on " + f["as_of"].strftime("%d %B %Y")], ["SFIN", f["sfin"]],
                           ["Fund manager", f["manager"]] if f["manager"] else [None], ["Benchmark: " + f["benchmark"]] if f["benchmark"] else [None],
                           ["Name of the Instrument", "ISIN", "Industry", "Quantity", "Market value", "% to NAV"], ["Equity & Equity related"],

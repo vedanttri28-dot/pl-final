@@ -121,6 +121,17 @@ class Checked(unittest.TestCase):
         self.assertEqual((p["scheme"], p["as_of"], p["equity_total"], [(r["name"], r["quantity"], r["weight"]) for r in p["rows"]]),
                          ("Scheme - Corporate CG", "2023-06-30", 14.6, [("RELIANCE INDUSTRIES LTD.", 157700, 14.6)]))
 
+    def test_fund_units_explain_the_gap(self):
+        s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 88.0}], "equity_total": 97.9, "problems": []}
+        self.assertFalse(HI.good(s)[0])
+        self.assertTrue(HI.good({**s, "problems": ["fund units in the equity total: 9.9%"]})[0])
+
+    def test_insurers_names_from_before_a_merger(self):
+        from providers import insurer_pdf as P
+        self.assertEqual(P._isin("Housing Development Finance Corporation"), "INE001A01036")
+        self.assertEqual(P._isin("Escorts Limited"), "INE042A01014")
+        self.assertIsNone(P._isin("Tata Steel Ltd Partly Paid Shares"))
+
     def test_a_share_printed_without_its_isin(self):
         s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
         self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])

@@ -45,7 +45,7 @@ OLD_NAMES = {"H T Media": "HTMEDIA", "Videsh Sanchar Nigam": "TATACOMM", "Aventi
 
 
 # one fund the sheets named three ways, across months too far apart for the shares-in-common test
-OLD_FUNDS = {("hdfc", "Ltaf"): "Long Term Advantage Fund", ("hdfc", "Long term Advantage Fund"): "Long Term Advantage Fund", ("hdfc", "Long Term Advantage Plan"): "Long Term Advantage Fund"}
+OLD_FUNDS = {("absli", "Smallcap Fund"): "SMALL CAP Fund", ("hdfc", "Ltaf"): "Long Term Advantage Fund", ("hdfc", "Long term Advantage Fund"): "Long Term Advantage Fund", ("hdfc", "Long Term Advantage Plan"): "Long Term Advantage Fund"}
 
 
 def printed_names():
@@ -79,7 +79,8 @@ def good(s):
     w, t = sum(max(h["weight"], 0) for h in s["holdings"]), s.get("equity_total")       # Tata lists short futures under the share's ISIN: not shares held
     if not s["holdings"] or all((h.get("isin") or "").startswith("INF") for h in s["holdings"]):          # Edelweiss's maturity plan parked in its liquid fund
         return False, "no shares read"
-    if t is not None and abs(w - t) > 1:
+    units = sum(float(x) for p in s.get("problems") or [] for x in re.findall(r"^fund units in the equity total: ([\d.]+)%$", p))
+    if t is not None and abs(w + units - t) > 1:
         return False, f"shares add to {w:.1f}%, the sheet says {t:.1f}%"
     return (w <= 101, "" if w <= 101 else f"shares add to {w:.1f}%")
 
