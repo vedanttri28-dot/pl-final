@@ -96,6 +96,22 @@ class Checked(unittest.TestCase):
     def test_fund_units_are_not_shares(self):
         self.assertFalse(HI.good({"holdings": [{"name": "Liquid Fund", "isin": "INF754K01GM4", "weight": 95.97}], "equity_total": 95.97})[0])
 
+    def test_a_sheet_goes_under_its_own_month(self):
+        from providers import amc as A
+        self.assertEqual(A.month_of("jio", "2025-11", {"as_of": "2026-01-31"}), "2026-01")
+        self.assertEqual(A.month_of("jio", "2025-11", {"as_of": None}), "2025-11")
+        self.assertEqual(A.month_of("dsppension", "2024-05", {"as_of": "2024-01-05"}), "2024-05")              # day and month swapped by the house
+        self.assertTrue(A.closer("2020-03-31", "2020-03-13", "2020-03"))                                    # a mid-month sheet
+        self.assertTrue(A.closer("2020-03-31", "2020-02-29", "2020-03"))
+        self.assertFalse(A.closer("2020-04-30", "2020-03-31", "2020-03"))
+        self.assertFalse(A.closer(None, None, "2020-03"))
+
+    def test_month_ended_is_a_date(self):
+        from providers import amc as A
+        for t in ("Monthly Portfolio Statement for the month ended 31 May 2024", "PORTFOLIO STATEMENT FOR THE PERIOD ENDED May 31, 2024", "Portfolio as on 31-May-2024"):
+            self.assertEqual(A._as_of(t), "2024-05-31")
+        self.assertIsNone(A._as_of("Total for the month"))
+
     def test_a_share_printed_without_its_isin(self):
         s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 90.0}], "equity_total": 92.0, "problems": ["a row with no ISIN was left out: EQ SHEELA FOAM LTD. 2.01%"]}
         self.assertEqual([(r["name"], r["weight"]) for r in HI.no_isin(s)], [("SHEELA FOAM LTD.", 2.01)])

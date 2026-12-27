@@ -77,10 +77,11 @@ def _join_names(d, first):
     return d
 
 
-def write(house, old=None):
+def write(house, old=None, gone=()):
     """Rows for months the house's current files carry come from those files; every other month is kept. Returns the frame written."""
     if os.path.exists(path(house)):                          # a computer without the old files must not lose the old months
         kept = pd.read_parquet(path(house))
+        kept = kept[~kept["Month"].isin(set(gone))]          # months found to hold another month's sheets
         old = kept if old is None else pd.concat([x for x in (kept[~kept["Month"].isin(set(old["Month"]))], old) if len(x)] or [old], ignore_index=True)
     elif old is None:
         old = pd.DataFrame(columns=COLS)

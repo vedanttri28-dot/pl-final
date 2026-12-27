@@ -139,7 +139,7 @@ def _sniff_month(path):
             for r in rows[:30]:
                 for v in r:
                     t = _txt(v)
-                    if re.search(r"as (on|at|of)\b|period ended", t, re.I) and _as_of(t):
+                    if re.search(r"as (on|at|of)\b|(?:period|month) ended", t, re.I) and _as_of(t):
                         return _as_of(t)[:7]
     except Exception:
         return None
@@ -235,7 +235,7 @@ def _txt(v):
 
 def _as_of(t):
     import pandas as pd
-    m = re.search(r"as (?:on|at|of)\s*:?\s*(.+)$", t, re.I)
+    m = re.search(r"(?:as (?:on|at|of)|(?:period|month) ended)\s*:?\s*(.+)$", t, re.I)
     if not m:
         return None
     s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", m[1]).replace(",", ", ")
@@ -407,7 +407,7 @@ def parse_sheet(cells, prefix=""):
             t = _txt(v)
             if not t:
                 continue
-            if not out["as_of"] and re.search(r"as (on|at|of)\b|period ended", t, re.I):
+            if not out["as_of"] and re.search(r"as (on|at|of)\b|(?:period|month) ended", t, re.I):
                 out["as_of"] = _as_of(t)
             if out["scheme"] and not out["description"] and t.startswith("(") and re.search(r"scheme", t, re.I):
                 out["description"] = t.strip("() ")        # the SEBI description, on the row under the name
@@ -604,6 +604,16 @@ def _classify_name(scheme, description=""):
 FIRST = "2025-04"          # the house pages load every month they have at once: older ones go to ratings_history.pq (past.py)
 
 
+# sheets whose printed date is a typing slip: their share prices are those of the month they are listed under
+DATE_SLIPS = {"dsppension", ("quant", "2020-01"), ("shriram", "2015-12")}
+
+
+def month_of(house, m, s):
+    """The month a sheet belongs to: the one printed on it, which is not always the one the house listed it under."""
+    d = (s.get("as_of") or "")[:7]
+    return m if not d or d == m or house in DATE_SLIPS or (house, m) in DATE_SLIPS else d
+
+
 class Source:
     """What providers/invesco_holdings.build needs from a house: where its months are and how to read them."""
 
@@ -616,11 +626,23 @@ class Source:
                      and os.path.exists(os.path.join(self.ROOT, m, "normalized.json"))) if os.path.isdir(self.ROOT) else []
         if self.old:
             return got
-        got = [m for m in got if m >= FIRST]
+        got = [m for m in got if m >= FIRST and self.dated(m)]
         return got[-1:] if self.cfg.get("partial") else got      # a share that slips out of a printed top 10 was not sold: no month-on-month
+
+    def dated(self, month):
+        """False when every sheet kept under a month is dated for another one (Jio's January 2026 files under November 2025): the house's own
+        file then keeps the rows it has for that month."""
+        try:
+            with open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8") as f:
+                s = [v for v in (json.load(f).get("schemes") or {}).values() if v["holdings"]]
+        except (OSError, ValueError):                      # load_month is the one to say so
+            return True
+        return not s or any(month_of(self.id, month, v) == month for v in s)
 
     def load_month(self, month):
         doc = json.load(open(os.path.join(self.ROOT, month, "normalized.json"), encoding="utf-8"))
+        if not self.old:
+            doc["schemes"] = {k: v for k, v in doc["schemes"].items() if month_of(self.id, month, v) == month}
         self.renames()
         for v in doc["schemes"].values():
             f = v["fund"] = self.short_name(v["scheme"])
@@ -710,6 +732,18 @@ def public_link(u, cfg):
     return cfg.get("page") or u.split("?")[0] if "X-Amz-" in u or u.startswith("file:") else u
 
 
+# files listed beside the right one, with no date the reader can use; their share prices are another day's
+WRONG_FILES = {("quantum", "2013-05"): "6015dad9-529e-41ec-af8a-577d797c577f",      # May 2015's sheet
+               ("jm", "2020-03"): "as_on_March_13_2020"}                             # a mid-month sheet
+
+
+def closer(new, old, month):
+    """Two of a month's files carry the same fund: True when the new sheet is dated in the month and the old one is not, or later in it."""
+    def rank(d):
+        return ((d or "")[:7] == month, d or "")
+    return rank(new)[0] and rank(new) > rank(old)
+
+
 def process_month(amc_id, month, urls, log=print):
     src = Source(amc_id)
     raw = os.path.join(src.ROOT, month, "raw")
@@ -720,6 +754,8 @@ def process_month(amc_id, month, urls, log=print):
         base = os.path.basename(urlparse(u).path)
         if not re.search(r"\.(xls[xmb]?|zip)$", base, re.I):   # NJ: viewfile.php?file=<the real name>
             base = u.rsplit("=", 1)[-1]
+        if WRONG_FILES.get((amc_id, month), "\0") in base:
+            continue
         fn = re.sub(r"[^A-Za-z0-9._-]", "_", base)
         path = os.path.join(raw, fn)
         res = _download(u, path, manifest)
@@ -748,8 +784,11 @@ def process_month(amc_id, month, urls, log=print):
             if src.cfg.get("classify_by_equity") and cls in ("Unclassified", "Debt", "Hybrid", "Equity"):   # NPS 'Scheme E': the name says no asset class
                 et = p["equity_total"] or sum(r["weight"] for r in p["rows"])
                 cls = "Equity" if et >= 65 or src.cfg.get("partial") and not p["equity_total"] else "Hybrid" if et >= 10 else "Debt"
-            if p["scheme"] in schemes:
+            if p["scheme"] in schemes and not closer(p["as_of"], schemes[p["scheme"]]["as_of"], month):
                 continue                                   # the same scheme twice in one month's files: first kept
+            if p["rows"] and all(r["value_lakh"] and r["value_lakh"] == r["quantity"] for r in p["rows"]):
+                for r in p["rows"]:                        # JM's hybrid fund, February 2025: the share count printed again in the value column
+                    r["value_lakh"] = None
             vals = [r["value_lakh"] / r["weight"] * 100 for r in p["rows"] if r["value_lakh"] and r["weight"]]
             aum_cr = round(sorted(vals)[len(vals) // 2] / 100 / src.cfg.get("value_per_lakh", 1), 2) if vals else None   # net assets, from value / weight
             isins = [r["isin"] for r in p["rows"] if r["isin"]]

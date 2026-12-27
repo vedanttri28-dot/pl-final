@@ -118,10 +118,19 @@ def old_months(house, name, log):
         from providers import invesco as src
     else:
         src = A.Source(house, old=True)
-    rows, by_name, same = [], None, []                              # same: what makes two rows one company (ISIN, or the name's ISIN)
+    rows, by_name, same, moved = [], None, [], set()                              # same: what makes two rows one company (ISIN, or the name's ISIN)
+    months = {m: src.load_month(m)["schemes"] for m in src.months_on_disk()}
+    held = {(m, s["fund"]) for m, ss in months.items() for s in ss.values() if A.month_of(house, m, s) == m}
     rupees = house in __import__("providers.invesco_holdings", fromlist=["RUPEES"]).RUPEES
-    for m in src.months_on_disk():
-        for s in src.load_month(m)["schemes"].values():
+    for listed, ss in months.items():
+        for s in ss.values():
+            m = A.month_of(house, listed, s)
+            if m != listed:
+                moved.add(listed)
+            if m != listed and ((m, s["fund"]) in held or not "2005" < m < A.FIRST):
+                log.append(f"{listed} {s['fund']}: the sheet is dated {m}")
+                continue
+            held.add((m, s["fund"]))
             s = {**s, "holdings": s["holdings"] + no_isin(s)}
             ok, why = good(s)
             if not ok:
@@ -138,6 +147,7 @@ def old_months(house, name, log):
     same = pd.Series(same, index=d.index, dtype=object)
     last = d.sort_values("Month").groupby(same)["Company"].last()                                 # a delisted company: its latest printed name for every month
     d["Company"] = same.map(name).fillna(same.map(last)).fillna(d["Company"])
+    d.attrs["moved"] = moved                                    # months whose sheets were dated for another one: nothing kept from an earlier build
     return d
 
 
@@ -185,7 +195,7 @@ def reread(house, log=print):
 def build(house, name):
     log = []
     old = old_months(house, name, log) if house in A.AMCS or house in ("sbi", "invesco") else None
-    d = past.write(house, old)
+    d = past.write(house, old, gone=old.attrs.get("moved", ()) if old is not None else ())
     with open(os.path.join(HERE, "data", house, "history.log"), "w", encoding="utf-8") as f:
         f.write("\n".join(log))
     print(f"{house}: {d['Month'].nunique()} months from {d['Month'].min()}, {d['Fund'].nunique()} funds, {len(d)} rows, {os.path.getsize(past.path(house)) / 1e6:.1f} MB, {len(log)} fund-months left out", flush=True)

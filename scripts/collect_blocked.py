@@ -428,23 +428,16 @@ def jio(page, months):
                 opt = vis_text(page, want)
                 if opt:
                     opt[-1].click()
-                page.wait_for_timeout(3500)
-        links = page.locator("a[href*='.xls'], a[href*='.zip']")
-        if not links.count():
+                page.wait_for_timeout(6000)
+        links = page.locator("a[href*='.xls'], a[href*='.zip']").evaluate_all("e => e.map(a => a.href)")
+        if not links:
             log(house="jio", month=f"{y}-{m:02d}", source=url, status="not listed")
-        for i in range(links.count()):
-            u = links.nth(i).get_attribute("href")
+        for u in dict.fromkeys(links):
             name = unquote(os.path.basename(u.split("?")[0]))
             if A.TITLE_SKIP.search(re.sub("[_-]", " ", name)):
                 continue
-            path = target("jio", y, m, name.rsplit(".", 1)[0], name.rsplit(".", 1)[-1])
-            if not os.path.exists(path):
-                r = page.request.get(u)
-                if r.ok:
-                    open(path, "wb").write(r.body())
-                    got += 1
-                log(house="jio", file=os.path.basename(path), source=url, status="downloaded" if r.ok else f"HTTP {r.status}")
-                pause()
+            ym = f"{y}-{m:02d}"                                  # the names carry no date, and a slow page once left January's files under November
+            got += save_dated(page, u, "jio", url, {ym: (y, m)}, name.rsplit(".", 1)[0], ym)
     return got
 
 
@@ -498,6 +491,31 @@ def save_url(page, u, path, house, source):
     log(house=house, file=os.path.basename(path), source=source, status="downloaded" if good else f"not a workbook (HTTP {r.status})")
     pause()
     return good
+
+
+def save_dated(page, u, house, source, want, name, month=None):
+    """A file whose title gives no month, or a month to be confirmed: the date printed on the sheet decides where it is filed."""
+    r = page.request.get(u, headers={"Referer": source}, timeout=90000)
+    body = r.body() if r.ok else b""
+    ext = "xlsx" if body[:2] == b"PK" else "xls" if body[:4] == b"\xd0\xcf\x11\xe0" else None
+    status, new, label = f"not a workbook (HTTP {r.status})", False, name
+    if ext:
+        os.makedirs(os.path.join(INBOX, house), exist_ok=True)
+        tmp = os.path.join(INBOX, house, "undated.part." + ext)
+        with open(tmp, "wb") as f:
+            f.write(body)
+        ym = A._sniff_month(tmp)
+        if ym in want and (not month or ym == month):
+            path = target(house, *want[ym], name, ext)
+            label, new = os.path.basename(path), not os.path.exists(path)
+            os.replace(tmp, path)
+            status = "downloaded" if new else "already held"
+        else:
+            os.remove(tmp)
+            status = f"left out: the sheet is dated {ym}" + (f", listed under {month}" if month else "")
+    log(house=house, file=label, source=source, status=status)
+    pause()
+    return new
 
 
 def wanted(name):
@@ -556,8 +574,9 @@ def jm(page, months):
         name = unquote(os.path.basename(u)).rsplit(".", 1)
         if m in want and wanted(name[0]):
             got += save_url(page, u, target("jm", *want[m], name[0], name[1]), "jm", url)
-    if undated := [unquote(os.path.basename(u))[:80] for u, m in seen.items() if not m]:
-        log(house="jm", source=url, status="files whose title gives no month", shown=undated[:60])
+    undated = {u: unquote(os.path.basename(u)).rsplit(".", 1)[0] for u, m in seen.items() if not m}         # 'JMVF310823.xlsx', 'JM Value Fund.xlsx'
+    for u, name in undated.items():
+        got += wanted(name) and save_dated(page, u, "jm", url, want, name)
     for m in sorted(set(want) - set(seen.values())):
         log(house="jm", month=m, source=url, status="not listed")
     return got
@@ -598,18 +617,17 @@ def navi(page, months):
     page.wait_for_timeout(6000)
     got = 0
     for y, m in months:
-        with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000):
+        with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000) as reply:
             page.evaluate("""([fy, mon]) => { const s = document.querySelectorAll('select'); s[0].value = fy; s[1].value = mon;
                              s[1].dispatchEvent(new Event('change', {bubbles: true})); }""", [f"{fiscal(y, m)}-{fiscal(y, m) + 1}", MONTH_NAMES[m - 1]])
-        page.wait_for_timeout(3000)
-        links = page.locator("a[href*='.xls']").evaluate_all("e => e.map(a => a.href)")
-        mine = [u for u in dict.fromkeys(links) if A.month_from(unquote(os.path.basename(u))) == f"{y}-{m:02d}"]
+        links = [d["url"] for d in reply.value.json().get("data") or [] if d.get("url")]
+        mine = list(dict.fromkeys(links))
         if not mine:
             log(house="navi", month=f"{y}-{m:02d}", source=url, status="not listed")
         for u in mine:
-            name = unquote(os.path.basename(u)).rsplit(".", 1)
-            if wanted(name[0].replace("_", " ")) and not re.search(r"index|nifty|nasdaq|sensex", name[0], re.I):
-                got += save_url(page, u, target("navi", y, m, name[0], name[1]), "navi", url)
+            name = re.sub(r"\.xlsx?$", "", unquote(u.rsplit("/", 1)[-1]), flags=re.I)              # until June 2025 the links have no .xls ending
+            if wanted(name.replace("_", " ")) and not re.search(r"index|nifty|nasdaq|sensex", name, re.I):
+                got += save_dated(page, u, "navi", url, {f"{y}-{m:02d}": (y, m)}, name, f"{y}-{m:02d}")
     return got
 
 
