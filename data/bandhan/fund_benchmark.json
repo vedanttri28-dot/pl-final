@@ -17,15 +17,9 @@
   "classification": "Equity",
   "note": null
  },
- "Contra Fund": {
-  "index": "S&P Bse 500",
-  "printed": "BSE 500 TRI",
-  "classification": "Equity",
-  "note": null
- },
- "ELSS - Tax Saver Fund": {
-  "index": "S&P Bse 500",
-  "printed": "BSE 500",
+ "Large & Mid Cap Fund": {
+  "index": "NIFTY LargeMidcap 250",
+  "printed": "NIFTY LARGEMIDCAP 250 TRI",
   "classification": "Equity",
   "note": null
  },
@@ -47,12 +41,6 @@
   "classification": "Equity",
   "note": null
  },
- "Healthcare Fund": {
-  "index": "NIFTY PHARMA",
-  "printed": "BSE HEALTHCARE INDEX TRI",
-  "classification": "Equity",
-  "note": null
- },
  "Infrastructure Fund": {
   "index": "NIFTY 500",
   "printed": "BSE INDIA INFRASTRUCTURE TRI",
@@ -62,12 +50,6 @@
  "Innovation Fund": {
   "index": "NIFTY 500",
   "printed": "NIFTY 500 TRI",
-  "classification": "Equity",
-  "note": null
- },
- "Large & Mid Cap Fund": {
-  "index": "NIFTY LargeMidcap 250",
-  "printed": "NIFTY LARGEMIDCAP 250 TRI",
   "classification": "Equity",
   "note": null
  },
@@ -95,12 +77,6 @@
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Multi-Factor Fund": {
-  "index": "S&P Bse 200",
-  "printed": "BSE 200 TRI",
-  "classification": "Equity",
-  "note": null
- },
  "Retirement Fund": {
   "index": "NIFTY 500",
   "printed": "CRISIL HYBRID 50+50 - MODERATE INDEX",
@@ -113,15 +89,39 @@
   "classification": "Equity",
   "note": null
  },
+ "Value Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500",
+  "classification": "Equity",
+  "note": null
+ },
  "Transportation and Logistics Fund": {
   "index": "NIFTY 500",
   "printed": "NIFTY TRANSPORTATION & LOGISTICS",
   "classification": "Equity",
   "note": "no index on file for the printed benchmark; NIFTY 500 used"
  },
- "Value Fund": {
+ "ELSS - Tax Saver Fund": {
   "index": "S&P Bse 500",
   "printed": "BSE 500",
+  "classification": "Equity",
+  "note": null
+ },
+ "Multi-Factor Fund": {
+  "index": "S&P Bse 200",
+  "printed": "BSE 200 TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Healthcare Fund": {
+  "index": "NIFTY PHARMA",
+  "printed": "BSE HEALTHCARE INDEX TRI",
+  "classification": "Equity",
+  "note": null
+ },
+ "Contra Fund": {
+  "index": "S&P Bse 500",
+  "printed": "BSE 500 TRI",
   "classification": "Equity",
   "note": null
  }

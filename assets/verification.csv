@@ -358,6 +358,22 @@ tata,Retirement Savings Fund-moderate Plan,CRISIL Hybrid 25+75 - Aggressive Inde
 tata,Retirement Savings Fund-progressive Plan,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,8.38,6.53,94.91,99.19
 tata,Small Cap Fund,Nifty Smallcap 250,Nifty Smallcap 250,exact,2025-11-28,2026-11-30,7.59,7.83,0.6,-0.58,92.49,93.21
 tata,Value Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,2.24,1.48,97.09,97.79
+bandhan,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,1.94,0.41,98.55,99.1
+bandhan,ELSS - Tax Saver Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,7.38,4.76,95.74,98.93
+bandhan,Financial Services Fund,Nifty Financial Services,Nifty Financial Services,exact,2025-11-28,2026-11-30,4.96,5.07,4.05,3.09,94.67,99.03
+bandhan,Flexi Cap Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,6.34,4.22,95.62,99.29
+bandhan,Focused Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,3.02,5.44,95.06,97.4
+bandhan,Healthcare Fund,BSE Healthcare,BSE Healthcare,exact,2025-11-28,2026-11-30,22.37,22.09,17.79,17.42,95.42,94.24
+bandhan,Infrastructure Fund,BSE India Infrastructure,BSE India Infrastructure,exact,2025-11-28,2026-11-30,-2.45,-3.1,0.47,-1.59,97.94,96.47
+bandhan,Innovation Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,,21.54,99.03,98.2
+bandhan,Large & Mid Cap Fund,Nifty LargeMidcap 250,NIFTY LargeMidcap 250,exact,2025-11-28,2026-11-30,2.84,2.9,2.91,3.82,92.52,99.29
+bandhan,Large Cap Fund,BSE 100,S&P Bse 100,exact,2025-11-28,2026-11-30,1.71,1.38,6.73,5.62,99.88,98.43
+bandhan,Mid Cap Fund,BSE Midcap 150,S&P BSE 150 MidCap,exact,2025-11-28,2026-11-30,4.01,2.85,10.55,10.27,95.73,99.36
+bandhan,Multi Cap Fund,NIFTY 500 Multicap 50:25:25,Nifty 500 Multicap 50:25:25,exact,2025-11-28,2026-11-30,3.93,4.1,6.21,3.66,98.35,99.07
+bandhan,Multi-Factor Fund,BSE 200,S&P Bse 200,exact,2025-11-28,2026-11-30,1.9,1.58,-1.08,-7.05,96.95,97.37
+bandhan,Small Cap Fund,BSE 250 Smallcap,S&P BSE 250 SmallCap,exact,2025-11-28,2026-11-30,3.75,5.33,10.25,8.93,91.29,95.9
+bandhan,Transportation and Logistics Fund,Nifty Transportation & Logistics,NIFTY 500,stand-in,2025-11-28,2026-11-30,2.82,3.27,,5.16,89.03,97.67
+bandhan,Value Fund,BSE 500,S&P Bse 500,exact,2025-11-28,2026-11-30,2.62,2.33,5.14,2.99,93.16,98.92
 edelweiss,Business Cycle Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,4.59,4.99,97.1,100.0
 edelweiss,Consumption Fund,Nifty India Consumption,Nifty India Consumption,exact,2025-11-28,2026-11-30,0.77,0.63,1.3,0.02,99.55,99.94
 edelweiss,ELSS Tax Saver Fund,Nifty 500,NIFTY 500,exact,2025-11-28,2026-11-30,2.82,2.79,6.48,4.31,95.97,99.29

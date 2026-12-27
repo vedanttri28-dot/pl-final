@@ -45,7 +45,7 @@ OLD_NAMES = {"H T Media": "HTMEDIA", "Videsh Sanchar Nigam": "TATACOMM", "Aventi
 
 
 # one fund the sheets named three ways, across months too far apart for the shares-in-common test
-OLD_FUNDS = {("absli", "Smallcap Fund"): "SMALL CAP Fund", ("hdfc", "Ltaf"): "Long Term Advantage Fund", ("hdfc", "Long term Advantage Fund"): "Long Term Advantage Fund", ("hdfc", "Long Term Advantage Plan"): "Long Term Advantage Fund"}
+OLD_FUNDS = {("bandhan", "Emerging Businesses Fund"): "Small Cap Fund", ("bandhan", "Tax Advantage"): "ELSS - Tax Saver Fund", ("absli", "Smallcap Fund"): "SMALL CAP Fund", ("hdfc", "Ltaf"): "Long Term Advantage Fund", ("hdfc", "Long term Advantage Fund"): "Long Term Advantage Fund", ("hdfc", "Long Term Advantage Plan"): "Long Term Advantage Fund"}
 
 
 def printed_names():

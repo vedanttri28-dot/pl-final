@@ -1,4 +1,815 @@
 Month,Fund,Manager,Role,Managing_since,Joint,Source,Source_url
+2025-04,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-04,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-04,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-04,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-04,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-04,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-04,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-04,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-04,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-04,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-04,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-04,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-04,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-04,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-04,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-04,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-04,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-04,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-04,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-04,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-04,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-04,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-04,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-04,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-04,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-04,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-04,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-04,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-04,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-04,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-04,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-04,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-04,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-04,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-04,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-04,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-04,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-05,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-05,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-05,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-05,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-05,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-05,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-05,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-05,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-05,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-05,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-05,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-05,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-05,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-05,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-05,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-05,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-05,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-05,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-05,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-05,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-05,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-05,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-05,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-05,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-05,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-05,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-05,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-05,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-05,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-05,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-05,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-05,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-05,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-05,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-05,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-05,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-05,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-06,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-06,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-06,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-06,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-06,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-06,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-06,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-06,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-06,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-06,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-06,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-06,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-06,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-06,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-06,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-06,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-06,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-06,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-06,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-06,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-06,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-06,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-06,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-06,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-06,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-06,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-06,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-06,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-06,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-06,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-06,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-06,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-06,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-06,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-06,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-06,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-06,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-06,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-07,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-07,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-07,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-07,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-07,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-07,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-07,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-07,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-07,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-07,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-07,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-07,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-07,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-07,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-07,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-07,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-07,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-07,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-07,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-07,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-07,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-07,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-07,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-07,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-07,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-07,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-07,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-07,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-07,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-07,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-07,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-07,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-07,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-07,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-07,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-07,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-07,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-07,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-07,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-07,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-08,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-08,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-08,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-08,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-08,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-08,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-08,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-08,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-08,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-08,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-08,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-08,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-08,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-08,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-08,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-08,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-08,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-08,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-08,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-08,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-08,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-08,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-08,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-08,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-08,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-08,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-08,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-08,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-08,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-08,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-08,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-08,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-08,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-08,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-08,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-08,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-08,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-08,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-08,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-08,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-09,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-09,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-09,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-09,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-09,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-09,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-09,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-09,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-09,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-09,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-09,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-09,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-09,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-09,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-09,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-09,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-09,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-09,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-09,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-09,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-09,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-09,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-09,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-09,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-09,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-09,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-09,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-09,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-09,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-09,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-09,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-09,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-09,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-09,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-09,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-09,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-09,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-09,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-09,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-09,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-10,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-10,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-10,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-10,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-10,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-10,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-10,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-10,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-10,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-10,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-10,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-10,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-10,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-10,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-10,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-10,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-10,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-10,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-10,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-10,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-10,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-10,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-10,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-10,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-10,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-10,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-10,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-10,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-10,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-10,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-10,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-10,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-10,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-10,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-10,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-10,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-10,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-10,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-10,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-10,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-11,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-11,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-11,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-11,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-11,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-11,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-11,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-11,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-11,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-11,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-11,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-11,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-11,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-11,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-11,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-11,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-11,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-11,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-11,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-11,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-11,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-11,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-11,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-11,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-11,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2025-11,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-11,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-11,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-11,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-11,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-11,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-11,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2025-11,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-11,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-11,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-11,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-11,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-11,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-11,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-11,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-11,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-11,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-11,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-11,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2025-12,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-12,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2025-12,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-12,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-12,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2025-12,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-12,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-12,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2025-12,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2025-12,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-12,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-12,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2025-12,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-12,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2025-12,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-12,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-12,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2025-12,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-12,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-12,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-12,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2025-12,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2025-12,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-12,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2025-12,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-12,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2025-12,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-12,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2025-12,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-12,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2025-12,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-12,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2025-12,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-12,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-12,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2025-12,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-12,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2025-12,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-12,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2025-12,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-01,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-01,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-01,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-01,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-01,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-01,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-01,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-01,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-01,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-01,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-01,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-01,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-01,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-01,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-01,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-01,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-01,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-01,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-01,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-01,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-01,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-01,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-01,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-01,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-01,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-01,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-01,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-01,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-01,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-01,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-01,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-01,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-01,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-01,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-01,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-01,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-01,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-01,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-01,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-01,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-01,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-01,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-02,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-02,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-02,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-02,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-02,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-02,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-02,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-02,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-02,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-02,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-02,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-02,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-02,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-02,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-02,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-02,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-02,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-02,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-02,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-02,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-02,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-02,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-02,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-02,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-02,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-02,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-02,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-02,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-02,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-02,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-02,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-02,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-02,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-02,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-02,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-02,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-02,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-02,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-02,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-02,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-02,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-02,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-02,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-02,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-03,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-03,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-03,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-03,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-03,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-03,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-03,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-03,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-03,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-03,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-03,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-03,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-03,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-03,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-03,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-03,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-03,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-03,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-03,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-03,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-03,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-03,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-03,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-03,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-03,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-03,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-03,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-03,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-03,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-03,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-03,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-03,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-03,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-03,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-03,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-03,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-03,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-03,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-03,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-03,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-03,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-03,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-03,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-03,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-03,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-04,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-04,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-04,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-04,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-04,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-04,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-04,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-04,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-04,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-04,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-04,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-04,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-04,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-04,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-04,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-04,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-04,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-04,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-04,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-04,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-04,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-04,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-04,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-04,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-04,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-04,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-04,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-04,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-04,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-04,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-04,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-04,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-04,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-04,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-04,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-04,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-04,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-04,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-04,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-04,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-04,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-04,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-04,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-04,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-04,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-05,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-05,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-05,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-05,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-05,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-05,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-05,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-05,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-05,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-05,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-05,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-05,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-05,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-05,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-05,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-05,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-05,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-05,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-05,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-05,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-05,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-05,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-05,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-05,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-05,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-05,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-05,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-05,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-05,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-05,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-05,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-05,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-05,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-05,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-05,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-05,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-05,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-05,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-05,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-05,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-05,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-05,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-05,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-05,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-05,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-06,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-06,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-06,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-06,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-06,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-06,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-06,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-06,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-06,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-06,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-06,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-06,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-06,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-06,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-06,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-06,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-06,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-06,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-06,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-06,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-06,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-06,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-06,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-06,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-06,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-06,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-06,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-06,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-06,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-06,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-06,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-06,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-06,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-06,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-06,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-06,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-06,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-06,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-06,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-06,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-06,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-06,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-06,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-06,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-06,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-07,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-07,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-07,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-07,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-07,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-07,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-07,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-07,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-07,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-07,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-07,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-07,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-07,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-07,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-07,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-07,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-07,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-07,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-07,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-07,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-07,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-07,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-07,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-07,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-07,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-07,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-07,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-07,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-07,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-07,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-07,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-07,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-07,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-07,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-07,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-07,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-07,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-07,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-07,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-07,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-07,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-07,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-07,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-07,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-07,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
+2026-08,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-08,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
+2026-08,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-08,Balanced Advantage Fund,Vishal Biraia,equity portfolio,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-08,Balanced Advantage Fund,Brijesh Shah,debt portfolio,2022-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
+2026-08,Business Cycle Fund,Vishal Biraia,Co-Fund Manager,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-08,Business Cycle Fund,Ritika Behera,Mr. Vishal Biraia,2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-08,Business Cycle Fund,Brijesh Shah,Ms. Ritika Behera (equity portion),2024-09,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14003.xml
+2026-08,Contra Fund,Manish Gunwani,Fund Manager,2026-08,True,AMC fund page or factsheet,https://bandhanmutual.com/mutual-funds/equity-funds/bandhan-contra-fund/regular
+2026-08,Contra Fund,Prateek Poddar,Fund Manager,2026-08,True,AMC fund page or factsheet,https://bandhanmutual.com/mutual-funds/equity-funds/bandhan-contra-fund/regular
+2026-08,Contra Fund,Harshal Joshi,Fund Manager,2026-08,True,AMC fund page or factsheet,https://bandhanmutual.com/mutual-funds/equity-funds/bandhan-contra-fund/regular
+2026-08,Contra Fund,Ritika Behera,Fund Manager,2026-08,True,AMC fund page or factsheet,https://bandhanmutual.com/mutual-funds/equity-funds/bandhan-contra-fund/regular
+2026-08,Contra Fund,Gaurav Satra,Fund Manager,2026-08,True,AMC fund page or factsheet,https://bandhanmutual.com/mutual-funds/equity-funds/bandhan-contra-fund/regular
+2026-08,ELSS - Tax Saver Fund,Daylynn Pinto,Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_4272.xml
+2026-08,Financial Services Fund,Ritu Modi,equity portfolio,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-08,Financial Services Fund,Harshvardhan Agrawal,equity portfolio,,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-08,Financial Services Fund,Harshal Joshi,debt portfolio,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13667.xml
+2026-08,Flexi Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-08,Flexi Cap Fund,Viraj Kulkarni,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3491.xml
+2026-08,Focused Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-08,Focused Fund,Kirthi Jain,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-08,Focused Fund,Rahul Agarwal,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3490.xml
+2026-08,Healthcare Fund,Viraj Kulkarni,Co-Fund Manager,2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-08,Healthcare Fund,Brijesh Shah,Mr. Viraj Kulkarni (equity portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-08,Healthcare Fund,Ritika Behera,Mr. Brijesh Shah (Debt portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-08,Healthcare Fund,Gaurav Satra,Ms. Ritika Behera (overseas portion),2025-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14350.xml
+2026-08,Infrastructure Fund,Vishal Biraia,Fund Manager,2024-01,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_5116.xml
+2026-08,Innovation Fund,Manish Gunwani,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-08,Innovation Fund,Prateek Poddar,Mr. Manish Gunwani,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-08,Innovation Fund,Brijesh Shah,Mr. Prateek Poddar (equity portion),2024-04,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13913.xml
+2026-08,Large & Mid Cap Fund,Manish Gunwani,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-08,Large & Mid Cap Fund,Rahul Agarwal,Co-Fund Manager,2024-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3492.xml
+2026-08,Large Cap Fund,Manish Gunwani,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-08,Large Cap Fund,Prateek Poddar,Co-Fund Manager,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3587.xml
+2026-08,Mid Cap Fund,Ritu Modi,equity portion,2022-11,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-08,Mid Cap Fund,Harshal Joshi,debt portion,2022-08,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13090.xml
+2026-08,Multi Asset Allocation Fund,Viraj Kulkari,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Daylynn Pinto,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Kapil Kankonkar,Co-Fund Manager,2025-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Gautam Kaul,Co-Fund Manager,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Ritika Behera,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Gaurav Satra,Equity Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Asset Allocation Fund,Brijesh Shah,Debt Portion,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13837.xml
+2026-08,Multi Cap Fund,Daylynn Pinto,Co-Fund Manager,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-08,Multi Cap Fund,Harshal Joshi,Debt Portion,2021-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12335.xml
+2026-08,Multi-Factor Fund,Rishi Sharma,Co-Fund Manager,2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-08,Multi-Factor Fund,Nilesh Saha,Mr. Rishi Sharma (equity portion),2026-03,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-08,Multi-Factor Fund,Brijesh Shah,Mr. Nilesh Saha (equity portion),2025-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_14257.xml
+2026-08,Retirement Fund,Vishal Biraia,equity portion,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-08,Retirement Fund,Viraj Kulkarni,equity portion,2024-12,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-08,Retirement Fund,Gautam Kaul,debt portion,2023-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13781.xml
+2026-08,Small Cap Fund,Manish Gunwani,Fund Manager,2023-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-08,Small Cap Fund,Kirthi Jain,Fund Manager,2023-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_12077.xml
+2026-08,Transportation and Logistics Fund,Daylynn Pinto,equity portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-08,Transportation and Logistics Fund,Harshal Joshi,debt portion,2022-10,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_13178.xml
+2026-08,Value Fund,Daylynn Pinto,Co-Fund Manager,2016-10,False,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_3631.xml
 2026-09,Aggressive Hybrid Fund,Prateek Poddar,Co-Fund Manager,2024-06,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
 2026-09,Aggressive Hybrid Fund,Harshal Joshi,Mr. Harshal Joshi (Debt Portion),2021-07,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_10661.xml
 2026-09,Balanced Advantage Fund,Manish Gunwani,equity portfolio,2024-01,True,AMFI scheme summary document,https://portal.amfiindia.com/spages/SSD_8683.xml
