@@ -83,12 +83,15 @@ def save_click(page, el, path, house, source):
         pause()
 
 
+def plain(t):
+    return re.sub(r"[^a-z0-9]", "", t.lower().replace("&", "and"))
+
+
 def holds(path, house, scheme):
     """True when the workbook really is this scheme's: its own title says so, not the name we asked for."""
-    key = lambda t: re.sub(r"[^a-z0-9]", "", t.lower().replace("&", "and"))
     with open(path, "rb") as f:
         sheets = [A.parse_sheet(rows, A.AMCS[house]["prefix"]) for _, rows in A._books(f.read(), path)]
-    return any(p and key(p["scheme"]) == key(scheme) for p in sheets)
+    return any(p and plain(p["scheme"]) == plain(scheme) for p in sheets)
 
 
 def press(el):
@@ -161,6 +164,14 @@ def iti(page, months):
     return got
 
 
+def waited(look, seconds, page):
+    """What look() finds, asked again every 0.3 s until it finds something or the time is up."""
+    end = time.time() + seconds
+    while not (got := look()) and time.time() < end:
+        page.wait_for_timeout(300)
+    return got
+
+
 def bandhan(page, months):
     """Bandhan: Statutory Disclosures > Detailed Scheme Portfolios > Monthly and Half Yearly; one file per scheme."""
     url = "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/fortnightly"
@@ -182,37 +193,59 @@ def bandhan(page, months):
                       and not re.search(r"Fixed (Term|Maturity)|Silver|Gold|Overnight|Liquid|Trustee", n)})
     print(f"  bandhan: {len(schemes)} equity/hybrid schemes in the picker")
     got = 0
+    words = lambda t: set(re.findall(r"[a-z0-9]+", re.sub(r"\s-?\s*\d\d? \w+ 20\d\d$", "", t).lower().replace("&", "and"))) - {"bandhan", "idfc", "fund"}
+    cur = lambda: [b.strip() for b in page.locator("button").all_inner_texts()]
+
+    def pick(now, want):
+        """Pick `want` and wait for the site's own reply: mostly 0.1 s, but now and then 20 s, with the last fund's row on show until then."""
+        if now != want:
+            press(page.get_by_role("button", name=now, exact=True).first)
+            opts = waited(lambda: vis_text(page, want), 5, page)
+            if not opts:
+                page.keyboard.press("Escape")
+                return False
+            try:
+                with page.expect_response(lambda r: "cms-call" in r.url, timeout=60000):
+                    press(opts[-1])
+            except Exception:
+                return False
+            page.wait_for_timeout(700)
+        return True
+
+    def row():
+        """The line under the three pickers: 'IDFC Flexi Cap Fund - 30 Sept 2022', 'No files available', or for a moment the last fund's."""
+        t = page.locator("body").inner_text()
+        t = t[t.rfind("Monthly and Half Yearly"):]
+        return next((x.strip() for x in t.split("\n") if re.search(r"\b[A-Z][a-z]{2,8}\.?,? *(\d\d?,? *)?20\d\d$", x.strip()) or x.strip() == "No files available"), "")
     for y, m in months:
-        cur = lambda: [b.strip() for b in page.locator("button").all_inner_texts()]
         ylab = next((b for b in cur() if re.fullmatch(r"20\d\d", b)), None)
         mlab = next((b for b in cur() if b in MONTH_NAMES), None)
-        if not (ylab and mlab and choose(page, ylab, str(y)) and choose(page, mlab, MONTH_NAMES[m - 1])):
+        if not (ylab and mlab and pick(ylab, str(y)) and pick(mlab, MONTH_NAMES[m - 1])):
             log(house="bandhan", month=f"{y}-{m:02d}", source=url, status="month not selectable")
             continue
+        page.wait_for_timeout(1500)
+        this = re.compile(rf"\b{MONTH_NAMES[m - 1][:3]}[a-z]*\.?,? *(\d\d?,? *)?{y}$")
         for s in schemes:
             path = target("bandhan", y, m, s)
             if os.path.exists(path):
                 continue
-            cur_s = sb().inner_text().strip()
-            if not choose(page, cur_s, s):
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="scheme not selectable")
+            if not pick(sb().inner_text().strip(), s):
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="the site did not answer")
                 continue
-            rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
-            if not rows:
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month")
+            seen = waited(lambda: r if (r := row()) == "No files available" or this.search(r) else None, 10, page)
+            links = vis_text(page, seen) if seen and seen != "No files available" else []
+            if not links:
+                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="no file this month" if seen else "row not understood", row=row())
                 continue
-            for _ in range(3):                              # the row can still be the previous fund's for some seconds
-                if not save_click(page, rows[0], path, "bandhan", url):
-                    break
-                if holds(path, "bandhan", s):
+            if save_click(page, links[-1], path, "bandhan", url):
+                with open(path, "rb") as f:
+                    sheets = [q for _, rows in A._books(f.read(), path) if (q := A.parse_sheet(rows, A.prefixes("bandhan"))) and q["scheme"]]
+                # the row may say 'IDFC Tax Advantage ELSS Fund' where the sheet says 'IDFC Tax Advantage'
+                if any(words(q["scheme"]) and (words(q["scheme"]) <= words(seen) or words(seen) <= words(q["scheme"])) and (q["as_of"] or "")[:7] == f"{y}-{m:02d}" for q in sheets):
                     got += 1
-                    break
-                os.remove(path)
-                log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="page still showed another fund, file dropped")
-                page.wait_for_timeout(5000)
-                rows = [r for r in vis_text(page, re.compile(rf"{MONTH_NAMES[m - 1]} {y}$"), exact=False)]
-                if not rows:
-                    break
+                else:
+                    os.remove(path)
+                    log(house="bandhan", month=f"{y}-{m:02d}", scheme=s, status="not this fund's sheet for the month, dropped", row=seen, sheets=[(q["scheme"], q["as_of"]) for q in sheets][:3])
     return got
 
 
