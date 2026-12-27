@@ -80,7 +80,8 @@ def good(s):
     if not s["holdings"] or all((h.get("isin") or "").startswith("INF") for h in s["holdings"]):          # Edelweiss's maturity plan parked in its liquid fund
         return False, "no shares read"
     units = sum(float(x) for p in s.get("problems") or [] for x in re.findall(r"^fund units in the equity total: ([\d.]+)%$", p))
-    if t is not None and abs(w + units - t) > 1:
+    trusts = sum(max(h["weight"], 0) for h in s["holdings"] if re.fullmatch(r"INE\w{4}2[35]\d{3}", h.get("isin") or ""))        # Tata lists REITs with the shares, not in their total
+    if t is not None and min(abs(w + units - t), abs(w - trusts - t)) > 1:
         return False, f"shares add to {w:.1f}%, the sheet says {t:.1f}%"
     return (w <= 101, "" if w <= 101 else f"shares add to {w:.1f}%")
 

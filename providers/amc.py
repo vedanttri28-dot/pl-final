@@ -342,6 +342,8 @@ NPS_NAME = re.compile(r"(?i)^(?:name of (?:the )?scheme|details of portfolio\s+f
 EQUITY_NPS = re.compile(r"(?i)^(equities and related investments|equity|equity instruments\s*-?)$")          # SBI prints it over the header row, LIC under it
 
 
+# Tata, April and May 2026: the companies Vedanta split into, printed before they had their ISINs (Malco is now Vedanta Oil and Gas, Talwandi Sabo is Vedanta Power)
+SPLIT_OFF = {"talwandisabopower": "INE694L01019", "vedantaironandsteel": "INE1CLE01013", "vedantaaluminiummetal": "INE1CDF01017", "malcoenergy": "INE704J01044"}
 TEMP_ISIN = r"DUMMY\d+|DU\d{4}A\d{5}"       # shares allotted but not yet listed: HDFC prints DUMMY1, Kotak DU2205A01025 (the Vedanta demerger)
 
 
@@ -522,6 +524,8 @@ def parse_sheet(cells, prefix=""):
                     r"certificate of deposit|commercial paper|units of|reits|invits)", low):
             section = "other" if section != "done" else "done"
         isin = _txt(g(c_isin)).rstrip("/* ").replace("INE ", "INE") if c_isin is not None else ""            # ABSL: 'INE296A01032/'
+        if not isin and c_isin is not None and num(g(c_pct)):
+            isin = SPLIT_OFF.get(re.sub(r"[^a-z]+|limited$|ltd\.?$", "", low), "")
         if by_isin:
             section = "equity" if re.fullmatch(r"INE\w{4}01\d{3}", isin) else "other"
         if re.fullmatch(TEMP_ISIN, isin):                # HDFC: shares allotted in an IPO, not yet listed: 'OnEMI Technology Solutions Limited**'

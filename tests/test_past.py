@@ -126,6 +126,18 @@ class Checked(unittest.TestCase):
         self.assertFalse(HI.good(s)[0])
         self.assertTrue(HI.good({**s, "problems": ["fund units in the equity total: 9.9%"]})[0])
 
+    def test_a_trust_left_out_of_the_printed_total(self):
+        s = {"holdings": [{"name": "A", "isin": "INE000A01011", "weight": 93.75}, {"name": "Brookfield India REIT", "isin": "INE0FDU25010", "weight": 1.11}], "equity_total": 93.75, "problems": []}
+        self.assertTrue(HI.good(s)[0])
+        self.assertFalse(HI.good({**s, "equity_total": 91.0})[0])
+
+    def test_companies_split_off_before_they_had_codes(self):
+        from providers import amc as A
+        cells = [["TATA RESOURCES & ENERGY FUND"], ["PORTFOLIO AS ON 30th April 2026"], ["NAME OF THE INSTRUMENT", "INDUSTRY", "ISIN CODE", "QUANTITY", "MKT VAL (Rs. Lacs)", "% to NAV"],
+                 ["EQUITY & EQUITY RELATED"], ["VEDANTA LTD", "Diversified Metals", "INE205A01025", 1350000, 3665.93, 2.73],
+                 ["TALWANDI SABO POWER LTD", "Power", None, 1350000, 1633.84, 1.22], ["MALCO ENERGY LTD", "Consumable Fuels", None, 1350000, 1633.84, 1.22]]
+        self.assertEqual([r["isin"] for r in A.parse_sheet(cells, "Tata")["rows"]], ["INE205A01025", "INE694L01019", "INE704J01044"])
+
     def test_insurers_names_from_before_a_merger(self):
         from providers import insurer_pdf as P
         self.assertEqual(P._isin("Housing Development Finance Corporation"), "INE001A01036")
