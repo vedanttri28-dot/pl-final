@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
 import os
 import random
@@ -620,7 +621,7 @@ def navi(page, months):
         with page.expect_response(lambda r: "/nv/v1/documents" in r.url, timeout=30000) as reply:
             page.evaluate("""([fy, mon]) => { const s = document.querySelectorAll('select'); s[0].value = fy; s[1].value = mon;
                              s[1].dispatchEvent(new Event('change', {bubbles: true})); }""", [f"{fiscal(y, m)}-{fiscal(y, m) + 1}", MONTH_NAMES[m - 1]])
-        links = [d["url"] for d in reply.value.json().get("data") or [] if d.get("url")]
+        links = [html.unescape(d["url"]) for d in reply.value.json().get("data") or [] if d.get("url")]        # 'Large &#038; Midcap'
         mine = list(dict.fromkeys(links))
         if not mine:
             log(house="navi", month=f"{y}-{m:02d}", source=url, status="not listed")

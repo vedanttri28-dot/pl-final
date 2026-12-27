@@ -1,8 +1,20 @@
 Month,Fund,FM,SFIN,Scheme,Classification,AUM_mn,AAUM_cr,Equity_pct,Debt_pct,Benchmark_name,Expense_regular,Expense_direct,Riskometer,Allotment,NAV_regular_growth,Disclosure,AUM_source,Equity_pct_prev,Debt_pct_prev,Prev_month
-Jul 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1229.7,,75.15,24.85,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,,,
-Jul 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,539.7,,95.56,4.44,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jul 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2552.6,,91.44,8.56,,,,,,,full portfolio,derived: value / % to NAV,,,
-Jul 2025,Navi Large & Midcap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Large & Midcap Fund,Equity,3167.7,,94.23,5.77,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1147.7,,77.78,22.22,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,558.3,,94.31,5.69,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2439.4,,88.61,11.39,,,,,,,full portfolio,derived: value / % to NAV,,,
+Apr 2025,Navi Large & Midcap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Large & Midcap Fund,Equity,3031.3,,95.72,4.28,,,,,,,full portfolio,derived: value / % to NAV,,,
+May 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1204.5,,74.73,25.27,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,77.78,22.22,Apr 2025
+May 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,565.2,,95.41,4.59,,,,,,,full portfolio,derived: value / % to NAV,94.31,5.69,Apr 2025
+May 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2553.6,,87.71,12.29,,,,,,,full portfolio,derived: value / % to NAV,88.61,11.39,Apr 2025
+May 2025,Navi Large & Midcap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Large & Midcap Fund,Equity,3144.0,,91.03,8.97,,,,,,,full portfolio,derived: value / % to NAV,95.72,4.28,Apr 2025
+Jun 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1254.0,,79.43,20.57,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,74.73,25.27,May 2025
+Jun 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,569.3,,94.27,5.73,,,,,,,full portfolio,derived: value / % to NAV,95.41,4.59,May 2025
+Jun 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2621.8,,93.4,6.6,,,,,,,full portfolio,derived: value / % to NAV,87.71,12.29,May 2025
+Jun 2025,Navi Large & Midcap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Large & Midcap Fund,Equity,3280.2,,95.87,4.13,,,,,,,full portfolio,derived: value / % to NAV,91.03,8.97,May 2025
+Jul 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1229.7,,75.15,24.85,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,79.43,20.57,Jun 2025
+Jul 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,539.7,,95.56,4.44,,,,,,,full portfolio,derived: value / % to NAV,94.27,5.73,Jun 2025
+Jul 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2552.6,,91.44,8.56,,,,,,,full portfolio,derived: value / % to NAV,93.4,6.6,Jun 2025
+Jul 2025,Navi Large & Midcap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Large & Midcap Fund,Equity,3167.7,,94.23,5.77,,,,,,,full portfolio,derived: value / % to NAV,95.87,4.13,Jun 2025
 Aug 2025,Navi Aggressive Hybrid Fund,Tanmay Sethi & Aditya Mulki,,Navi Aggressive Hybrid Fund,Hybrid,1223.6,,71.5,28.5,CRISIL Hybrid 35+65 - Aggressive Index,,,,,,full portfolio,derived: value / % to NAV,75.15,24.85,Jul 2025
 Aug 2025,Navi ELSS Tax Saver Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi ELSS Tax Saver Fund,Equity,526.9,,96.24,3.76,,,,,,,full portfolio,derived: value / % to NAV,95.56,4.44,Jul 2025
 Aug 2025,Navi Flexi Cap Fund,Aditya Mulki & Ashutosh Shirwaikar,,Navi Flexi Cap Fund,Equity,2516.2,,90.53,9.47,,,,,,,full portfolio,derived: value / % to NAV,91.44,8.56,Jul 2025
