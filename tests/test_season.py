@@ -114,6 +114,17 @@ class WhoToCall(unittest.TestCase):
         self.assertEqual((self.p.at["Gamma Ltd.", "Fund"], self.p.at["Gamma Ltd.", "call"]), ("F2", "biggest overweight"))      # F3's index is a stand-in
         self.assertEqual((self.p.at["Gamma Ltd.", "houses"], self.p.at["Gamma Ltd.", "over"]), (2, 2))
 
+    def test_every_manager_who_holds_it_is_listed(self):
+        b = BOOK[BOOK["w"] > 0]
+        for co in b["Company"].unique():
+            x = b[b["Company"] == co]
+            want = {(h, m.strip()) for h, fm in zip(x["house"], x["FM"]) for m in fm.split("&")}
+            t = S.callers(BOOK.assign(action="", trade=0.0), co)
+            self.assertEqual(set(zip(t["house"], t["p"])), want)            # stand-in and close to index funds too
+            self.assertFalse(t.duplicated(["house", "p"]).any())
+        two = BOOK[BOOK["w"] > 0].head(1).assign(FM="Ann A & Bob B", action="", trade=0.0)
+        self.assertEqual(list(S.callers(two, two["Company"].iloc[0])["p"]), ["Ann A", "Bob B"])
+
     def test_by_house(self):
         g = S.by_house(BOOK, CALLS, self.ev).set_index("house")
         self.assertAlmostEqual(g.at["h1", "pct"], 8.0)           # 1 + 5 + 2 of F1

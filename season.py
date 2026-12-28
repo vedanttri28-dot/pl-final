@@ -222,7 +222,7 @@ def season(order=tuple):
 
 
 def companies(d, c, p, sym, key):
-    H.head("Who reports, and who to call first", "soonest first, then biggest · click a company to see every fund's position in it")
+    H.head("Who reports, and who to call first", "soonest first, then biggest · click a company for every manager who holds it; until then the list below is for the next to report")
     ly = {}
     for e in sorted(W.past_results(*W.last_year()), key=lambda e: e["date"]) if W.ready(W.past_results, *W.last_year()) else ():
         ly.setdefault(norm(e["symbol"]), []).append(pd.Timestamp(e["date"]).normalize())
@@ -237,9 +237,32 @@ def companies(d, c, p, sym, key):
                "Over": H.num(help="funds holding more of it than their benchmark does"), "Under": H.num(help="funds holding less of it than their benchmark does")})
     H.html('<p class="mu wh-n">"The call" follows the PL rating: a Buy goes to the fund furthest short of its index, a Sell to the one furthest over, in rupees and only where the mandate allows. '
            'Where there is no such rating it names the biggest overweight, who has the most riding on the result. "Last year" is the day the company reported the same quarter a year ago; "Yahoo?" marks a Yahoo estimate more than ten days away from it.</p>')
+    if len(p):
+        call_list(d, p.iloc[0] if r is None else r, key)
     if r is not None:
         H.head(f"{short(r['Company'])} {'reports on' if r['sure'] else 'is expected to report on'} {r['Date']:%A} {r['Date'].day} {r['Date']:%B}")
         H.one_stock(d, c, r["Company"])
+
+
+def callers(d, co):
+    """Every manager whose fund holds co, one row per person and house, the most money first. Nobody is left out: funds close to their
+    index and funds whose index publishes no weights are here too. Fund is the person's biggest holding of it, to open on a click."""
+    x = d[(d["Company"] == co) & (d["w"] > 0)].sort_values(["held_cr", "w"], ascending=False, na_position="last")
+    x = x.assign(p=x["FM"].astype(str).str.split(r"\s+&\s+"), last=[H.last_move(r) for r in x.itertuples()]).explode("p")
+    x["p"] = x["p"].replace({"nan": "Name not on file", "": "Name not on file", "manager not read": "Name not on file"})
+    x = x.drop_duplicates(["house", "p", "Fund"])
+    g = x.groupby(["house", "House", "p"], as_index=False, sort=False).agg(
+        n=("Fund", "size"), Fund=("Fund", "first"), funds=("Fund", ", ".join), held_cr=("held_cr", lambda s: s.sum(min_count=1)), w=("w", "max"), last=("last", "first"))
+    return g.sort_values("held_cr", ascending=False, na_position="last").reset_index(drop=True)
+
+
+def call_list(d, r, key):
+    t = callers(d, r["Company"])
+    H.head(f"Everyone to call on {short(r['Company'])}", f"{H.many(len(t), 'manager')} in {H.many(t['house'].nunique(), 'house')} · every active fund that holds it, most money first · click a row to open the fund")
+    H.table(t, f"rs_all_{key}_{r['Company']}", {"p": "Manager", "House": "House", "funds": "Funds holding it", "held_cr": "Held", "w": "Biggest weight", "last": "Last month"},
+            {"Held": H.CR, "Biggest weight": H.PCT, "Manager": st.column_config.Column(width=190), "Funds holding it": st.column_config.Column(width=330),
+             "Last month": st.column_config.Column(help="what the fund with the most money in it did last month")}, height=min(460, 38 + 35 * max(len(t), 1)))
+    H.html('<p class="mu wh-n">Managers who run a fund together each have a row with the whole holding, so do not add the rows up. Index funds are left out: they cannot act on a call.</p>')
 
 
 def holders(d, companies, n=3):
