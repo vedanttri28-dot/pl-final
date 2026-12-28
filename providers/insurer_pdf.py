@@ -249,7 +249,7 @@ def _full(funds):
         known = [(n, _isin(n), w) for n, w in pairs]
         twice = {i for i, c in Counter(i for _, i, _ in known if i).items() if c > 1}
         left += [f"{f['fund']}: {n} {w}% has no ISIN on file, left in 'not itemised'" for n, i, w in known if not i or i in twice]
-        units = sum(w for n, i, w in known if not i and re.search(r"(?i)\betf\b|mutual fund", n))                # IndiaFirst's bank ETFs
+        units = sum(w for n, i, w in known if not i and re.search(r"(?i)\betf\b|mutual fund|exchange traded", n))                # IndiaFirst's bank ETFs
         out.append(dict(f, rows=[r for r in known if r[1] and r[1] not in twice], units=round(units, 2)))
     return out, left
 
@@ -329,7 +329,64 @@ def indiafirst(data):
     return _full(funds.values())
 
 
-FULL = {"absli": absli, "indiafirst": indiafirst}                        # these print every share they hold
+def _lines(ws):
+    """[(top, text)] of these words, a line at a time."""
+    lines = []
+    for w in sorted(ws, key=lambda w: w["top"]):
+        if not lines or w["top"] - lines[-1][0]["top"] > 1.8:
+            lines.append([])
+        lines[-1].append(w)
+    return [(l[0]["top"], " ".join(w["text"] for w in sorted(l, key=lambda w: w["x0"]))) for l in lines]
+
+
+def _pairs(ws, top):
+    """[(company, weight)] of one column of words below its caption. Names and weights are two text boxes that can sit some points apart:
+    they are matched in order when there are as many of each, else only where they share a line."""
+    ws = [w for w in ws if w["top"] > top + 3]
+    foot = min((t for t, x in _lines(ws) if re.search(r"^(INDUSTRY|DEBT|Indepth)\b|%%", x)), default=1e9)
+    ws = [w for w in ws if w["top"] < foot - 1]
+    num = [bool(re.fullmatch(r"\d{1,3}\.\d\d", w["text"])) for w in ws]
+    names, weights = _lines([w for w, n in zip(ws, num) if not n]), _lines([w for w, n in zip(ws, num) if n])
+    if len(names) == len(weights):
+        return [(n, float(w)) for (_, n), (_, w) in zip(names, weights)]
+    return [(m[1].strip(), float(m[2])) for _, t in _lines(ws) if (m := ROW.match(t))]
+
+
+def bandhanlife(data):
+    """Bandhan Life 'In-Depth': a page a fund with every holding in two columns; the equity total is on the same page or the one after it."""
+    import pandas as pd
+    import pdfplumber
+    funds, cur, when = {}, None, None
+    with pdfplumber.open(io.BytesIO(data)) as doc:
+        for raw in doc.pages:
+            page, text = raw, raw.extract_text() or ""
+            if "UULLIIFF" in text:                                           # one fund's title and captions are printed twice over
+                page = raw.dedupe_chars()
+                text = page.extract_text() or ""
+            text = text.replace("Ni\ufffdy", "Nifty").replace("\ufffd", "ti")
+            if when is None and (m := re.search(r"for (\w+ 20\d\d)\b", text)):     # the commentary's month: the cover carries the month after it
+                when = pd.to_datetime(m[1], errors="coerce") + pd.offsets.MonthEnd(0)
+            if m := re.search(r"\b(ULIF\d{5}/?\S+?138)\b", text):
+                who = [n for g in re.findall(r"(?m)^Fund Manager ?: ?(.+)(?:\n([A-Z][a-z]+ [A-Z][a-z]+)$)?", text) for n in g if n]
+                cur = funds.setdefault(m[1], dict(fund=re.sub(r"\s+", " ", re.split(r"SFIN|ULIF", text)[0]).strip().title(), sfin=m[1],
+                                                  manager=", ".join(dict.fromkeys(who)) or None, benchmark=None, as_of=when, total=None, pairs=[]))
+                ws = _words(page)
+                heads = sorted((a["x0"] - 8, a["top"]) for a in ws if a["text"] == "EQUITY" and any(
+                    b["text"] == "HOLDINGS" and abs(b["top"] - a["top"]) < 3 and 0 < b["x0"] - a["x1"] < 12 for b in ws))
+                if len(heads) == 1:                                          # the twice-printed page: its second caption is unreadable
+                    heads.append((page.width / 2, heads[0][1]))
+                for (a, top), b in zip(heads, [*(x for x, _ in heads[1:]), page.width]):
+                    cur["pairs"] += _pairs([w for w in ws if a <= w["x0"] < b], top)
+            if cur and cur["total"] is None and (m := re.search(r"\bEQUITIES (\d.*?)(?: Returns.*)?$", text, re.M)):
+                pct = re.findall(r"(\d+\.\d+)%", m[1])
+                cur["total"] = float(pct[-1]) if pct else None
+                bench = re.search(r"P ?eriod (?:Returns )?Fund (.+)", text)
+                cur["benchmark"] = bench[1].strip() if bench else "Nifty Smallcap 250" if re.search(r"(?s)Nifty smallcap\b.{0,80}250 Index", text) else None
+            raw.close()
+    return _full(funds.values())
+
+
+FULL = {"absli": absli, "indiafirst": indiafirst, "bandhanlife": bandhanlife}                        # these print every share they hold
 
 
 def alchemy(text, as_of):
@@ -450,8 +507,10 @@ def workbook(funds):
                    round(f["total"] - sum(w for *_, w in f["rows"]), 2)]] if f["total"] else []
             if f.get("units"):
                 end.append([FUND_UNITS, None, None, None, None, f["units"]])
+            if f["benchmark"]:                                            # below the table: parse_sheet does not look for it above the header row
+                end.append(["Benchmark: " + f["benchmark"]])
             pd.DataFrame([["Name of the scheme", f["fund"]], ["Portfolio as on " + f["as_of"].strftime("%d %B %Y")], ["SFIN", f["sfin"]],
-                          ["Fund manager", f["manager"]] if f["manager"] else [None], ["Benchmark: " + f["benchmark"]] if f["benchmark"] else [None],
+                          ["Fund manager", f["manager"]] if f["manager"] else [None],
                           ["Name of the Instrument", "ISIN", "Industry", "Quantity", "Market value", "% to NAV"], ["Equity & Equity related"],
                           *[[n, i_, None, None, None, w] for n, i_, w in f["rows"]], *end]
                          ).to_excel(xw, sheet_name=f"S{i + 1}", index=False, header=False)

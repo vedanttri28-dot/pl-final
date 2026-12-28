@@ -157,11 +157,31 @@ class Factsheets(unittest.TestCase):
                 self.assertEqual(sorted(out), sorted(files), h)
 
 
+class BandhanLife(unittest.TestCase):
+    @staticmethod
+    def words(rows, dy=0.0):
+        """Names on the left, weights on the right set dy points lower."""
+        return [w for i, (n, x) in enumerate(rows) for w in ([dict(text=n, x0=10, top=100 + 8 * i)] if n else []) + ([dict(text=x, x0=200, top=100 + 8 * i + dy)] if x else [])]
+
+    def test_weights_set_off_their_line_go_to_their_own_names(self):
+        rows = [("AAA", "3.00"), ("BBB", "2.00"), ("CCC", "1.00"), ("INDUSTRY", None), ("BANKS", "9.00")]
+        for dy in (0.0, 3.0):
+            self.assertEqual(P._pairs(self.words(rows, dy), 90), [("AAA", 3.0), ("BBB", 2.0), ("CCC", 1.0)])
+
+    def test_a_missing_weight_never_shifts_the_rest(self):
+        self.assertEqual(P._pairs(self.words([("AAA", "3.00"), ("BBB", None), ("CCC", "1.00")]), 90), [("AAA", 3.0), ("CCC", 1.0)])
+
+    def test_the_benchmark_survives_the_workbook(self):
+        f = dict(fund="Some Equity Fund", sfin="ULIF1", manager="A B", benchmark="Nifty 50", as_of=pd.Timestamp("2026-11-30"), total=99.0, rows=[("ICICI Bank", ICICI, 60.0), ("HDFC Bank", HDFC, 39.0)])
+        p = [A.parse_sheet(r) for _, r in A._books(P.workbook([f]), "x.xlsx")][0]
+        self.assertEqual((p["benchmark"], p["equity_total"], len(p["rows"]), p["problems"]), ("Nifty 50", 99.0, 2, []))
+
+
 class Managers(unittest.TestCase):
     def test_every_fund_on_file_here_names_its_manager(self):
         for h in ("kotak", "edelweiss", "trust", "jm", "navi", "bajajlife", "hdfclife", "axismaxlife", "pnbmetlife", "kotaklife", "sbipension", "hdfcpension", "utipension", "licpension",
                   "axispension", "tatapension", "abslpension", "dsppension",
-                  "absli", "indiafirst", "canarahsbc", "avivalife", "bhartiaxa", "generali"):
+                  "absli", "indiafirst", "bandhanlife", "canarahsbc", "avivalife", "bhartiaxa", "generali"):
             f = pd.read_csv(os.path.join(HERE, "data", h, "fund_managers.csv"))
             fs = pd.read_csv(os.path.join(HERE, "data", h, "fund_factsheet.csv"))
             self.assertFalse(fs["FM"].str.contains("not parsed").any(), h)

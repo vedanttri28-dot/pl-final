@@ -593,6 +593,8 @@ Houses that still have no holdings are in the registry with the reason (`why`). 
 | SBI, HDFC, UTI and LIC pension funds | full monthly portfolio (UTI: `--with-me`) | up to 20 |
 | Axis, DSP, Aditya Birla and Tata pension funds | full monthly portfolio | Axis and DSP 20, Aditya Birla 8, Tata 1 (its list of older files does not load) |
 | Aditya Birla Sun Life Insurance, IndiaFirst Life | every share, in the annexure of a PDF factsheet | up to 20 |
+| Mahindra Manulife MF | full monthly portfolio, opened by a person | from May 2026 |
+| Bandhan Life | every share, in its monthly "Indepth" PDF (Public Disclosure, Investment Details), downloaded by a person and read with `providers/insurer_pdf.py` | from May 2026 |
 | Bajaj Life, HDFC Life, Axis Max Life, PNB MetLife, Kotak Life, Canara HSBC Life, Aviva Life, Bharti AXA Life, Generali Central Life | the largest holdings of each fund, in a PDF factsheet (`providers/insurer_pdf.py`) | latest only |
 | Alchemy PMS | the top 10 of seven strategies; like every PMS it stays on this computer | latest only |
 | Abakkus PMS, Itus PMS | the top 10 of three strategies and of one, from the managers' own factsheets; stay on this computer | latest only |
@@ -611,7 +613,7 @@ fund's own scheme documents. Those name a manager for the newer schemes only; fo
 column says that no manager is published for the scheme. For Axis and Tata pension funds only the
 chief investment officer is public, and is shown as that. The documents carry no start dates, so today's names stand against earlier months too.
 
-**Still by hand.** Mahindra Manulife MF, Tata AIA and Bandhan Life (robots.txt forbids it), Kotak Pension (its page fails even after the captcha), and the PMS and
+**Still by hand.** Mahindra Manulife MF and Bandhan Life (robots.txt closes their listing pages, so each new month is opened by a person), Tata AIA (robots.txt forbids it), Kotak Pension (its page fails even after the captcha), and the PMS and
 AIF managers who report holdings to their own investors only. Checked on 26 Dec 2026: Buoyant and Fyers name five shares without weights, SageOne and 3P
 print only how concentrated they are, the rest show none. PMS AIF Club and Wealthnorth do list some, but their terms forbid collecting it. `py scripts/collect_blocked.py --open-manual` opens the pages; Add Excel takes the file.
 

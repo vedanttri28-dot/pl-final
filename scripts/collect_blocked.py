@@ -1076,7 +1076,7 @@ MANUAL = {
     "kotakpension": "https://www.kotakpensionfund.com",
     "tataaia": "https://www.tataaia.com",
     "mahindra": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
-    "bandhanlife": "https://www.bandhanlife.com/fund-performance",
+    "bandhanlife": "https://www.bandhanlife.com/public-disclosure",
 }
 
 

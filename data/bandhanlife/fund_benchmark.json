@@ -1,0 +1,68 @@
+{
+ "Accelerator Fund": {
+  "index": "S&P Bse 100",
+  "printed": "BSE 100",
+  "classification": "Equity",
+  "note": null
+ },
+ "Balanced Fund": {
+  "index": "NIFTY 500",
+  "printed": "Crisil Balanced",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Blue Chip Equity Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty50",
+  "classification": "Equity",
+  "note": null
+ },
+ "Enhanced Equity Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty50",
+  "classification": "Equity",
+  "note": null
+ },
+ "Flexi Cap Fund": {
+  "index": "S&P Bse 200",
+  "printed": "NIFTY 200",
+  "classification": "Equity",
+  "note": null
+ },
+ "Midcap Fund": {
+  "index": "S&P BSE 150 MidCap",
+  "printed": "Nifty Midcap 150",
+  "classification": "Equity",
+  "note": null
+ },
+ "Opportunity Fund": {
+  "index": "S&P BSE 250 SmallCap",
+  "printed": "Nifty Smallcap 250",
+  "classification": "Equity",
+  "note": null
+ },
+ "Pension Balanced Fund": {
+  "index": "NIFTY 500",
+  "printed": "Crisil Balanced Fund",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Pension Enhanced Equity Fund": {
+  "index": "NIFTY 50",
+  "printed": "Nifty50",
+  "classification": "Equity",
+  "note": null
+ },
+ "Stable Fund": {
+  "index": "NIFTY 500",
+  "printed": "Crisil Balanced Fund",
+  "classification": "Equity",
+  "note": "no index on file for the printed benchmark; NIFTY 500 used"
+ },
+ "Multicap Fund": {
+  "index": "NIFTY 500",
+  "printed": "Nifty 500",
+  "classification": "Equity",
+  "note": null
+ }
+}
