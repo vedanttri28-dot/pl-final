@@ -17,7 +17,7 @@ import provider_ctx as PC
 from tests.test_research import C, LN, SYM, row
 
 D = pd.DataFrame([row("h1", "F1", "Alpha Ltd.", "A IN", 1, 4, .5), row("h2", "F2", "Alpha Ltd.", "A IN", 6, 4, -.7, fm="Ravi Shah"), row("h1", "F1", "Beta & Co", "B IN", 5, 1, -1.0),
-                  row("pms", "Secret Scheme", "Alpha Ltd.", "A IN", 9, 4, 2.0, aum=7777, fm="Hidden Person")]).assign(Mandate="Flexi Cap")
+                  row("pms", "Secret Scheme", "Alpha Ltd.", "A IN", 9, 4, 2.0, aum=7777, fm="Hidden Person")]).assign(Mandate="Flexi Cap", via=0.0)
 KNOWN = {"alpha": [("stock", "Alpha Ltd.")], "beta": [("stock", "Beta & Co"), ("house", "h1")], "h1": [("house", "h1")], "pms": [("house", "pms")], "ravi shah": [("manager", "Ravi Shah")]}
 WEB = dict(due={"Alpha Ltd.": (pd.Timestamp("2027-01-12"), True)}, by={}, ln=LN, sym=SYM, perf=None)
 DATA = (D, C, KNOWN, WEB)
@@ -70,10 +70,52 @@ class Answers(Base):
         a = A.answer("Who is underweight Alpha?", data=DATA)
         t = dict(a["tables"])
         self.assertEqual((t["Alpha, complete"][0]["house rating"], t["Alpha, complete"][0]["reports"]), ("BUY", "12 Jan 2027"))
-        self.assertEqual([r["scheme"] for r in t["Biggest underweight funds in Alpha"]], ["F1"])
+        self.assertEqual([r["scheme"] for r in t["Underweight funds, all 1 in Alpha"]], ["F1"])
         b = A.answer("and who sold it?", [a], data=DATA)
         self.assertEqual(b["found"]["stock"], ["Alpha Ltd."])
-        self.assertEqual([r["scheme"] for r in dict(b["tables"])["Biggest funds that sold it in the last month on file"]], ["F2"])
+        self.assertEqual([r["scheme"] for r in dict(b["tables"])["Funds that sold it, all 1 in the last month on file"]], ["F2"])
+
+    def test_who_holds_it_names_everybody(self):
+        n = A.HOLDERS + 15
+        many = pd.concat([D[D["house"] == "h1"], pd.DataFrame([row("h2", f"S{i}", "Alpha Ltd.", "A IN", 1, 1, 0, fm=f"Person {i}") for i in range(n)]).assign(Mandate="Flexi Cap", via=0.0)], ignore_index=True)
+        a = A.answer("Who holds Alpha?", data=(many, C, KNOWN, WEB))
+        title, rows = next(x for x in a["tables"] if x[0].startswith(A.HOLD))
+        self.assertEqual((a["tables"][1][0], len(rows)), (title, n + 1))                       # right after the summary; at their index weight, and all here
+        self.said("Many managers hold Alpha.\nNEXT: a|b")
+        b = A.answer("Who holds Alpha?", ai=True, data=(many, C, KNOWN, WEB))
+        self.assertEqual(len(next(r for t, r in b["tables"] if t.startswith(A.HOLD))), n + 1)      # the screen has all of them
+        self.assertNotIn(f"Person {n - 1}\"", self.sent[0])                                      # Gemini only the first ones, and is told so
+        self.assertIn(f"the first {A.HOLDERS} of {n + 1} managers", self.sent[0])
+
+    def test_valuation_by_year_is_the_houses_and_stays_with_its_stock(self):
+        V = pd.DataFrame({"company": ["Alpha Ltd.", "Beta & Co"], "cmp": [100.0, 50.0], "mcap_bn": [10.0, 5.0], **{f"pe_{y}": [20.0 - i, 9.0 - i] for i, y in enumerate(range(2024, 2030))}}, index=["A IN", "B IN"])
+        data = (D, C, KNOWN, {**WEB, "val": V})
+        rows = lambda a: next(r for t, r in a["tables"] if t.startswith(A.VALUE))
+        for q in ("P/E of Alpha for FY29", "alpha pe fy2029", "show valuation of alpha"):
+            self.assertEqual({r["year"]: r["P/E"] for r in rows(A.answer(q, data=data))}["FY29E"], "15.0x", q)
+        a = A.answer("show pe valuation for fy29", data=data)                                 # no stock named: every rated one
+        self.assertEqual({r["stock"]: r["P/E FY29E"] for r in rows(a)}, {"Alpha": "15.0x", "Beta & Co": "4.0x"})
+        self.assertEqual([r["stock"] for r in rows(A.answer("cheapest stocks on fy29 pe", data=data))], ["Beta & Co", "Alpha"])
+        self.said("Alpha trades at 15.0x FY29E earnings. Beta & Co trades at 15.0x FY29E earnings.\nNEXT: a|b")
+        b = A.answer("show pe valuation for fy29", ai=True, data=data)
+        self.assertIn("Alpha trades", b["text"])
+        self.assertNotIn("Beta", b["text"])                                                  # Alpha's figure on Beta is thrown out
+
+    def test_most_held_and_new_buys(self):
+        a = dict(A.answer("which stocks are held by the most funds", data=DATA)["tables"])
+        self.assertEqual(next(iter(a.values()))[0]["stock"], "Alpha")
+
+    def test_a_misspelt_name_is_put_right_and_said(self):
+        known = {"coromandel international": [("stock", "C")], "coromandel": [("stock", "C")], "sundram fasteners": [("stock", "F")], "sundram": [("stock", "F")], "sundaram finance": [("stock", "S")]}
+        for q, co in (("who all owns coromondal international", "C"), ("coromondel holders", "C"), ("who holds sunderam finance", "S")):
+            fixed, how = A.spell(q, known)
+            self.assertTrue(how, q)
+            self.assertEqual(A.find(fixed, known)["stock"], [co], q)
+        for q in ("which managers increased exposure to defence", "who holds international"):                    # ordinary words are left alone and name nobody
+            self.assertEqual(A.spell(q, known), (q, {}))
+            self.assertEqual(A.find(q, known)["stock"], [])
+        a = A.answer("who holds Alphha", data=DATA)
+        self.assertEqual((a["found"]["stock"], a["read"]), (A.find("who holds Alpha", KNOWN)["stock"], "Read “alphha” as Alpha."))
 
     def test_nothing_found_and_tricks(self):
         self.said()

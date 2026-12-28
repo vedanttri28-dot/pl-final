@@ -73,7 +73,8 @@ def house_stats(key, mtime):
         held = set(df["Fund"].unique()) if out["funds"] else set(fs["Fund"])
         m = pd.to_datetime(fs["Month"], format="%b %Y", errors="coerce")
         last = fs[(m == m.max()) & fs["Fund"].isin(held)]
-        out.update(aum_cr=float(last["AUM_mn"].sum()) / 10 if len(last) else None, aum_month=m.max())
+        size = pd.to_numeric(last["AUM_mn"], errors="coerce").sum(min_count=1)                  # a house that prints weights only has no size, not a size of 0
+        out.update(aum_cr=float(size) / 10 if size == size and size > 0 else None, aum_month=m.max())
     except Exception:
         pass
     return out
@@ -207,7 +208,7 @@ def _house_card(key):
     v = lambda x, f="{:,}": "—" if x is None else f.format(x)
     span = (f"{s['first']:%b %Y} → {s['last']:%b %Y}" if s["first"] is not None and pd.notna(s["first"]) else "no data on file")
     aum = "—" if s["aum_cr"] is None else (f"₹{s['aum_cr'] / 1e5:,.2f} L cr" if s["aum_cr"] >= 1e5 else f"₹{s['aum_cr']:,.0f} cr")
-    aum_note = f"equity fund AUM, {s['aum_month']:%b %Y}" if s["aum_month"] is not None and pd.notna(s["aum_month"]) else "equity fund AUM"
+    aum_note = f"equity fund AUM, {s['aum_month']:%b %Y}" if s["aum_cr"] is not None and s["aum_month"] is not None and pd.notna(s["aum_month"]) else "fund size not in its files" if s["aum_cr"] is None else "equity fund AUM"
     _card(key, PC.PROVIDERS[key]["name"], f"{WHAT[key]} · {'largest holdings only, as published' if _AMCS.get(key, {}).get('partial') else 'holdings month by month'} · {span}",
           [(v(s["funds"]), f"equity {PC.PROVIDERS[key]['unit']}s"),
            (v(s["managers"]), "fund managers" if s["managers"] else "fund managers · not read yet"),
@@ -732,7 +733,7 @@ def job_status(key):
 
 
 @st.fragment
-def waiting_houses():
+def waiting_houses(every=False):
     """Houses with no holdings yet: the same card, and a way to add the sheet yourself."""
     from providers.amc_registry import AMCS
     wait = [k for k in AMCS if k not in PC.PROVIDERS]
@@ -744,9 +745,19 @@ def waiting_houses():
     for k in wait:
         groups.setdefault(KIND_GROUP[AMCS[k].get("kind", "AMC")], []).append(k)
     names = [g for g in dict.fromkeys(KIND_GROUP.values()) if g in groups]
+    if every:                                              # asked for from the top of the page: all of them, one kind after the other
+        for g in names:
+            html(f'<div class="lp-sec"><h3 style="font-size:17px">{_esc(g)}</h3><span class="m">{len(groups[g])}</span></div>')
+            _waiting_cards(groups[g])
+        return
     pick = st.segmented_control("Kind of house", names, default=names[0], key="lp_wait_kind", label_visibility="collapsed",
                                 format_func=lambda g: f"{g} ({len(groups[g])})") or names[0]
-    for row in _rows(groups[pick]):
+    _waiting_cards(groups[pick])
+
+
+def _waiting_cards(keys):
+    from providers.amc_registry import AMCS
+    for row in _rows(keys):
         for col, k in zip(st.columns(PER_ROW, gap="medium"), row):
             c = AMCS[k]
             p = os.path.join(DK.HERE, "data", k, "amfi_roster.csv")
@@ -795,11 +806,17 @@ def render():
         SR.box("lp_search")
         if who.lookup("home"):
             return
-        for row in _rows(by_size()):                    # three cards a row, never squeezed into one line
-            for col, key in zip(st.columns(PER_ROW, gap="medium"), row):
-                with col:
-                    _house_card(key)
-        waiting_houses()
+        wait = len([k for k in _AMCS if k not in PC.PROVIDERS])
+        show = st.segmented_control("Houses", ["All", f"With data ({len(PC.PROVIDERS)})", f"No data yet ({wait})"], default="All", key="lp_which", label_visibility="collapsed") or "All"
+        if show.startswith("No data"):
+            waiting_houses(every=True)
+        else:
+            for row in _rows(by_size()):                    # three cards a row, never squeezed into one line
+                for col, key in zip(st.columns(PER_ROW, gap="medium"), row):
+                    with col:
+                        _house_card(key)
+            if show == "All":
+                waiting_houses()
     elif v == "call":
         if not who.lookup("call"):
             import morning

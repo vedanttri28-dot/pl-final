@@ -38,7 +38,7 @@ def _mtimes():
     return tuple(os.path.getmtime(v["data"]) if os.path.exists(v["data"]) else 0 for v in PC.PROVIDERS.values())
 
 
-@st.cache_data(show_spinner=False)
+@PC.shared(show_spinner=False)
 def _index(_mt):
     """[(label, kind, house, entity, id)] for every house, current manager and fund."""
     out = []
@@ -144,7 +144,7 @@ def box(key, placeholder=None, scope=None):
 HOLDER = "🔍  Search any stock, sector, fund, manager or house"
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _everything(mt, stamp, cov):
     """{label: what it opens} for the bar on the home pages."""
     import who
@@ -170,6 +170,8 @@ def _open(key):
     if kind == "who":                                       # a stock or a sector: who holds it, in every house
         ss.pop("provider", None)
         ss["wh_call"] = (house, ent)
+        if not house:
+            ss["last_stock"] = ent
         st.query_params.from_dict({"provider": "home", "view": "call"})
     elif kind in ("pending", "pfund", "pmanager"):
         st.toast(f"{ident} has no holdings here yet. Add its Excel sheet from its card on Fund houses.")

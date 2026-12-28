@@ -119,11 +119,31 @@ class WhoToCall(unittest.TestCase):
         for co in b["Company"].unique():
             x = b[b["Company"] == co]
             want = {(h, m.strip()) for h, fm in zip(x["house"], x["FM"]) for m in fm.split("&")}
-            t = S.callers(BOOK.assign(action="", trade=0.0), co)
+            t = S.H.callers(BOOK.assign(action="", trade=0.0, via=0.0), co)
             self.assertEqual(set(zip(t["house"], t["p"])), want)            # stand-in and close to index funds too
             self.assertFalse(t.duplicated(["house", "p"]).any())
-        two = BOOK[BOOK["w"] > 0].head(1).assign(FM="Ann A & Bob B", action="", trade=0.0)
-        self.assertEqual(list(S.callers(two, two["Company"].iloc[0])["p"]), ["Ann A", "Bob B"])
+        two = BOOK[BOOK["w"] > 0].head(1).assign(FM="Ann A & Bob B", action="", trade=0.0, via=0.0)
+        self.assertEqual(list(S.H.callers(two, two["Company"].iloc[0])["p"]), ["Ann A", "Bob B"])
+
+    def test_a_stock_held_only_through_an_etf_is_said_so(self):
+        one = BOOK[BOOK["w"] > 0].head(1).assign(action="", trade=0.0, FM="Ann A")
+        co = one["Company"].iloc[0]
+        both = pd.concat([one.assign(Fund="Bank ETF holder", via=one["w"]), one.assign(Fund="Picks it", via=0.0), one.assign(Fund="Wraps it", FM="Bob B", via=one["w"])], ignore_index=True)
+        t = S.H.callers(both, co).set_index("p")
+        self.assertEqual((t.at["Ann A", "funds"], t.at["Ann A", "how"]), ("Picks it", "Directly"))
+        self.assertEqual((t.at["Bob B", "how"], list(t.index)), ("Only through an ETF", ["Ann A", "Bob B"]))
+
+    def test_only_an_announced_result_of_today_makes_the_card(self):
+        now = pd.Timestamp.now(tz="Asia/Kolkata").normalize().tz_localize(None)
+        a, b, c = list(SYM.values())[:3]
+        rows = [{**on(a, str(now.date())), "src": "NSE event calendar"}, {**on(b, str(now.date())), "src": "Yahoo Finance"}, {**on(c, str((now + pd.Timedelta(days=1)).date())), "src": "NSE event calendar"}]
+        book = BOOK.assign(action="", trade=0.0, via=0.0)
+        S._today.clear()
+        with mock.patch.object(S.W, "results_calendar", lambda *a: rows), mock.patch.object(S.H, "books", lambda: book), mock.patch.object(S, "symbols", lambda: SYM), mock.patch.object(S.H, "_stamp", lambda n: ("t",)):
+            self.assertEqual(list(S.today_reports()), [k for k, v in SYM.items() if v == a])
+        S._today.clear()
+        with mock.patch.object(S.W, "results_calendar", lambda *a: []):
+            self.assertEqual(S.today_reports(), {})                          # nothing is said before the exchange has answered
 
     def test_by_house(self):
         g = S.by_house(BOOK, CALLS, self.ev).set_index("house")

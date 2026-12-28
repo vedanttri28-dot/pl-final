@@ -36,7 +36,7 @@ def norm(s):
     return re.sub(r"[^A-Z0-9]", "", str(s).upper())
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _symbols(mtime):
     n = pd.read_csv(NAMES, dtype=str).dropna(subset=["symbol"])
     return dict(zip(n["Company"], n["symbol"]))
@@ -57,7 +57,7 @@ def ask_yahoo(d, c, sym):
     return tuple(sorted({sym[n] for n in names if n in sym} | {s for s, _ in LISTED.values()}))
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _held(stamp):
     """({company: symbol} of everything held, the symbols to ask Yahoo about, the rest)."""
     d, c, sym = H.books(), H.calls(), symbols()
@@ -67,7 +67,7 @@ def _held(stamp):
     return sym, ask, tuple(sorted(set(sym.values()) - set(ask)))
 
 
-@st.cache_data(show_spinner=False, max_entries=12)
+@PC.shared(show_spinner=False, max_entries=12)
 def _plans(stamp, ev):
     d, c = H.books(), H.calls()
     return plan(d, c, ev), by_house(d, c, ev)
@@ -123,6 +123,73 @@ def by_house(d, c, ev):
     return g
 
 
+# ── results today, on every page ──────────────────────────────────────────────
+def today_reports():
+    """{held company: (managers, houses)} that told the exchange it reports today, the most held first. Never waits: {} until the calendar is in."""
+    rows = W.results_calendar()                                       # answers at once, the exchanges are read in the background
+    d = H.books()
+    if not rows or d.empty:
+        return {}
+    today = pd.Timestamp.now(tz="Asia/Kolkata").normalize().tz_localize(None)
+    ev = calendar([e for e in rows if e["src"] in W.ANNOUNCED], symbols(), today)
+    names = tuple(sorted(ev.loc[ev["Date"] == today, "Company"].dropna()))
+    return _today(names, H._stamp("ratings_book.csv.gz")) if names else {}
+
+
+@PC.shared(show_spinner=False, max_entries=2)
+def _today(names, stamp):
+    d = H.books()
+    money = d[d["Company"].isin(names) & (d["w"] > 0)].groupby("Company")["held_cr"].sum().sort_values(ascending=False)
+    lists = {co: H.callers(d, co) for co in money.index}
+    return {co: (len(t), t["house"].nunique()) for co, t in lists.items() if len(t)}
+
+
+def open_calls(co=None):
+    """Result season, on the people to call about co."""
+    ss = st.session_state
+    ss.pop("provider", None)
+    ss["rs_open"] = co
+    st.query_params.from_dict({"provider": "home", "view": "results"})
+    st.rerun()
+
+
+CARD = """<style>.st-key-rs_today { position:fixed; right:18px; bottom:18px; width:330px; max-width:calc(100vw - 36px); z-index:9990; background:#fff; border:1px solid #D9D2C5;
+border-left:4px solid #0B1F3A; border-radius:10px; padding:12px 14px 14px; box-shadow:0 6px 24px rgba(11,31,58,.16); gap:.45rem; }
+.st-key-rs_today button { justify-content:flex-start; text-align:left; }
+.st-key-rs_today_x button { justify-content:center; padding:0; min-width:32px; }</style>"""
+
+
+@st.fragment(run_every="30s")
+def today_card():
+    """In the corner of every page while a held company reports today. It stays until it is crossed, and comes back only if one more company is added."""
+    ss, out = st.session_state, today_reports()
+    if not out or set(out) <= set(ss.get("_results_seen", ())):
+        return
+    with st.container(key="rs_today"):
+        H.html(CARD)
+        a, b = st.columns([6, 1], vertical_alignment="center")
+        a.markdown(f"**{'Result' if len(out) == 1 else 'Results'} today**")
+        if b.button("", icon=":material/close:", key="rs_today_x", help="Close", type="tertiary"):
+            ss["_results_seen"] = tuple(out)
+            st.rerun(scope="fragment")
+        for co, (people, houses) in list(out.items())[:3]:
+            if st.button(f"{short(co)}: {H.many(people, 'manager')} to call", key=f"rs_today_{co}", width="stretch", help=f"In {H.many(houses, 'house')}. Opens the list in Result season"):
+                open_calls(co)
+        if len(out) > 3 and st.button(f"And {len(out) - 3} more in Result season", key="rs_today_all", type="tertiary"):
+            open_calls()
+
+
+def today_line(co):
+    """On a stock's own page, on the day it reports."""
+    hit = today_reports().get(co)
+    if not hit:
+        return
+    a, b = st.columns([4, 1], vertical_alignment="center")
+    a.info(f"{short(co)} reports its results today. {H.many(hit[0], 'manager')} in {H.many(hit[1], 'house')} hold it.")
+    if b.button("See who to call", key="rs_line_go", type="primary", width="stretch"):
+        open_calls(co)
+
+
 # ── the page ─────────────────────────────────────────────────────────────────
 DAY = st.column_config.DateColumn(format="ddd D MMM")
 
@@ -175,8 +242,13 @@ def season(order=tuple):
     stamp = (H._stamp("ratings_book.csv.gz"), len(c), float(c["upside"].sum()))
     sym, ask, more = _held(stamp)
     H.head("Result season, every fund house", "who holds what is about to report, and who to call before it does · announced dates come from NSE; expected ones from Yahoo or from last year, and can move")
-    slot = st.container()
     ss = st.session_state
+    if ss.get("rs_open"):                                            # came here from the card of today's results, or from a stock
+        a, b = st.columns([5, 1], vertical_alignment="center")
+        a.markdown(f"**{H._esc(short(ss['rs_open']))}**" + (" reports its results today" if ss["rs_open"] in today_reports() else ""))
+        b.button("Close", key="rs_open_x", width="stretch", on_click=lambda: ss.pop("rs_open", None))
+        H.call_list(d, ss["rs_open"], "rs_open")
+    slot = st.container()
     ss.setdefault("rs_window", 30)
     full = W.ready(W.results_calendar, ask, more)
     if not full and not W.ready(W.results_calendar):                # nothing is said about dates before the exchange has answered
@@ -238,31 +310,10 @@ def companies(d, c, p, sym, key):
     H.html('<p class="mu wh-n">"The call" follows the PL rating: a Buy goes to the fund furthest short of its index, a Sell to the one furthest over, in rupees and only where the mandate allows. '
            'Where there is no such rating it names the biggest overweight, who has the most riding on the result. "Last year" is the day the company reported the same quarter a year ago; "Yahoo?" marks a Yahoo estimate more than ten days away from it.</p>')
     if len(p):
-        call_list(d, p.iloc[0] if r is None else r, key)
+        H.call_list(d, (p.iloc[0] if r is None else r)["Company"], f"rs_{key}")
     if r is not None:
         H.head(f"{short(r['Company'])} {'reports on' if r['sure'] else 'is expected to report on'} {r['Date']:%A} {r['Date'].day} {r['Date']:%B}")
         H.one_stock(d, c, r["Company"])
-
-
-def callers(d, co):
-    """Every manager whose fund holds co, one row per person and house, the most money first. Nobody is left out: funds close to their
-    index and funds whose index publishes no weights are here too. Fund is the person's biggest holding of it, to open on a click."""
-    x = d[(d["Company"] == co) & (d["w"] > 0)].sort_values(["held_cr", "w"], ascending=False, na_position="last")
-    x = x.assign(p=x["FM"].astype(str).str.split(r"\s+&\s+"), last=[H.last_move(r) for r in x.itertuples()]).explode("p")
-    x["p"] = x["p"].replace({"nan": "Name not on file", "": "Name not on file", "manager not read": "Name not on file"})
-    x = x.drop_duplicates(["house", "p", "Fund"])
-    g = x.groupby(["house", "House", "p"], as_index=False, sort=False).agg(
-        n=("Fund", "size"), Fund=("Fund", "first"), funds=("Fund", ", ".join), held_cr=("held_cr", lambda s: s.sum(min_count=1)), w=("w", "max"), last=("last", "first"))
-    return g.sort_values("held_cr", ascending=False, na_position="last").reset_index(drop=True)
-
-
-def call_list(d, r, key):
-    t = callers(d, r["Company"])
-    H.head(f"Everyone to call on {short(r['Company'])}", f"{H.many(len(t), 'manager')} in {H.many(t['house'].nunique(), 'house')} · every active fund that holds it, most money first · click a row to open the fund")
-    H.table(t, f"rs_all_{key}_{r['Company']}", {"p": "Manager", "House": "House", "funds": "Funds holding it", "held_cr": "Held", "w": "Biggest weight", "last": "Last month"},
-            {"Held": H.CR, "Biggest weight": H.PCT, "Manager": st.column_config.Column(width=190), "Funds holding it": st.column_config.Column(width=330),
-             "Last month": st.column_config.Column(help="what the fund with the most money in it did last month")}, height=min(460, 38 + 35 * max(len(t), 1)))
-    H.html('<p class="mu wh-n">Managers who run a fund together each have a row with the whole holding, so do not add the rows up. Index funds are left out: they cannot act on a call.</p>')
 
 
 def holders(d, companies, n=3):

@@ -10,6 +10,8 @@ import os
 import pandas as pd
 import streamlit as st
 
+import provider_ctx as PC
+
 import newsrules as R
 import season as S
 import webdata as W
@@ -19,7 +21,7 @@ from signals import short
 LINKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "news_links.csv")
 
 
-@st.cache_data(show_spinner=False, max_entries=1)
+@PC.shared(show_spinner=False, max_entries=1)
 def _links(mtime):
     return pd.read_csv(LINKS, keep_default_na=False)
 

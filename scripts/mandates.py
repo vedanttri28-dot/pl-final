@@ -124,6 +124,8 @@ BOOK_MIN = 0.05          # a benchmark stock under 0.05% that the fund does not 
 def book(D, core, profs, house):
     """Each fund's latest month: every stock held, or in its benchmark at BOOK_MIN and up, with the real trade since the month before."""
     bb, T, rows = D.company_bb(core), D.trades(core), []
+    etf = core["funds"][core["funds"]["via_etf"] > 0]
+    etf = etf.groupby(["Fund", "Date", "Company"])["via_etf"].sum()
     for f, p in profs.items():
         h = D.fund_history(core, f)
         d = h["Date"].max()
@@ -136,11 +138,13 @@ def book(D, core, profs, house):
         x = pd.concat([x, pd.DataFrame(dict(Company=gone.index, Sector=gone["Sector"].values, w=0.0, b=0.0))], ignore_index=True)
         x["w0"], x["trade"] = x["Company"].map(t["w0"]), x["Company"].map(t["trade_pp"])
         x["action"], x["BB"] = x["Company"].map(t["action"]), x["Company"].map(bb)
+        if len(etf):                                                              # a house with no ETF split into its stocks has no such column
+            x["via"] = [etf.get((f, d, c), 0.0) for c in x["Company"]]
         x["fits"] = [int(M.fit(p, M.tag(c, bb.get(c), s, house, d.strftime("%Y-%m")), w > 0 or v > 0)[0])
                      for c, s, w, v in zip(x["Company"], x["Sector"], x["w"], x["b"])]
         rows.append(x.assign(Month=d.strftime("%Y-%m"), Since=t["d0"].iloc[0].strftime("%Y-%m") if len(t) else None, Fund=f, FM=core["fund_fm"].get(f), Mandate=M.label(p), sleeve=p["sleeve"], cap=M.limit(p),
                              Benchmark=b["name"], vs=b["index"], kind=b["kind"], aum=D.fund_aum(f)))
-    cols = ["Month", "Since", "Fund", "FM", "Mandate", "sleeve", "cap", "aum", "Benchmark", "vs", "kind", "Company", "BB", "Sector", "w", "b", "w0", "trade", "action", "fits"]
+    cols = ["Month", "Since", "Fund", "FM", "Mandate", "sleeve", "cap", "aum", "Benchmark", "vs", "kind", "Company", "BB", "Sector", "w", "b", "w0", "trade", "action", "fits"] + (["via"] if len(etf) else [])
     return pd.concat(rows, ignore_index=True)[cols].round(3)
 
 

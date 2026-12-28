@@ -40,6 +40,37 @@ def latest(house):
     return _held(house, _mtime(path(house)), _mtime(D.PRICES), 2)
 
 
+def latest_all(houses):
+    """latest() of many houses in one pass, with a house column."""
+    import engine as E
+    names, out = E.company_names(), []
+    for h in houses:
+        if not os.path.exists(path(h)):
+            continue
+        d = pd.read_csv(path(h), usecols=["Fund", "Date", "Company", "Shares", "Value_cr", "ISIN", "Industry"]).rename(columns={"Shares": "shares", "Value_cr": "value", "ISIN": "isin", "Industry": "industry"})
+        days = d[["Fund", "Date"]].drop_duplicates()
+        days["day"] = pd.to_datetime(days["Date"], format="%d-%m-%Y")
+        days = days[days.groupby("Fund")["day"].rank(ascending=False) <= 2]
+        d = d.merge(days, on=["Fund", "Date"])
+        out.append(d.drop(columns="Date").rename(columns={"day": "Date"}).assign(house=h, Fund=h + "\t" + d["Fund"].astype(str)))
+    if not out:
+        return pd.DataFrame(columns=[*COLS, "house"])
+    d = pd.concat([x for x in out if len(x)] or out[:1], ignore_index=True)
+    d[["shares", "value"]] = d[["shares", "value"]].astype(float)
+    d["Company"] = [names.get(c, (c,))[0] for c in d["Company"]]
+    d = d.groupby(["Fund", "Date", "Company"], as_index=False).agg(shares=("shares", "sum"), value=("value", "sum"), isin=("isin", "first"), industry=("industry", "first"))
+    d["price"] = d["value"] * 1e7 / d["shares"]
+    d = d.merge(_changes(d), on=["Fund", "Date", "Company"], how="outer")
+    d[["house", "Fund"]] = d["Fund"].str.split("\t", n=1, expand=True).to_numpy()
+    return d[d["Date"] == d.groupby("house")["Date"].transform("max")]
+
+
+@functools.lru_cache(maxsize=1)
+def _month_prices(p, _mtime):
+    px = pd.read_csv(p, index_col="Company")
+    return px.T.groupby(pd.to_datetime(px.columns).strftime("%Y-%m")).last().T.stack()
+
+
 @functools.lru_cache(maxsize=8)
 def _held(house, stamp, _prices, months=None):
     if not stamp:
@@ -72,8 +103,7 @@ def split_ratio(p0, p1, adjusted):
 def _changes(d):
     import data as D
     try:
-        px = pd.read_csv(D.PRICES, index_col="Company")
-        px = px.T.groupby(pd.to_datetime(px.columns).strftime("%Y-%m")).last().T.stack()
+        px = _month_prices(D.PRICES, _mtime(D.PRICES))
     except OSError:
         px = pd.Series(dtype=float)
     months = d[["Fund", "Date"]].drop_duplicates().sort_values(["Fund", "Date"])
@@ -84,7 +114,7 @@ def _changes(d):
     at = lambda day: pd.MultiIndex.from_arrays([m["Company"], pd.to_datetime(m[day]).dt.strftime("%Y-%m")])
     adj = px.reindex(at("Date")).to_numpy() / px.reindex(at("d0")).to_numpy()
     k = split_ratio(m["price0"].to_numpy(), m["price1"].to_numpy(), adj)
-    jump = np.log(m["shares1"] / m["shares0"]).groupby([m["Company"], m["Date"]]).transform("median")
+    jump = np.log(m["shares1"] / m["shares0"]).groupby([m["Fund"].map(lambda f: f.partition("\t")[0] if "\t" in f else ""), m["Company"], m["Date"]]).transform("median")      # each house by itself
     k = np.where((k > 1) & (jump < np.log(np.where(k > 1, k, 1)) / 2), 1.0, k)
     both = m["shares1"] - (m["shares0"] * k).round()
     m["change"] = np.select([m["_merge"] == "left_only", m["_merge"] == "right_only", m["shares0"] == m["shares1"]], [-m["shares0"], m["shares1"], 0.0], both)

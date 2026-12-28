@@ -41,6 +41,7 @@
 
 import io
 import re
+import functools
 import os
 from collections import Counter
 
@@ -124,9 +125,15 @@ _STOPW = {"ltd", "limited", "the", "and", "of", "co", "company", "corporation", 
 
 
 def company_names():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "company_names.csv")
+    return _company_names(p, os.path.getmtime(p)) if os.path.exists(p) else {}
+
+
+@functools.lru_cache(maxsize=1)
+def _company_names(p, _mtime):
     """{spelling: (one name, BB code)} from assets/company_names.csv (scripts/company_names.py), {} when it is not there."""
     try:
-        d = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "company_names.csv"), dtype=str).fillna("")
+        d = pd.read_csv(p, dtype=str).fillna("")
     except OSError:
         return {}
     return dict(zip(d["spelling"], zip(d["Company"], d["BB code"])))

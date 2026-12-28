@@ -17,7 +17,7 @@ import streamlit as st
 import datastore as DS
 
 OWNER, SHORT, HERE = "Desk", 8, "this computer"
-KEEP = ("_editor",)                                                            # session keys that outlive a switch of fund house
+KEEP = ("_editor", "_results_seen", "last_stock", "_val_q")                                                            # session keys that outlive a switch of fund house
 _LOCK, _WRONG, _SAVES = threading.Lock(), {}, {}
 TRIES, WAIT = 10, 300                                                          # wrong passwords for one name, in how many seconds
 NO = "That name and password do not match."

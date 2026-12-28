@@ -43,18 +43,19 @@ def _stamp(name):
     return tuple((h, os.path.getmtime(p)) for h in PC.PROVIDERS for p in [M.path(h, name)] if os.path.exists(p))
 
 
-@st.cache_data(show_spinner="Reading every house's latest book…", max_entries=2)
+@PC.shared(show_spinner="Reading every house's latest book…", max_entries=2)
 def _books(stamp, shares_stamp=None):
     d = pd.concat([pd.read_csv(M.path(h, "ratings_book.csv.gz")).assign(house=h) for h, _ in stamp], ignore_index=True)
     d["House"] = d["house"].map(lambda h: PC.PROVIDERS[h].get("short") or PC.PROVIDERS[h]["name"])
     d = d[d["sleeve"] != "passive"]                                   # an index fund cannot act on a call
     d = d[d["Month"] == d.groupby("house")["Month"].transform("max")]   # a scheme missing from its house's latest month was merged or closed
-    q = pd.concat([SH.latest(h).assign(house=h) for h, _ in stamp], ignore_index=True)
+    q = SH.latest_all([h for h, _ in stamp])
     q["Month"] = pd.to_datetime(q["Date"]).dt.strftime("%Y-%m")
     d = d.merge(q[["house", "Fund", "Month", "Company", "shares", "change"]], on=["house", "Fund", "Month", "Company"], how="left")
     d["gap"] = d["w"] - d["b"]
     d["gap_cr"], d["held_cr"], d["trade_cr"] = d["gap"] * d["aum"] / 100, d["w"] * d["aum"] / 100, d["trade"] * d["aum"] / 100
     d["FM"] = d["FM"].fillna("manager not read").str.replace(" · manager not parsed", "", regex=False)
+    d["via"] = d["via"].fillna(0.0) if "via" in d else 0.0            # the part of w held through an ETF, not picked by the manager
     return d
 
 
@@ -63,7 +64,7 @@ def books():
     return _books(s, _stamp("ratings_shares.csv.gz")) if s else pd.DataFrame()
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _calls(mtime):
     c = E.load_coverage()
     c = c.assign(rating=c["rating"].astype(str).str.upper().str.strip())
@@ -75,7 +76,7 @@ def calls():
     return _calls(os.path.getmtime(E.COVERAGE_PATH) if os.path.exists(E.COVERAGE_PATH) else 0)
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _perf(stamp, mtime):
     """One row per fund: AMFI's official return beside its official benchmark's; holdings-based for insurers, who do not report to AMFI."""
     r = pd.concat([pd.read_csv(M.path(h, "ratings.csv")).assign(house=h) for h, _ in stamp], ignore_index=True)
@@ -175,7 +176,7 @@ def best_calls(d, c):
     return x.sort_values("score", ascending=False)
 
 
-@st.cache_data(show_spinner=False, max_entries=2)
+@PC.shared(show_spinner=False, max_entries=2)
 def _names(stamp, mtime):
     d, c = books(), calls()
     if d.empty:
@@ -201,6 +202,10 @@ def lookup(key):
         return False
     pick = st.selectbox("Who is overweight or underweight a stock or a sector, in every house", list(opts), index=None,
                         key=f"wh_{key}", format_func=lambda o: opts.get(o, str(o[1])), placeholder="Stock or sector… (try HDFC Bank, INFO, Pharma)")
+    if pick and not pick[0]:
+        import season
+        st.session_state["last_stock"] = pick[1]
+        season.today_line(pick[1])
     if pick:
         (one_sector if pick[0] else one_stock)(d, c, pick[1])
     return bool(pick)
@@ -303,12 +308,48 @@ def over_under(d, g, what, key, first, why):
         html(f'<p class="mu wh-n">Left out: {len(left.drop_duplicates(["house", "Fund"]))} funds whose own benchmark publishes no weights, so over or under cannot be said.</p>')
 
 
+def callers(d, co):
+    """Every manager whose fund holds co, one row per person and house: those who picked it themselves first, the most money first. Nobody is
+    left out: funds close to their index and funds whose index publishes no weights are here too. Fund is the biggest holding of it, to open on a click."""
+    x = d[(d["Company"] == co) & (d["w"] > 0)].sort_values(["held_cr", "w"], ascending=False, na_position="last")
+    none = "Name not on file"
+    x = x.assign(p=x["FM"].astype(str).where(x["FM"] != x["Fund"], none).str.split(r"\s+&\s+"), last=[last_move(r) for r in x.itertuples()], etf=x["via"] >= x["w"] - .005).explode("p")
+    x["p"] = x["p"].replace({"nan": none, "": none, "manager not read": none})
+    x = x.drop_duplicates(["house", "p", "Fund"])
+    x = x[x["etf"] == x.groupby(["house", "p"])["etf"].transform("min")]         # somebody who holds it both ways is listed for what they picked
+    g = x.groupby(["house", "House", "p"], as_index=False, sort=False).agg(
+        n=("Fund", "size"), Fund=("Fund", "first"), funds=("Fund", ", ".join), held_cr=("held_cr", lambda s: s.sum(min_count=1)), w=("w", "max"), last=("last", "first"), etf=("etf", "first"))
+    g["how"] = g["etf"].map({False: "Directly", True: "Only through an ETF"})
+    return g.sort_values(["etf", "held_cr"], ascending=[True, False], na_position="last").reset_index(drop=True)
+
+
+def call_list(d, co, key):
+    t = callers(d, co)
+    head(f"Everyone to call on {short(co)}", f"{many(len(t), 'manager')} in {many(t['house'].nunique(), 'house')} · every active fund that holds it, most money first · click a row to open the fund")
+    cols = {"p": "Manager", "House": "House", "funds": "Funds holding it", "held_cr": "Held", "w": "Biggest weight", "last": "Last month"} | ({"how": "Held how"} if t["etf"].any() else {})
+    table(t, f"{key}_{co}_all", cols, {"Held": CR, "Biggest weight": PCT, "Manager": st.column_config.Column(width=190), "Funds holding it": st.column_config.Column(width=330),
+          "Last month": st.column_config.Column(help="what the fund with the most money in it did last month")}, height=min(460, 38 + 35 * max(len(t), 1)))
+    html('<p class="mu wh-n">Managers who run a fund together each have a row with the whole holding, so do not add the rows up. Index funds are left out: they cannot act on a call.</p>')
+
+
 # ── managers and funds ───────────────────────────────────────────────────────
+def who_holds(d):
+    """The stock searched last is carried here, so this page answers the same question as the others."""
+    ss, opts = st.session_state, {k[1]: v for k, v in names().items() if not k[0]}
+    if "wm_co" not in ss and ss.get("last_stock") in opts:
+        ss["wm_co"] = ss["last_stock"]
+    co = st.selectbox("Who holds a stock", list(opts), index=None, key="wm_co", format_func=lambda o: opts.get(o, str(o)), placeholder="Stock… (try Jupiter Life)")
+    if co:
+        ss["last_stock"] = co
+        call_list(d, co, "wm")
+
+
 def managers():
     d = perf()
     if d.empty:
         st.info("No house has been rated yet.")
         return
+    who_holds(books())
     head("How each fund is doing against its own benchmark", f"official returns after fees, AMFI, {B.performance()['as_of'].iloc[0]} · insurers do not report there, so theirs are worked out from holdings")
     a, b, c = st.columns([2, 3, 1], vertical_alignment="bottom")
     groups = d["Mandate"].value_counts()

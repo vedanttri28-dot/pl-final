@@ -12,6 +12,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import provider_ctx as PC
+
 import who as H
 from ui import theme as T
 
@@ -47,7 +49,7 @@ def tidy(w):
     return w
 
 
-@st.cache_data(show_spinner="Reading every fund's NAV…", max_entries=1)
+@PC.shared(show_spinner="Reading every fund's NAV…", max_entries=1)
 def _load(stamp):
     n = pd.read_parquet(PQ)
     last = n.groupby("month")["date"].max()

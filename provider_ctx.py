@@ -22,6 +22,7 @@ import sys
 import threading
 import time
 
+import pandas as pd
 import streamlit as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -185,6 +186,33 @@ def used_mb():
         return 0
 
 
+_SHARED = []
+
+
+def _lend(v):
+    """What a shared cache hands out: new frames and containers over the same data, so a page that adds a column does not change everybody's."""
+    if isinstance(v, (pd.DataFrame, pd.Series)):
+        return v.copy(deep=pd.__version__ < "3")
+    if isinstance(v, dict):
+        return {k: _lend(x) if isinstance(x, (pd.DataFrame, pd.Series, dict, list)) else x for k, x in v.items()}
+    return type(v)(_lend(x) if isinstance(x, (pd.DataFrame, pd.Series, dict, list)) else x for x in v) if type(v) in (list, tuple) else v
+
+
+def shared(max_entries=2, show_spinner=False):
+    """A cache for what is built from every house together: one copy for the whole server. Under st.cache_data each opened house kept its own,
+    built again, 15 seconds each. The function must take everything it depends on as arguments."""
+    def wrap(func):
+        got = st.cache_resource(max_entries=max_entries, show_spinner=show_spinner)(func)
+        _SHARED.append(got)
+
+        @functools.wraps(func)
+        def outer(*a, **k):
+            return _lend(got(*a, **k))
+        outer.clear = got.clear
+        return outer
+    return wrap
+
+
 def relief():
     """Empty every cache before the server is full: the next page takes a few seconds longer, instead of the app going down."""
     h = st._pl_houses
@@ -194,6 +222,8 @@ def relief():
     with h["lock"]:
         h["order"], h["caches"] = [], {}
     _orig.clear()
+    for f in _SHARED:
+        f.clear()
     _give_back()
     return True
 
@@ -259,7 +289,7 @@ class _ProviderCache:
 WARM = ("icici", "sbi", "invesco")
 
 
-def warm(loaders):
+def warm(loaders, first=None):
     """Once per server process: fill the heavy caches for every house in a background thread, so the
     first broker to open either house does not wait for holdings, look-through and pricing to compute."""
     if getattr(st, "_pl_warm_started", False):
@@ -267,6 +297,11 @@ def warm(loaders):
     st._pl_warm_started = True
 
     def run():
+        try:
+            first and first()                              # what every page needs. The visitor who started the server waits for this same copy, not for a second one
+        except Exception:
+            pass
+        time.sleep(20)                                     # their page comes before the houses nobody has opened yet
         # the established houses only: warming every AMC on the adapter would keep the CPU busy for minutes after
         # each start, slowing the pages people open meanwhile; those compute on first open instead
         for key in [k for k in PROVIDERS if k in WARM]:

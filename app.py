@@ -122,7 +122,12 @@ def _warm_core():
 if DS.LIVE and not os.path.exists(E_COV):
     V._S["restored"] = False            # an update took the private files off this server's disk: fetch them again
 V.start()                               # after a restart: private files back, cut-off uploads finished. Before the caches fill
-PC.warm([_warm_core])   # background, once per server start: both houses' heavy data ready before first click
+def _warm_all():
+    import search
+    search.everything()
+
+
+PC.warm([_warm_core], _warm_all)   # background, once per server start: both houses' heavy data ready before first click
 
 V.banner()
 PC.relief()                             # a full server empties its caches instead of going down
@@ -139,6 +144,8 @@ if PROVIDER not in PC.PROVIDERS:
     st.session_state.pop("_qp_sent", None)              # a house opened from here goes where its link says
     import landing
     landing.render()
+    import season
+    season.today_card()
     ED.sign_out("out_home")
     st.stop()
 if st.session_state.get("_app_provider") != PROVIDER:   # switching house: start clean, keep nothing of the other one
@@ -2907,7 +2914,7 @@ def top_moves(funds, who, n=5):
     html(C.section(f"Top {n} to buy and to sell · {who}",
                    "ranked from the PL ratings against their weights · every reason shows where it came from"))
 
-    @st.fragment(parallel=True)              # the chips need live prices: the rest of the page draws meanwhile
+    @st.fragment(run_every="60s", parallel=True)              # the chips need live prices: the rest of the page draws meanwhile, and a late price shows on the next turn
     def cards():
         W.quotes(tuple(dict.fromkeys(s for c in [*buy["Company"], *sell["Company"]]   # one wait, not one per name
                                      for s in DK.pitch_symbols(W.symbol_for(BB.get(c)), core["sector_all"].get(c)))))
@@ -4457,6 +4464,9 @@ def stock_view():
     html('<div class="co-head">' + W.logo_html(co, BB.get(co), size=56) + '<div>'
          + C.page_header(short(co), "", f'{C.esc(sector)} · {cap} cap · {C.esc(BB.get(co, "no BB code"))} &nbsp; '
                          f'{C.rating_badge(v["rating"] if v is not None else None)}{price}') + tag_chips(co) + '</div></div>')
+    import season
+    season.today_line(co)
+    ss["last_stock"] = co
     pitch_today(co)
     house = D.active_funds(core, end)
     fw, bw, _ = position_of(co, house)
@@ -5061,7 +5071,9 @@ def page_valuation():
     rts = c[1].multiselect("Rating", sorted(v["rating"].dropna().unique()))
     sort = c[2].selectbox("Sort by", [f"{D.vlabel('pe_trailing')} (low → high)", "Cheapest vs sub-sector",
                                       "Upside (high → low)", "Funds holding"])
-    q = c[3].text_input("Search", placeholder="company or ticker")
+    if "_val_q" in ss:                                       # sent here from Ask, about one stock
+        ss["w_val_q"] = ss.pop("_val_q")
+    q = c[3].text_input("Search", placeholder="company or ticker", key="w_val_q")
     only = c[4].toggle("Held", value=False, help=f"Only names an {HOUSE} fund holds")
     if secs:
         v = v[v["pl_sector"].isin(secs)]
@@ -5900,6 +5912,8 @@ C.SEC_N[0] = 0
 {"Command Centre": page_command, "Call Sheet": page_callsheet, "Explorer": page_explorer, "Manager X-Ray": page_manager, "Deep-Dive": page_deepdive,
  "Compare": page_compare, "Valuation Matrix": page_valuation, "Macro & News": page_news, "Data": page_data}[ss.page]()
 url_commit()
+import season  # noqa: E402  the card of today's results, on every page
+season.today_card()
 try:                                   # after the page is drawn: warm the book's prices for the next view
     W.prewarm(W.load_feeds(), tuple(x for x in _house_top(end)["Company"].map(lambda c: W.symbol_for(BB.get(c))) if x))
 except Exception:

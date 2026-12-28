@@ -102,6 +102,24 @@ def _kick(key, thunk):
     return ev
 
 
+PAGE_WAITS = 1.5       # seconds one drawing of a page may wait for the internet, all its sources together
+
+
+def _hold(ev, wait):
+    """Wait for a first fetch, within what this drawing of the page has left. Ten slow quotes used to hold a page for 25 seconds.
+    Outside a page (a background thread) the whole wait stands."""
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+    ctx = get_script_run_ctx(suppress_warning=True)
+    if ctx is None:
+        ev.wait(wait)
+        return
+    left = getattr(ctx, "_pl_waits", PAGE_WAITS)
+    t = time.time()
+    if left > 0:
+        ev.wait(min(wait, left))
+    ctx._pl_waits = left - (time.time() - t)
+
+
 def live(ttl, wait=2.5, default=None):
     """Stale-while-revalidate. Fresh value: returned at once. Stale value: returned at once
     while a background thread refreshes it. No value yet: wait up to `wait` seconds for the
@@ -116,7 +134,7 @@ def live(ttl, wait=2.5, default=None):
             ev = _kick(key, lambda: fn(*a, **k))
             if hit:
                 return hit[1]
-            ev.wait(wait)
+            _hold(ev, wait)
             hit = _STORE.get(key)
             return hit[1] if hit else default
 

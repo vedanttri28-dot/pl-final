@@ -98,6 +98,19 @@ class Gate(unittest.TestCase):
                         self.assertEqual(any("DESK_PASSWORD" in c.value for c in at.code), case == "none set")
                 fetch.assert_not_called()
 
+    def test_houses_without_data_stay_and_no_size_is_not_zero(self):
+        import landing as L
+        import provider_ctx as PC
+        from providers.amc_registry import AMCS
+        wait = [k for k in AMCS if k not in PC.PROVIDERS]
+        at = run({})
+        at.segmented_control(key="lp_which").set_value(f"No data yet ({len(wait)})").run()
+        self.assertFalse(at.exception, at.exception)
+        keys = {b.key for b in at.button}
+        self.assertLessEqual({f"dk_{k}_add" for k in wait}, keys)                 # every one of them can still be given a file
+        self.assertNotIn("dk_sbi_add", keys)
+        self.assertEqual([k for k in PC.PROVIDERS if L.house_stats(k, L._mtime(k))["aum_cr"] == 0], [])
+
     def test_export_holds_the_whole_month(self):
         import io
         import landing as L
