@@ -507,8 +507,8 @@ _NSE_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
            "Chrome/126 Safari/537.36")       # NSE refuses non-browser clients; generic, nothing personal
 
 
-def nse_json(path):
-    """GET an NSE JSON feed (verified TLS, OS trust store). None when NSE refuses or is offline."""
+def nse_json(path, most=None):
+    """GET an NSE JSON feed (verified TLS, OS trust store). None when NSE refuses or is offline. most: bytes to read, for a feed known to be long."""
     import http.cookiejar
     try:
         op = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()),
@@ -517,7 +517,7 @@ def nse_json(path):
                                                           "Accept": "application/json, text/plain, */*",
                                                           "Accept-Language": "en-US,en;q=0.9"})
         with op.open(req, timeout=TIMEOUT) as r:
-            return json.loads(r.read(MAX_BYTES)) if r.status == 200 else None
+            return json.loads(r.read(most or MAX_BYTES)) if r.status == 200 else None
     except Exception:
         return None
 
@@ -857,6 +857,61 @@ def pd_offset(months_back):
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  BSE: forthcoming results (preferred over NSE), and last year's result dates
+MEET_RX = re.compile(r"analyst|con\.? ?call|conference call|earnings call|investors?'? (meet|call|conference)", re.I)
+PAST_RX = re.compile(r"\b(transcripts?|recordings?|audio|outcome|(?<!be )held on|concluded|presentation|newspaper)\b", re.I)
+_MON = "january february march april may june july august september october november december".split()
+_DAY_RX = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?[ -]+(?:of )?([A-Za-z]{3,9})|([A-Za-z]{3,9}) (\d{1,2})(?:st|nd|rd|th)?),?[ -]+(20\d\d)\b")
+
+
+def call_date(text, filed):
+    """The day of the call when the notice's own words give one on or after the day it was filed; None when it is only inside the attached letter.
+    The end of a quarter ("quarter ended December 31, 2026") is not a call."""
+    for m in _DAY_RX.finditer(text):
+        mon = next((i for i, n in enumerate(_MON, 1) if len(m[2] or m[3]) >= 3 and n.startswith((m[2] or m[3]).lower())), None)
+        if not mon or re.search(r"\b(end(ed|ing)|dated|regulations?,?)\s*(on )?$", text[:m.start()], re.I):
+            continue
+        try:
+            d = datetime(int(m[5]), mon, int(m[1] or m[4]))
+        except ValueError:
+            continue
+        if d.date() >= filed.date():
+            return d
+    return None
+
+
+def call_notices(rows):
+    """Notices of a coming analyst or investor call among NSE announcements: [dict(symbol, company, filed, date or None, text, link)], one per company and day."""
+    out, seen = [], set()
+    for e in rows:
+        text = re.sub(r"\s+", " ", str(e.get("attchmntText") or "")).strip()
+        filed = _nse_date(e.get("an_dt"))
+        if not filed or not MEET_RX.search(f"{e.get('desc', '')} {text}") or PAST_RX.search(text):
+            continue
+        d, sym = call_date(text, filed), str(e.get("symbol", "")).strip()
+        if (sym, d or filed) in seen:
+            continue
+        seen.add((sym, d or filed))
+        link = str(e.get("attchmntFile") or "")
+        out.append(dict(symbol=sym, company=e.get("sm_name", ""), filed=filed, date=d, text=text[:240], link=link if link.startswith("https://") else ""))
+    return out
+
+
+@live(3 * 3600, wait=1, default=None)
+def coming_calls(days=14):
+    """Call notices filed with NSE in the last days, asked for one day at a time: a busy day alone is over 1 MB. None while it is loading or when NSE does not answer."""
+    from concurrent.futures import ThreadPoolExecutor
+    now = datetime.now(IST)
+
+    def day(n):
+        d = f"{now - timedelta(days=n):%d-%m-%Y}"
+        j = nse_json(f"/api/corporate-announcements?index=equities&from_date={d}&to_date={d}", 8_000_000)
+        if not isinstance(j, list):
+            raise TimeoutError("NSE did not answer")            # half a list is never stored as the whole one
+        return call_notices(j)
+    with ThreadPoolExecutor(3) as ex:                           # three days at a time: each is let go of before the next is read
+        return [e for rows in ex.map(day, range(days)) for e in rows]
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 BSE_API = "https://api.bseindia.com/BseIndiaAPI/api"
 

@@ -799,3 +799,18 @@ Every weight now has its count beside it: a stock shows the number of shares hel
   shares, REITs) with rating, yield and maturity. Both are written by the normal build; `shares.py` reads them.
 * Shares traded = this portfolio minus the one before, after scaling for a bonus or split. Rights, mergers and demergers are not adjusted.
 * ICICI Pru Life and SBI Life publish weights only, so they show no count. Nothing is estimated. A stock held only through an ETF says so.
+
+## News impact, calls calendar, credibility and the call brief (28 Dec 2026)
+
+Four parts on the home page, taken from the equity research project. They show the house's rating and target and no other view, and name no broker.
+
+* **News impact** (`impact.py`, its own tab): the macro headlines by subject, which way each says it moved (`newsrules.py`, fixed words), the rated stocks that feel it and the
+  funds holding them. `assets/news_links.csv` says why, and whether that rests on a filed figure or a rule of thumb. Rules of thumb are untested and the page says so.
+* **Result season, Results and calls** (`season.diary`): result dates and the analyst calls companies have told NSE about, in one list. A call has a day only when the notice's text gives one.
+* **Management credibility** (`callnotes.py`): a closed line under a stock on the home page. Word counts of the newest call beside the company's own usual, and figures it may have stopped giving.
+  Found by rules, not checked by a person. The research project's table of guidance against results is private and is not here.
+* **One-page brief before a call** (`brief.py`, closed at the top of Managers & funds): works without a key. With `GEMINI_API_KEY` in the Secrets, an editor can have Gemini write it out.
+  `gemini.py` sends the facts on the page (scheme names, weights, house ratings and targets; never a manager's name, never a PMS or AIF house) and drops every sentence whose figure,
+  name or rating is not in them. With a free key Google may read what is sent.
+
+`py scripts/export_research.py <folder of the research project>` rebuilds the three files in `assets/`. It only reads that project.

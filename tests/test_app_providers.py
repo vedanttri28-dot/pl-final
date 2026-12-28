@@ -80,7 +80,7 @@ class Gate(unittest.TestCase):
             print(qp, "editor sees", sorted(set(seen["editor"])))
 
     def test_every_home_view(self):
-        for view in ("call", "results", "log", "managers", "changes", "markets"):
+        for view in ("call", "results", "log", "managers", "changes", "markets", "impact"):
             with self.subTest(view):
                 at = run({"provider": "home", "view": view})
                 self.assertFalse(at.exception, at.exception)

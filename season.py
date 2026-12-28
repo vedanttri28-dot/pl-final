@@ -200,7 +200,7 @@ def season(order=tuple):
                 ("Next PL rating to report", H._esc(short(pl["Company"].iloc[0])) if len(pl) else "—", f"{pl['Date'].iloc[0]:%a %d %b}, PL {pl['rating'].iloc[0]}" if len(pl) else "", ""),
                 ("Most exposed house", H._esc(most["House"].iloc[-1]) if len(most) else "—", f"{most['pct'].iloc[-1]:.0f}% of its money reports" if len(most) else "", "")])
         weeks(ours)
-        tab = st.segmented_control("Show", ["By company", "By fund house", "Fund houses' own results"], key="rs_tab", default="By company", label_visibility="collapsed") or "By company"
+        tab = st.segmented_control("Show", ["By company", "By fund house", "Results and calls", "Fund houses' own results"], key="rs_tab", default="By company", label_visibility="collapsed") or "By company"
     else:
         nxt = ours["Date"].min()
         H.html(f'<p class="mu">No held company has a result date in the next {days} days.' + (f" The next one on file is {nxt:%d %b %Y}." if pd.notna(nxt) else "") + "</p>")
@@ -210,6 +210,8 @@ def season(order=tuple):
         companies(d, c, p, sym, key)
     elif tab == "By fund house":
         houses(d, c, ev, g, order, key)
+    elif tab == "Results and calls":
+        diary(d, c, ev, sym, today, days)
     else:
         own(d, c, every, sym)
     H.html(f'<p class="mu wh-n">Yahoo is asked about the {len(ask)} names that matter most: the {BIGGEST} biggest holdings, every stock with a PL rating and the listed fund houses. Where it has no date, '
@@ -238,6 +240,52 @@ def companies(d, c, p, sym, key):
     if r is not None:
         H.head(f"{short(r['Company'])} {'reports on' if r['sure'] else 'is expected to report on'} {r['Date']:%A} {r['Date'].day} {r['Date']:%B}")
         H.one_stock(d, c, r["Company"])
+
+
+def holders(d, companies, n=3):
+    """{company: its biggest holders in words}, by the money in it."""
+    x = d[d["Company"].isin(set(companies)) & (d["w"] > 0)].sort_values("held_cr", ascending=False)
+    return {co: ", ".join(f"{r.House} {r.Fund}" for r in g.head(n).itertuples()) + (f" and {len(g) - n} more" if len(g) > n else "") for co, g in x.groupby("Company", sort=False)}
+
+
+def diary_rows(d, c, ev, calls, sym, today, days):
+    """Result dates and call notices in one list, soonest first; a notice whose text gives no date comes last, with the day it was filed."""
+    name = {norm(s): n for n, s in sym.items()}
+    rows = [dict(Date=r.Date, Company=r.Company, what="Results", src=brief(r.src) + ("" if r.sure else " (expected)"), link="") for r in ev.dropna(subset=["Company"]).itertuples()]
+    for e in calls or ():
+        co, day = name.get(norm(e["symbol"])), pd.Timestamp(e["date"]) if e["date"] else pd.NaT
+        old = pd.isna(day) and pd.Timestamp(e["filed"]) < today - pd.Timedelta(days=7)          # a week on, a meeting without a date is probably over
+        if co and not old and (pd.isna(day) or today <= day <= today + pd.Timedelta(days=days)):
+            rows.append(dict(Date=day, Company=co, what="Analyst or investor call" if pd.notna(day) else "Call, date in the notice", src=f"NSE notice, {e['filed']:%d %b}", link=e["link"]))
+    t = pd.DataFrame(rows, columns=["Date", "Company", "what", "src", "link"]).drop_duplicates(["Date", "Company", "what"])      # the newest notice of each
+    held = d[d["w"] > 0].groupby("Company").agg(BB=("BB", "first"), funds=("Fund", "size"), cr=("held_cr", "sum"))
+    t = t[t["Company"].isin(held.index)].join(held, on="Company")
+    t["rating"], t["upside"], t["who"] = t["BB"].map(c["rating"]).fillna("—"), t["BB"].map(c["upside"]), t["Company"].map(holders(d, t["Company"]))
+    return t.sort_values(["Date", "cr"], ascending=[True, False], na_position="last").reset_index(drop=True)
+
+
+@st.fragment(run_every="10s")
+def _calls_loading():
+    H.html('<p class="mu wh-n">Reading call notices from NSE. Until it answers, only result dates are listed; the calls are added here by themselves.</p>')
+    if W.coming_calls() is not None:
+        st.rerun(scope="app")
+
+
+def diary(d, c, ev, sym, today, days):
+    calls = W.coming_calls()
+    t = diary_rows(d, c, ev, calls, sym, today, days)
+    H.head("Results and calls, day by day", "result dates and the calls companies have told NSE about · who holds each stock")
+    if calls is None:
+        _calls_loading()
+    rated = st.toggle("Only stocks with a house rating", key="rs_rated") if t["rating"].ne("—").any() else False
+    t = t[t["rating"] != "—"] if rated else t
+    st.dataframe(t.assign(Stock=t["Company"].map(short)).rename(columns={
+        "Date": "Day", "what": "What", "rating": "House rating", "upside": "Upside", "funds": "Funds holding", "cr": "Held", "who": "Biggest holders", "src": "From", "link": "Notice"})
+        [["Day", "Stock", "What", "House rating", "Upside", "Funds holding", "Held", "Biggest holders", "From", "Notice"]], hide_index=True, width="stretch", key="rs_diary",
+        height=min(620, 38 + 35 * max(len(t), 1)), column_config={"Day": DAY, "Upside": H.num(format="%+.0f%%"), "Held": H.CR, "Biggest holders": st.column_config.Column(width=330),
+                                                                  "Notice": st.column_config.LinkColumn(display_text="Open")})
+    H.html('<p class="mu wh-n">A call has a day here only when the company\'s notice says it in words. Many notices keep the date inside the attached letter: those are at the end, with a link to it. '
+           "Meetings with single investors are filed the same way, so a notice is not always a results call.</p>")
 
 
 def houses(d, c, ev, g, order, key):

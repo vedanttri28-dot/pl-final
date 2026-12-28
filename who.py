@@ -228,7 +228,9 @@ def show_calls(x, key):
     html('<p class="mu wh-n">Click a row to open that fund. "To reach the index" is the gap x the fund\'s AUM: the size of the order it would take, not a forecast. A diversified fund is never asked past 10% in one stock.</p>')
 
 
-def one_stock(d, c, co):
+def one_stock(d, c, co, by="PL"):
+    """by: whose rating the page calls it, "PL" or "House"."""
+    whose = "The house" if by == "House" else by
     g = d[d["Company"] == co]
     held, bb = g[g["w"] > 0], next(iter(g["BB"].dropna()), None)
     k = g[g["kind"] != "stand-in"]
@@ -237,7 +239,7 @@ def one_stock(d, c, co):
     F, sym = D.forward()
     y = F.loc[sym[co]] if sym.get(co) in F.index else None
     pe = (r["pe_current"], D.vlabel("pe_current") + ", ratings sheet") if r is not None and r["pe_current"] > 0 else (y["pe_fwd"], "consensus, next year") if y is not None and y["pe_fwd"] == y["pe_fwd"] else None
-    stat([("PL rating", r["rating"] if r is not None else "Not covered", f"target ₹{r['tp']:,.0f} · {r['upside']:+.0f}%" if r is not None and r["tp"] == r["tp"] else "", "up" if r is not None and r["rating"] in BUY else "dn" if r is not None and r["rating"] in SELL else ""),
+    stat([(f"{by} rating", r["rating"] if r is not None else "Not covered", f"target ₹{r['tp']:,.0f} · {r['upside']:+.0f}%" if r is not None and r["tp"] == r["tp"] else "", "up" if r is not None and r["rating"] in BUY else "dn" if r is not None and r["rating"] in SELL else ""),
           ("Forward P/E", f"{pe[0]:.1f}x" if pe else "—", pe[1] if pe else "no estimate published", ""),
           ("Held by", many(held['house'].nunique(), "house"), f"{many(len(held), 'fund')}, ₹{held['held_cr'].sum():,.0f} cr", ""),
           ("Shares held", SH.text(SH.total(held["shares"])), "by the funds that print a count", ""),
@@ -245,8 +247,10 @@ def one_stock(d, c, co):
           ("Underweight", many((k['gap'] < -NEAR).sum(), "fund"), "less than their benchmark", "dn"),
           ("Last month", cr(tr), f"{SH.text(SH.total(g['change']), True)} shares · {(g['trade'] > 0).sum()} bought, {(g['trade'] < 0).sum()} sold", "up" if tr > 0 else "dn" if tr < 0 else "")])
     side = 1 if r is not None and r["rating"] in SELL else -1
-    over_under(d, g, short(co), "stock", first=side, why=("PL rates it a sell: start with the overweight funds." if side == 1 else "PL rates it a buy: start with the underweight funds.")
-               if r is not None and r["rating"] in BUY + SELL else "No PL buy or sell rating on it, so this is information, not an ask.")
+    over_under(d, g, short(co), "stock", first=side, why=(f"{whose} rates it a sell: start with the overweight funds." if side == 1 else f"{whose} rates it a buy: start with the underweight funds.")
+               if r is not None and r["rating"] in BUY + SELL else f"No {by.replace('House', 'house')} buy or sell rating on it, so this is information, not an ask.")
+    import callnotes
+    callnotes.section(co)
 
 
 def one_sector(d, c, sec):
