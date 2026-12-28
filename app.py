@@ -136,6 +136,7 @@ PROVIDER = st.session_state.get("provider")
 if PROVIDER is None and st.query_params.get("page"):   # an old ICICI deep link without provider=
     PROVIDER = st.session_state["provider"] = "icici"
 if PROVIDER not in PC.PROVIDERS:
+    st.session_state.pop("_qp_sent", None)              # a house opened from here goes where its link says
     import landing
     landing.render()
     ED.sign_out("out_home")
@@ -145,6 +146,7 @@ if st.session_state.get("_app_provider") != PROVIDER:   # switching house: start
         del st.session_state[_k]
     st.session_state["_app_provider"] = PROVIDER
 if PROVIDER == "sbi" and st.query_params.get("page") == "archive":   # SBI's newsletter history, 2010 onwards
+    st.session_state.pop("_qp_sent", None)
     PV.render()
     st.stop()
 HOUSE, HS = PC.info()["name"], PC.label()   # "ICICI Pru Life" / "ICICI", "SBI Life" / "SBI"
@@ -517,6 +519,16 @@ def url_wanted():
     return q
 
 
+def _clicked():
+    """Did the reader use a control to start this run? Back and Forward change the address and no control."""
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        s = get_script_run_ctx().session_state._state
+        return any(s._widget_changed(w) for w in s._new_widget_state)
+    except Exception:                                    # Streamlit renamed its insides: the address decides, as before
+        return False
+
+
 def url_apply():
     try:
         url = st.query_params.to_dict()
@@ -524,6 +536,9 @@ def url_apply():
         return
     url = _norm(url)
     if url == ss.get("_qp_last"):
+        return
+    if url in ss.get("_qp_sent", ()) and _clicked():     # a click that left before the browser had the new address: the click wins
+        ss._qp_last = url                                # seen: an st.rerun() in this run brings it again
         return
     page = PAGE_OF.get(url.get("page", ""), "Command Centre")
     if page == "Explorer":
@@ -564,6 +579,7 @@ def url_commit():
     except Exception:
         pass
     ss._qp_last = want
+    ss._qp_sent = [u for u in ss.get("_qp_sent", []) if u != want][-7:] + [want]
 
 
 url_apply()

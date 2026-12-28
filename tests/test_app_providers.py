@@ -27,6 +27,32 @@ def text(at):
     return " ".join(m.value for m in at.markdown)
 
 
+class Address(unittest.TestCase):
+    @staticmethod
+    def at_address(at, q):
+        for k in list(at.query_params):
+            del at.query_params[k]
+        for k, v in q.items():
+            at.query_params[k] = v
+
+    def test_a_click_beats_a_late_address_and_back_still_works(self):
+        at = run({"provider": "bandhanlife", "page": "command"})
+        first = {"provider": "bandhanlife", "page": "command"}
+        at.button(key="nav_3").click().run()
+        self.assertEqual(at.session_state["page"], "Manager X-Ray")
+        self.at_address(at, first)                                       # the browser has not heard of X-Ray yet
+        at.button(key="nav_4").click().run()
+        self.assertEqual((at.session_state["page"], at.query_params["page"]), ("Deep-Dive", "deepdive"))
+        self.at_address(at, first)                                       # a control inside the page, same delay
+        at.segmented_control(key="w_dd_mode").set_value("Sector").run()
+        self.assertEqual((at.session_state["page"], at.session_state["dd_mode"]), ("Deep-Dive", "Sector"))
+        at.run()                                                         # the button's own click is over
+        self.at_address(at, first)                                       # Back: the address changes and no control does
+        at.run()
+        self.assertEqual(at.session_state["page"], "Command Centre")
+        self.assertFalse(at.exception, at.exception)
+
+
 class Gate(unittest.TestCase):
     def test_landing(self):
         at = run()
