@@ -7,6 +7,7 @@ Every live call goes through webdata, which never raises; a failed feed shows a 
 from __future__ import annotations
 
 import functools
+import io
 import os
 import re
 
@@ -227,20 +228,63 @@ def _due(last):
 
 
 def month_buttons(key):
-    """Fetch, add the file yourself, or open the month log: the same three under every house, for an editor."""
-    if not ED.name():
-        return
-    a, b, c = st.columns([5, 5, 2.4], gap="small")
+    """Fetch, add the files yourself, export, or open the month log: the same four under every house. Everybody sees them; each window asks
+    a visitor to sign in before anything happens (editor.door)."""
+    a, b = st.columns(2, gap="small")
+    c, d = st.columns(2, gap="small")
     if a.button("Fetch months", key=f"dk_{key}_fetch", width="stretch", disabled=DK.job(key)["running"],
                 help="Downloads the newest months from the house's own site and rebuilds its pages"):
-        ss.pop(f"up_seen_{key}", None)
-        DK.fetch(key)
-    if b.button("＋ Add Excel", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
+        if ED.name():
+            ss.pop(f"up_seen_{key}", None)
+            DK.fetch(key)
+        else:
+            fetch_window(key)
+    if b.button("Upload files", key=f"dk_{key}_add", width="stretch", help="The monthly portfolio workbook as downloaded, or the sample table filled in"):
         add_sheet(key)
-    if c.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
+    if c.button("Export Excel", key=f"dk_{key}_export", width="stretch", disabled=key not in PC.PROVIDERS, help="Any month's holdings as an Excel file"):
+        export_sheet(key)
+    if d.button("Log", key=f"dk_{key}_log", width="stretch", help="Every month on file, and when it was added"):
         month_log(key)
     if DK.job(key)["running"] or DK.job(key)["done"]:
         job_status(key)
+
+
+@st.dialog("Fetch months")
+def fetch_window(key):
+    if ED.door("fetch new months"):
+        ss.pop(f"up_seen_{key}", None)
+        DK.fetch(key)
+        st.rerun()
+
+
+def month_book(key, month=None):
+    """(months on file, newest first; the workbook of one of them). Equity and hybrid funds together, as filed."""
+    base = PC.PROVIDERS[key]["data"]
+    got = [pd.read_csv(p, encoding="utf-8-sig", dtype=str) for p in dict.fromkeys((base, os.path.join(DK.HERE, f"{key}_hybrid.csv"))) if os.path.exists(p)]
+    d = pd.concat(got, ignore_index=True).drop_duplicates()
+    m = pd.to_datetime(d["Date"], format="mixed", dayfirst=True, errors="coerce").dt.to_period("M")
+    months = sorted(m.dropna().unique(), reverse=True)
+    if not months:
+        return [], b""
+    d = d[m == (month or months[0])]
+    d = d.assign(Weight=pd.to_numeric(d["Weight"].str.rstrip("%"), errors="coerce"))
+    d = d[["Fund", "FM", "Company", "Sector", "BB code", "Date", "Weight"]].rename(columns={"FM": "Manager", "Weight": "Weight %"})
+    out = io.BytesIO()
+    d.sort_values(["Fund", "Weight %"], ascending=[True, False]).to_excel(out, index=False, sheet_name="Holdings")
+    return months, out.getvalue()
+
+
+@st.dialog("Export Excel")
+def export_sheet(key):
+    st.markdown(f"**{PC.PROVIDERS[key]['name']}**")
+    if not ED.door("export"):
+        return
+    months, book = month_book(key, ss.get(f"ex_m_{key}"))
+    if not months:
+        st.info("No month on file yet.")
+        return
+    m = st.selectbox("Month", months, key=f"ex_m_{key}", format_func=lambda p: p.strftime("%b %Y"))
+    ED.download("Download Excel", book, f"{key}_{m}.xlsx", key=f"ex_dl_{key}", type="primary", width="stretch")
 
 
 def _heat(pct):
@@ -649,14 +693,14 @@ def month_log(key):
         st.code("\n".join(job["log"][-12:]), language=None)
 
 
-@st.dialog("Add Excel")
+@st.dialog("Upload files")
 def add_sheet(key):
     """Pick files, import them, see why not. One dialog for every house; a new house opens as soon as one month is in."""
     from providers import upload as U
     from providers.amc import conf, page_url
     c, job = conf(key), DK.job(key)
     st.markdown(f"**{c['name']}**")
-    if not ED.gate("add a month"):
+    if not ED.door("add a month"):
         return
     ups = st.file_uploader("Monthly holdings", type=["xlsx", "xls", "zip"], accept_multiple_files=True, key=f"up_f_{key}",
                            help="The monthly portfolio workbook as downloaded, or the sample table filled in.")
