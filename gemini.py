@@ -1,10 +1,11 @@
 """One question to Gemini and the check of what comes back. From the equity research project (dashboard/brain.py and rag.py), cut down to one request without look-ups.
 
-The key is GEMINI_API_KEY (environment or Streamlit Secrets) or [gemini] key in the Secrets; the owner enters it. Without one, or when the day's share is used, ask()
+The key is GEMINI_API_KEY (environment, Streamlit Secrets, or .env on this computer) or [gemini] key in the Secrets; the owner enters it. Without one, or when the day's share is used, ask()
 raises Spent and the page keeps its own words. With a free key Google may read what is sent and use it to improve its products: the page says so."""
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
@@ -34,6 +35,13 @@ def key():
             k = dict(DK._secret("gemini") or {}).get("key")
         except (TypeError, ValueError):
             k = None
+    if not k:                                      # this computer: set_ai_key.cmd writes it, and .env is never published
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), encoding="utf-8-sig") as f:
+                m = re.search(r"^\s*GEMINI_API_KEY\s*=\s*[\"']?([A-Za-z0-9_.-]{20,400})", f.read(), re.M)
+            k = m[1] if m else None
+        except OSError:
+            pass
     return str(k).strip() if k else None
 
 
@@ -155,7 +163,7 @@ def guard(text, facts, hide):
             return "an order or a promise"
         if OTHER.search(s):
             return "a valuation that is not the house's"
-        named = [n for n in per if n.lower() in s.lower()]
+        named = [n for n in per if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", s, re.I)]
         known = general.union(*(per[n] for n in named or per))
         for shown, v, d in figures(s):
             if not stands(v, d, known):

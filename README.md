@@ -813,4 +813,9 @@ Four parts on the home page, taken from the equity research project. They show t
   `gemini.py` sends the facts on the page (scheme names, weights, house ratings and targets; never a manager's name, never a PMS or AIF house) and drops every sentence whose figure,
   name or rating is not in them. With a free key Google may read what is sent.
 
+* **Ask** (`ask.py`, its own tab): a typed question answered from this dashboard's own tables, with follow-ups. Without a key, or for a visitor, it shows the tables. For a signed-in editor
+  Gemini words the answer from the same tables, and `gemini.guard` checks each sentence. It is sent the question and the tables, fund managers' published names included, never a PMS or AIF row.
+
+The Gemini key: on this computer run `set_ai_key.cmd`, which writes `.env` in this folder (never published); on the live app put `GEMINI_API_KEY = "..."` in Settings, Secrets.
+
 `py scripts/export_research.py <folder of the research project>` rebuilds the three files in `assets/`. It only reads that project.
